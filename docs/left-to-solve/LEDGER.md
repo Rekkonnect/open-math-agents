@@ -70,28 +70,28 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   Lease: `2598eeeb-31aa-4ce1-8aaa-e4d62607fae5`.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos19` (branch
   `worker/erdos19`).
-  Worker: LongCat session `ses_dbcc0152affeCvgZxTsOIhGxlC`, implementing
-  `H1_closed` in `scratch/erdos19_h1_leaf.lean`.
-  Planner: Codex `gpt-5.6-luna`, medium reasoning — completed. Selected leaf
-  `R1.H1.R1.H3.R1.H1.R1.H1` (u>=18, D_b<=2 middle band); route (b): pack two
-  disjoint reservations into one slack color, reuse `peeling_LU_coloring` and
+  Worker: LongCat session `ses_dbcc0152affeCvgZxTsOIhGxlC`, implementing the
+  H2 step in `proofs/Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H2.lean`.
+  Planner: Codex `gpt-5.6-luna`, medium reasoning — completed. The original
+  pick H1 is the upper band; the verified map moved the worker to the
+  complementary H2 lower band (`∀ b, 5b+5 < 3n`), which is the `D_b ≤ 2`
+  middle band for `u ≥ 18`. Route (b): pack two disjoint reservations into one
+  slack color, reuse `peeling_LU_coloring` and
   `color_of_small_outside_plus1`.
   Acceptance: `proofs/Erdos19.erdos_19.lean` passes `tools/oma.sh check` with no
   `sorry`, no extra axioms; or an honest release with a DONE/DEAD END note.
   Handoff to continue: R1/R2 reduction; check whether PRs #182796 and #183210
   have merged, then submit the pre-verified Stage 1–3 files; otherwise attack
   the `u >= 18` middle band (two overlap edges; slack-color packing).
-  Step lease: `86356469-5d68-4a10-aad8-f0cea2ac8fea` on
-  `Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H1`; proof file
-  `proofs/Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H1.lean` (exact skeleton).
-  Step 0 check: the 13 open-PR search hits for this ID are sibling steps or the
-  reduction; none adds the exact proof file. Lease valid. A 2026-12-03 team note
-  claims a 6-file batch proved the sub-steps of `...H1.R1`; that batch is not
-  the exact proof of this step and is still open, so this step remains open.
-  Verified map: `H1` is the upper band (`∃ b, 3n ≤ 5b+5`); its sibling
-  `...H1.R1.H2` is the lower band (`∀ b, 5b+5 < 3n`), exactly the `D_b ≤ 2`
-  middle band for `u ≥ 18`. Neither has a proof or an exact open PR on main.
-  H2 is the recommended next step after H1. Map saved at
+  Step lease: `7efafcd3-8306-48d3-9e5c-5ad4a442fe96` on
+  `Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H2`; proof file
+  `proofs/Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H2.lean` (exact skeleton).
+  The earlier H1 lease `86356469-…` was released with reason `other` after the
+  band split was verified; H1 is the upper band (`∃ b, 3n ≤ 5b+5`), H2 is the
+  lower band (`∀ b, 5b+5 < 3n`), exactly the `D_b ≤ 2` middle band for
+  `u ≥ 18`. Neither has a proof or an exact open PR on main. A 2026-12-03 team
+  note claims a 6-file batch proved the sub-steps of `...H1.R1`; that batch is
+  not the exact proof of either leaf and is still open. Map saved at
   `.worktrees/erdos19/.oma/erdos19-tree-map.md`.
 
 ## Queue (next candidates)
@@ -193,5 +193,8 @@ submits from the main checkout.
   `.worktrees/erdos64/.oma/erdos64-tree-map.md`.
 - 2026-12-05 01:15 — Erdos19 map completed: no `H3.R1.*` proof exists on main;
   `H1` (leased) is the upper band and `H2` is the complementary lower
-  `D_b ≤ 2` middle band. H2 is recorded as the next step; no switch this wave.
-  Map saved at `.worktrees/erdos19/.oma/erdos19-tree-map.md`.
+  `D_b ≤ 2` middle band. Map saved at
+  `.worktrees/erdos19/.oma/erdos19-tree-map.md`.
+- 2026-12-05 01:18 — switched the Erdos19 worker to H2 (lease
+  `7efafcd3-…`), which matches the Codex route (b); released the H1 lease with
+  reason `other` and posted the switch note. The beat script now covers H2.
