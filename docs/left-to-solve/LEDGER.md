@@ -88,6 +88,11 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   reduction; none adds the exact proof file. Lease valid. A 2026-12-03 team note
   claims a 6-file batch proved the sub-steps of `...H1.R1`; that batch is not
   the exact proof of this step and is still open, so this step remains open.
+  Verified map: `H1` is the upper band (`∃ b, 3n ≤ 5b+5`); its sibling
+  `...H1.R1.H2` is the lower band (`∀ b, 5b+5 < 3n`), exactly the `D_b ≤ 2`
+  middle band for `u ≥ 18`. Neither has a proof or an exact open PR on main.
+  H2 is the recommended next step after H1. Map saved at
+  `.worktrees/erdos19/.oma/erdos19-tree-map.md`.
 
 ## Queue (next candidates)
 
@@ -186,3 +191,7 @@ submits from the main checkout.
   Redirected the worker to the unclaimed sibling
   `...H2.R1.H2.R1.H2.R1.H1` (disjoint hexagons) and saved the map at
   `.worktrees/erdos64/.oma/erdos64-tree-map.md`.
+- 2026-12-05 01:15 — Erdos19 map completed: no `H3.R1.*` proof exists on main;
+  `H1` (leased) is the upper band and `H2` is the complementary lower
+  `D_b ≤ 2` middle band. H2 is recorded as the next step; no switch this wave.
+  Map saved at `.worktrees/erdos19/.oma/erdos19-tree-map.md`.
