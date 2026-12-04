@@ -46,9 +46,13 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   `worker/erdos64`).
   Worker: LongCat session `ses_dbcc01293ffeD47ZJelctWvDZ7`, implementing
   `H2_closed` in `scratch/erdos64_h2_leaf.lean`.
-  Planner: Codex `gpt-5.6-luna`, medium reasoning — completed. Selected leaf
-  `R4.H2.R1.H2.R1.H2.R1.H2` (equivariant involutive perfect matching); quotient
-  by the matching, apply `two_regular_orbits`, lift the quotient cycle.
+  Planner: Codex `gpt-5.6-luna`, medium reasoning — completed. It first picked
+  `R4.H2.R1.H2.R1.H2.R1.H2`, but independent mapping found an open proof PR
+  (#186195) for that exact step, so that pick is superseded.
+  Revised leaf: `R4.H2.R1.H2.R1.H2.R1.H1` (disjoint hexagons, `c = 1`,
+  `42 ≤ |V|`) — no upstream proof and no open PR. Approach: ring-of-hexagons
+  quotient, then adapt the merged bipartite template
+  `proofs/Erdos64.erdos_64.R4.H2.R1.H1.R1.H1.lean`.
   Acceptance: `proofs/Erdos64.erdos_64.lean` passes `tools/oma.sh check` with no
   `sorry`, no extra axioms; or an honest release with a DONE/DEAD END note.
   Handoff to continue: R4.H2 branch; lift
@@ -170,3 +174,8 @@ submits from the main checkout.
   Erdos64 leaf has no leasable step (empty statement), so it stays a local
   proof for now. The shared `OMAReductions` library build was started for
   local kernel checks.
+- 2026-12-05 01:05 — DeepSeek reduction-tree map found that the Codex-picked
+  Erdos64 leaf `...H2.R1.H2.R1.H2.R1.H2` already has open proof PR #186195.
+  Redirected the worker to the unclaimed sibling
+  `...H2.R1.H2.R1.H2.R1.H1` (disjoint hexagons) and saved the map at
+  `.worktrees/erdos64/.oma/erdos64-tree-map.md`.
