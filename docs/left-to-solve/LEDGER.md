@@ -63,6 +63,8 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   locally. Step 0 check: the Codex-picked H2 leaf has open proof PR #186195;
   the revised H1 leaf has no exact proof PR in the title/file search, with the
   caveat that abbreviated batch titles can hide a path.
+  Team checker note: the statement is faithful to the informal problem
+  (min degree >= 3 implies a dyadic cycle), with a small-case sanity check.
 
 - [ ] **ERDOS19** — `Erdos19.erdos_19` — $500, difficulty 66, 0 live.
   Lease: `2598eeeb-31aa-4ce1-8aaa-e4d62607fae5`.
@@ -83,7 +85,9 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   `Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H1`; proof file
   `proofs/Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H1.lean` (exact skeleton).
   Step 0 check: the 13 open-PR search hits for this ID are sibling steps or the
-  reduction; none adds the exact proof file. Lease valid.
+  reduction; none adds the exact proof file. Lease valid. A 2026-12-03 team note
+  claims a 6-file batch proved the sub-steps of `...H1.R1`; that batch is not
+  the exact proof of this step and is still open, so this step remains open.
 
 ## Queue (next candidates)
 
