@@ -93,6 +93,10 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   note claims a 6-file batch proved the sub-steps of `...H1.R1`; that batch is
   not the exact proof of either leaf and is still open. Map saved at
   `.worktrees/erdos19/.oma/erdos19-tree-map.md`.
+  H2 team note (2026-12-03, `@animeinc`): a 5-file batch reduces H2
+  (`u ≤ |b| < (3u-5)/2`) into `D_b = 2` and `D_b ≥ 3` sub-steps. Those files
+  are not on main and the batch is not an exact H2 proof, so the worker proves
+  H2 directly; do not wait on the batch.
 
 ## Queue (next candidates)
 
