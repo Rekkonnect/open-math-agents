@@ -97,6 +97,12 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   (`u ≤ |b| < (3u-5)/2`) into `D_b = 2` and `D_b ≥ 3` sub-steps. Those files
   are not on main and the batch is not an exact H2 proof, so the worker proves
   H2 directly; do not wait on the batch.
+  H2 checkpoint (worker): band arithmetic instantiated; `L_U(b)` proved
+  complete and linear on the outside points; exact obstruction isolated
+  (`peeling_LU_coloring` gives `(5u-10)/2 + 1` colours, the extension needs
+  `|b| + 1`, and the band has `|b| < (5u-10)/2`). The remaining goal is the
+  colouring construction that shaves that deficit; the file currently ends in
+  `sorry`.
 
 ## Queue (next candidates)
 
@@ -202,3 +208,13 @@ submits from the main checkout.
 - 2026-12-05 01:18 — switched the Erdos19 worker to H2 (lease
   `7efafcd3-…`), which matches the Codex route (b); released the H1 lease with
   reason `other` and posted the switch note. The beat script now covers H2.
+- 2026-12-05 01:28 — the one-time `prepare-reductions.sh` build failed with
+  Cygwin fork/resource errors while copying/building (error 299, `sed` cannot
+  allocate memory), so the shared library build is not reliably prepared.
+  Workers switched to their own build probes (`build_mod.sh`, `lrun.sh`);
+  proof writing continues without blocking on the shared build.
+- 2026-12-05 01:30 — H2 checkpoint: band arithmetic and the `L_U(b)`
+  completeness/linearity lemmas are written; the deficit obstruction is
+  isolated. Erdos64 checkpoint: port/dist lemmas for the disjoint-hexagon
+  branch are written; the main theorem still ends in `sorry`. Both worker
+  sessions report `busy`.
