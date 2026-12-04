@@ -44,7 +44,8 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   Lease: `6f04a40d-e52f-4419-8f1b-69325256b950`.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos64` (branch
   `worker/erdos64`).
-  Worker: LongCat, pending the Codex plan (worktree and `oma.cmd` prepared).
+  Worker: LongCat session `ses_dbcc01293ffeD47ZJelctWvDZ7`, read-only
+  leaf-identification turn in progress; implementation follows the Codex plan.
   Planner: Codex `gpt-5.6-luna`, medium reasoning (in progress).
   Acceptance: `proofs/Erdos64.erdos_64.lean` passes `tools/oma.sh check` with no
   `sorry`, no extra axioms; or an honest release with a DONE/DEAD END note.
@@ -56,7 +57,8 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   Lease: `2598eeeb-31aa-4ce1-8aaa-e4d62607fae5`.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos19` (branch
   `worker/erdos19`).
-  Worker: LongCat, pending the Codex plan (worktree and `oma.cmd` prepared).
+  Worker: LongCat session `ses_dbcc0152affeCvgZxTsOIhGxlC`, read-only
+  leaf-identification turn in progress; implementation follows the Codex plan.
   Planner: Codex `gpt-5.6-luna`, medium reasoning (in progress).
   Acceptance: `proofs/Erdos19.erdos_19.lean` passes `tools/oma.sh check` with no
   `sorry`, no extra axioms; or an honest release with a DONE/DEAD END note.
