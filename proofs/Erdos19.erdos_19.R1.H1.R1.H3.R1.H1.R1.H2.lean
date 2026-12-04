@@ -93,6 +93,13 @@ theorem OMA.solution : OMA.R_Erdos19_erdos_19_R1_H1_R1_H3_R1_H1_R1.H2 := by
     have ha'L : a' ∈ L := (Finset.mem_erase.mp (Finset.mem_filter.mp ha').1).2
     have h1 : (a ∩ a').card ≤ 1 := hlin a haL a' ha'L hne
     exact (Finset.card_le_card fun z hz => (Finset.mem_inter.mp hz).1).trans h1
+  -- The band forces n ≥ 14 and |b| ≥ n/2, so n - |b| ≥ 7 (no line is within 6 of n)
+  -- and the outside set U is nonempty.
+  have hU_pos : (Finset.univ \ b).Nonempty := by
+    rw [Finset.nonempty_iff_ne_empty]
+    intro h
+    have hcard0 : (Finset.univ \ b).card = 0 := by rw [h]; simp
+    omega
   -- Remaining goal: a proper n-colouring of L.  Every closure theorem of the ancestors
   -- is blocked by a hypothesis of H2; the construction is the open part.
   sorry
