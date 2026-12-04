@@ -58,10 +58,11 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   Handoff to continue: R4.H2 branch; lift
   `Erdos64TwoOrbits.two_regular_orbits` and the metabelian 3-involution lemmas
   into `R4.H2.R1`; then attack the remaining automaton cases.
-  Step note: the desk returns `not_found_or_solved` for the selected leaf
-  `...H2.R1.H2.R1.H2.R1.H2` (its `statement` is empty), so no step lease is
-  available. The worker is proving `H2_closed` locally; submission needs a
-  different eligible step or the assembled root.
+  Step note: no deep Erdos64 leaf is leasable (the desk returns
+  `not_found_or_solved`; the leaf `statement` is empty), so the worker proves
+  locally. Step 0 check: the Codex-picked H2 leaf has open proof PR #186195;
+  the revised H1 leaf has no exact proof PR in the title/file search, with the
+  caveat that abbreviated batch titles can hide a path.
 
 - [ ] **ERDOS19** — `Erdos19.erdos_19` — $500, difficulty 66, 0 live.
   Lease: `2598eeeb-31aa-4ce1-8aaa-e4d62607fae5`.
@@ -81,6 +82,8 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   Step lease: `86356469-5d68-4a10-aad8-f0cea2ac8fea` on
   `Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H1`; proof file
   `proofs/Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H1.lean` (exact skeleton).
+  Step 0 check: the 13 open-PR search hits for this ID are sibling steps or the
+  reduction; none adds the exact proof file. Lease valid.
 
 ## Queue (next candidates)
 
