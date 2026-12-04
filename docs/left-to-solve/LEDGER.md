@@ -42,8 +42,10 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
 
 - [ ] **ERDOS64** — `Erdos64.erdos_64` — $1,000, difficulty 68, 0 live.
   Lease: `6f04a40d-e52f-4419-8f1b-69325256b950`.
-  Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos64`.
-  Worker: (LongCat, to be assigned).
+  Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos64` (branch
+  `worker/erdos64`).
+  Worker: LongCat, pending the Codex plan (worktree and `oma.cmd` prepared).
+  Planner: Codex `gpt-5.6-luna`, medium reasoning (in progress).
   Acceptance: `proofs/Erdos64.erdos_64.lean` passes `tools/oma.sh check` with no
   `sorry`, no extra axioms; or an honest release with a DONE/DEAD END note.
   Handoff to continue: R4.H2 branch; lift
@@ -52,8 +54,10 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
 
 - [ ] **ERDOS19** — `Erdos19.erdos_19` — $500, difficulty 66, 0 live.
   Lease: `2598eeeb-31aa-4ce1-8aaa-e4d62607fae5`.
-  Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos19`.
-  Worker: (LongCat, to be assigned).
+  Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos19` (branch
+  `worker/erdos19`).
+  Worker: LongCat, pending the Codex plan (worktree and `oma.cmd` prepared).
+  Planner: Codex `gpt-5.6-luna`, medium reasoning (in progress).
   Acceptance: `proofs/Erdos19.erdos_19.lean` passes `tools/oma.sh check` with no
   `sorry`, no extra axioms; or an honest release with a DONE/DEAD END note.
   Handoff to continue: R1/R2 reduction; check whether PRs #182796 and #183210
@@ -129,3 +133,18 @@ Worker worktrees share the main checkout's `formal-conjectures` through
 `OMA_FC`; each worktree keeps its own `.oma/leases` and proof file. A worker
 must not push, merge, or open a pull request; the orchestrator verifies and
 submits from the main checkout.
+
+## Session log
+
+- 2026-12-05 00:33 — fork `Rekkonnect/open-math-agents` cloned; session moved
+  to `C:\Users\kalfa\source\repos\open-math-agents`; OpenChamber project
+  auto-registered.
+- 2026-12-05 00:40 — `tools/oma.sh setup` completed; pinned
+  formal-conjectures at `9097e2f90e66`.
+- 2026-12-05 00:44 — leases taken for `Erdos64.erdos_64` and
+  `Erdos19.erdos_19`; worktrees `worker/erdos64` and `worker/erdos19`
+  registered in the lifecycle ledger.
+- 2026-12-05 00:47 — PLAN notes posted to both problems
+  (`#1327398`, `#1327399`).
+- 2026-12-05 00:48 — 7-minute beat wait started (`wait_51142ec4-…`); Codex
+  planning calls and DeepSeek reduction-tree mapping subagents launched.
