@@ -221,3 +221,8 @@ submits from the main checkout.
 - 2026-12-05 01:36 — Erdos64 worker reports `Build succeeded. Compiling the
   checkpoint.`; the H2 proof file grew to ~5.4 KiB and is still being edited.
   The shared prepare script is dead, but the worker's own build path works.
+- 2026-12-05 01:42 — Erdos19 worker ended a turn without a text reply; status
+  still `busy`. Its last message says it is verifying the checkpoint under the
+  checker's strict options (`autoImplicit` off) and confirming the remaining
+  goal. H2 file unchanged at 5.4 KiB, new `lstrict.sh` probe created. Not a
+  stall; no recovery session started.
