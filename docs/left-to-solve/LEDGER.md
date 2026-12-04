@@ -44,9 +44,11 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   Lease: `6f04a40d-e52f-4419-8f1b-69325256b950`.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos64` (branch
   `worker/erdos64`).
-  Worker: LongCat session `ses_dbcc01293ffeD47ZJelctWvDZ7`, read-only
-  leaf-identification turn in progress; implementation follows the Codex plan.
-  Planner: Codex `gpt-5.6-luna`, medium reasoning (in progress).
+  Worker: LongCat session `ses_dbcc01293ffeD47ZJelctWvDZ7`, implementing
+  `H2_closed` in `scratch/erdos64_h2_leaf.lean`.
+  Planner: Codex `gpt-5.6-luna`, medium reasoning — completed. Selected leaf
+  `R4.H2.R1.H2.R1.H2.R1.H2` (equivariant involutive perfect matching); quotient
+  by the matching, apply `two_regular_orbits`, lift the quotient cycle.
   Acceptance: `proofs/Erdos64.erdos_64.lean` passes `tools/oma.sh check` with no
   `sorry`, no extra axioms; or an honest release with a DONE/DEAD END note.
   Handoff to continue: R4.H2 branch; lift
@@ -57,9 +59,12 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   Lease: `2598eeeb-31aa-4ce1-8aaa-e4d62607fae5`.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos19` (branch
   `worker/erdos19`).
-  Worker: LongCat session `ses_dbcc0152affeCvgZxTsOIhGxlC`, read-only
-  leaf-identification turn in progress; implementation follows the Codex plan.
-  Planner: Codex `gpt-5.6-luna`, medium reasoning (in progress).
+  Worker: LongCat session `ses_dbcc0152affeCvgZxTsOIhGxlC`, implementing
+  `H1_closed` in `scratch/erdos19_h1_leaf.lean`.
+  Planner: Codex `gpt-5.6-luna`, medium reasoning — completed. Selected leaf
+  `R1.H1.R1.H3.R1.H1.R1.H1` (u>=18, D_b<=2 middle band); route (b): pack two
+  disjoint reservations into one slack color, reuse `peeling_LU_coloring` and
+  `color_of_small_outside_plus1`.
   Acceptance: `proofs/Erdos19.erdos_19.lean` passes `tools/oma.sh check` with no
   `sorry`, no extra axioms; or an honest release with a DONE/DEAD END note.
   Handoff to continue: R1/R2 reduction; check whether PRs #182796 and #183210
