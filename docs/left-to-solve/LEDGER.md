@@ -218,3 +218,6 @@ submits from the main checkout.
   isolated. Erdos64 checkpoint: port/dist lemmas for the disjoint-hexagon
   branch are written; the main theorem still ends in `sorry`. Both worker
   sessions report `busy`.
+- 2026-12-05 01:36 — Erdos64 worker reports `Build succeeded. Compiling the
+  checkpoint.`; the H2 proof file grew to ~5.4 KiB and is still being edited.
+  The shared prepare script is dead, but the worker's own build path works.
