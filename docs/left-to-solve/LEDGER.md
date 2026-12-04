@@ -54,6 +54,10 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   Handoff to continue: R4.H2 branch; lift
   `Erdos64TwoOrbits.two_regular_orbits` and the metabelian 3-involution lemmas
   into `R4.H2.R1`; then attack the remaining automaton cases.
+  Step note: the desk returns `not_found_or_solved` for the selected leaf
+  `...H2.R1.H2.R1.H2.R1.H2` (its `statement` is empty), so no step lease is
+  available. The worker is proving `H2_closed` locally; submission needs a
+  different eligible step or the assembled root.
 
 - [ ] **ERDOS19** — `Erdos19.erdos_19` — $500, difficulty 66, 0 live.
   Lease: `2598eeeb-31aa-4ce1-8aaa-e4d62607fae5`.
@@ -70,6 +74,9 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   Handoff to continue: R1/R2 reduction; check whether PRs #182796 and #183210
   have merged, then submit the pre-verified Stage 1–3 files; otherwise attack
   the `u >= 18` middle band (two overlap edges; slack-color packing).
+  Step lease: `86356469-5d68-4a10-aad8-f0cea2ac8fea` on
+  `Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H1`; proof file
+  `proofs/Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H1.lean` (exact skeleton).
 
 ## Queue (next candidates)
 
@@ -153,5 +160,13 @@ submits from the main checkout.
   registered in the lifecycle ledger.
 - 2026-12-05 00:47 — PLAN notes posted to both problems
   (`#1327398`, `#1327399`).
-- 2026-12-05 00:48 — 7-minute beat wait started (`wait_51142ec4-…`); Codex
-  planning calls and DeepSeek reduction-tree mapping subagents launched.
+- 2026-12-05 00:48 — 7-minute beat wait started; Codex planning calls and
+  DeepSeek reduction-tree mapping subagents launched.
+- 2026-12-05 00:58 — Codex plans completed (Erdos64: 104.5k tokens; Erdos19:
+  91.3k tokens). Selected leaves: `R4.H2.R1.H2.R1.H2.R1.H2` and
+  `R1.H1.R1.H3.R1.H1.R1.H1`.
+- 2026-12-05 01:00 — step lease acquired for the Erdos19 leaf
+  (`86356469-…`); exact skeleton written to the worker worktree. The
+  Erdos64 leaf has no leasable step (empty statement), so it stays a local
+  proof for now. The shared `OMAReductions` library build was started for
+  local kernel checks.
