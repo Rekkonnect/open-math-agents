@@ -97,12 +97,18 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   (`u ≤ |b| < (3u-5)/2`) into `D_b = 2` and `D_b ≥ 3` sub-steps. Those files
   are not on main and the batch is not an exact H2 proof, so the worker proves
   H2 directly; do not wait on the batch.
-  H2 checkpoint (worker): band arithmetic instantiated; `L_U(b)` proved
-  complete and linear on the outside points; exact obstruction isolated
-  (`peeling_LU_coloring` gives `(5u-10)/2 + 1` colours, the extension needs
-  `|b| + 1`, and the band has `|b| < (5u-10)/2`). The remaining goal is the
-  colouring construction that shaves that deficit; the file currently ends in
-  `sorry`.
+  H2 checkpoint (worker): commit `e54d6064d1` on `worker/erdos19` (earlier
+  checkpoints `1bb0da361d`, `64703c5323`). Band arithmetic is instantiated and
+  `L_U(b)` is proved complete and linear on the outside points. Strict compile
+  passes with only the intended `sorry`; the checker's lint rejects
+  `sorry` as expected, so this is a recovery point, not a submitted proof.
+  Remaining goal: the final `∃ c : L → Fin n` colouring at line 98.
+  Blockers: (1) exact deficit — peeling gives `(5u-10)/2 + 1` colours, the
+  extension needs `|b| + 1`, and the band has `|b| < (5u-10)/2`; route (b)
+  two-pair packing must shave it. (2) The Codex plan's key lemmas
+  (`peeling_LU_coloring`, `color_of_small_outside_plus1`, etc.) are `private`
+  in the reduction file, so they must be copied/re-proved locally. Worker was
+  told to do that next. Band is non-vacuous (`n=20`, `|b|=11`, `u=9`).
 
 ## Queue (next candidates)
 
@@ -226,3 +232,9 @@ submits from the main checkout.
   checker's strict options (`autoImplicit` off) and confirming the remaining
   goal. H2 file unchanged at 5.4 KiB, new `lstrict.sh` probe created. Not a
   stall; no recovery session started.
+- 2026-12-05 01:45 — Erdos19 worker returned a full checkpoint report: commit
+  `e54d6064d1`; strict compile passes with only the intended `sorry`; exact
+  final goal and two blockers reported (one-colour deficit; private lemmas).
+  Sent a new bounded task: copy the private lemmas locally, then implement
+  route (b). Erdos64 worker still busy reading the sibling/template; no new
+  edit since its checkpoint.
