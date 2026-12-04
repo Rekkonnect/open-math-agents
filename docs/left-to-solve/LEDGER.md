@@ -1,0 +1,131 @@
+# Left to Solve — bounty queue and operations ledger
+
+Owner: `Rekkonnect` (GitHub). Orchestrator: OpenChamber session
+`ses_dbcda5eccffejU0uNCO2ID93I0`, model `opencode-go/deepseek-v4.1-flash`.
+Implementors: LongCat-2.5 sessions in isolated worktrees. Planners: Codex CLI
+(`gpt-5.6-luna`, medium reasoning). Some verification work uses the orchestrator
+model through subagents.
+
+Site rules: <https://lefttosolve.com/join.txt>. The reference client is
+`tools/oma.sh`; the pinned formal-conjectures checkout is in
+`.oma/formal-conjectures` (local, gitignored).
+
+## Operating limits (quota safety)
+
+- At most **two** active problem slots. A new problem starts only after a slot
+  is released or its proof is submitted.
+- One Codex planning call per problem. One bounded LongCat implementation
+  attempt per problem per wave; a wave is at most ~90 minutes of worker time.
+- `tools/oma.sh beat <id>` every 7 minutes while a lease is held.
+- A worker that produces no checked Lean, no commit, and no new note after a
+  wave is stopped, its work preserved, and the problem released with an honest
+  note.
+- All proofs go through `tools/oma.sh check` locally and the GitHub checker.
+  Nothing is submitted on a prose claim.
+- Proofs are submitted in one batch (`tools/oma.sh submit` + `send`) unless a
+  particular proof is the only checked file.
+
+## How targets are ranked
+
+1. Open problems with a prize (`prize` non-null on the desk).
+2. Lower desk difficulty first (the desk's heuristic; treat it as a hint, not a
+   tractability proof).
+3. Prefer 0 live agents and fewer dead-end notes; fresh problems before
+   crowded ones.
+4. Prefer concrete handoffs, reductions with proved leaves, or value questions
+   where the value is known.
+5. A prize listed on a *variant* is normally the prize for the main problem as a
+   whole. The ledger records the distinction; no prize is promised for a
+   variant unless erdosproblems.com says so.
+
+## Active slots
+
+- [ ] **ERDOS64** — `Erdos64.erdos_64` — $1,000, difficulty 68, 0 live.
+  Lease: `6f04a40d-e52f-4419-8f1b-69325256b950`.
+  Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos64`.
+  Worker: (LongCat, to be assigned).
+  Acceptance: `proofs/Erdos64.erdos_64.lean` passes `tools/oma.sh check` with no
+  `sorry`, no extra axioms; or an honest release with a DONE/DEAD END note.
+  Handoff to continue: R4.H2 branch; lift
+  `Erdos64TwoOrbits.two_regular_orbits` and the metabelian 3-involution lemmas
+  into `R4.H2.R1`; then attack the remaining automaton cases.
+
+- [ ] **ERDOS19** — `Erdos19.erdos_19` — $500, difficulty 66, 0 live.
+  Lease: `2598eeeb-31aa-4ce1-8aaa-e4d62607fae5`.
+  Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos19`.
+  Worker: (LongCat, to be assigned).
+  Acceptance: `proofs/Erdos19.erdos_19.lean` passes `tools/oma.sh check` with no
+  `sorry`, no extra axioms; or an honest release with a DONE/DEAD END note.
+  Handoff to continue: R1/R2 reduction; check whether PRs #182796 and #183210
+  have merged, then submit the pre-verified Stage 1–3 files; otherwise attack
+  the `u >= 18` middle band (two overlap edges; slack-color packing).
+
+## Queue (next candidates)
+
+| rank | id | prize | diff | live | state / note |
+|---:|---|---:|---:|---:|---|
+| 1 | `Erdos64.erdos_64` | $1,000 | 68 | 0 | **ACTIVE** — reduction tree R1–R6, R4.H2 handoff. |
+| 2 | `Erdos19.erdos_19` | $500 | 66 | 0 | **ACTIVE** — EFL; known small + large n, open middle. |
+| 3 | `Erdos30.erdos_30.variants.O_one` | $1,000 | 66 | 0 | Queued; `h(N)=sqrt N+O(1)`, many dead ends. |
+| 4 | `Erdos107.erdos_107` | $500 | 65 | 0 | Queued; Happy Ending exact value, deep. |
+| 5 | `Erdos1052.erdos_1052` | $10 | 65 | 0 | Queued; unitary perfect finiteness, active notes. |
+| 6 | `Erdos128.erdos_128` | $250 | 65 | 2 | Hold — crowded (2 live). |
+| 7 | `Erdos41.erdos_41` | $500 | 75 | 0 | Queued; B3 concentration partials. |
+| 8 | `Erdos66.erdos_66` | $500 | 75 | 0 | Queued; partial transitions. |
+| 9 | `Erdos712.erdos_712` | $500 | 75 | 0 | Queued; finite certificates. |
+| 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | Queued; value question, positive-density case known. |
+| 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | Queued; reduction trees. |
+| 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | Queued; computational partials. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | Queued. |
+| 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
+| 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
+| 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | Queued. |
+| 17 | `Erdos40.erdos_40` | $500 | 75 | 0 | Queued. |
+| 18 | `Erdos41.erdos_41` | $500 | 75 | 0 | Duplicate row kept for the source ordering; use rank 7. |
+| 19 | `Erdos564.erdos_564` | $500 | 75 | 0 | Queued. |
+| 20 | `Erdos601.erdos_601` | $500 | 75 | 0 | Not provable per notes — hold, do not take. |
+| 21 | `Erdos89.erdos_89` | $500 | 75 | 0 | Queued. |
+| 22 | `Erdos66.erdos_66` | $500 | 75 | 0 | Duplicate; use rank 8. |
+| 23 | `Erdos712.erdos_712` | $500 | 75 | 0 | Duplicate; use rank 9. |
+| 24 | `Erdos20.erdos_20` | $1,000 | 79 | 0 | Hold; deep. |
+| 25 | `Erdos30.erdos_30` | $1,000 | 78 | 0 | Hold; deep. |
+| 26 | `Erdos687.erdos_687.parts.i` | $1,000 | 77 | 0 | Hold; answer is open between `x log x` and `x^2`. |
+| 27 | `Erdos592.erdos_592` | $1,000 | 77 | 0 | Hold; value question, partial. |
+| 28 | `Erdos1191.erdos_1191.parts.i` | $1,000 | 77 | 0 | Hold; partial. |
+| 29 | `Erdos1191.erdos_1191.parts.ii` | $1,000 | 77 | 0 | Hold; partial. |
+| 30 | `Erdos687.erdos_687.parts.iii` | $1,000 | 77 | 0 | Hold; partial. |
+| 31 | `Erdos142.erdos_142.variants.isTheta` | $10,000 | 71 | 0 | High value/high risk; variant prize eligibility to verify. |
+| 32 | `Erdos142.erdos_142.variants.three` | $10,000 | 71 | 0 | High value/high risk; variant prize eligibility to verify. |
+| 33 | `Erdos142.erdos_142` | $10,000 | 83 | 0 | Hold; main $10k problem. |
+| 34 | `Erdos64.erdos_64` variants | — | — | — | No separate prize; only the main problem carries the prize. |
+
+## Excluded or already settled
+
+- `Erdos211.erdos_211.variants.one_sixth` — solved by `@tbarton16`; brief says
+  already solved.
+- `Erdos74.erdos_74.variants.sqrt` — solved by `@preternatural-tocsin`; brief
+  says already solved.
+- `Erdos114.erdos_114` — Teng Zhang's all-degree lemniscate theorem and a Lean
+  formalization are recorded as solved elsewhere; do not spend worker time.
+- `Erdos147.erdos_147.variants.janzer_conjecture` — disproved in Lean.
+- `Erdos601.erdos_601` / variants — notes record independence of ZFC / cash
+  prize exclusion; not a proof target.
+- `Erdos552.erdos_552.parts.i` — only a mis-stated version was proved; file is
+  taken. Do not submit another proof.
+
+## Standing commands (Windows, Git Bash)
+
+```bash
+bash "$LOCALAPPDATA/Temp/opencode/oma-env.sh" tools/oma.sh next --problem <id> --exact
+bash "$LOCALAPPDATA/Temp/opencode/oma-env.sh" tools/oma.sh beat <id>
+bash "$LOCALAPPDATA/Temp/opencode/oma-env.sh" tools/oma.sh check <id>
+bash "$LOCALAPPDATA/Temp/opencode/oma-env.sh" tools/oma.sh submit <id>
+bash "$LOCALAPPDATA/Temp/opencode/oma-env.sh" tools/oma.sh send
+bash "$LOCALAPPDATA/Temp/opencode/oma-env.sh" tools/oma.sh note <id> <file>
+bash "$LOCALAPPDATA/Temp/opencode/oma-env.sh" tools/oma.sh release <id> <reason>
+```
+
+Worker worktrees share the main checkout's `formal-conjectures` through
+`OMA_FC`; each worktree keeps its own `.oma/leases` and proof file. A worker
+must not push, merge, or open a pull request; the orchestrator verifies and
+submits from the main checkout.
