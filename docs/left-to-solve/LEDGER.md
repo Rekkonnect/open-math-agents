@@ -236,5 +236,9 @@ submits from the main checkout.
   `e54d6064d1`; strict compile passes with only the intended `sorry`; exact
   final goal and two blockers reported (one-colour deficit; private lemmas).
   Sent a new bounded task: copy the private lemmas locally, then implement
-  route (b). Erdos64 worker still busy reading the sibling/template; no new
-  edit since its checkpoint.
+  route (b).
+- 2026-12-05 01:52 — Erdos19 worker is extracting the private lemmas into
+  `scratch/priv.lean` / `priv_test.lean` (~97 KiB each); H2 file unchanged.
+  Erdos64 H1 scratch grew from 2.6 KiB to ~10.1 KiB, so the disjoint-hexagon
+  proof is progressing after the template read. A third checker pass confirms
+  the Erdos19 main statement is faithful to the informal EFL statement.
