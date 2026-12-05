@@ -40,6 +40,10 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
 
 ## Active slots
 
+**None.** Both slots are free as of 02:30; the two attempts are closed out with
+checked checkpoints and honest releases. The next target is the first queue row
+that passes Step 0 and has a concrete path (see the queue).
+
 - [ ] **ERDOS64** — `Erdos64.erdos_64` — $1,000, difficulty 68, 0 live.
   **RELEASED** (reason `too_hard`) after a checked structural checkpoint.
   Lease `6f04a40d-…` released; DONE note `#1343683`.
@@ -66,45 +70,30 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   Lease: `2598eeeb-31aa-4ce1-8aaa-e4d62607fae5`.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos19` (branch
   `worker/erdos19`).
-  Worker: LongCat session `ses_dbcc0152affeCvgZxTsOIhGxlC`, implementing the
-  H2 step in `proofs/Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H2.lean`.
-  Planner: Codex `gpt-5.6-luna`, medium reasoning — completed. The original
-  pick H1 is the upper band; the verified map moved the worker to the
-  complementary H2 lower band (`∀ b, 5b+5 < 3n`), which is the `D_b ≤ 2`
-  middle band for `u ≥ 18`. Route (b): pack two disjoint reservations into one
-  slack color, reuse `peeling_LU_coloring` and
-  `color_of_small_outside_plus1`.
-  Acceptance: `proofs/Erdos19.erdos_19.lean` passes `tools/oma.sh check` with no
-  `sorry`, no extra axioms; or an honest release with a DONE/DEAD END note.
-  Handoff to continue: R1/R2 reduction; check whether PRs #182796 and #183210
-  have merged, then submit the pre-verified Stage 1–3 files; otherwise attack
-  the `u >= 18` middle band (two overlap edges; slack-color packing).
-  Step lease: `7efafcd3-8306-48d3-9e5c-5ad4a442fe96` on
-  `Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H2`; proof file
-  `proofs/Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H2.lean` (exact skeleton).
-  The earlier H1 lease `86356469-…` was released with reason `other` after the
-  band split was verified; H1 is the upper band (`∃ b, 3n ≤ 5b+5`), H2 is the
-  lower band (`∀ b, 5b+5 < 3n`), exactly the `D_b ≤ 2` middle band for
-  `u ≥ 18`. Neither has a proof or an exact open PR on main. A 2026-12-03 team
-  note claims a 6-file batch proved the sub-steps of `...H1.R1`; that batch is
-  not the exact proof of either leaf and is still open. Map saved at
-  `.worktrees/erdos19/.oma/erdos19-tree-map.md`.
-  H2 team note (2026-12-03, `@animeinc`): a 5-file batch reduces H2
-  (`u ≤ |b| < (3u-5)/2`) into `D_b = 2` and `D_b ≥ 3` sub-steps. Those files
-  are not on main and the batch is not an exact H2 proof, so the worker proves
-  H2 directly; do not wait on the batch.
-  H2 checkpoint (worker): commit `e54d6064d1` on `worker/erdos19` (earlier
-  checkpoints `1bb0da361d`, `64703c5323`). Band arithmetic is instantiated and
-  `L_U(b)` is proved complete and linear on the outside points. Strict compile
-  passes with only the intended `sorry`; the checker's lint rejects
-  `sorry` as expected, so this is a recovery point, not a submitted proof.
-  Remaining goal: the final `∃ c : L → Fin n` colouring at line 98.
-  Blockers: (1) exact deficit — peeling gives `(5u-10)/2 + 1` colours, the
-  extension needs `|b| + 1`, and the band has `|b| < (5u-10)/2`; route (b)
-  two-pair packing must shave it. (2) The Codex plan's key lemmas
-  (`peeling_LU_coloring`, `color_of_small_outside_plus1`, etc.) are `private`
-  in the reduction file, so they must be copied/re-proved locally. Worker was
-  told to do that next. Band is non-vacuous (`n=20`, `|b|=11`, `u=9`).
+  **RELEASED** (reason `too_hard`) after a checked H2 checkpoint and a verified
+  negative. Main lease `2598eeeb-…` released; DONE/DEAD END notes `#1351540`
+  (H2 step) and `#1351568` (main). H2 step lease `7efafcd3-…` released with
+  reason `missing_lemma`.
+  Worker: LongCat session `ses_dbcc0152affeCvgZxTsOIhGxlC` (completed).
+  Checkpoint: `259441a9c2` on `worker/erdos19`, preceded by `3f845f0258`,
+  `e54d6064d1`, `1bb0da361d`, `64703c5323`.
+  Strict compile passes with only the intended final `sorry`; `oma.sh check`
+  rejects on the `sorry` lint as expected.
+  Private-lemma blocker removed: 14 private closure lemmas
+  (`peeling_LU_coloring`, `color_of_small_outside_plus1`,
+  `color_of_disjoint_LU`, `color_of_linear_outside`, dependencies) copied
+  verbatim into `namespace OMA.H2Local` and compile.
+  Remaining goal: the single `∃ c : L → Fin n` colouring.
+  Verified negative: route (b)'s one-colour premise is false. With
+  `u = n - |b|`, the deficit `(5u-10)/2 - |b|` grows with `n` (10 at n=20,
+  25 at n=40, 40 at n=60), so no fixed number of packed pairs closes it; a
+  per-colour supply of about `u/2` would be needed. The R2 middle-band engine
+  (`q_core`, `T_full`, `U_high`, `E19ChangLawler`, `E19Db2`) is absent from
+  the worktree; there is no `Erdos19.erdos_19.R2*` file, `.oma/fleet/` is
+  empty, and PR #182796 is not on main. Next attempt needs that engine merged
+  or a genuinely different colouring argument.
+  Handoff map at `.worktrees/erdos19/.oma/erdos19-tree-map.md`; checkpoint and
+  private-lemma copies remain in the worktree.
 
 ## Queue (next candidates)
 
@@ -248,4 +237,12 @@ submits from the main checkout.
   only the intended `sorry`. Commits `2126cbc0ee4` and `ab6decb6e3`. The
   structural partition/quotient lemmas are done; the ring lift is the blocker.
   Posted DONE note `#1343683` and released the main lease with reason
-  `too_hard`. The beat script now covers only Erdos19 (main + H2).
+  `too_hard`.
+- 2026-12-05 02:30 — Erdos19 H2 worker completed. Checkpoint `259441a9c2`
+  (strict compile, final `sorry` only); the 14 private closure lemmas were
+  copied into `OMA.H2Local`. Verified negative: the deficit
+  `(5u-10)/2 - |b|` grows with `n`, so route (b)'s fixed two-pair packing
+  cannot close H2; the R2 middle-band engine is absent. Posted DEAD END notes
+  `#1351540` (H2) and `#1351568` (main); released the H2 lease with
+  `missing_lemma` and the main lease with `too_hard`. All beats stopped; both
+  active slots are free. Worktrees remain registered and preserved.
