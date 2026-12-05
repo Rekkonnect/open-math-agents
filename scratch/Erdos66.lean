@@ -898,6 +898,17 @@ theorem sumRep_concat_carry_succ (q : ℕ) (B : Finset ℕ) (r s : ℕ)
   rw [sumRep_concat_eq_digitPairCount q B _ hq,
     digitPairCount_carry_succ q B r s hr]
 
+/-- The carry assembly in the natural form for any positive high part `s`. -/
+theorem sumRep_concat_carry (q : ℕ) (B : Finset ℕ) (r s : ℕ)
+    (hq : 0 < q) (hr : r < q) (hs : 0 < s) :
+    sumRep ((((range q).product B).image (fun p => p.1 + q * p.2)) : Set ℕ)
+        (r + q * s) =
+      (r + 1) * sumRep (B : Set ℕ) s +
+        (q - 1 - r) * sumRep (B : Set ℕ) (s - 1) := by
+  obtain ⟨t, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hs)
+  rw [sumRep_concat_carry_succ q B r t hq hr]
+  simp
+
 /-- Sanity check: `q = 10`, high set `{0,1,2}`, target `23 = 3 + 10*2`
 has `4*3 + 6*2 = 24` digit-pair representations. -/
 example :
@@ -967,7 +978,11 @@ direct assembly
 
   `sumRep_concat_carry_succ`:
     `sumRep {a + q*b} (r + q*(s+1)) =
-       (r+1) * sumRep B (s+1) + (q-1-r) * sumRep B s`.
+       (r+1) * sumRep B (s+1) + (q-1-r) * sumRep B s`,
+
+  `sumRep_concat_carry` (for `0 < s`):
+    `sumRep {a + q*b} (r + q*s) =
+       (r+1) * sumRep B s + (q-1-r) * sumRep B (s-1)`.
 
 `sumRep_concat_error` is the corresponding finite error recurrence: the
 concatenated-set error is at most the two weighted high-set errors.  An
