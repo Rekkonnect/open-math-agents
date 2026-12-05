@@ -41,30 +41,26 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
 ## Active slots
 
 - [ ] **ERDOS64** — `Erdos64.erdos_64` — $1,000, difficulty 68, 0 live.
-  Lease: `6f04a40d-e52f-4419-8f1b-69325256b950`.
+  **RELEASED** (reason `too_hard`) after a checked structural checkpoint.
+  Lease `6f04a40d-…` released; DONE note `#1343683`.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos64` (branch
-  `worker/erdos64`).
-  Worker: LongCat session `ses_dbcc01293ffeD47ZJelctWvDZ7`, implementing
-  `H2_closed` in `scratch/erdos64_h2_leaf.lean`.
-  Planner: Codex `gpt-5.6-luna`, medium reasoning — completed. It first picked
-  `R4.H2.R1.H2.R1.H2.R1.H2`, but independent mapping found an open proof PR
-  (#186195) for that exact step, so that pick is superseded.
-  Revised leaf: `R4.H2.R1.H2.R1.H2.R1.H1` (disjoint hexagons, `c = 1`,
-  `42 ≤ |V|`) — no upstream proof and no open PR. Approach: ring-of-hexagons
-  quotient, then adapt the merged bipartite template
-  `proofs/Erdos64.erdos_64.R4.H2.R1.H1.R1.H1.lean`.
-  Acceptance: `proofs/Erdos64.erdos_64.lean` passes `tools/oma.sh check` with no
-  `sorry`, no extra axioms; or an honest release with a DONE/DEAD END note.
-  Handoff to continue: R4.H2 branch; lift
-  `Erdos64TwoOrbits.two_regular_orbits` and the metabelian 3-involution lemmas
-  into `R4.H2.R1`; then attack the remaining automaton cases.
+  `worker/erdos64`), preserved for the next agent.
+  Worker: LongCat session `ses_dbcc01293ffeD47ZJelctWvDZ7` (completed).
+  Commits: `2126cbc0ee4` (preserved superseded H2 checkpoint),
+  `ab6decb6e3` (H1 disjoint-hexagon structural work).
+  Proved in `scratch/erdos64_h1_leaf.lean` (strict compile, only intended
+  `sorry`): `hexBlk` partition of `V` into disjoint 6-cycles, inducedness,
+  unique external neighbour, perfect matching, cubic quotient.
+  Remaining goal: `∃ k, 2 ≤ k ∧ cycleGraph (2^k) ⊑ G` (ring-of-hexagons lift).
+  Blocker: the merged bipartite template is ~5,000 lines of private lemmas and
+  uses `G.IsBipartite` to orient the quotient; this leaf is non-bipartite, so
+  an orientation-free ring/d=1-tree argument is still missing.
   Step note: no deep Erdos64 leaf is leasable (the desk returns
-  `not_found_or_solved`; the leaf `statement` is empty), so the worker proves
-  locally. Step 0 check: the Codex-picked H2 leaf has open proof PR #186195;
-  the revised H1 leaf has no exact proof PR in the title/file search, with the
-  caveat that abbreviated batch titles can hide a path.
+  `not_found_or_solved`; the leaf `statement` is empty), so the checkpoint is
+  local, not a submission.
   Team checker note: the statement is faithful to the informal problem
   (min degree >= 3 implies a dyadic cycle), with a small-case sanity check.
+  The second active slot is intentionally free until Erdos19 H2 resolves.
 
 - [ ] **ERDOS19** — `Erdos19.erdos_19` — $500, difficulty 66, 0 live.
   Lease: `2598eeeb-31aa-4ce1-8aaa-e4d62607fae5`.
@@ -247,3 +243,9 @@ submits from the main checkout.
   The note stream is globally scoped on the desk, so the 7-minute wait now
   beats silently and wakes only on a 410/STOP or HTTP error; worker session
   results are the progress source.
+- 2026-12-05 02:16 — Erdos64 worker completed and reported. Targeted module
+  build succeeded (8991 jobs); strict compile of the H1 checkpoint passes with
+  only the intended `sorry`. Commits `2126cbc0ee4` and `ab6decb6e3`. The
+  structural partition/quotient lemmas are done; the ring lift is the blocker.
+  Posted DONE note `#1343683` and released the main lease with reason
+  `too_hard`. The beat script now covers only Erdos19 (main + H2).
