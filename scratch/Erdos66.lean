@@ -336,26 +336,230 @@ theorem H2c_implies_target (h1 : OMA.R_Erdos66_erdos_66_R1.H1) (h2 : H2c) :
     type_of% @Erdos66.erdos_66 :=
   OMA.R_Erdos66_erdos_66_R1.main h1 (H2c_implies_H2 h2)
 
+/- ## Non-greedy bounded-discrepancy rounding: time-varying threshold -/
+
+/-- Discrepancy state of the threshold rounding.  At step `i`, a carry is added
+exactly when `E i - p i < c i`. -/
+noncomputable def threshE (p c : ℕ → ℝ) : ℕ → ℝ
+  | 0 => 0
+  | i + 1 => threshE p c i - p i + (if threshE p c i - p i < c i then 1 else 0)
+
+/-- The carry indicator of the threshold rounding, as a real number. -/
+noncomputable def threshX (p c : ℕ → ℝ) (i : ℕ) : ℝ :=
+  if threshE p c i - p i < c i then 1 else 0
+
+lemma threshE_zero (p c : ℕ → ℝ) : threshE p c 0 = 0 := rfl
+
+lemma threshE_succ (p c : ℕ → ℝ) (i : ℕ) :
+    threshE p c (i + 1) = threshE p c i - p i + threshX p c i := by
+  simp [threshE, threshX]
+
+lemma threshX_eq_zero_or_one (p c : ℕ → ℝ) (i : ℕ) :
+    threshX p c i = 0 ∨ threshX p c i = 1 := by
+  unfold threshX
+  split_ifs <;> simp
+
+/-- A threshold in `[-1,0]` keeps the discrepancy state in `[-1,1]`. -/
+theorem threshE_bounds (p c : ℕ → ℝ) (hp0 : ∀ i, 0 ≤ p i) (hp1 : ∀ i, p i ≤ 1)
+    (hc : ∀ i, -1 ≤ c i ∧ c i ≤ 0) :
+    ∀ i, -1 ≤ threshE p c i ∧ threshE p c i ≤ 1 := by
+  intro i
+  induction i with
+  | zero => simp [threshE]
+  | succ i ih =>
+      rw [threshE_succ]
+      set y : ℝ := threshE p c i - p i with hy
+      have hy_low : -2 ≤ y := by
+        have := ih.1
+        have := hp1 i
+        dsimp only [y]
+        linarith
+      have hy_high : y ≤ 1 := by
+        have := ih.2
+        have := hp0 i
+        dsimp only [y]
+        linarith
+      have hc' := hc i
+      by_cases h : y < c i
+      · rw [threshX, if_pos h]
+        constructor <;> linarith [hc'.1, hc'.2]
+      · rw [threshX, if_neg h]
+        constructor <;> linarith [hc'.1, hy_high]
+
+lemma thresh_discrepancy (p c : ℕ → ℝ) (i : ℕ) :
+    threshX p c i - p i = threshE p c (i + 1) - threshE p c i := by
+  rw [threshE_succ]
+  ring
+
+/-- The prefix sums of the threshold discrepancies telescope to `threshE`. -/
+lemma thresh_prefix (p c : ℕ → ℝ) (n : ℕ) :
+    ∑ i ∈ range n, (threshX p c i - p i) = threshE p c n := by
+  induction n with
+  | zero => simp [threshE]
+  | succ n ih =>
+      rw [Finset.sum_range_succ, ih, thresh_discrepancy]
+      ring
+
+/-- The second-difference identity for an arbitrary forward difference
+`d i = E (i+1) - E i` with `E 0 = 0`. -/
+theorem sumConv_forward_diff_eq_second_diff (E : ℕ → ℝ) (hE0 : E 0 = 0) (n : ℕ) :
+    sumConv (fun i => E (i + 1) - E i) (fun i => E (i + 1) - E i) n =
+      (∑ i ∈ range (n + 1), E i * E (n - i)) -
+        2 * (∑ i ∈ range (n + 2), E i * E (n + 1 - i)) +
+        (∑ i ∈ range (n + 3), E i * E (n + 2 - i)) := by
+  have h := sumConv_diff_eq_second_diff (fun i => -E i) (by simp [hE0]) n
+  have hfun : (fun i => -E i - -E (i + 1)) = fun i => E (i + 1) - E i := by
+    funext i
+    ring
+  have h1 : (∑ i ∈ range (n + 1), -E i * -E (n - i)) =
+      ∑ i ∈ range (n + 1), E i * E (n - i) := by
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    ring
+  have h2 : (∑ i ∈ range (n + 2), -E i * -E (n + 1 - i)) =
+      ∑ i ∈ range (n + 2), E i * E (n + 1 - i) := by
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    ring
+  have h3 : (∑ i ∈ range (n + 3), -E i * -E (n + 2 - i)) =
+      ∑ i ∈ range (n + 3), E i * E (n + 2 - i) := by
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    ring
+  rw [hfun, h1, h2, h3] at h
+  exact h
+
+/-- The weight `p` is nonnegative for nonnegative `a`. -/
+lemma weight_nonneg (a : ℝ) (ha : 0 ≤ a) (i : ℕ) :
+    0 ≤ a * Real.sqrt ((1 + Real.log ((i : ℝ) + 1)) / ((i : ℝ) + 1)) :=
+  mul_nonneg ha (Real.sqrt_nonneg _)
+
+/-- The weight `p` is at most one for `0 < a ≤ 1`. -/
+lemma weight_le_one (a : ℝ) (ha0 : 0 < a) (ha1 : a ≤ 1) (i : ℕ) :
+    a * Real.sqrt ((1 + Real.log ((i : ℝ) + 1)) / ((i : ℝ) + 1)) ≤ 1 := by
+  have hx : (0 : ℝ) < (i : ℝ) + 1 := by positivity
+  have hlog : Real.log ((i : ℝ) + 1) ≤ (i : ℝ) := by
+    have := Real.log_le_sub_one_of_pos hx
+    linarith
+  have hratio : (1 + Real.log ((i : ℝ) + 1)) / ((i : ℝ) + 1) ≤ 1 := by
+    rw [div_le_one hx]
+    linarith
+  have hsqrt : Real.sqrt ((1 + Real.log ((i : ℝ) + 1)) / ((i : ℝ) + 1)) ≤ 1 := by
+    calc
+      _ ≤ Real.sqrt 1 := Real.sqrt_le_sqrt hratio
+      _ = 1 := Real.sqrt_one
+  have hsqrt_nonneg :
+      0 ≤ Real.sqrt ((1 + Real.log ((i : ℝ) + 1)) / ((i : ℝ) + 1)) :=
+    Real.sqrt_nonneg _
+  nlinarith [ha0.le, ha1]
+
+/-- The finite version of the non-greedy threshold rounding hypothesis. -/
+def H2t : Prop := ∃ a : ℝ, 0 < a ∧ a ≤ 1 ∧
+  let p : ℕ → ℝ := fun i =>
+    a * Real.sqrt ((1 + Real.log ((i : ℝ) + 1)) / ((i : ℝ) + 1))
+  ∃ err : ℕ → ℝ, Tendsto err atTop (𝓝 0) ∧
+    ∀ N : ℕ, ∃ c : ℕ → ℝ, (∀ i, -1 ≤ c i ∧ c i ≤ 0) ∧
+      ∀ n ≤ N,
+        |((∑ i ∈ range (n + 1), threshE p c i * threshE p c (n - i)) -
+            2 * (∑ i ∈ range (n + 2), threshE p c i * threshE p c (n + 1 - i)) +
+            (∑ i ∈ range (n + 3), threshE p c i * threshE p c (n + 2 - i))) /
+          Real.log n| ≤ err n
+
+/-- The non-greedy threshold rounding implies the finite rounding hypothesis
+`H2` of the in-repo reduction. -/
+theorem H2t_implies_H2 : H2t → OMA.R_Erdos66_erdos_66_R1.H2 := by
+  intro h
+  obtain ⟨a, ha0, ha1, err, herr, hbound⟩ := h
+  let p : ℕ → ℝ := fun i =>
+    a * Real.sqrt ((1 + Real.log ((i : ℝ) + 1)) / ((i : ℝ) + 1))
+  have hp0 : ∀ i, 0 ≤ p i := weight_nonneg a ha0.le
+  have hp1 : ∀ i, p i ≤ 1 := weight_le_one a ha0 ha1
+  refine ⟨a, ha0, 1, by norm_num, err, herr, ?_⟩
+  intro N
+  obtain ⟨c, hc, hb⟩ := hbound N
+  let S : Finset ℕ := (range (N + 1)).filter (fun i => threshX p c i = 1)
+  refine ⟨S, Finset.filter_subset _ _, ?_⟩
+  change ∀ n ≤ N,
+    |∑ i ∈ range (n + 1), ((if i ∈ S then (1 : ℝ) else 0) - p i)| ≤ 1 ∧
+      |sumConv (fun i => (if i ∈ S then (1 : ℝ) else 0) - p i)
+        (fun i => (if i ∈ S then (1 : ℝ) else 0) - p i) n / Real.log n| ≤ err n
+  intro n hn
+  have hxS (i : ℕ) (hiN : i ≤ N) :
+      (if i ∈ S then (1 : ℝ) else 0) = threshX p c i := by
+    have hmem : i ∈ S ↔ threshX p c i = 1 := by
+      simp only [S, Finset.mem_filter, Finset.mem_range]
+      exact ⟨fun h => h.2, fun h => ⟨by omega, h⟩⟩
+    rcases threshX_eq_zero_or_one p c i with h0 | h1
+    · rw [if_neg, h0]
+      intro hm
+      have hval := (hmem.mp hm)
+      rw [h0] at hval
+      norm_num at hval
+    · rw [if_pos (hmem.mpr h1), h1]
+  constructor
+  · have hsum : ∑ i ∈ range (n + 1),
+        ((if i ∈ S then (1 : ℝ) else 0) - p i) = threshE p c (n + 1) := by
+      rw [← thresh_prefix p c (n + 1)]
+      refine Finset.sum_congr rfl ?_
+      intro i hi
+      rw [hxS i (by have := Finset.mem_range.mp hi; omega)]
+    rw [hsum]
+    exact abs_le.mpr ⟨(threshE_bounds p c hp0 hp1 hc (n + 1)).1,
+      (threshE_bounds p c hp0 hp1 hc (n + 1)).2⟩
+  · have hd (i : ℕ) (hi : i ≤ n) :
+        (if i ∈ S then (1 : ℝ) else 0) - p i =
+          threshE p c (i + 1) - threshE p c i := by
+      rw [hxS i (hi.trans hn), thresh_discrepancy]
+    have hconv : sumConv (fun i => (if i ∈ S then (1 : ℝ) else 0) - p i)
+        (fun i => (if i ∈ S then (1 : ℝ) else 0) - p i) n =
+        sumConv (fun i => threshE p c (i + 1) - threshE p c i)
+          (fun i => threshE p c (i + 1) - threshE p c i) n := by
+      rw [sumConv, sumConv]
+      refine Finset.sum_congr rfl ?_
+      intro q hq
+      have hq' : q.1 + q.2 = n := Finset.HasAntidiagonal.mem_antidiagonal.mp hq
+      have h1 : q.1 ≤ n := by omega
+      have h2 : q.2 ≤ n := by omega
+      rw [hd q.1 h1, hd q.2 h2]
+    rw [hconv, sumConv_forward_diff_eq_second_diff (threshE p c) (threshE_zero p c) n]
+    exact hb n hn
+
+/-- The non-greedy threshold reduction assembled with the proved `H1`. -/
+theorem H2t_implies_target (h1 : OMA.R_Erdos66_erdos_66_R1.H1) (h2 : H2t) :
+    type_of% @Erdos66.erdos_66 :=
+  OMA.R_Erdos66_erdos_66_R1.main h1 (H2t_implies_H2 h2)
+
 /- ## Status of the gap (checked finite reductions, open analytic input)
 
 `H1` is already proved in `proofs/Erdos66.erdos_66.R1.H1.lean` (merged).
-`H2c` is the precise inequality left by the greedy rounding.  It is *not*
-proved here.  Numerical evaluation of the proved identity
-`sumConv_diff_eq_second_diff` for `p i = a * sqrt((1 + log (i+1))/(i+1))`
-and `N = 2 * 10^6` gives, for the maximum of `|sumConv d d n| / log n` over
-the indicated ranges,
+`R1.main : H1 → H2 → target` is built.  We now have two checked sufficient
+inputs for `H2`:
 
-  a = 0.05 : 0.22, 0.29, 0.43, 0.51, 0.43, 0.41
-  a = 0.10 : 0.42, 0.56, 0.41, 0.66, 0.69, 0.66
-  a = 0.50 : 1.09, 1.69, 1.62, 1.91, 1.89, 2.02
-  a = 1.00 : 1.37, 2.71, 3.13, 3.44, 3.87, 3.49
+* `H2c → H2` for the greedy rounding (second difference of the fractional-part
+  autocorrelation);
+* `H2t → H2` for the time-varying threshold rounding
+  `E (i+1) = E i - p i + 1_{E i - p i < c i}`, `-1 ≤ c i ≤ 0`.
 
-(ranges 10^1-10^2, 10^2-10^3, ..., 10^6-2*10^6).  The plateau scales with
-`a`, so the greedy rounding does not appear to make the normalized centered
-convolution vanish; `H2c` is likely false for every fixed `a > 0`.  The
-remaining viable gap is therefore the original `H2` with a non-greedy finite
-rounding, or a different construction (the digit-concatenation windows in the
-brief).  No claim about the target itself is made here.
+`H2t` is genuinely non-greedy: a constant threshold is equivalent to greedy
+(shifting `E` by one shifts the threshold), but a varying `c i` changes the
+carry times while keeping `E` in `[-1,1]`.
+
+Numerical evaluation of the proved identities, `N = 2 * 10^5`, `a = 1`, maximum
+of `|sumConv d d n| / log n` over the ranges 10-100, 100-1000, 1000-10000,
+10000-100000, 100000-200000:
+
+  greedy (c = -1)                 1.51, 2.71, 3.13, 3.45, 3.98
+  random thresholds, amp 0.5      1.61, 2.84, 2.63, 3.29, 2.97
+  random thresholds, amp 1.0      1.29, 2.99, 2.70, 3.58, 3.41
+  alternating -1 / -0.5           2.56, 5.22, 6.81, 8.30, 7.48
+  sin period 100                  1.27, 2.45, 2.96, 5.99, 7.83
+  rotation thresholds             2.3-2.8, 4-8, 9-15, 19-30, 24-35
+
+So simple non-greedy threshold sequences do not make the normalized
+convolution vanish either; some random sequences reduce the constant somewhat,
+but there is no numerical sign of convergence to zero.  This is evidence, not
+a proof.  The exact remaining analytic gap is `H2t` (or another construction),
+and no claim about the target itself is made here.
 -/
 
 end Erdos66Scratch
