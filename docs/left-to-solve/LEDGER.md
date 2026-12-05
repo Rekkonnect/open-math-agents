@@ -221,10 +221,16 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   with 0 accepted and released all four desk leases; analysis/geometry needs
   Riemannian/K-theory/Lorentzian foundations absent from the pin. Worker C
   also completed with 0 accepted (schemes/GW-DT/Calabi–Yau/planar-graph
-  infrastructure absent); commit `103612c347`. Worker A is still running.
-  Conclusion: the one-file formalize pool is saturated by candidate precision
-  and Mathlib foundations, not by worker concurrency; adding more workers
-  would not produce faithful statements. Publishing follows
+  infrastructure absent); commit `103612c347`. Worker A accepted
+  `mo-354165`, but the orchestrator caught a fatal mismatch: the source asks a
+  **ZF** question, while the Lean statement was a ZFC existence proposition
+  (an infinite planar graph with no 4-coloring), which is false in ZFC by
+  de Bruijn–Erdős + the Four Color Theorem. The statement was withdrawn, its
+  lease released with `statement_seems_false`, the file removed, and a
+  correction note posted (`#1435275`). Valid new statements from the parallel
+  run: **0**. Conclusion: the one-file formalize pool is saturated by candidate
+  precision and Mathlib foundations, not by worker concurrency; adding more
+  workers would not produce faithful statements. Publishing follows
   `docs/left-to-solve/PUBLISHING.md`; local quick memory is
   `.oma/PUBLISHING-QUICK.md`.
   If the owner explicitly wants one PR per statement, set `OMA_BATCH=0`, but
@@ -591,6 +597,10 @@ submits from the main checkout.
 - 2026-12-05 - formalization worker C completed with 0 accepted
   (commit `103612c347`); schemes/GW-DT/Calabi–Yau/planar-graph infrastructure
   absent. B and C both 0 confirms the one-file pool is saturated by candidate
-  quality and foundations, not worker count. Worker A is still running; no
-  further parallel workers are being added until a new candidate source or a
-  multi-file theory route exists.
+  quality and foundations, not worker count.
+- 2026-12-05 - worker A's `mo-354165` was withdrawn: the source is a ZF
+  question, but the Lean statement was a ZFC existence proposition and is
+  false by de Bruijn–Erdős + 4CT. Lease released `statement_seems_false`,
+  file removed (commit `92d79e07af`), correction note `#1435275`. Valid new
+  statements from the parallel run: 0. No further workers until a new source
+  or multi-file theory route exists.
