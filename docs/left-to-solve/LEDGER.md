@@ -55,9 +55,10 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track** (the `Erdos28` reduction step H2); the `Erdos1135`
-worker was cancelled before producing a checked step and is parked. Formalization
-is paused until a new precise source or multi-file theory route exists. Publishing
+**No proof track is active right now**; the next target comes from the
+upstream-tree queue below. The `Erdos1135` worker was cancelled before a checked
+step, and the `Erdos28` H2 step was already solved upstream. Formalization is
+paused until a new precise source or multi-file theory route exists. Publishing
 PR #198083 is open and monitored.
 
 - [x] **ERDOS1135** - `Erdos1135.erdos_1135` - $500, difficulty 76, 0 live.
@@ -70,12 +71,15 @@ PR #198083 is open and monitored.
   submittable step. Scratch (`Affine`, `Bridge`, `IntAPI`, `Iter`, `Names`)
   archived to `oma-archive\erdos1135`. No submission.
 
-- [ ] **ERDOS28.H2** - step of `Erdos28.erdos_28.R1` - $500 parent,
-  difficulty 76. Worktree `worker/erdos28h2` (spec `ERDOS28.H2`), registered.
-  Worker: DeepSeek subagent `ses_db8cf4054ffeV27dtgA3OzhrAq`.
-  Target: prove the merged reduction's easy edit lemma
-  `sumRep (insert a A) n ≤ sumRep A n + 2`. A checked step proof is a
-  submittable contribution to the parent problem; no root attempt.
+- [x] **ERDOS28.H2** - step of `Erdos28.erdos_28.R1` - $500 parent,
+  difficulty 76. Worktree removed; branch `worker/erdos28h2` kept at
+  `upstream/main`; alternative proof preserved on
+  `archive/erdos28h2-alternative` at `6394ed01f8`.
+  Worker: DeepSeek subagent `ses_db8cf4054ffeV27dtgA3OzhrAq` (archived).
+  Result: the step was **already solved on upstream main** (35 lines, 1702
+  characters). The worker's new proof is kernel-accepted but longer (51 lines,
+  2266 characters), so it is a longer replacement under the shorter-proof rule
+  and was not submitted. Preserved on the archive branch.
 
 - [x] **ERDOS161** - `Erdos161.erdos_161.parts.i` - $500, difficulty 76,
   0 live. Lease `2b7db3cc-b692-42dc-9579-746c27016050` (released `too_hard`).
@@ -362,7 +366,7 @@ PR #198083 is open and monitored.
 | 9 | `Erdos712.erdos_712` | $500 | 75 | 0 | **RELEASED** `too_hard`; checked limit reduction + `2/3` certificate; matching upper bound is open Turán. |
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
-| 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **ACTIVE step H2**; `sumRep (insert a A) n ≤ sumRep A n + 2`. |
+| 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | H2 step already solved upstream; alternative proof archived, not submitted. |
 | 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | Queued. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
@@ -706,6 +710,18 @@ not their branches.
   Windows-form root (`C:/…`) to Python and Lean instead of `/c/…`. A known
   accepted file re-checked with `verdict: accepted` and axioms
   `[propext, Classical.choice, Quot.sound]`; this unblocks the step checker.
+- 2026-12-05 - fixed the same path class in `tools/oma.sh check`: the verdict
+  pretty-printer now passes a Windows-form path, so an accepted check exits 0
+  (verified on `Erdos712...limit_exists`). `submit` depends on this.
+- 2026-12-05 - `Erdos28.R1.H2` proved and kernel-accepted by the worker
+  (`6394ed01f8`), but the step was already proved on upstream main with a
+  35-line/1702-character proof. The new proof is 51 lines/2266 characters, a
+  longer replacement that the shorter-proof rule will not take. Preserved on
+  `archive/erdos28h2-alternative`; worktree removed, branch kept.
+- 2026-12-05 - queue methodology correction: decide "missing" steps from
+  `git ls-tree upstream/main proofs/` and `reductions/`, not from a possibly
+  stale local `proofs/` working tree. The local worktree was missing the
+  already-merged H2 file, which caused this false target.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
