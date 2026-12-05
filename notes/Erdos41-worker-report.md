@@ -171,8 +171,14 @@ Erdos41.erdos_41.variants.pairwise: accepted (propext, Classical.choice, Quot.so
 ```
 
 The target file `proofs/Erdos41.erdos_41.lean` still contains `sorry` and was
-not modified.  Direct `lean.cmd` compilation plus `#print axioms` is the
-evidence for the new partial lemmas above.
+not modified.  Running the same fixed checker on it returns:
+
+```text
+rejected | lint: forbidden: 'sorry'
+```
+
+Direct `lean.cmd` compilation plus `#print axioms` is the evidence for the new
+partial lemmas above.
 
 ## 3. Derivation of the liminf bound
 
