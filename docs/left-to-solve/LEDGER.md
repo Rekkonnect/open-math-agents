@@ -186,8 +186,12 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   foundations. `mo-242401` (Mahler) remains blocked by PR #124657/#192852.
   Run 7: work through the 904 concrete-sounding candidates, up to 6 more
   accepted, defining standard objects explicitly when needed. Four statements
-  are queued (`mo-312415`, `mo-396891` in `sending.tsv`; `mo-258891`,
+  are queued (`mo-312415`, `mo-396891`, `mo-258891` in `sending.tsv`;
   `mo-243624` in `queue.tsv`).
+  Batch branch `oma/batch-20261205-131500-314f` was pushed successfully to the
+  fork (the earlier `commit_refs_rules` error cleared on a fresh branch). A
+  send retry is now building the four-file commit and PR; the two-file commit
+  on the branch is the fallback.
   If the owner explicitly wants one PR per statement, set `OMA_BATCH=0`, but
   the desk asks clients to batch and may restrict non-batching clients.
 
@@ -500,3 +504,7 @@ submits from the main checkout.
   `fatal error in commit_refs_rules` (server-side). The batch is intact; a
   retry to a fresh `oma/batch-…` branch is in progress. Four statements are
   queued.
+- 2026-12-05 - the fresh branch `oma/batch-20261205-131500-314f` pushed
+  successfully (the `commit_refs_rules` error was transient). A send retry is
+  building the four-file commit and `[batch]` PR; the branch already holds a
+  two-file commit as a fallback.
