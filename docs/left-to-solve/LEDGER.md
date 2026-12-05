@@ -40,9 +40,19 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
 
 ## Active slots
 
-**None.** Both slots are free as of 02:30; the two attempts are closed out with
-checked checkpoints and honest releases. The next target is the first queue row
-that passes Step 0 and has a concrete path (see the queue).
+**One active slot** (Erdos107 triage); the second is free.
+
+- [ ] **ERDOS107** — `Erdos107.erdos_107` — $500, difficulty 65, 0 live.
+  Lease: `ff4ca451-dc4a-4027-b4da-be2f0d4f64e4`.
+  Status: Step 0 + bounded triage. The lower bound
+  `f(n) >= 2^(n-2)+1` is already merged
+  (`proofs/Erdos107.erdos_107.R1.H2.lean`); every remaining open step is part
+  of the open Happy Ending upper bound, open already at n=7. Best known bound
+  is `2^(n+O(sqrt(n log n)))`; previous lead released it `too_hard`.
+  A DeepSeek subagent is mapping the tree for any non-hard-core bounded target
+  (finite certificate, known-bound formalization, or a published-proof step).
+  No worker/worktree is created until that target is identified.
+  PLAN note: `#1411987`.
 
 - [ ] **ERDOS64** — `Erdos64.erdos_64` — $1,000, difficulty 68, 0 live.
   **RELEASED** (reason `too_hard`) after a checked structural checkpoint.
@@ -102,7 +112,7 @@ that passes Step 0 and has a concrete path (see the queue).
 | 1 | `Erdos64.erdos_64` | $1,000 | 68 | 0 | **ACTIVE** — reduction tree R1–R6, R4.H2 handoff. |
 | 2 | `Erdos19.erdos_19` | $500 | 66 | 0 | **ACTIVE** — EFL; known small + large n, open middle. |
 | 3 | `Erdos30.erdos_30.variants.O_one` | $1,000 | 66 | 0 | Queued; `h(N)=sqrt N+O(1)`, many dead ends. |
-| 4 | `Erdos107.erdos_107` | $500 | 65 | 0 | Queued; Happy Ending exact value, deep. |
+| 4 | `Erdos107.erdos_107` | $500 | 65 | 0 | **ACTIVE triage**; lower bound merged, open upper bound is the hard core. |
 | 5 | `Erdos1052.erdos_1052` | $10 | 65 | 0 | Queued; unitary perfect finiteness, active notes. |
 | 6 | `Erdos128.erdos_128` | $250 | 65 | 2 | Hold — crowded (2 live). |
 | 7 | `Erdos41.erdos_41` | $500 | 75 | 0 | Queued; B3 concentration partials. |
@@ -246,3 +256,9 @@ submits from the main checkout.
   `#1351540` (H2) and `#1351568` (main); released the H2 lease with
   `missing_lemma` and the main lease with `too_hard`. All beats stopped; both
   active slots are free. Worktrees remain registered and preserved.
+- 2026-12-05 — user chose the next target: **Erdos107** ($500, difficulty 65)
+  over staying on Erdos1052 ($10) or switching to Erdos30.O_one. Released
+  Erdos1052 with reason `other`; took Erdos107 lease `ff4ca451-…`; posted PLAN
+  note `#1411987`. Step 0 confirms the lower bound is merged and the entire
+  open tree is the Happy Ending upper bound (open at n=7). A DeepSeek subagent
+  is triaging for a non-hard-core bounded leaf before any worker is created.
