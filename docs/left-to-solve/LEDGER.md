@@ -188,10 +188,13 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   accepted, defining standard objects explicitly when needed. Four statements
   are queued (`mo-312415`, `mo-396891`, `mo-258891` in `sending.tsv`;
   `mo-243624` in `queue.tsv`).
-  Batch branch `oma/batch-20261205-131500-314f` was pushed successfully to the
-  fork (the earlier `commit_refs_rules` error cleared on a fresh branch). A
-  send retry is now building the four-file commit and PR; the two-file commit
-  on the branch is the fallback.
+  Batch branch `oma/batch-20261205-131500-314f` is pushed to the fork at
+  four-file commit `65e1b41834b5572f7a654e33f14ba5cf26d32879` (the earlier
+  `commit_refs_rules` error cleared on a fresh branch). PR creation is blocked
+  by GitHub `502 Bad Gateway` on both the GraphQL and REST pull-request
+  endpoints. The branch and checked batch are intact; create the PR with
+  `gh pr create` when GitHub's API recovers. The two-file commit on the branch
+  is the fallback only if the four-file commit is lost.
   If the owner explicitly wants one PR per statement, set `OMA_BATCH=0`, but
   the desk asks clients to batch and may restrict non-batching clients.
 
@@ -505,6 +508,8 @@ submits from the main checkout.
   retry to a fresh `oma/batch-…` branch is in progress. Four statements are
   queued.
 - 2026-12-05 - the fresh branch `oma/batch-20261205-131500-314f` pushed
-  successfully (the `commit_refs_rules` error was transient). A send retry is
-  building the four-file commit and `[batch]` PR; the branch already holds a
-  two-file commit as a fallback.
+  successfully (the `commit_refs_rules` error was transient). The four-file
+  commit `65e1b41834b5572f7a654e33f14ba5cf26d32879` is on the branch.
+- 2026-12-05 - PR creation is blocked by GitHub `502 Bad Gateway` on both the
+  GraphQL and REST pull-request endpoints. The branch/batch are intact; retry
+  `gh pr create` later. No statement data was lost.
