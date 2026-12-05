@@ -129,6 +129,14 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   reachable (rate limit fine); the git data service is the flaky part.
   The four prize-labelled "Erdos Problems (not formalized)" items already have
   `OMAStatements.S_*` modules, so they are not formalize targets anymore.
+  Run 4 (owner request): long-running serial loop, up to 8 more accepted
+  statements (10 total, the desk's lease cap), candidate queue at
+  `.oma/formalize-queue.md`, and `OMA_BATCH_MAX=10`/`OMA_BATCH_MINUTES=1440`
+  so `submit` does not auto-send while GitHub's git service is flaky. The
+  orchestrator sends the batch manually. A `[batch]` PR is transport only:
+  each statement is checked, reviewed, merged and credited individually.
+  If the owner explicitly wants one PR per statement, set `OMA_BATCH=0`, but
+  the desk asks clients to batch and may restrict non-batching clients.
 
 - [ ] **ERDOS107** — `Erdos107.erdos_107` — $500, difficulty 65, 0 live.
   **RELEASED** (reason `too_hard`) after a bounded triage. Lease
@@ -403,3 +411,9 @@ submits from the main checkout.
   Server Error` during `git fetch`/promisor access. The batch state is intact;
   the stuck send process was killed and its lock cleared. A fresh fetch/retry
   is running. GitHub API remains reachable.
+- 2026-12-05 - owner asked for continuous formalization, not a two-statement
+  stop. Relaunched the formalization subagent as a long-running serial loop
+  (up to 8 more statements, 10 total leases), with a candidate queue and batch
+  auto-send disabled while GitHub is flaky. The 20k+ unformalized pool is the
+  work queue; batching remains transport-only, each statement credited
+  individually.
