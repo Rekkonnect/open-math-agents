@@ -945,6 +945,348 @@ theorem sumRep_concat_error (q : ℕ) (B : Finset ℕ) (r s : ℕ)
         ((q - 1 - r : ℕ) : ℝ) * |((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s| := by
       rw [abs_mul, abs_of_nonneg h1, abs_mul, abs_of_nonneg h2]
 
+/- ## Sparse low-digit version: arbitrary `L ⊆ range q` -/
+
+/-- Digit-pair set with an arbitrary low-digit set `L`. -/
+noncomputable def digitPairSetLow (q : ℕ) (L B : Finset ℕ) (n : ℕ) :
+    Finset ((ℕ × ℕ) × (ℕ × ℕ)) :=
+  ((L.product B).product (L.product B)).filter
+    (fun pp => (pp.1.1 + q * pp.1.2) + (pp.2.1 + q * pp.2.2) = n)
+
+/-- Number of ordered digit-pair representations with low digits in `L`. -/
+noncomputable def digitPairCountLow (q : ℕ) (L B : Finset ℕ) (n : ℕ) : ℕ :=
+  (digitPairSetLow q L B n).card
+
+/-- If `L ⊆ range q`, no two low digits can sum to `2*q` or more. -/
+lemma sumRep_eq_zero_of_two_q_le (q : ℕ) (L : Finset ℕ) (hL : L ⊆ range q)
+    {t : ℕ} (ht : 2 * q ≤ t) :
+    sumRep (L : Set ℕ) t = 0 := by
+  classical
+  rw [sumRep_coe_finset_eq_filter, Finset.card_eq_zero]
+  rw [Finset.filter_eq_empty_iff]
+  intro p hp
+  simp only [Finset.mem_product, Finset.product_eq_sprod] at hp
+  have h1 : p.1 < q := by
+    have := hL hp.1
+    simpa using this
+  have h2 : p.2 < q := by
+    have := hL hp.2
+    simpa using this
+  omega
+
+/-- Fiber factorization for the sparse low-digit set `L`. -/
+theorem digitPairLow_fiber_card (q : ℕ) (L B : Finset ℕ) (r s h : ℕ)
+    (hh : h ≤ s + 1) :
+    #((digitPairSetLow q L B (r + q * (s + 1))).filter
+        (fun pp => pp.1.2 + pp.2.2 = h)) =
+      sumRep (L : Set ℕ) (r + q * (s + 1 - h)) *
+        sumRep (B : Set ℕ) h := by
+  classical
+  let Low : Finset (ℕ × ℕ) :=
+    (L.product L).filter
+      (fun l : ℕ × ℕ => l.1 + l.2 = r + q * (s + 1 - h))
+  let High : Finset (ℕ × ℕ) :=
+    (B.product B).filter (fun b : ℕ × ℕ => b.1 + b.2 = h)
+  have hLow : Low.card = sumRep (L : Set ℕ) (r + q * (s + 1 - h)) := by
+    rw [sumRep_coe_finset_eq_filter]
+  have hHigh : High.card = sumRep (B : Set ℕ) h := by
+    rw [sumRep_coe_finset_eq_filter]
+  rw [← hLow, ← hHigh, ← Finset.card_product]
+  refine Finset.card_bij
+    (fun pp _ => ((pp.1.1, pp.2.1), (pp.1.2, pp.2.2))) ?_ ?_ ?_
+  · intro pp hp
+    rw [Finset.mem_filter] at hp
+    obtain ⟨hpDP, hpH⟩ := hp
+    change pp ∈ digitPairSetLow q L B (r + q * (s + 1)) at hpDP
+    rw [digitPairSetLow, Finset.mem_filter] at hpDP
+    obtain ⟨hpProd, hpEq⟩ := hpDP
+    rw [Finset.product_eq_sprod, Finset.mem_product] at hpProd
+    obtain ⟨hp1, hp2⟩ := hpProd
+    rw [Finset.product_eq_sprod, Finset.mem_product] at hp1 hp2
+    obtain ⟨ha1, hb1⟩ := hp1
+    obtain ⟨ha2, hb2⟩ := hp2
+    have hEq' : (pp.1.1 + pp.2.1) + q * h = r + q * (s + 1) := by
+      rw [← hpH]
+      calc
+        (pp.1.1 + pp.2.1) + q * (pp.1.2 + pp.2.2) =
+            (pp.1.1 + q * pp.1.2) + (pp.2.1 + q * pp.2.2) := by ring
+        _ = r + q * (s + 1) := hpEq
+    have hlow_eq : pp.1.1 + pp.2.1 = r + q * (s + 1 - h) := by
+      have hmul : q * (s + 1 - h) = q * (s + 1) - q * h :=
+        Nat.mul_sub_left_distrib q (s + 1) h
+      have hqle : q * h ≤ q * (s + 1) := Nat.mul_le_mul_left q hh
+      rw [hmul]
+      omega
+    have hLowMem : (pp.1.1, pp.2.1) ∈ Low := by
+      change (pp.1.1, pp.2.1) ∈
+        ((L.product L).filter
+          (fun l : ℕ × ℕ => l.1 + l.2 = r + q * (s + 1 - h)))
+      rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product]
+      exact ⟨⟨ha1, ha2⟩, hlow_eq⟩
+    have hHighMem : (pp.1.2, pp.2.2) ∈ High := by
+      change (pp.1.2, pp.2.2) ∈
+        ((B.product B).filter (fun b : ℕ × ℕ => b.1 + b.2 = h))
+      rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product]
+      exact ⟨⟨hb1, hb2⟩, hpH⟩
+    exact Finset.mem_product.mpr ⟨hLowMem, hHighMem⟩
+  · intro p1 hp1 p2 hp2 hmap
+    rcases p1 with ⟨⟨a1, b1⟩, ⟨a2, b2⟩⟩
+    rcases p2 with ⟨⟨c1, d1⟩, ⟨c2, d2⟩⟩
+    simp only [Prod.mk.injEq] at hmap
+    obtain ⟨hac, hbd⟩ := hmap
+    obtain ⟨hac1, hac2⟩ := hac
+    obtain ⟨hbd1, hbd2⟩ := hbd
+    ext <;> simp [hac1, hac2, hbd1, hbd2]
+  · intro cell hcell
+    rw [Finset.mem_product] at hcell
+    obtain ⟨hlow, hhigh⟩ := hcell
+    dsimp only [Low] at hlow
+    rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product] at hlow
+    obtain ⟨⟨ha1, ha2⟩, hlow_sum⟩ := hlow
+    dsimp only [High] at hhigh
+    rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product] at hhigh
+    obtain ⟨⟨hb1, hb2⟩, hhigh_sum⟩ := hhigh
+    refine ⟨((cell.1.1, cell.2.1), (cell.1.2, cell.2.2)), ?_, ?_⟩
+    · rw [Finset.mem_filter]
+      refine ⟨?_, ?_⟩
+      · rw [digitPairSetLow, Finset.mem_filter]
+        refine ⟨?_, ?_⟩
+        · rw [Finset.product_eq_sprod, Finset.mem_product]
+          exact ⟨Finset.mem_product.mpr ⟨ha1, hb1⟩,
+            Finset.mem_product.mpr ⟨ha2, hb2⟩⟩
+        · change (cell.1.1 + q * cell.2.1) + (cell.1.2 + q * cell.2.2) =
+            r + q * (s + 1)
+          calc
+            (cell.1.1 + q * cell.2.1) + (cell.1.2 + q * cell.2.2) =
+                (cell.1.1 + cell.1.2) + q * (cell.2.1 + cell.2.2) := by ring
+            _ = (r + q * (s + 1 - h)) + q * h := by rw [hlow_sum, hhigh_sum]
+            _ = r + q * (s + 1) := by
+              have hqh : q * (s + 1 - h) + q * h = q * (s + 1) := by
+                rw [← Nat.mul_add, Nat.sub_add_cancel hh]
+              omega
+      · exact hhigh_sum
+    · simp
+
+/-- Sparse-low assembly: only the zero-carry and one-carry low cells contribute,
+with weights `sumRep L r` and `sumRep L (r+q)`. -/
+theorem digitPairCountLow_carry_succ (q : ℕ) (L B : Finset ℕ) (r s : ℕ)
+    (hL : L ⊆ range q) (hr : r < q) :
+    digitPairCountLow q L B (r + q * (s + 1)) =
+      sumRep (L : Set ℕ) r * sumRep (B : Set ℕ) (s + 1) +
+        sumRep (L : Set ℕ) (r + q) * sumRep (B : Set ℕ) s := by
+  classical
+  let T := digitPairSetLow q L B (r + q * (s + 1))
+  change T.card = sumRep (L : Set ℕ) r * sumRep (B : Set ℕ) (s + 1) +
+    sumRep (L : Set ℕ) (r + q) * sumRep (B : Set ℕ) s
+  have hmaps : (T : Set ((ℕ × ℕ) × (ℕ × ℕ))).MapsTo
+      (fun pp => pp.1.2 + pp.2.2) (range (s + 2)) := by
+    intro pp hp
+    have hp' : pp ∈ T := by simpa using hp
+    change pp ∈ digitPairSetLow q L B (r + q * (s + 1)) at hp'
+    rw [digitPairSetLow, Finset.mem_filter] at hp'
+    obtain ⟨hpProd, hpEq⟩ := hp'
+    rw [Finset.product_eq_sprod, Finset.mem_product] at hpProd
+    obtain ⟨hp1, hp2⟩ := hpProd
+    rw [Finset.product_eq_sprod, Finset.mem_product] at hp1 hp2
+    obtain ⟨ha1, hb1⟩ := hp1
+    obtain ⟨ha2, hb2⟩ := hp2
+    simp only [Finset.mem_coe, Finset.mem_range]
+    have hEq' : (pp.1.1 + pp.2.1) + q * (pp.1.2 + pp.2.2) =
+        r + q * (s + 1) := by
+      calc
+        (pp.1.1 + pp.2.1) + q * (pp.1.2 + pp.2.2) =
+            (pp.1.1 + q * pp.1.2) + (pp.2.1 + q * pp.2.2) := by ring
+        _ = r + q * (s + 1) := hpEq
+    by_contra hlt
+    have hle : s + 2 ≤ pp.1.2 + pp.2.2 := by omega
+    have hmul : q * (s + 2) ≤ q * (pp.1.2 + pp.2.2) :=
+      Nat.mul_le_mul_left q hle
+    have hq : q * (s + 2) = q * (s + 1) + q := by ring
+    have hlow : 0 ≤ pp.1.1 + pp.2.1 := Nat.zero_le _
+    omega
+  let g : ℕ → ℕ := fun h =>
+    sumRep (L : Set ℕ) (r + q * (s + 1 - h)) * sumRep (B : Set ℕ) h
+  have hsum : T.card = ∑ h ∈ range (s + 2), g h := by
+    calc
+      T.card = ∑ h ∈ range (s + 2),
+          #(T.filter (fun pp => pp.1.2 + pp.2.2 = h)) :=
+        Finset.card_eq_sum_card_fiberwise hmaps
+      _ = ∑ h ∈ range (s + 2), g h := by
+        apply Finset.sum_congr rfl
+        intro h hh
+        rw [Finset.mem_range] at hh
+        dsimp only [g, T]
+        rw [digitPairLow_fiber_card q L B r s h (by omega)]
+  have hzero : ∀ h, h < s → g h = 0 := by
+    intro h hh
+    dsimp only [g]
+    have ht : 2 * q ≤ r + q * (s + 1 - h) := by
+      have hge : 2 ≤ s + 1 - h := by omega
+      have hmul : q * 2 ≤ q * (s + 1 - h) := Nat.mul_le_mul_left q hge
+      have hq2 : q * 2 = 2 * q := by ring
+      omega
+    rw [sumRep_eq_zero_of_two_q_le q L hL ht, Nat.zero_mul]
+  have hsplit : ∑ h ∈ range (s + 2), g h = g s + g (s + 1) := by
+    rw [Finset.sum_range_succ, Finset.sum_range_succ]
+    have hz : ∑ h ∈ range s, g h = 0 := by
+      apply Finset.sum_eq_zero
+      intro h hh
+      rw [Finset.mem_range] at hh
+      exact hzero h hh
+    rw [hz, Nat.zero_add]
+  have hs : g s = sumRep (L : Set ℕ) (r + q) * sumRep (B : Set ℕ) s := by
+    dsimp only [g]
+    have h1 : s + 1 - s = 1 := by omega
+    rw [h1, Nat.mul_one]
+  have hss : g (s + 1) = sumRep (L : Set ℕ) r * sumRep (B : Set ℕ) (s + 1) := by
+    dsimp only [g]
+    have h1 : s + 1 - (s + 1) = 0 := by omega
+    rw [h1, Nat.mul_zero, Nat.add_zero]
+  rw [hsum, hsplit, hs, hss]
+  ring
+
+/-- Sparse-low conversion: digit-pair counts equal `sumRep` of the actual
+concatenated set when `L ⊆ range q`. -/
+theorem sumRep_concatLow_eq_digitPairCount (q : ℕ) (L B : Finset ℕ) (n : ℕ)
+    (hq : 0 < q) (hL : L ⊆ range q) :
+    sumRep (((L.product B).image (fun p => p.1 + q * p.2)) : Set ℕ) n =
+      digitPairCountLow q L B n := by
+  classical
+  let A : Finset ℕ := (L.product B).image (fun p => p.1 + q * p.2)
+  change sumRep (A : Set ℕ) n = (digitPairSetLow q L B n).card
+  rw [sumRep_coe_finset_eq_filter]
+  refine (Finset.card_bij
+    (fun pp _ => (pp.1.1 + q * pp.1.2, pp.2.1 + q * pp.2.2)) ?_ ?_ ?_).symm
+  · intro pp hp
+    rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product]
+    simp only [digitPairSetLow, Finset.mem_filter, Finset.product_eq_sprod,
+      Finset.mem_product] at hp
+    obtain ⟨⟨⟨ha1, hb1⟩, ⟨ha2, hb2⟩⟩, hpEq⟩ := hp
+    refine ⟨⟨?_, ?_⟩, hpEq⟩
+    · exact Finset.mem_image.mpr ⟨(pp.1.1, pp.1.2),
+        Finset.mem_product.mpr ⟨ha1, hb1⟩, rfl⟩
+    · exact Finset.mem_image.mpr ⟨(pp.2.1, pp.2.2),
+        Finset.mem_product.mpr ⟨ha2, hb2⟩, rfl⟩
+  · intro p1 hp1 p2 hp2 hmap
+    simp only [digitPairSetLow, Finset.mem_filter, Finset.product_eq_sprod,
+      Finset.mem_product] at hp1 hp2
+    obtain ⟨⟨⟨ha1, hb1⟩, ⟨ha2, hb2⟩⟩, _⟩ := hp1
+    obtain ⟨⟨⟨hc1, hd1⟩, ⟨hc2, hd2⟩⟩, _⟩ := hp2
+    simp only [Prod.mk.injEq] at hmap
+    obtain ⟨hfirst, hsecond⟩ := hmap
+    have hq1 : p1.1.1 < q := by
+      have := hL ha1
+      simpa using this
+    have hq2 : p2.1.1 < q := by
+      have := hL hc1
+      simpa using this
+    have hq3 : p1.2.1 < q := by
+      have := hL ha2
+      simpa using this
+    have hq4 : p2.2.1 < q := by
+      have := hL hc2
+      simpa using this
+    obtain ⟨hac, hbd⟩ := concat_digit_unique q hq hq1 hq2 hfirst
+    obtain ⟨hac2, hbd2⟩ := concat_digit_unique q hq hq3 hq4 hsecond
+    ext <;> simp [hac, hbd, hac2, hbd2]
+  · intro xy hxy
+    rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product] at hxy
+    obtain ⟨⟨hxA, hyA⟩, hsum⟩ := hxy
+    dsimp only [A] at hxA hyA
+    rw [Finset.mem_image] at hxA hyA
+    obtain ⟨⟨a1, b1⟩, hab1, hx_eq⟩ := hxA
+    obtain ⟨⟨a2, b2⟩, hab2, hy_eq⟩ := hyA
+    simp only [Finset.product_eq_sprod, Finset.mem_product] at hab1 hab2
+    obtain ⟨ha1, hb1⟩ := hab1
+    obtain ⟨ha2, hb2⟩ := hab2
+    refine ⟨((a1, b1), (a2, b2)), ?_, ?_⟩
+    · simp only [digitPairSetLow, Finset.mem_filter]
+      refine ⟨?_, ?_⟩
+      · rw [Finset.product_eq_sprod, Finset.mem_product]
+        exact ⟨Finset.mem_product.mpr ⟨ha1, hb1⟩,
+          Finset.mem_product.mpr ⟨ha2, hb2⟩⟩
+      · rw [hx_eq, hy_eq]
+        exact hsum
+    · ext
+      · simpa using hx_eq
+      · simpa using hy_eq
+
+/-- Direct sparse-low carry assembly for the concatenated set. -/
+theorem sumRep_concatLow_carry_succ (q : ℕ) (L B : Finset ℕ) (r s : ℕ)
+    (hq : 0 < q) (hL : L ⊆ range q) (hr : r < q) :
+    sumRep (((L.product B).image (fun p => p.1 + q * p.2)) : Set ℕ)
+        (r + q * (s + 1)) =
+      sumRep (L : Set ℕ) r * sumRep (B : Set ℕ) (s + 1) +
+        sumRep (L : Set ℕ) (r + q) * sumRep (B : Set ℕ) s := by
+  rw [sumRep_concatLow_eq_digitPairCount q L B _ hq hL,
+    digitPairCountLow_carry_succ q L B r s hL hr]
+
+/-- Weighted error recurrence for the sparse-low assembly. -/
+theorem sumRep_concatLow_error (q : ℕ) (L B : Finset ℕ) (r s : ℕ)
+    (hq : 0 < q) (hL : L ⊆ range q) (hr : r < q) (g : ℕ → ℝ) :
+    |(((sumRep (((L.product B).image (fun p => p.1 + q * p.2)) : Set ℕ)
+        (r + q * (s + 1)) : ℕ) : ℝ) -
+      ((sumRep (L : Set ℕ) r : ℝ) * g (s + 1) +
+        (sumRep (L : Set ℕ) (r + q) : ℝ) * g s))| ≤
+    (sumRep (L : Set ℕ) r : ℝ) *
+        |((sumRep (B : Set ℕ) (s + 1) : ℕ) : ℝ) - g (s + 1)| +
+      (sumRep (L : Set ℕ) (r + q) : ℝ) *
+        |((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s| := by
+  rw [sumRep_concatLow_carry_succ q L B r s hq hL hr]
+  push_cast
+  have h1 : (0 : ℝ) ≤ (sumRep (L : Set ℕ) r : ℝ) := by positivity
+  have h2 : (0 : ℝ) ≤ (sumRep (L : Set ℕ) (r + q) : ℝ) := by positivity
+  calc
+    |(sumRep (L : Set ℕ) r : ℝ) * (sumRep (B : Set ℕ) (s + 1) : ℝ) +
+        (sumRep (L : Set ℕ) (r + q) : ℝ) * (sumRep (B : Set ℕ) s : ℝ) -
+      ((sumRep (L : Set ℕ) r : ℝ) * g (s + 1) +
+        (sumRep (L : Set ℕ) (r + q) : ℝ) * g s)| =
+        |(sumRep (L : Set ℕ) r : ℝ) *
+            ((sumRep (B : Set ℕ) (s + 1) : ℝ) - g (s + 1)) +
+          (sumRep (L : Set ℕ) (r + q) : ℝ) *
+            ((sumRep (B : Set ℕ) s : ℝ) - g s)| := by
+      ring
+    _ ≤ |(sumRep (L : Set ℕ) r : ℝ) *
+          ((sumRep (B : Set ℕ) (s + 1) : ℝ) - g (s + 1))| +
+        |(sumRep (L : Set ℕ) (r + q) : ℝ) *
+          ((sumRep (B : Set ℕ) s : ℝ) - g s)| :=
+      abs_add_le _ _
+    _ = (sumRep (L : Set ℕ) r : ℝ) *
+          |((sumRep (B : Set ℕ) (s + 1) : ℕ) : ℝ) - g (s + 1)| +
+        (sumRep (L : Set ℕ) (r + q) : ℝ) *
+          |((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s| := by
+      rw [abs_mul, abs_of_nonneg h1, abs_mul, abs_of_nonneg h2]
+
+/-- Contractivity: if the two low-cell weights sum to at most one, one digit
+block does not increase an `ε` representation-error bound. -/
+theorem sumRep_concatLow_error_bound (q : ℕ) (L B : Finset ℕ) (r s : ℕ)
+    (hq : 0 < q) (hL : L ⊆ range q) (hr : r < q) (g : ℕ → ℝ) {ε : ℝ}
+    (hε : 0 ≤ ε)
+    (h1 : |((sumRep (B : Set ℕ) (s + 1) : ℕ) : ℝ) - g (s + 1)| ≤ ε)
+    (h2 : |((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s| ≤ ε)
+    (hW : (sumRep (L : Set ℕ) r : ℝ) +
+      (sumRep (L : Set ℕ) (r + q) : ℝ) ≤ 1) :
+    |(((sumRep (((L.product B).image (fun p => p.1 + q * p.2)) : Set ℕ)
+        (r + q * (s + 1)) : ℕ) : ℝ) -
+      ((sumRep (L : Set ℕ) r : ℝ) * g (s + 1) +
+        (sumRep (L : Set ℕ) (r + q) : ℝ) * g s))| ≤ ε := by
+  have herr := sumRep_concatLow_error q L B r s hq hL hr g
+  have hw1 : (0 : ℝ) ≤ (sumRep (L : Set ℕ) r : ℝ) := by positivity
+  have hw2 : (0 : ℝ) ≤ (sumRep (L : Set ℕ) (r + q) : ℝ) := by positivity
+  calc
+    _ ≤ (sumRep (L : Set ℕ) r : ℝ) *
+          |((sumRep (B : Set ℕ) (s + 1) : ℕ) : ℝ) - g (s + 1)| +
+        (sumRep (L : Set ℕ) (r + q) : ℝ) *
+          |((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s| := herr
+    _ ≤ (sumRep (L : Set ℕ) r : ℝ) * ε +
+        (sumRep (L : Set ℕ) (r + q) : ℝ) * ε := by
+      gcongr
+    _ = ((sumRep (L : Set ℕ) r : ℝ) +
+        (sumRep (L : Set ℕ) (r + q) : ℝ)) * ε := by ring
+    _ ≤ 1 * ε := by
+      exact mul_le_mul_of_nonneg_right hW hε
+    _ = ε := by ring
+
 /- ## Status of the gap (checked finite reductions, open analytic input)
 
 `H1` is already proved in `proofs/Erdos66.erdos_66.R1.H1.lean` (merged).
@@ -988,6 +1330,27 @@ direct assembly
 concatenated-set error is at most the two weighted high-set errors.  An
 infinite multi-scale iteration would need to control this recurrence together
 with the density calibration; that remains the gap.
+
+The sparse-low version is the usable one for a log-density construction: for
+`L ⊆ range q`,
+
+  `sumRep_concatLow_carry_succ`:
+    `sumRep {a + q*b : a ∈ L, b ∈ B} (r + q*(s+1)) =
+       sumRep L r * sumRep B (s+1) +
+       sumRep L (r+q) * sumRep B s`.
+
+The low factors `sumRep L r` and `sumRep L (r+q)` are the tunable cell
+weights.  `sumRep_concatLow_error` gives the weighted error recurrence, and
+`sumRep_concatLow_error_bound` proves the finite error budget:
+
+  if `sumRep L r + sumRep L (r+q) ≤ 1` for the relevant residues,
+  then one block does not increase an `ε` error bound.
+
+So the exact finite condition for an `o(log n)` accumulated error is: choose
+low sets `L_k` whose cell-weight sums are uniformly `≤ 1 + o(1)` and whose
+transfer bias is `o(log n)`; iterating the blocks then keeps the error
+`o(log n)`.  The remaining work is the multi-scale construction of such `L_k`
+and the bias estimate, not the carry identity.
 
 The remaining gap is the infinite multi-scale iteration of this finite step
 with the density and carry control required by the brief, not the finite
