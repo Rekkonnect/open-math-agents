@@ -55,16 +55,19 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   This track uses current-provider quota, not Codex/LongCat.
 
 - [ ] **ERDOS107** — `Erdos107.erdos_107` — $500, difficulty 65, 0 live.
-  Lease: `ff4ca451-dc4a-4027-b4da-be2f0d4f64e4`.
-  Status: Step 0 + bounded triage. The lower bound
-  `f(n) >= 2^(n-2)+1` is already merged
-  (`proofs/Erdos107.erdos_107.R1.H2.lean`); every remaining open step is part
-  of the open Happy Ending upper bound, open already at n=7. Best known bound
-  is `2^(n+O(sqrt(n log n)))`; previous lead released it `too_hard`.
-  A DeepSeek subagent is mapping the tree for any non-hard-core bounded target
-  (finite certificate, known-bound formalization, or a published-proof step).
-  No worker/worktree is created until that target is identified.
-  PLAN note: `#1411987`.
+  **RELEASED** (reason `too_hard`) after a bounded triage. Lease
+  `ff4ca451-…` released; DEAD END note `#1414087`.
+  Triage on upstream `311b9e873`: 30 reduction files, 8 proof files, 36 open
+  PRs. Lower bound `R1.H2` is merged; every open node descends from the
+  upper-bound step `R1.H1`. Known-bound variants are already proved. The open
+  core is `R1.H1.R1.H3.R1.H1` (Fin 33 / `f(7) <= 33`) and the general-n and
+  geometric leaves; none has a proof or PR. The only bounded targets are
+  certificate chores in the known `f(6)=17` base (56 open leaves, 47
+  unclaimed), needing 100–300 KB RUP certificates and not advancing the prize.
+  Recommendation was to release; no Codex/LongCat was spent on the triage.
+  A merge-only certificate leaf was identified:
+  `...R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1`, if the owner wants a repo merge
+  without moving the prize.
 
 - [ ] **ERDOS64** — `Erdos64.erdos_64` — $1,000, difficulty 68, 0 live.
   **RELEASED** (reason `too_hard`) after a checked structural checkpoint.
@@ -279,3 +282,7 @@ submits from the main checkout.
   it burns too fast. Created the `formalize` worktree, registered the
   `FORMALIZE` spec item, and launched a DeepSeek formalization subagent
   (max two targets per run). The Erdos107 proof triage remains independent.
+- 2026-12-05 — Erdos107 triage completed: the open tree is the Happy Ending
+  upper bound; only `f(6)=17` certificate chores are bounded. Posted DEAD END
+  note `#1414087` and released the lease with `too_hard`. The proof slot is
+  free; formalization continues independently.
