@@ -97,31 +97,26 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   needed. 18 approaches documented in `notes/Erdos41-worker-report.md`.
 
 - [ ] **ERDOS66** - `Erdos66.erdos_66` - $500, difficulty 75, 1 live.
-  Lease: `405352a9-cbf1-47e5-b096-971d92339af1`.
-  Worktree `worker/erdos66` (spec `ERDOS66`), registered.
-  Worker: DeepSeek exploration subagent `ses_dba2140ecffe6m00iM1tsBl7HF`,
-  fifth (final) exploration wave.
-  Checked (`scratch/Erdos66.lean`, 1314 lines, no sorry; commits
-  `ef4def361f`, `80b512724b`, `e684377872`, `5bf25bddb5`, `cdba9414e6`,
-  `abaca925bc`, `cc4c0b20fd`, `ff2834cf9c`, `8f70914abb`, `73a0cd9624`,
-  `be88dac81d`, `f6d0083f31`): `sumRep` antidiagonal/total-mass/union
-  identities, greedy carry telescoping, second-difference identities,
-  `H2c → H2`, `H1 + H2c → target`; non-greedy threshold family (`threshE`,
-  `threshX`, `threshE_bounds`, `thresh_discrepancy`, `thresh_prefix`,
-  `sumConv_forward_diff_eq_second_diff`), `H2t → H2`, `H1 + H2t → target`;
-  digit-carry cells (`low_digit_carry_zero/one`, `low_digit_count`), exact
-  `digitPairCount` fiber factorization, `sumRep_concat_carry_succ/…`,
-  `sumRep_concat_error`; sparse low-digit transfer
-  (`digitPairSetLow`, `digitPairCountLow`, `sumRep_concatLow_carry_succ`,
-  `sumRep_concatLow_eq_digitPairCount`), exact signed error identity
-  `sumRep_concatLow_error_eq`, absolute bound and contractive `ε`-budget.
-  Existing `R1.H1` rechecked.
-  Exact gap: multi-scale construction of low sets/`g_k` with signed
-  cancellation along the carries, transfer bias `o(log n)`, nested infinite
-  `A`, and top-level `(c+o(1)) log n`; absolute contractivity (`w0+w1 ≤ 1`)
-  is too strong for low sets with two digits, so the signed cancellation
-  `sumRep_concatLow_error_eq` is the missing analytic/combinatorial step.
-  Alternative `H2t`/`H2c` remains open. PLAN note `#1430203`.
+  **RELEASED** (reason `too_hard`) after five checked exploration waves.
+  Lease `405352a9-…` released; DONE note `#1436416`.
+  Worktree `worker/erdos66` preserved (`scratch/Erdos66.lean`, 1487 lines, no
+  sorry; commits `ef4def361f`, `80b512724b`, `e684377872`, `5bf25bddb5`,
+  `cdba9414e6`, `abaca925bc`, `cc4c0b20fd`, `ff2834cf9c`, `8f70914abb`,
+  `73a0cd9624`, `be88dac81d`, `f6d0083f31`, `06cff6846c`).
+  Checked: `sumRep` antidiagonal/total-mass/union identities, greedy carry
+  telescoping, second-difference identities, `H2c → H2`, `H1 + H2c → target`;
+  non-greedy threshold family, `H2t → H2`, `H1 + H2t → target`; full-box and
+  sparse digit transfers (`sumRep_concat_carry_succ`,
+  `sumRep_concatLow_carry_succ`, `sumRep_concatLow_eq_digitPairCount`); exact
+  signed error identity `sumRep_concatLow_error_eq`; formal negative
+  `no_absolute_contractivity_of_two_digits`; alternating cancellation and
+  K-block zero propagation (`one_block_zero_error_of_alternating`,
+  `two_block_zero_error`); concrete two-scale example.
+  Exact gap: a multi-scale sequence of low sets/target functions with signed
+  cancellation and `o(log n)` transfer bias, or the `H2t`/`H2c` inequality.
+  The absolute-contractivity route is formally dead; the signed route is
+  structurally understood but the general multi-scale construction is open.
+  Numerical evidence: simple threshold sequences plateau near 3.5.
 
 - [ ] **FORMALIZE** - statement formalization queue, serial, no proof attempt.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\formalize` (branch
@@ -316,7 +311,7 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 | 5 | `Erdos1052.erdos_1052` | $10 | 65 | 0 | Queued; unitary perfect finiteness, active notes. |
 | 6 | `Erdos128.erdos_128` | $250 | 65 | 2 | Hold — crowded (2 live). |
 | 7 | `Erdos41.erdos_41` | $500 | 75 | 0 | **RELEASED** after deep exploration; checked capacity bound and exact small-positive gap. |
-| 8 | `Erdos66.erdos_66` | $500 | 75 | 1 | **ACTIVE exploration**; `sumRep/log` existence. |
+| 8 | `Erdos66.erdos_66` | $500 | 75 | 1 | **RELEASED** after five waves; checked sparse transfer + signed error; multi-scale gap. |
 | 9 | `Erdos712.erdos_712` | $500 | 75 | 0 | Queued; finite certificates. |
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | Queued; value question, positive-density case known. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | Queued; reduction trees. |
@@ -611,5 +606,10 @@ submits from the main checkout.
   (`sumRep_concatLow_carry_succ`, exact signed error identity
   `sumRep_concatLow_error_eq`, absolute bound and contractive ε-budget),
   commits `be88dac81d`, `f6d0083f31`. The remaining gap is signed cancellation
-  across the multi-scale carry tree. Fifth (final) wave is attempting that or
-  a formal negative contractivity lemma before the release decision.
+  across the multi-scale carry tree.
+- 2026-12-05 - Erdos66 fifth wave completed: formal negative
+  `no_absolute_contractivity_of_two_digits`, alternating signed cancellation,
+  K-block zero propagation, two-scale example; commit `06cff6846c`. The
+  general multi-scale signed cancellation/bias control remains open. Posted
+  DONE note `#1436416` and released the lease `too_hard`; worktree preserved.
+  Proof slot free; no new formalize candidates at this pin.
