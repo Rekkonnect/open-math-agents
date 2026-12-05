@@ -4,7 +4,10 @@
 # Needs OMA_FC = a formal-conjectures checkout at the commit in data/catalog.json, with the Mathlib cache.
 set -uo pipefail
 FILE="$1"
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT_POSIX="$(cd "$(dirname "$0")/.." && pwd)"
+# Windows Python and Lean do not understand MSYS `/c/...` paths. Prefer the
+# Windows form when the shell can produce it; Linux/macOS keep the POSIX path.
+ROOT="$(cd "$ROOT_POSIX" && pwd -W 2>/dev/null || printf '%s' "$ROOT_POSIX")"
 # The verdict path is made absolute now: the script later moves into the formal-conjectures checkout, and a relative
 # path would land the verdict there instead of where the caller looks for it.
 if [ -n "${2:-}" ]; then OUT="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"; else OUT=/dev/stdout; fi
