@@ -79,12 +79,18 @@ PR #198083 is open and monitored.
 
 - [x] **ERDOS161** - `Erdos161.erdos_161.parts.i` - $500, difficulty 76,
   0 live. Lease `2b7db3cc-b692-42dc-9579-746c27016050` (released `too_hard`).
-  Worktree `worker/erdos161` preserved; branch kept.
-  Worker: LongCat-2.5 subagent `ses_db8dbf66bffezZFTCZb689eaBm`.
+  Worktree removed; branch `worker/erdos161` kept; reduction draft merged into
+  local `main` at `988b73361e`.
+  Worker: LongCat-2.5 subagent `ses_db8dbf66bffezZFTCZb689eaBm` (archived).
   Result: blocked. The target is a value problem whose t=3 zero-vs-positive
-  case needs the open `R_3(s,s) <= 2^(O(s^2))` bound; a reduction is rejected
-  with `sorryAx` because the placeholder's value is skipped only for a full
-  `OMA.solution` answer. DEAD END note `#1455060`.
+  case needs the open `R_3(s,s) <= 2^(O(s^2))` bound. Exact checks: the
+  generated R1 skeleton is rejected with
+  `lint: forbidden: 'sorry'; two hypotheses are identical`; a filled probe is
+  rejected `does not compile` with axioms
+  `[propext, sorryAx, Classical.choice, Quot.sound]`. The placeholder's value
+  is skipped only for a full `OMA.solution` answer, not a reduction. DEAD END
+  note `#1455060`; draft `reductions/Erdos161.erdos_161.parts.i.R1.lean`
+  records the blocker and must not be submitted.
 
 - [x] **ERDOS712** - `Erdos712.erdos_712` - $500, difficulty 75, 0 live.
   Lease: `617b2a11-0d28-4151-971c-ed9a80802bcc` (released `too_hard`).
@@ -693,7 +699,13 @@ not their branches.
 - 2026-12-05 - `Erdos161.parts.i` parked: the value problem's t=3 case needs
   the open `R_3` bound, and a reduction is rejected with `sorryAx` because the
   target carries the sorry-defined placeholder. Posted DEAD END note
-  `#1455060`, released lease `2b7db3cc-…` `too_hard`, kept worktree/branch.
+  `#1455060`, released lease `2b7db3cc-…` `too_hard`. The worker's R1 draft
+  (`bb9afefad0`) records both exact verdicts; merged into local `main` at
+  `988b73361e`, session archived, worktree removed, branch kept.
+- 2026-12-05 - fixed `tools/check.sh` for Windows/MSYS: it now passes a
+  Windows-form root (`C:/…`) to Python and Lean instead of `/c/…`. A known
+  accepted file re-checked with `verdict: accepted` and axioms
+  `[propext, Classical.choice, Quot.sound]`; this unblocks the step checker.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
