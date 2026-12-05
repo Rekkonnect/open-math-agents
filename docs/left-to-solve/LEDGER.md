@@ -161,7 +161,18 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   Run 5 policy: accept heavy-but-concrete statements with the standard
   objects defined explicitly in the statement file. "No opaque predicates"
   means do not hide the conclusion; it does not mean skip a problem whose
-  objects must be defined. Target the two deferred candidates and continue.
+  objects must be defined.
+  Run 5 result: **`mo-258891` (Paley graph second eigenvalue) accepted**,
+  commit `74cdd943930`, total 3 accepted. Conventions documented: Paley
+  relation for `q ≡ 1 mod 4`, 0/1 adjacency matrix, second largest eigenvalue
+  from Mathlib's Hermitian spectral theorem, Bernoulli vertex-retention
+  probability, and the standard "probability tending to one" `O(√(pq))` form.
+  `mo-242401` (Mahler) is already claimed by open PR #124657 and batch
+  #192852, so it was not submitted.
+  Run 6: long crawl for more precise unclaimed statements (arXiv full sources,
+  MathOverflow beyond the ~981 screened, classification only if a concrete
+  proposition), up to 6 more accepted. Three statements are queued
+  (`mo-312415`, `mo-396891` in `sending.tsv`; `mo-258891` in `queue.tsv`).
   If the owner explicitly wants one PR per statement, set `OMA_BATCH=0`, but
   the desk asks clients to batch and may restrict non-batching clients.
 
@@ -459,3 +470,9 @@ submits from the main checkout.
   worktree `erdos66`, PLAN note `#1430203`). The first subagent turn was
   silent after one sentence; a bounded recovery turn now requires a compiled
   scratch file and one finite lemma before reporting.
+- 2026-12-05 - formalization run 5 accepted `mo-258891` (Paley-graph second
+  eigenvalue, commit `74cdd943930`), total 3 statements. `mo-242401` (Mahler)
+  is blocked by open exact-file PR #124657/#192852. Relaunched with a broad
+  MathOverflow crawl beyond the first 981 entries plus one heavy target
+  (`mo-243624`, I3322 Tsirelson bound), defining standard objects explicitly.
+  The batch send retry is running; the three statements remain queued.
