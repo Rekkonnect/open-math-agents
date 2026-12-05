@@ -819,6 +819,94 @@ theorem digitPairCount_carry_succ (q : ℕ) (B : Finset ℕ) (r s : ℕ) (hr : r
   rw [hsum, hsplit, hs, hss]
   ring
 
+/-- The low/high digit split `a + q * b` with `a < q` is unique. -/
+lemma concat_digit_unique (q : ℕ) (hq : 0 < q) {a1 a2 b1 b2 : ℕ}
+    (ha1 : a1 < q) (ha2 : a2 < q)
+    (h : a1 + q * b1 = a2 + q * b2) : a1 = a2 ∧ b1 = b2 := by
+  have hmod : a1 = a2 := by
+    have h' := congrArg (fun x => x % q) h
+    rw [Nat.add_mul_mod_self_left, Nat.add_mul_mod_self_left,
+      Nat.mod_eq_of_lt ha1, Nat.mod_eq_of_lt ha2] at h'
+    exact h'
+  have hb : b1 = b2 := by
+    rw [hmod] at h
+    exact Nat.mul_left_cancel hq (Nat.add_left_cancel h)
+  exact ⟨hmod, hb⟩
+
+/-- The digit-pair count is the `sumRep` count of the actual concatenated set
+`{a + q * b}`. -/
+theorem sumRep_concat_eq_digitPairCount (q : ℕ) (B : Finset ℕ) (n : ℕ) (hq : 0 < q) :
+    sumRep ((((range q).product B).image (fun p => p.1 + q * p.2)) : Set ℕ) n =
+      digitPairCount q B n := by
+  classical
+  let A : Finset ℕ := ((range q).product B).image (fun p => p.1 + q * p.2)
+  change sumRep (A : Set ℕ) n = (digitPairSet q B n).card
+  rw [sumRep_coe_finset_eq_filter]
+  refine (Finset.card_bij
+    (fun pp _ => (pp.1.1 + q * pp.1.2, pp.2.1 + q * pp.2.2)) ?_ ?_ ?_).symm
+  · intro pp hp
+    rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product]
+    simp only [digitPairSet, Finset.mem_filter, Finset.product_eq_sprod,
+      Finset.mem_product, Finset.mem_range] at hp
+    obtain ⟨⟨⟨ha1, hb1⟩, ⟨ha2, hb2⟩⟩, hpEq⟩ := hp
+    refine ⟨⟨?_, ?_⟩, hpEq⟩
+    · exact Finset.mem_image.mpr ⟨(pp.1.1, pp.1.2),
+        Finset.mem_product.mpr ⟨by simpa using ha1, hb1⟩, rfl⟩
+    · exact Finset.mem_image.mpr ⟨(pp.2.1, pp.2.2),
+        Finset.mem_product.mpr ⟨by simpa using ha2, hb2⟩, rfl⟩
+  · intro p1 hp1 p2 hp2 hmap
+    simp only [digitPairSet, Finset.mem_filter, Finset.product_eq_sprod,
+      Finset.mem_product, Finset.mem_range] at hp1 hp2
+    obtain ⟨⟨⟨ha1, hb1⟩, ⟨ha2, hb2⟩⟩, _⟩ := hp1
+    obtain ⟨⟨⟨hc1, hc2⟩, ⟨hd1, hd2⟩⟩, _⟩ := hp2
+    simp only [Prod.mk.injEq] at hmap
+    obtain ⟨hfirst, hsecond⟩ := hmap
+    obtain ⟨hac, hbd⟩ := concat_digit_unique q hq ha1 hc1 hfirst
+    obtain ⟨hac2, hbd2⟩ := concat_digit_unique q hq ha2 hd1 hsecond
+    ext <;> simp [hac, hbd, hac2, hbd2]
+  · intro xy hxy
+    rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product] at hxy
+    obtain ⟨⟨hxA, hyA⟩, hsum⟩ := hxy
+    dsimp only [A] at hxA hyA
+    rw [Finset.mem_image] at hxA hyA
+    obtain ⟨⟨a1, b1⟩, hab1, hx_eq⟩ := hxA
+    obtain ⟨⟨a2, b2⟩, hab2, hy_eq⟩ := hyA
+    simp only [Finset.product_eq_sprod, Finset.mem_product, Finset.mem_range] at hab1 hab2
+    obtain ⟨ha1, hb1⟩ := hab1
+    obtain ⟨ha2, hb2⟩ := hab2
+    refine ⟨((a1, b1), (a2, b2)), ?_, ?_⟩
+    · rw [digitPairSet, Finset.mem_filter]
+      refine ⟨?_, ?_⟩
+      · rw [Finset.product_eq_sprod, Finset.mem_product]
+        exact ⟨Finset.mem_product.mpr ⟨by simpa using ha1, hb1⟩,
+          Finset.mem_product.mpr ⟨by simpa using ha2, hb2⟩⟩
+      · rw [hx_eq, hy_eq]
+        exact hsum
+    · ext
+      · simpa using hx_eq
+      · simpa using hy_eq
+
+/-- Direct finite-window carry assembly for the concatenated set `{a + q*b}`:
+the zero-carry and one-carry low cells multiply the high-set representation
+counts. -/
+theorem sumRep_concat_carry_succ (q : ℕ) (B : Finset ℕ) (r s : ℕ)
+    (hq : 0 < q) (hr : r < q) :
+    sumRep ((((range q).product B).image (fun p => p.1 + q * p.2)) : Set ℕ)
+        (r + q * (s + 1)) =
+      (r + 1) * sumRep (B : Set ℕ) (s + 1) +
+        (q - 1 - r) * sumRep (B : Set ℕ) s := by
+  rw [sumRep_concat_eq_digitPairCount q B _ hq,
+    digitPairCount_carry_succ q B r s hr]
+
+/-- Sanity check: `q = 10`, high set `{0,1,2}`, target `23 = 3 + 10*2`
+has `4*3 + 6*2 = 24` digit-pair representations. -/
+example :
+    sumRep ((((range 10).product ({0, 1, 2} : Finset ℕ)).image
+      (fun p => p.1 + 10 * p.2)) : Set ℕ) 23 = 24 := by
+  rw [sumRep_concat_carry_succ 10 {0, 1, 2} 3 1 (by norm_num) (by norm_num)]
+  rw [sumRep_coe_finset_eq_filter, sumRep_coe_finset_eq_filter]
+  decide
+
 /- ## Status of the gap (checked finite reductions, open analytic input)
 
 `H1` is already proved in `proofs/Erdos66.erdos_66.R1.H1.lean` (merged).
@@ -846,7 +934,17 @@ two-block assembly is
        (r+1) * sumRep B (s+1) + (q-1-r) * sumRep B s`.
 
 The remaining conversion is from digit-pair counts to `sumRep` of the actual
-concatenated set `{a + q*b}`; it needs the low/high split uniqueness.
+concatenated set; it needs the low/high split uniqueness.  That is also
+checked: `concat_digit_unique`, `sumRep_concat_eq_digitPairCount`, and the
+direct assembly
+
+  `sumRep_concat_carry_succ`:
+    `sumRep {a + q*b} (r + q*(s+1)) =
+       (r+1) * sumRep B (s+1) + (q-1-r) * sumRep B s`.
+
+The remaining gap is the infinite multi-scale iteration of this finite step
+with the density and carry control required by the brief, not the finite
+carry identity itself.
 
 Numerical evaluation of the proved identities, `N = 2 * 10^5`, `a = 1`, maximum
 of `|sumConv d d n| / log n` over the ranges 10-100, 100-1000, 1000-10000,
