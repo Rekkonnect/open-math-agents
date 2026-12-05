@@ -587,6 +587,238 @@ theorem low_digit_carry_one (q r : ℕ) (hr : r < q) :
       · omega
   simpa [Finset.card_range] using hcard
 
+/-- The low-digit cell count for any target sum: zero, one or no carry. -/
+theorem low_digit_count (q t : ℕ) :
+    (((range q).product (range q)).filter
+      (fun p : ℕ × ℕ => p.1 + p.2 = t)).card =
+      if t < q then t + 1 else if t < 2 * q then 2 * q - 1 - t else 0 := by
+  by_cases ht : t < q
+  · rw [if_pos ht]
+    exact low_digit_carry_zero q t ht
+  · rw [if_neg ht]
+    by_cases ht2 : t < 2 * q
+    · rw [if_pos ht2]
+      have hr : t - q < q := by omega
+      have ht_eq : t = (t - q) + q := by omega
+      rw [ht_eq]
+      rw [show 2 * q - 1 - ((t - q) + q) = q - 1 - (t - q) by omega]
+      exact low_digit_carry_one q (t - q) hr
+    · rw [if_neg ht2]
+      rw [Finset.card_eq_zero]
+      rw [Finset.filter_eq_empty_iff]
+      intro p hp
+      simp only [Finset.mem_product, Finset.product_eq_sprod, Finset.mem_range] at hp
+      omega
+
+/-- A finite-set representation count as a product-filter cardinality. -/
+theorem sumRep_coe_finset_eq_filter (A : Finset ℕ) (n : ℕ) :
+    sumRep (A : Set ℕ) n =
+      #((A.product A).filter (fun p : ℕ × ℕ => p.1 + p.2 = n)) := by
+  classical
+  rw [sumRep_def]
+  congr 1
+  ext p
+  simp only [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product,
+    Finset.HasAntidiagonal.mem_antidiagonal]
+  tauto
+
+/- ## Digit concatenation: two-block carry assembly -/
+
+/-- Digit pairs `(a, b)` with low digit `a < q`, representing `a + q * b`. -/
+noncomputable def digitPairSet (q : ℕ) (B : Finset ℕ) (n : ℕ) :
+    Finset ((ℕ × ℕ) × (ℕ × ℕ)) :=
+  (((range q).product B).product ((range q).product B)).filter
+    (fun pp => (pp.1.1 + q * pp.1.2) + (pp.2.1 + q * pp.2.2) = n)
+
+/-- The number of ordered digit-pair representations of `n` by `a + q * b`. -/
+noncomputable def digitPairCount (q : ℕ) (B : Finset ℕ) (n : ℕ) : ℕ :=
+  (digitPairSet q B n).card
+
+/-- The fiber of fixed high-digit sum factors into independent low and high
+digit cells. -/
+theorem digitPair_fiber_card (q : ℕ) (B : Finset ℕ) (r s h : ℕ)
+    (hh : h ≤ s + 1) :
+    #((digitPairSet q B (r + q * (s + 1))).filter
+        (fun pp => pp.1.2 + pp.2.2 = h)) =
+      sumRep (range q : Set ℕ) (r + q * (s + 1 - h)) *
+        sumRep (B : Set ℕ) h := by
+  classical
+  let Low : Finset (ℕ × ℕ) :=
+    ((range q).product (range q)).filter
+      (fun l : ℕ × ℕ => l.1 + l.2 = r + q * (s + 1 - h))
+  let High : Finset (ℕ × ℕ) :=
+    (B.product B).filter (fun b : ℕ × ℕ => b.1 + b.2 = h)
+  have hLow : Low.card = sumRep (range q : Set ℕ) (r + q * (s + 1 - h)) := by
+    rw [sumRep_coe_finset_eq_filter]
+  have hHigh : High.card = sumRep (B : Set ℕ) h := by
+    rw [sumRep_coe_finset_eq_filter]
+  rw [← hLow, ← hHigh, ← Finset.card_product]
+  refine Finset.card_bij
+    (fun pp _ => ((pp.1.1, pp.2.1), (pp.1.2, pp.2.2))) ?_ ?_ ?_
+  · intro pp hp
+    rw [Finset.mem_filter] at hp
+    obtain ⟨hpDP, hpH⟩ := hp
+    rw [digitPairSet, Finset.mem_filter] at hpDP
+    obtain ⟨hpProd, hpEq⟩ := hpDP
+    rw [Finset.product_eq_sprod, Finset.mem_product] at hpProd
+    obtain ⟨hp1, hp2⟩ := hpProd
+    rw [Finset.product_eq_sprod, Finset.mem_product, Finset.mem_range] at hp1 hp2
+    obtain ⟨ha1, hb1⟩ := hp1
+    obtain ⟨ha2, hb2⟩ := hp2
+    have hEq' : (pp.1.1 + pp.2.1) + q * h = r + q * (s + 1) := by
+      rw [← hpH]
+      calc
+        (pp.1.1 + pp.2.1) + q * (pp.1.2 + pp.2.2) =
+            (pp.1.1 + q * pp.1.2) + (pp.2.1 + q * pp.2.2) := by ring
+        _ = r + q * (s + 1) := hpEq
+    have hlow_eq : pp.1.1 + pp.2.1 = r + q * (s + 1 - h) := by
+      have hmul : q * (s + 1 - h) = q * (s + 1) - q * h :=
+        Nat.mul_sub_left_distrib q (s + 1) h
+      have hqle : q * h ≤ q * (s + 1) := Nat.mul_le_mul_left q hh
+      rw [hmul]
+      omega
+    have hLowMem : (pp.1.1, pp.2.1) ∈ Low := by
+      change (pp.1.1, pp.2.1) ∈
+        (((range q).product (range q)).filter
+          (fun l : ℕ × ℕ => l.1 + l.2 = r + q * (s + 1 - h)))
+      rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product]
+      simp only [Finset.mem_range]
+      exact ⟨⟨ha1, ha2⟩, hlow_eq⟩
+    have hHighMem : (pp.1.2, pp.2.2) ∈ High := by
+      change (pp.1.2, pp.2.2) ∈
+        ((B.product B).filter (fun b : ℕ × ℕ => b.1 + b.2 = h))
+      rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product]
+      exact ⟨⟨hb1, hb2⟩, hpH⟩
+    exact Finset.mem_product.mpr ⟨hLowMem, hHighMem⟩
+  · intro p1 hp1 p2 hp2 hmap
+    rcases p1 with ⟨⟨a1, b1⟩, ⟨a2, b2⟩⟩
+    rcases p2 with ⟨⟨c1, d1⟩, ⟨c2, d2⟩⟩
+    simp only [Prod.mk.injEq] at hmap
+    obtain ⟨hac, hbd⟩ := hmap
+    obtain ⟨hac1, hac2⟩ := hac
+    obtain ⟨hbd1, hbd2⟩ := hbd
+    ext <;> simp [hac1, hac2, hbd1, hbd2]
+  · intro cell hcell
+    rw [Finset.mem_product] at hcell
+    obtain ⟨hlow, hhigh⟩ := hcell
+    dsimp only [Low] at hlow
+    rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product,
+      Finset.mem_range] at hlow
+    obtain ⟨⟨ha1, ha2⟩, hlow_sum⟩ := hlow
+    dsimp only [High] at hhigh
+    rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product] at hhigh
+    obtain ⟨⟨hb1, hb2⟩, hhigh_sum⟩ := hhigh
+    refine ⟨((cell.1.1, cell.2.1), (cell.1.2, cell.2.2)), ?_, ?_⟩
+    · rw [Finset.mem_filter]
+      refine ⟨?_, ?_⟩
+      · rw [digitPairSet, Finset.mem_filter]
+        refine ⟨?_, ?_⟩
+        · rw [Finset.product_eq_sprod, Finset.mem_product]
+          exact ⟨Finset.mem_product.mpr ⟨by simpa using ha1, hb1⟩,
+            Finset.mem_product.mpr ⟨by simpa using ha2, hb2⟩⟩
+        · change (cell.1.1 + q * cell.2.1) + (cell.1.2 + q * cell.2.2) =
+            r + q * (s + 1)
+          calc
+            (cell.1.1 + q * cell.2.1) + (cell.1.2 + q * cell.2.2) =
+                (cell.1.1 + cell.1.2) + q * (cell.2.1 + cell.2.2) := by ring
+            _ = (r + q * (s + 1 - h)) + q * h := by rw [hlow_sum, hhigh_sum]
+            _ = r + q * (s + 1) := by
+              have hqh : q * (s + 1 - h) + q * h = q * (s + 1) := by
+                rw [← Nat.mul_add, Nat.sub_add_cancel hh]
+              omega
+      · exact hhigh_sum
+    · simp
+
+/-- Two-block carry assembly: for target high part `s+1`, only the zero-carry
+and one-carry low cells contribute. -/
+theorem digitPairCount_carry_succ (q : ℕ) (B : Finset ℕ) (r s : ℕ) (hr : r < q) :
+    digitPairCount q B (r + q * (s + 1)) =
+      (r + 1) * sumRep (B : Set ℕ) (s + 1) +
+        (q - 1 - r) * sumRep (B : Set ℕ) s := by
+  classical
+  let T := digitPairSet q B (r + q * (s + 1))
+  change T.card = (r + 1) * sumRep (B : Set ℕ) (s + 1) +
+    (q - 1 - r) * sumRep (B : Set ℕ) s
+  have hmaps : (T : Set ((ℕ × ℕ) × (ℕ × ℕ))).MapsTo
+      (fun pp => pp.1.2 + pp.2.2) (range (s + 2)) := by
+    intro pp hp
+    have hp' : pp ∈ T := by simpa using hp
+    change pp ∈ digitPairSet q B (r + q * (s + 1)) at hp'
+    rw [digitPairSet, Finset.mem_filter] at hp'
+    obtain ⟨hpProd, hpEq⟩ := hp'
+    rw [Finset.product_eq_sprod, Finset.mem_product] at hpProd
+    obtain ⟨hp1, hp2⟩ := hpProd
+    rw [Finset.product_eq_sprod, Finset.mem_product, Finset.mem_range] at hp1 hp2
+    obtain ⟨ha1, hb1⟩ := hp1
+    obtain ⟨ha2, hb2⟩ := hp2
+    simp only [Finset.mem_coe, Finset.mem_range]
+    have hEq' : (pp.1.1 + pp.2.1) + q * (pp.1.2 + pp.2.2) =
+        r + q * (s + 1) := by
+      calc
+        (pp.1.1 + pp.2.1) + q * (pp.1.2 + pp.2.2) =
+            (pp.1.1 + q * pp.1.2) + (pp.2.1 + q * pp.2.2) := by ring
+        _ = r + q * (s + 1) := hpEq
+    by_contra hlt
+    have hle : s + 2 ≤ pp.1.2 + pp.2.2 := by omega
+    have hmul : q * (s + 2) ≤ q * (pp.1.2 + pp.2.2) :=
+      Nat.mul_le_mul_left q hle
+    have hq : q * (s + 2) = q * (s + 1) + q := by ring
+    have hlow : 0 ≤ pp.1.1 + pp.2.1 := Nat.zero_le _
+    omega
+  let g : ℕ → ℕ := fun h =>
+    sumRep (range q : Set ℕ) (r + q * (s + 1 - h)) * sumRep (B : Set ℕ) h
+  have hsum : T.card = ∑ h ∈ range (s + 2), g h := by
+    calc
+      T.card = ∑ h ∈ range (s + 2),
+          #(T.filter (fun pp => pp.1.2 + pp.2.2 = h)) :=
+        Finset.card_eq_sum_card_fiberwise hmaps
+      _ = ∑ h ∈ range (s + 2), g h := by
+        apply Finset.sum_congr rfl
+        intro h hh
+        rw [Finset.mem_range] at hh
+        dsimp only [g, T]
+        rw [digitPair_fiber_card q B r s h (by omega)]
+  have hzero : ∀ h, h < s → g h = 0 := by
+    intro h hh
+    dsimp only [g]
+    have ht : 2 * q ≤ r + q * (s + 1 - h) := by
+      have hge : 2 ≤ s + 1 - h := by omega
+      have hmul : q * 2 ≤ q * (s + 1 - h) := Nat.mul_le_mul_left q hge
+      have hq2 : q * 2 = 2 * q := by ring
+      omega
+    rw [sumRep_coe_finset_eq_filter, low_digit_count]
+    have h1 : ¬ (r + q * (s + 1 - h) < q) := by omega
+    have h2 : ¬ (r + q * (s + 1 - h) < 2 * q) := by omega
+    rw [if_neg h1, if_neg h2, Nat.zero_mul]
+  have hsplit : ∑ h ∈ range (s + 2), g h = g s + g (s + 1) := by
+    rw [Finset.sum_range_succ, Finset.sum_range_succ]
+    have hz : ∑ h ∈ range s, g h = 0 := by
+      apply Finset.sum_eq_zero
+      intro h hh
+      rw [Finset.mem_range] at hh
+      exact hzero h hh
+    rw [hz, Nat.zero_add]
+  have hs : g s = (q - 1 - r) * sumRep (B : Set ℕ) s := by
+    dsimp only [g]
+    have h1 : s + 1 - s = 1 := by omega
+    rw [h1, Nat.mul_one]
+    rw [sumRep_coe_finset_eq_filter, low_digit_count]
+    have hlt1 : ¬ (r + q < q) := by omega
+    have hlt2 : r + q < 2 * q := by omega
+    rw [if_neg hlt1, if_pos hlt2]
+    have hsub : 2 * q - 1 - (r + q) = q - 1 - r := by
+      have h2q : 2 * q = q + q := by ring
+      rw [h2q]
+      omega
+    rw [hsub]
+  have hss : g (s + 1) = (r + 1) * sumRep (B : Set ℕ) (s + 1) := by
+    dsimp only [g]
+    have h1 : s + 1 - (s + 1) = 0 := by omega
+    rw [h1, Nat.mul_zero, Nat.add_zero]
+    rw [sumRep_coe_finset_eq_filter, low_digit_count, if_pos hr]
+  rw [hsum, hsplit, hs, hss]
+  ring
+
 /- ## Status of the gap (checked finite reductions, open analytic input)
 
 `H1` is already proved in `proofs/Erdos66.erdos_66.R1.H1.lean` (merged).
@@ -602,9 +834,19 @@ inputs for `H2`:
 (shifting `E` by one shifts the threshold), but a varying `c i` changes the
 carry times while keeping `E` in `[-1,1]`.
 
-The digit-concatenation core is also checked: `low_digit_carry_zero` and
+The digit-concatenation core is checked.  `low_digit_carry_zero` and
 `low_digit_carry_one` count the zero-carry and one-carry low-digit cells
-`r + 1` and `q - 1 - r` for low digits in `range q`.
+`r + 1` and `q - 1 - r` for low digits in `range q`; `low_digit_count` gives
+the full zero/one/none cell formula.  `digitPair_fiber_card` factors a fiber
+of fixed high-digit sum into independent low and high cells, and the finite
+two-block assembly is
+
+  `digitPairCount_carry_succ`:
+    `digitPairCount q B (r + q*(s+1)) =
+       (r+1) * sumRep B (s+1) + (q-1-r) * sumRep B s`.
+
+The remaining conversion is from digit-pair counts to `sumRep` of the actual
+concatenated set `{a + q*b}`; it needs the low/high split uniqueness.
 
 Numerical evaluation of the proved identities, `N = 2 * 10^5`, `a = 1`, maximum
 of `|sumConv d d n| / log n` over the ranges 10-100, 100-1000, 1000-10000,
