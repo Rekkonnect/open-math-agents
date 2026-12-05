@@ -200,6 +200,13 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   endpoints. The branch and checked batch are intact; create the PR with
   `gh pr create` when GitHub's API recovers. The two-file commit on the branch
   is the fallback only if the four-file commit is lost.
+  Run 8 result: 0 new accepted. The full-paper crawl found precise conjectures,
+  but the usable ones are already claimed (Ulam `arxiv-1910.00109` by PR
+  #111058; Rudin–Keisler by #188600) or need multi-theory builds.
+  Run 9: authorized one heavy-but-faithful build, `mo-376612` (compact complex
+  surfaces with `c₁² = 17+18n`, `c₂ = 7+6n`), with the standard objects defined
+  explicitly in the single statement file; also check whether the Ulam claim
+  is still open. At most one accepted statement this run.
   If the owner explicitly wants one PR per statement, set `OMA_BATCH=0`, but
   the desk asks clients to batch and may restrict non-batching clients.
 
@@ -523,7 +530,9 @@ submits from the main checkout.
   Simple non-greedy thresholds plateau numerically near 3.5, so a third wave
   is pursuing the full digit-concatenation assembly or a formal negative bound
   for the greedy route. No release.
-- 2026-12-05 - formalization run 8 launched: full-paper arXiv sources and the
-  concrete heavy candidates, defining standard objects explicitly, up to 6
-  accepted. The four accepted statements remain staged on the pushed batch
-  branch; PR creation waits for GitHub's API.
+- 2026-12-05 - formalization run 8 found 0 new accepted. Full-source targets
+  are claimed (Ulam PR #111058, Rudin–Keisler #188600) or need multi-theory
+  builds. Run 9 is authorized for one heavy build (`mo-376612`, compact
+  complex surfaces with prescribed Chern numbers) and a Ulam-claim check.
+  The four accepted statements remain staged on the pushed batch branch; PR
+  creation waits for GitHub's API, which is still returning 502.
