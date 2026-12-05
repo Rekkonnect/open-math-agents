@@ -336,4 +336,26 @@ theorem H2c_implies_target (h1 : OMA.R_Erdos66_erdos_66_R1.H1) (h2 : H2c) :
     type_of% @Erdos66.erdos_66 :=
   OMA.R_Erdos66_erdos_66_R1.main h1 (H2c_implies_H2 h2)
 
+/- ## Status of the gap (checked finite reductions, open analytic input)
+
+`H1` is already proved in `proofs/Erdos66.erdos_66.R1.H1.lean` (merged).
+`H2c` is the precise inequality left by the greedy rounding.  It is *not*
+proved here.  Numerical evaluation of the proved identity
+`sumConv_diff_eq_second_diff` for `p i = a * sqrt((1 + log (i+1))/(i+1))`
+and `N = 2 * 10^6` gives, for the maximum of `|sumConv d d n| / log n` over
+the indicated ranges,
+
+  a = 0.05 : 0.22, 0.29, 0.43, 0.51, 0.43, 0.41
+  a = 0.10 : 0.42, 0.56, 0.41, 0.66, 0.69, 0.66
+  a = 0.50 : 1.09, 1.69, 1.62, 1.91, 1.89, 2.02
+  a = 1.00 : 1.37, 2.71, 3.13, 3.44, 3.87, 3.49
+
+(ranges 10^1-10^2, 10^2-10^3, ..., 10^6-2*10^6).  The plateau scales with
+`a`, so the greedy rounding does not appear to make the normalized centered
+convolution vanish; `H2c` is likely false for every fixed `a > 0`.  The
+remaining viable gap is therefore the original `H2` with a non-greedy finite
+rounding, or a different construction (the digit-concatenation windows in the
+brief).  No claim about the target itself is made here.
+-/
+
 end Erdos66Scratch
