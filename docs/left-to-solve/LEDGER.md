@@ -101,16 +101,21 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   Worktree `worker/erdos66` (spec `ERDOS66`), registered.
   Worker: DeepSeek exploration subagent `ses_dba2140ecffe6m00iM1tsBl7HF`,
   second exploration wave.
-  Checked (`scratch/Erdos66.lean`, 313 lines, no sorry; commits
-  `ef4def361f`, `80b512724b`, `e684377872`): `sumRep` antidiagonal identity,
-  total-mass `∑ sumRep = |A|²`, disjoint-union transition, greedy carry
-  telescoping, exact second-difference identity, greedy prefix discrepancy
-  bound, `H2c → H2`, and `H1 + H2c → target`. Existing `R1.H1` proof rechecked.
-  Exact gap: the finite rounding/autocorrelation `H2`/`H2c`; numerical evidence
-  (to `n = 2·10^6`) suggests the greedy rounding does not vanish, so the
-  second wave is pursuing a non-greedy bounded-discrepancy / digit-
-  concatenation construction and, optionally, a formal negative lower bound
-  for the greedy route. PLAN note `#1430203`.
+  Checked (`scratch/Erdos66.lean`, 581 lines, no sorry; commits
+  `ef4def361f`, `80b512724b`, `e684377872`, `5bf25bddb5`, `cdba9414e6`,
+  `abaca925bc`): `sumRep` antidiagonal identity, total-mass `∑ sumRep = |A|²`,
+  disjoint-union transition, greedy carry telescoping, exact second-difference
+  identities, greedy prefix discrepancy bound, `H2c → H2`, and
+  `H1 + H2c → target`. Second wave added the non-greedy threshold family
+  (`threshE`, `threshX`, `threshE_bounds`, `thresh_discrepancy`,
+  `thresh_prefix`, `sumConv_forward_diff_eq_second_diff`), `H2t → H2`, and
+  `H1 + H2t → target`, plus digit-concatenation carry cells
+  (`low_digit_carry_zero`, `low_digit_carry_one`). Existing `R1.H1` rechecked.
+  Exact gap: `H2t` (threshold carry-state autocorrelation second difference
+  `o(log n)` uniformly). Numerical evidence: simple non-greedy thresholds
+  plateau near 3.5 (greedy ~3.98 at 200k), so neither is shown to vanish.
+  Third wave is pursuing the digit-concatenation assembly or a formal negative
+  lower bound for the greedy route. PLAN note `#1430203`.
 
 - [ ] **FORMALIZE** - statement formalization queue, serial, no proof attempt.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\formalize` (branch
@@ -513,3 +518,12 @@ submits from the main checkout.
 - 2026-12-05 - PR creation is blocked by GitHub `502 Bad Gateway` on both the
   GraphQL and REST pull-request endpoints. The branch/batch are intact; retry
   `gh pr create` later. No statement data was lost.
+- 2026-12-05 - Erdos66 second wave completed: non-greedy threshold rounding
+  (`H2t`), digit-concatenation carry cells, `H2t → H2`, `H1 + H2t → target`.
+  Simple non-greedy thresholds plateau numerically near 3.5, so a third wave
+  is pursuing the full digit-concatenation assembly or a formal negative bound
+  for the greedy route. No release.
+- 2026-12-05 - formalization run 8 launched: full-paper arXiv sources and the
+  concrete heavy candidates, defining standard objects explicitly, up to 6
+  accepted. The four accepted statements remain staged on the pushed batch
+  branch; PR creation waits for GitHub's API.
