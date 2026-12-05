@@ -59,20 +59,25 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 - [ ] **ERDOS30.O_one** — `Erdos30.erdos_30.variants.O_one` — $1,000,
   difficulty 66, 0 live.
-  Lease: `02d880a9-ffbf-48a7-ba09-f14192c6d4a0`.
+  **RELEASED** (reason `too_hard`) after a deep, checked exploration.
+  Lease `02d880a9-…` released; DONE note `#1422668`.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos30` (branch
-  `worker/erdos30`), registered in the lifecycle ledger as spec item `ERDOS30`.
-  Worker: DeepSeek exploration subagent `ses_dba964a4affeBCHDU76EMgTgXT`,
-  current provider, persistent exploration (not a triage).
-  Target: `h(N) = sqrt N + O(1)`; known upper bound is
-  `sqrt N + O(N^(1/4))`. The external MBimrose notes are data, not merged
-  artifacts.
-  Method: see `WORKER-PROMPT.md` — backwards decomposition from the target,
-  forwards lemma/instantiation exploration, check fragments in Lean, attempt
-  assembly, and only then report a reduction or precise gap. At least 10
-  distinct lemma/instantiation/backward-step attempts before concluding.
-  No Codex/LongCat until a concrete candidate proof or reduction exists.
-  PLAN note `#1415575`.
+  `worker/erdos30`, commits `1153f0f90b7`, `331185ecc04`), preserved.
+  Worker: DeepSeek exploration subagent `ses_dba964a4affeBCHDU76EMgTgXT`.
+  Checked lemmas (standard axioms only): exact reduction
+  `Target ↔ UpperO1 ∧ LowerO1`; equivalences
+  `UpperO1 ↔ ∃ k, ∀ m, h (m^2) ≤ m + k`,
+  `LowerO1 ↔ ∃ k, ∀ m, m ≤ h (m^2) + k`, and
+  `Target ↔ ∃ C : ℝ, ∀ m, |h (m^2) - m| ≤ C`;
+  `target_of_upper_lower`; both directions to the one-sided bounds;
+  `lowerO1_implies_singer`; `h N ≤ sqrt(2N)+1`; `h N ≤ 2√N`;
+  `h_of_prime_succ`; `lindstrom_h : h N ≤ √N + N^(1/4) + 1`; and
+  `h_sq_ge_primePow` from Bose–Chowla.
+  Open core: `UpperO1` (no known proof; best error `N^(1/4)`, record
+  `0.98183 N^(1/4)+O(1)`) and `LowerO1` (known only at prime-power squares and
+  prime-predecessor lengths). The open leaves are universally quantified
+  asymptotic statements, not finite certificates. The checked reduction is a
+  useful assembly path for the next agent.
 
 - [ ] **FORMALIZE** — statement formalization queue, serial, no proof attempt.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\formalize` (branch
@@ -101,8 +106,14 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   source/field crawl: Open Problem Garden, Wikipedia, Wikipedia-not-formalized,
   Erdos-not-formalized, then fields. A target is skipped if its skeleton
   already imports an `OMAStatements.S_*` module, if the source is a slogan with
-  undefined qualifiers, or if the needed Mathlib objects are absent. The four
-  prize-labelled "Erdos Problems (not formalized)" items already have
+  undefined qualifiers, or if the needed Mathlib objects are absent.
+  Run 3 result: **2 statements accepted and queued**:
+  `statements/mo-312415.lean` (quadratic-form gap conjecture, commit
+  `a694887265d`) and `statements/mo-396891.lean` (uncountable homogeneous
+  rectangles at `ℵ₂`, commit `99f842d9b75`). Both pass `oma.sh check` and are
+  in `.oma/batch/sending.tsv`; the `[batch]` PR send is blocked on a hanging
+  `git fetch` to GitHub and will be retried when the network responds. The
+  four prize-labelled "Erdos Problems (not formalized)" items already have
   `OMAStatements.S_*` modules, so they are not formalize targets anymore.
 
 - [ ] **ERDOS107** — `Erdos107.erdos_107` — $500, difficulty 65, 0 live.
@@ -361,3 +372,12 @@ submits from the main checkout.
   other lists. The formalization subagent is relaunched with a source/field
   crawl and a screen that skips already-formalized skeletons, slogan sources,
   and absent-Mathlib targets.
+- 2026-12-05 - formalization run 3 succeeded: `mo-312415` and `mo-396891`
+  accepted (`a694887265d`, `99f842d9b75`) and queued in the batch. The
+  `[batch]` PR send hit a hanging `git fetch` to GitHub; the batch is
+  preserved and will be retried when the network responds.
+- 2026-12-05 - Erdos30.O_one deep exploration completed and was released.
+  Commits `1153f0f90b7`/`331185ecc04`; checked exact reduction to
+  `UpperO1 ∧ LowerO1`, Lindström and Bose bounds, and the one-sided
+  equivalences. DONE note `#1422668`; lease released `too_hard`. The worktree
+  and checked lemmas remain for the next agent.
