@@ -25,6 +25,21 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
 - Proofs are submitted in one batch (`tools/oma.sh submit` + `send`) unless a
   particular proof is the only checked file.
 
+## Exploration rule (owner feedback, 2026-12-05)
+
+A hard problem is not released after a shallow map. A worker must:
+- decompose **backwards from the target**: unfold quantifiers/definitions and
+  write the explicit subgoals with Lean signatures;
+- work **forwards from the hypotheses**: define and check candidate lemmas,
+  instantiate existing Mathlib/in-repo theorems, and prove the useful fragments;
+- search for published proofs and known partial results, and verify what it
+  relies on;
+- attempt the final assembly;
+- only then report a genuine reduction or a precise remaining gap, or release
+  with an honest DEAD END.
+A "no bounded target" triage is not enough by itself. The default worker prompt
+in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
+
 ## How targets are ranked
 
 1. Open problems with a prize (`prize` non-null on the desk).
@@ -45,12 +60,19 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
 - [ ] **ERDOS30.O_one** — `Erdos30.erdos_30.variants.O_one` — $1,000,
   difficulty 66, 0 live.
   Lease: `02d880a9-ffbf-48a7-ba09-f14192c6d4a0`.
-  Status: Step 0 + bounded triage. Target is `h(N) = sqrt N + O(1)`; known
-  upper bound is `sqrt N + O(N^(1/4))`. The external MBimrose team notes are
-  data, not merged artifacts. A DeepSeek subagent is mapping the in-repo
-  `Erdos30*` tree for a bounded leaf (finite certificate, known-bound
-  formalization, or published-proof step). No Codex/LongCat until a target is
-  found. PLAN note `#1415575`.
+  Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos30` (branch
+  `worker/erdos30`), registered in the lifecycle ledger as spec item `ERDOS30`.
+  Worker: DeepSeek exploration subagent `ses_dba964a4affeBCHDU76EMgTgXT`,
+  current provider, persistent exploration (not a triage).
+  Target: `h(N) = sqrt N + O(1)`; known upper bound is
+  `sqrt N + O(N^(1/4))`. The external MBimrose notes are data, not merged
+  artifacts.
+  Method: see `WORKER-PROMPT.md` — backwards decomposition from the target,
+  forwards lemma/instantiation exploration, check fragments in Lean, attempt
+  assembly, and only then report a reduction or precise gap. At least 10
+  distinct lemma/instantiation/backward-step attempts before concluding.
+  No Codex/LongCat until a concrete candidate proof or reduction exists.
+  PLAN note `#1415575`.
 
 - [ ] **FORMALIZE** — statement formalization queue, serial, no proof attempt.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\formalize` (branch
@@ -320,3 +342,9 @@ submits from the main checkout.
   stubs, both declined for undefined source conditions and absent Mathlib
   foundations. Track paused until a precise target appears; no quota is being
   spent on it.
+- 2026-12-05 - owner feedback: stop giving up after shallow triage; workers
+  must define lemmas, invoke existing theorems, and explore backwards from the
+  target as well as forwards. Added `docs/left-to-solve/WORKER-PROMPT.md` and
+  the exploration rule. Created the `erdos30` worktree and redirected the
+  Erdos30.O_one subagent to a persistent exploration run (not a map), with a
+  10-attempt minimum and a checked-fragments/reduction deliverable.
