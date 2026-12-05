@@ -215,8 +215,10 @@ proofs/Erdos712.erdos_712.variants.graph_case_div_sq.lean     EXIT=0
 proofs/Erdos500.erdos_500.variants.lower_bound.lean           EXIT=0
 ```
 
-The target itself (`Erdos712.erdos_712`) was not checked with
-`.oma\oma.cmd check`: the skeleton still has `sorry`, and no explicit answer
+The target itself (`Erdos712.erdos_712`) was checked with
+`.oma\oma.cmd check Erdos712.erdos_712` and was rejected by lint with
+`forbidden: 'sorry'`, because the provided skeleton still contains the
+placeholder answer and the `sorry` in `OMA.solution`. No explicit answer
 function is known. No submission, release, push, or pull request was made.
 
 ## 7. Blocker
@@ -226,3 +228,12 @@ densities `π(K_k^r)` for all `k > r > 2`, and no case is known. The first open
 instance is Turán's `5/9` conjecture. The checked work above isolates the open
 input as a matching upper bound and supplies a checked finite `2/3` certificate,
 the limit-extraction reduction, and the edge-indicator/4-set classification.
+
+## 8. Commits on `worker/erdos712`
+
+* `5128b7accf` — limit-extraction reduction.
+* `d59a135438` — finite weighted certificate (checkpoint; its file was later
+  re-written without a BOM and is superseded by the next commit).
+* `283785d7c0` — clean weighted certificate, edge-indicator classification, and
+  this report.
+
