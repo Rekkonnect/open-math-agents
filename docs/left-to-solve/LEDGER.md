@@ -815,6 +815,13 @@ not their branches.
   **nine-file** branch `oma/batch-20261205-184948-454a` at `2765db2e4f`.
   GitHub still returns 502 on PR creation; a fresh retry timer is running and
   the batch state is preserved.
+- 2026-12-05 - PR creation retry at the nine-file tip `2765db2e4f` still
+  returns HTTP 502 from both REST (`POST /pulls`) and GraphQL, even for a
+  duplicate diagnostic against the already-open #199099 branch; GitHub's
+  status page reports all systems operational, so this is a repo/API backend
+  issue rather than payload or branch state. The batch remains intact on
+  `oma/batch-20261205-184948-454a`; a longer retry timer is set. Compare link:
+  https://github.com/lefttosolve2/open-math-agents/compare/main...Rekkonnect:oma/batch-20261205-184948-454a?expand=1
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
