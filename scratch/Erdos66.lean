@@ -529,6 +529,64 @@ theorem H2t_implies_target (h1 : OMA.R_Erdos66_erdos_66_R1.H1) (h2 : H2t) :
     type_of% @Erdos66.erdos_66 :=
   OMA.R_Erdos66_erdos_66_R1.main h1 (H2t_implies_H2 h2)
 
+/- ## Digit-concatenation carry cell counts -/
+
+/-- With low digits in `range q`, the number of low pairs with sum `r < q`
+is `r + 1` (no carry). -/
+theorem low_digit_carry_zero (q r : ℕ) (hr : r < q) :
+    (((range q).product (range q)).filter
+      (fun p : ℕ × ℕ => p.1 + p.2 = r)).card = r + 1 := by
+  classical
+  have hcard : (((range q).product (range q)).filter
+      (fun p : ℕ × ℕ => p.1 + p.2 = r)).card = (range (r + 1)).card := by
+    refine Finset.card_bij (fun p _ => p.1) ?_ ?_ ?_
+    · intro p hp
+      simp only [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product,
+        Finset.mem_range] at hp
+      simp only [Finset.mem_range]
+      omega
+    · intro p1 hp1 p2 hp2 h
+      simp only [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product,
+        Finset.mem_range] at hp1 hp2
+      change p1.1 = p2.1 at h
+      ext <;> omega
+    · intro j hj
+      simp only [Finset.mem_range] at hj ⊢
+      refine ⟨(j, r - j), ?_, rfl⟩
+      simp only [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product,
+        Finset.mem_range]
+      exact ⟨⟨by omega, by omega⟩, by omega⟩
+  simpa [Finset.card_range] using hcard
+
+/-- With low digits in `range q`, the number of low pairs with sum `r + q`
+(one carry and residue `r`) is `q - 1 - r`. -/
+theorem low_digit_carry_one (q r : ℕ) (hr : r < q) :
+    (((range q).product (range q)).filter
+      (fun p : ℕ × ℕ => p.1 + p.2 = r + q)).card = q - 1 - r := by
+  classical
+  have hcard : (((range q).product (range q)).filter
+      (fun p : ℕ × ℕ => p.1 + p.2 = r + q)).card =
+      (range (q - 1 - r)).card := by
+    refine Finset.card_bij (fun p _ => p.1 - (r + 1)) ?_ ?_ ?_
+    · intro p hp
+      simp only [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product,
+        Finset.mem_range] at hp
+      simp only [Finset.mem_range]
+      omega
+    · intro p1 hp1 p2 hp2 h
+      simp only [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product,
+        Finset.mem_range] at hp1 hp2
+      change p1.1 - (r + 1) = p2.1 - (r + 1) at h
+      ext <;> omega
+    · intro j hj
+      simp only [Finset.mem_range] at hj ⊢
+      refine ⟨(j + (r + 1), q - 1 - j), ?_, ?_⟩
+      · simp only [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product,
+          Finset.mem_range]
+        exact ⟨⟨by omega, by omega⟩, by omega⟩
+      · omega
+  simpa [Finset.card_range] using hcard
+
 /- ## Status of the gap (checked finite reductions, open analytic input)
 
 `H1` is already proved in `proofs/Erdos66.erdos_66.R1.H1.lean` (merged).
@@ -543,6 +601,10 @@ inputs for `H2`:
 `H2t` is genuinely non-greedy: a constant threshold is equivalent to greedy
 (shifting `E` by one shifts the threshold), but a varying `c i` changes the
 carry times while keeping `E` in `[-1,1]`.
+
+The digit-concatenation core is also checked: `low_digit_carry_zero` and
+`low_digit_carry_one` count the zero-carry and one-carry low-digit cells
+`r + 1` and `q - 1 - r` for low digits in `range q`.
 
 Numerical evaluation of the proved identities, `N = 2 * 10^5`, `a = 1`, maximum
 of `|sumConv d d n| / log n` over the ranges 10-100, 100-1000, 1000-10000,
