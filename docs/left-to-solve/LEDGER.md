@@ -55,9 +55,26 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track** (next queue item); formalization is paused until a
-new precise source or multi-file theory route exists. Publishing PR #198083 is
-open and monitored.
+**Two active proof tracks** (`Erdos161.parts.i`, `Erdos1135`); formalization is
+paused until a new precise source or multi-file theory route exists. Publishing
+PR #198083 is open and monitored.
+
+- [ ] **ERDOS161** - `Erdos161.erdos_161.parts.i` - $500, difficulty 76,
+  0 live. Lease `2b7db3cc-b692-42dc-9579-746c27016050`.
+  Worktree `worker/erdos161` (spec `ERDOS161`), registered.
+  Worker: LongCat-2.5 subagent `ses_db8dbf66bffezZFTCZb689eaBm`.
+  PLAN note `#1453898`. Target is a value problem for the set of
+  `Theta`-equivalent density pairs. Root is blocked by the open
+  `R_3(s,s) <= 2^(O(s^2))` input; the worker is formalizing the exact
+  reductions and finite variants as checked, submittable files.
+
+- [ ] **ERDOS1135** - `Erdos1135.erdos_1135` - $500, difficulty 76, 0 live.
+  Lease `3190016d-7d21-4d4b-ad80-9127e84dc8e6`.
+  Worktree `worker/erdos1135` (spec `ERDOS1135`), registered.
+  Worker: LongCat-2.5 subagent `ses_db8dbf66affe1UecHTZPWS7FiH`.
+  PLAN note `#1453899`. Root is the open Collatz conjecture; the worker is
+  formalizing the accelerated-map affine laws, whole-class descent, residue
+  tables and cycle constraints as checked, submittable variants.
 
 - [x] **ERDOS712** - `Erdos712.erdos_712` - $500, difficulty 75, 0 live.
   Lease: `617b2a11-0d28-4151-971c-ed9a80802bcc` (released `too_hard`).
@@ -327,8 +344,8 @@ open and monitored.
 | 7 | `Erdos41.erdos_41` | $500 | 75 | 0 | **RELEASED** after deep exploration; checked capacity bound and exact small-positive gap. |
 | 8 | `Erdos66.erdos_66` | $500 | 75 | 1 | **RELEASED** after five waves; checked sparse transfer + signed error; multi-scale gap. |
 | 9 | `Erdos712.erdos_712` | $500 | 75 | 0 | **RELEASED** `too_hard`; checked limit reduction + `2/3` certificate; matching upper bound is open Turán. |
-| 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | Queued; value question, positive-density case known. |
-| 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | Queued; reduction trees. |
+| 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **ACTIVE** checked variants; value question, open `R_3` input isolated. |
+| 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **ACTIVE** checked variants; Collatz accelerated-map reductions. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | Queued; computational partials. |
 | 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | Queued. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
@@ -658,3 +675,10 @@ not their branches.
   every `k>r>2`; `(4,3)` is Turán's open `5/9` conjecture. Posted DONE note
   `#1453588`, released the lease `too_hard`, merged `worker/erdos712` into local
   `main`, archived the worker session, removed the worktree, kept the branch.
+- 2026-12-05 - started two proof tracks to keep both slots busy:
+  `Erdos161.erdos_161.parts.i` (lease `2b7db3cc-…`, worktree `erdos161`,
+  PLAN `#1453898`, LongCat worker `ses_db8dbf66bffe…`) and
+  `Erdos1135.erdos_1135` (lease `3190016d-…`, worktree `erdos1135`,
+  PLAN `#1453899`, LongCat worker `ses_db8dbf66affe…`). Both workers are
+  targeting checked, submittable variant files, not the open roots; beats every
+  7 minutes; PR #198083 remains monitored.
