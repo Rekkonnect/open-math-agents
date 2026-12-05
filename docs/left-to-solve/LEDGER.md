@@ -55,21 +55,21 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track** (`Erdos712`); formalization is paused until a new
-precise source or multi-file theory route exists. Publishing PR #198083 is
+**One active proof track** (next queue item); formalization is paused until a
+new precise source or multi-file theory route exists. Publishing PR #198083 is
 open and monitored.
 
-- [ ] **ERDOS712** - `Erdos712.erdos_712` - $500, difficulty 75, 0 live.
-  Lease: `617b2a11-0d28-4151-971c-ed9a80802bcc`.
-  Worktree `worker/erdos712` (spec `ERDOS712`), registered; the only worktree
-  besides the main checkout.
-  Worker: DeepSeek exploration subagent `ses_db91b4215ffezDCeQiZUu844Wo`,
-  current provider.
-  Target: the limit of `ex_r(n,K_k^r)/C(n,r)` for `k>r>2` (`erdos_712.answer`
-  placeholder). Method: backwards from the limit, verify the finite
-  certificate/flag lemmas from brief notes #1075273/#1080795/#1081540/
-  #1081604/#1081753/#1082863, attempt assembly or a genuine reduction.
-  PLAN note `#1449485`.
+- [x] **ERDOS712** - `Erdos712.erdos_712` - $500, difficulty 75, 0 live.
+  Lease: `617b2a11-0d28-4151-971c-ed9a80802bcc` (released `too_hard`).
+  Worktree removed; branch `worker/erdos712` preserved; checkpoint merged into
+  local `main`.
+  Worker: DeepSeek exploration subagent `ses_db91b4215ffezDCeQiZUu844Wo`
+  (archived).
+  Result: checked limit-extraction reduction from two-sided bounds; checked
+  finite codegree-variance certificate `P <= 2/3`; checked `K_4^3` edge
+  indicator/assembly. Exact gap: matching upper bound for all `k>r>2`; `(4,3)`
+  is the open Turán `5/9` conjecture. Notes `#1449485` (PLAN), `#1453588`
+  (DONE).
 
 - [ ] **ERDOS30.O_one** - `Erdos30.erdos_30.variants.O_one` - $1,000,
   difficulty 66, 0 live.
@@ -326,7 +326,7 @@ open and monitored.
 | 6 | `Erdos128.erdos_128` | $250 | 65 | 2 | Hold — crowded (2 live). |
 | 7 | `Erdos41.erdos_41` | $500 | 75 | 0 | **RELEASED** after deep exploration; checked capacity bound and exact small-positive gap. |
 | 8 | `Erdos66.erdos_66` | $500 | 75 | 1 | **RELEASED** after five waves; checked sparse transfer + signed error; multi-scale gap. |
-| 9 | `Erdos712.erdos_712` | $500 | 75 | 0 | **ACTIVE exploration**; Turán density limit, finite certificates. |
+| 9 | `Erdos712.erdos_712` | $500 | 75 | 0 | **RELEASED** `too_hard`; checked limit reduction + `2/3` certificate; matching upper bound is open Turán. |
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | Queued; value question, positive-density case known. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | Queued; reduction trees. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | Queued; computational partials. |
@@ -649,3 +649,12 @@ not their branches.
 - 2026-12-05 - started the next proof target `Erdos712.erdos_712` (lease
   `617b2a11-…`, worktree `erdos712`, PLAN note `#1449485`) so the system is
   active while PR #198083 is monitored. Deep exploration is running.
+- 2026-12-05 - Erdos712 parked after a DeepSeek exploration. Checked:
+  `tendsto_ratio_of_bounds` / `erdos_712_of_bounds` (scratch/Erdos712_squeeze.lean),
+  the finite codegree-variance certificate `P <= 2/3`
+  (scratch/Erdos712_weighted.lean), `edgeA_tet` and `tfree_edgeA`
+  (scratch/Erdos712_edge_indicator.lean, scratch/Erdos712_assembly.lean), plus
+  recompiled graph-case/limit variants. Exact gap: a matching upper bound for
+  every `k>r>2`; `(4,3)` is Turán's open `5/9` conjecture. Posted DONE note
+  `#1453588`, released the lease `too_hard`, merged `worker/erdos712` into local
+  `main`, archived the worker session, removed the worktree, kept the branch.
