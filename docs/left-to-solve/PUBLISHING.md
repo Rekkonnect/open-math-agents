@@ -41,6 +41,43 @@ cmd /c ".oma\oma.cmd send"            # one [batch] PR
 than one PR’s worth, raise `OMA_BATCH_MAX` (max 100 per script; the batch job
 takes 200) or let the auto-send fire.
 
+## Step submissions (a hypothesis of a merged reduction)
+
+A **step** is one hypothesis of an already-merged reduction. It is often a
+bounded, self-contained lemma and is easier to finish than the parent problem.
+Do not create a new root reduction over an existing tree; find the open leaf.
+
+1. Confirm the reduction is on `main`:
+   `git ls-files reductions/<id>.R<n>.lean` must print the file.
+2. Read its `def H1..Hk : Prop` declarations. The step id is
+   `<id>.R<n>.H<k>`; the submission path is `proofs/<id>.R<n>.H<k>.lean`.
+3. The first import must be the reduction's compiled module, for example:
+   ```lean
+   import OMAReductions.R_Erdos28_erdos_28_R1
+   import Mathlib
+
+   theorem OMA.solution : OMA.R_Erdos28_erdos_28_R1.H2 := by
+     ...
+   ```
+   Only Mathlib imports may follow the first import. No `sorry`, no axiom, no
+   `native_decide`.
+4. Check it as a step, not as the parent:
+   ```powershell
+   cmd /c ".oma\oma.cmd check Erdos28.erdos_28.R1.H2"
+   ```
+5. Submit it like any other checked file:
+   ```powershell
+   cmd /c ".oma\oma.cmd submit Erdos28.erdos_28.R1.H2"
+   ```
+   A step has no separate lease; `submit` prints `no lease file ... sending the
+   pull request anyway` and that is expected. The parent lease is not consumed.
+6. If `check` says the reduction is not on main, wait for its PR to merge; a
+   step must never cite a local-only reduction.
+
+A parent problem is closed by its reduction plus all steps; do not file the
+same step twice, and do not claim the parent is proved until every sibling is
+checked and merged.
+
 ## If send fails or times out
 
 1. **Fetch the state.**
