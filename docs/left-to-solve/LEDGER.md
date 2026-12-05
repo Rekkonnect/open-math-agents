@@ -123,9 +123,11 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   `statements/mo-312415.lean` (quadratic-form gap conjecture, commit
   `a694887265d`) and `statements/mo-396891.lean` (uncountable homogeneous
   rectangles at `ℵ₂`, commit `99f842d9b75`). Both pass `oma.sh check` and are
-  in `.oma/batch/sending.tsv`; the `[batch]` PR send is blocked on a hanging
-  `git fetch` to GitHub and will be retried when the network responds. The
-  four prize-labelled "Erdos Problems (not formalized)" items already have
+  in `.oma/batch/sending.tsv`. The `[batch]` PR send hit GitHub `500 Internal
+  Server Error` on `git fetch`/promisor access; the batch (checked blobs,
+  leases, branch name) is preserved and a retry is in progress. GitHub API is
+  reachable (rate limit fine); the git data service is the flaky part.
+  The four prize-labelled "Erdos Problems (not formalized)" items already have
   `OMAStatements.S_*` modules, so they are not formalize targets anymore.
 
 - [ ] **ERDOS107** — `Erdos107.erdos_107` — $500, difficulty 65, 0 live.
@@ -396,6 +398,8 @@ submits from the main checkout.
 - 2026-12-05 - proof track moved to `Erdos41.erdos_41` (lease `01d40557-…`,
   worktree `erdos41`, PLAN note `#1423427`). A DeepSeek exploration subagent
   is running the backwards/forwards method, starting from the checked
-  mixed-window budget certificate and verifying it. The formalization batch
-  (`mo-312415`, `mo-396891`) is accepted and queued but its send is waiting on
-  a slow/hanging GitHub `git fetch`; the batch state is preserved.
+  mixed-window budget certificate and verifying it.
+- 2026-12-05 - the formalization batch send failed with GitHub `500 Internal
+  Server Error` during `git fetch`/promisor access. The batch state is intact;
+  the stuck send process was killed and its lock cleared. A fresh fetch/retry
+  is running. GitHub API remains reachable.
