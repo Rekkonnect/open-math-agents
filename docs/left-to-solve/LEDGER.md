@@ -212,6 +212,13 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   targets. Next formalization routes: resolve PR #111058 (Ulam), or authorize
   a multi-file characteristic-class/spectral-geometry library (outside the
   one-file statement format).
+  Parallel formalization (owner request): three workers in separate worktrees,
+  `formalize-a` (Codex/luna), `formalize-b` (Claude/sonnet), `formalize-c`
+  (Codex/luna), each with its own `.oma` batch and no send. Worker B completed
+  with 0 accepted and released all four desk leases; analysis/geometry needs
+  Riemannian/K-theory/Lorentzian foundations absent from the pin. Workers A/C
+  are running. Publishing follows `docs/left-to-solve/PUBLISHING.md`; the
+  local quick memory is `.oma/PUBLISHING-QUICK.md`.
   If the owner explicitly wants one PR per statement, set `OMA_BATCH=0`, but
   the desk asks clients to batch and may restrict non-batching clients.
 
@@ -555,3 +562,15 @@ submits from the main checkout.
   remaining 1,599-title pool. The unclaimed precise pool is saturated; next
   routes are resolving Ulam PR #111058 or a multi-file theory library outside
   the one-file statement format. Four statements remain the stable output.
+- 2026-12-05 - added the repeatable GitHub runbook
+  `docs/left-to-solve/PUBLISHING.md` and local quick memory
+  `.oma/PUBLISHING-QUICK.md` (batch state, normal send, 502/`commit_refs_rules`
+  fallbacks, REST PR creation, reconciliation, CI/rejections).
+- 2026-12-05 - reconciled the open batch: PR #198083 verified via REST, the
+  four leases released, `sent.tsv` recorded, stale send process/lock removed.
+  A no-model PR watcher polls #198083 every 10 minutes for comments/merge.
+- 2026-12-05 - started three parallel formalization workers:
+  `formalize-a` (Codex/luna), `formalize-b` (Claude/sonnet), `formalize-c`
+  (Codex/luna), each in its own worktree with a separate batch. Worker B
+  completed with 0 accepted (analysis/geometry foundations absent) and
+  released its leases; A/C are running.
