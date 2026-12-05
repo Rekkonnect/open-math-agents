@@ -55,20 +55,23 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track** (a batch of five short open steps from merged
-reduction trees). The `Erdos1135` worker was cancelled before a checked step,
-and the `Erdos28` H2 step was already solved upstream. Formalization is paused
-until a new precise source or multi-file theory route exists. Publishing
-PR #198083 is open and monitored.
+**No proof track is active right now**; the next batch is selected from the
+upstream-tree queue below. The `Erdos1135` worker was cancelled before a checked
+step, and the `Erdos28` H2 step was already solved upstream. Formalization is
+paused until a new precise source or multi-file theory route exists. Publishing
+PR #198083 is open and monitored, and PR #199099 carries the five new checked
+steps.
 
-- [ ] **ERDOS-STEPS-EASY** - five short open steps, parent prizes vary.
-  Worktree `worker/easy-steps` (spec `ERDOS-STEPS-EASY`), registered.
-  Worker: DeepSeek subagent `ses_db8aecea2ffetc56BZCf3PiT48`.
-  Targets (all on upstream `main`, all currently without a proof):
-  `Erdos396…R3.H2` (div/mod identity), `Erdos396…R3.H3` (mod/dvd),
-  `Erdos396…R3.H3` (`padicValNat` zero), `Erdos393…H2` (coprime difference
-  and product), `Erdos936…H3` (factorial prime-factor product ≤ primorial).
-  Any accepted step is independently submittable; no root attempt.
+- [x] **ERDOS-STEPS-EASY** - five short open steps, parent prizes vary.
+  Worktree removed; branch `worker/easy-steps` kept; all five files merged into
+  local `main` at `c63ab9e84e`.
+  Worker: DeepSeek subagent `ses_db8aecea2ffetc56BZCf3PiT48` (archived).
+  Result: all five proved and accepted (standard axioms only):
+  two `Erdos396` div/mod lemmas, one `padicValNat` zero lemma, one `Erdos393`
+  coprime difference/product lemma, one `Erdos936` factorial/primorial bound.
+  Submitted as **PR #199099** from branch
+  `oma/batch-20261205-180628-2fbf`, head `9c41d1ba32`; the PR shows all five
+  changed files and is open.
 
 - [x] **ERDOS1135** - `Erdos1135.erdos_1135` - $500, difficulty 76, 0 live.
   Lease `3190016d-7d21-4d4b-ad80-9127e84dc8e6` (released `too_hard`).
@@ -742,6 +745,14 @@ not their branches.
   none is solved at the new commit, and all five parent reduction files are
   byte-identical to the old base. The batch remains valid; the queue lists
   were refreshed to the new upstream tree.
+- 2026-12-05 - completed `ERDOS-STEPS-EASY`: all five steps proved, kernel
+  accepted with only `propext`, `Classical.choice`, `Quot.sound`. Merged into
+  local `main` at `c63ab9e84e`. Submitted as PR #199099
+  (`oma/batch-20261205-180628-2fbf`, head `9c41d1ba32`). GitHub's GraphQL PR
+  creation returned 502 twice; the branch was pushed, the PR was created
+  through the REST fallback, and the fifth file was force-pushed onto the PR
+  head after the first metadata snapshot showed four. The PR now reports five
+  changed files. Session archived, worktree removed, branch kept.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
