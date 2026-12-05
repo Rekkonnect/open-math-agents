@@ -1257,6 +1257,22 @@ theorem sumRep_concatLow_error (q : ℕ) (L B : Finset ℕ) (r s : ℕ)
           |((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s| := by
       rw [abs_mul, abs_of_nonneg h1, abs_mul, abs_of_nonneg h2]
 
+/-- Exact signed error identity: the concatenated-set error is the two
+weighted high-set errors, so sign cancellation is available. -/
+theorem sumRep_concatLow_error_eq (q : ℕ) (L B : Finset ℕ) (r s : ℕ)
+    (hq : 0 < q) (hL : L ⊆ range q) (hr : r < q) (g : ℕ → ℝ) :
+    (((sumRep (((L.product B).image (fun p => p.1 + q * p.2)) : Set ℕ)
+        (r + q * (s + 1)) : ℕ) : ℝ) -
+      ((sumRep (L : Set ℕ) r : ℝ) * g (s + 1) +
+        (sumRep (L : Set ℕ) (r + q) : ℝ) * g s)) =
+      (sumRep (L : Set ℕ) r : ℝ) *
+          (((sumRep (B : Set ℕ) (s + 1) : ℕ) : ℝ) - g (s + 1)) +
+        (sumRep (L : Set ℕ) (r + q) : ℝ) *
+          (((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s) := by
+  rw [sumRep_concatLow_carry_succ q L B r s hq hL hr]
+  push_cast
+  ring
+
 /-- Contractivity: if the two low-cell weights sum to at most one, one digit
 block does not increase an `ε` representation-error bound. -/
 theorem sumRep_concatLow_error_bound (q : ℕ) (L B : Finset ℕ) (r s : ℕ)
@@ -1340,7 +1356,9 @@ The sparse-low version is the usable one for a log-density construction: for
        sumRep L (r+q) * sumRep B s`.
 
 The low factors `sumRep L r` and `sumRep L (r+q)` are the tunable cell
-weights.  `sumRep_concatLow_error` gives the weighted error recurrence, and
+weights.  `sumRep_concatLow_error_eq` is the exact signed error identity:
+the error is the two weighted high-set errors, so cancellation is available.
+`sumRep_concatLow_error` is the absolute-value bound, and
 `sumRep_concatLow_error_bound` proves the finite error budget:
 
   if `sumRep L r + sumRep L (r+q) ≤ 1` for the relevant residues,
