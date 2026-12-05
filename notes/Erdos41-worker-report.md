@@ -56,6 +56,18 @@ desk note needed one repair: the note's `hN` proof silently assumed
 `L ≤ N`; the repaired statement uses `L + (N - L) ≤ N` only in the case
 `L ≤ N` (or an explicit `L ≤ N` hypothesis).
 
+Three-point specialization (same file):
+
+```lean
+theorem Erdos41MixedWindows.three_point_capacity (S : Finset ℕ)
+    (hS : Erdos41.NtupleCondition (S : Set ℕ) 3)
+    (L₁ L₂ N : ℕ) (h₁₂ : L₁ ≤ L₂) (h₂N : L₂ ≤ N) :
+    (S.filter (fun x => x ≤ L₁)).card *
+        ((S.filter (fun x => L₁ < x ∧ x ≤ L₂)).card.choose 2) +
+      (S.filter (fun x => x ≤ L₂)).card *
+        ((S.filter (fun x => L₂ < x ∧ x ≤ N)).card.choose 2) ≤ N
+```
+
 Two-point specialization (same file):
 
 ```lean
@@ -143,10 +155,24 @@ These files compile directly against the pinned Mathlib and the generated
 - `proofs/Erdos41.erdos_41.R1.H2.R1.H2.lean` — `finite_packing`.
 - `proofs/Erdos41.erdos_41.variants.pairwise.lean` — the B2 variant.
 
-Note: `cmd /c ".oma\oma.cmd check ..."` is blocked in this worktree because
-`tools/check.sh` has CRLF line endings and the generated `ROOT` path carries
-a stray `\r`; `data/catalog.json` is present.  Direct `lean.cmd` compilation
-is the evidence used here.
+Note: `cmd /c ".oma\oma.cmd check ..."` is blocked in this worktree by a
+harness issue: `tools/check.sh` has CRLF line endings, `python3` on `PATH` is a
+native Windows Python that does not understand the MSYS `/c/...` root path,
+and the checker's `timeout lake` subprocess does not inherit the elan `PATH`.
+A temporary LF copy with `ROOT` set to `C:/Users/kalfa/source/repos/.worktrees/erdos41`
+and `PATH` including `~/.elan/bin` was used instead.  With those fixes the
+official checker accepted all four existing steps:
+
+```text
+Erdos41.erdos_41.R1.H1:             accepted (propext, Classical.choice, Quot.sound)
+Erdos41.erdos_41.R2.H1:             accepted (propext, Classical.choice, Quot.sound)
+Erdos41.erdos_41.R1.H2.R1.H2:       accepted (propext, Classical.choice, Quot.sound)
+Erdos41.erdos_41.variants.pairwise: accepted (propext, Classical.choice, Quot.sound)
+```
+
+The target file `proofs/Erdos41.erdos_41.lean` still contains `sorry` and was
+not modified.  Direct `lean.cmd` compilation plus `#print axioms` is the
+evidence for the new partial lemmas above.
 
 ## 3. Derivation of the liminf bound
 
@@ -255,3 +281,4 @@ submit, push, or open a PR.
 - `d23b6e7d911` Prove finite two-point capacity and liminf bound (27/2)^(1/3)
 - `8245e8b002f` Verify tharunekam signed-packing partial results
 - `4344eff96b2` Reduce target to excluding small positive liminf below capacity constant
+- `9ae01c81d8e` Add checked three-point shared-budget inequality
