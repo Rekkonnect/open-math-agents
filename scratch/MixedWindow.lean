@@ -283,6 +283,55 @@ theorem count_capacity (A : Set ℕ) (hA : Erdos41.NtupleCondition A 3) (N : ℕ
   rw [hScard]
   exact hcap
 
+/-- Three-point specialization of the shared budget: two cuts add a second
+prefix/block term. -/
+theorem three_point_capacity (S : Finset ℕ)
+    (hS : Erdos41.NtupleCondition (S : Set ℕ) 3)
+    (L₁ L₂ N : ℕ) (h₁₂ : L₁ ≤ L₂) (h₂N : L₂ ≤ N) :
+    (S.filter (fun x => x ≤ L₁)).card *
+        ((S.filter (fun x => L₁ < x ∧ x ≤ L₂)).card.choose 2) +
+      (S.filter (fun x => x ≤ L₂)).card *
+        ((S.filter (fun x => L₂ < x ∧ x ≤ N)).card.choose 2) ≤ N := by
+  classical
+  let P : Fin 3 → Finset ℕ := fun i =>
+    if i = 0 then ∅
+    else if i = 1 then S.filter (fun x => x ≤ L₁)
+    else S.filter (fun x => x ≤ L₂)
+  let B : Fin 3 → Finset ℕ := fun i =>
+    if i = 0 then S.filter (fun x => x ≤ L₁)
+    else if i = 1 then S.filter (fun x => L₁ < x ∧ x ≤ L₂)
+    else S.filter (fun x => L₂ < x ∧ x ≤ N)
+  let Lh : Fin 3 → ℕ := fun i => if i = 0 then 0 else if i = 1 then L₁ else L₂
+  let W : Fin 3 → ℕ := fun i => if i = 0 then L₁ else if i = 1 then L₂ - L₁ else N - L₂
+  have hbudget := mixed_window_budget (A := S) hS (I := (Finset.univ : Finset (Fin 3)))
+    P B
+    (by
+      intro i hi
+      fin_cases i <;> simp [P, B])
+    (by
+      intro i hi j hj hne
+      fin_cases i <;> fin_cases j <;> simp_all [B]
+      all_goals
+        rw [Finset.disjoint_left]
+        intro x hx hy
+        simp only [Finset.mem_filter] at hx hy
+        omega)
+    (by
+      intro i hi p hp a ha
+      fin_cases i <;> simp [P, B] at hp ha ⊢ <;> omega)
+    Lh W N
+    (by
+      intro i hi
+      fin_cases i <;> simp [Lh, W] <;> omega)
+    (by
+      intro i hi p hp
+      fin_cases i <;> simp [P, Lh] at hp ⊢ <;> omega)
+    (by
+      intro i hi a ha b hb
+      fin_cases i <;> simp [B, W] at ha hb ⊢ <;> omega)
+  rw [Fin.sum_univ_three] at hbudget
+  simpa [P, B] using hbudget
+
 /-- For any `c` with `c^3 > 27/2`, there are arbitrarily large `k` for which the
 asymptotic two-point demand exceeds the budget `k^3`. -/
 lemma exists_large_k (c : ℝ) (hc : 0 < c) (hc3 : (27/2 : ℝ) < c^3) (N₀ : ℕ) :
@@ -483,3 +532,5 @@ end Erdos41MixedWindows
 #print axioms Erdos41MixedWindows.liminf_le_cube_root_const
 
 #print axioms Erdos41MixedWindows.erdos_41_iff_no_small_positive_liminf
+
+#print axioms Erdos41MixedWindows.three_point_capacity

@@ -188,11 +188,12 @@ eventual lower-bound threshold, and `Nat.cast_choose_two` for the binomial.
     target because `N^(1/3) < N^(1/2)`.
 11. **Tharunekam signed packing** (external): verified; standard axioms.
     Too weak asymptotically (threshold `K⁴`).
-12. **Three-point / multi-block improvement**: the general partition budget
-    is valid, but the numerical optimum of
-    `∑ u_{i−1}(Δu_i)²` is about `0.1547` versus `4/27 ≈ 0.1481` for two
+12. **Three-point / multi-block improvement**: the three-point shared-budget
+    inequality is formalized (`three_point_capacity`).  The numerical optimum
+    of `∑ u_{i−1}(Δu_i)²` is about `0.1547` versus `4/27 ≈ 0.1481` for two
     points; the resulting constant improves only from 2.3811 to about 2.347.
-    Not formalized; marginal gain.
+    The improvement is marginal and was not pushed through the asymptotic
+    argument.
 13. **B2/pair-sum strengthening**: the pairwise condition is already implied
     by B3.  The B2 capacity `|P|·|B| ≤ L+W` is weaker than the B3 capacity
     `|P|·C(|B|,2) ≤ L+W` for blocks of size ≥ 3, and adds nothing
