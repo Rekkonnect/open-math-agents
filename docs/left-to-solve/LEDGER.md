@@ -55,12 +55,21 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; the next batch is selected from the
-upstream-tree queue below. The `Erdos1135` worker was cancelled before a checked
-step, and the `Erdos28` H2 step was already solved upstream. Formalization is
-paused until a new precise source or multi-file theory route exists. Publishing
-PR #198083 is open and monitored, and PR #199099 carries the five new checked
-steps.
+**One active proof track** (a second batch of five short open steps from
+upstream-merged reductions). The `Erdos1135` worker was cancelled before a
+checked step, and the `Erdos28` H2 step was already solved upstream.
+Formalization is paused until a new precise source or multi-file theory route
+exists. Publishing PR #198083 is open and monitored, and PR #199099 carries the
+first five new checked steps.
+
+- [ ] **ERDOS-STEPS-EASY-2** - second short open-step batch.
+  Worktree `worker/easy-steps-2` (spec `ERDOS-STEPS-EASY-2`), registered.
+  Worker: DeepSeek subagent `ses_db88d3538ffe3OCNgiqrSw204h`.
+  Targets: `Erdos1052…R2.H2` (`2^a+1 ≤ B → a ≤ Nat.log 2 B`),
+  `Erdos40…R1.H2` (set/cardinality bridge), `Erdos40…R2.H2` (Finset/ncard
+  bridge), a second `Erdos40` set/ncard bridge, and
+  `Erdos1052…H3` (`IsUnitaryPerfect n → 6 ≤ n`). All are absent from
+  `upstream/main proofs/` and have their parent reductions on upstream `main`.
 
 - [x] **ERDOS-STEPS-EASY** - five short open steps, parent prizes vary.
   Worktree removed; branch `worker/easy-steps` kept; all five files merged into
@@ -753,6 +762,15 @@ not their branches.
   through the REST fallback, and the fifth file was force-pushed onto the PR
   head after the first metadata snapshot showed four. The PR now reports five
   changed files. Session archived, worktree removed, branch kept.
+- 2026-12-05 - PR #199099 is open with all five files and is linked to the
+  session; the no-model watcher now follows #198083 and #199099 every
+  10 minutes.
+- 2026-12-05 - started `ERDOS-STEPS-EASY-2` (worktree `easy-steps-2`,
+  DeepSeek worker `ses_db88d3538ffe…`) on five more real open steps from the
+  refreshed upstream tree: one `Erdos1052` `Nat.log` bound, three `Erdos40`
+  set/Finset/ncard bridges, and one `Erdos1052` unitary-perfect lower bound.
+  All five verified absent from `upstream/main proofs/` and their parent
+  reductions are on upstream `main`.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
