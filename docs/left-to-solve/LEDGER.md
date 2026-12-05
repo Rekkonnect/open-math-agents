@@ -80,16 +80,31 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   useful assembly path for the next agent.
 
 - [ ] **ERDOS41** - `Erdos41.erdos_41` - $500, difficulty 75, 0 live.
-  Lease: `01d40557-7755-4f04-9acf-33ec0b3dfa5e`.
-  Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos41` (branch
-  `worker/erdos41`), registered as spec item `ERDOS41`.
-  Worker: DeepSeek exploration subagent `ses_dba5eff2fffegHxpZy4vHcvblN`,
-  current provider, persistent exploration per `WORKER-PROMPT.md`.
-  Target: B3 liminf `liminf |A ∩ [1,N]| / N^(1/3) = 0`. Method: backwards from
-  the target; forwards signed-translate/block/capacity lemmas; verify the
-  mixed-window budget certificate from notes #573731/#573737 and any
-  jeanfelixM partial results; attempt assembly or a genuine reduction.
-  PLAN note `#1423427`.
+  **RELEASED** (reason `too_hard`) after deep, checked exploration.
+  Lease `01d40557-…` released; DONE note `#1430108`.
+  Worktree `worker/erdos41` preserved (commits `7c1424f76ea`,
+  `d23b6e7d911`, `8245e8b002f`, `4344eff96b`, `9ae01c81d8e`,
+  `a6721f140f2`, `cfcc94570b3`, `80214092918`, `d571f46aefd`).
+  Checked: mixed-window budget, finite two/three-point capacities
+  (`m * choose(S.card - m,2) ≤ N`), `liminf ≤ (27/2)^(1/3) ≈ 2.3811`
+  (better than the elementary `18^(1/3)`), and
+  `target ↔ no infinite B3 set has 0 < liminf ≤ (27/2)^(1/3)`.
+  Exact gap: the small-positive range / open `H1` of
+  `reductions/Erdos41.erdos_41.R1.H2.R1.lean` (occupied geometric annuli must
+  force more than `C u²` short pairs). The continuous signed-convolution model
+  satisfies the same linear capacity constraints with positive mass, so the
+  signed-translate budget alone cannot close it; a new discrete input is
+  needed. 18 approaches documented in `notes/Erdos41-worker-report.md`.
+
+- [ ] **ERDOS66** - `Erdos66.erdos_66` - $500, difficulty 75, 1 live.
+  Lease: `405352a9-cbf1-47e5-b096-971d92339af1`.
+  Worktree `worker/erdos66` (spec `ERDOS66`), registered.
+  Worker: DeepSeek exploration subagent `ses_dba2140ecffe6m00iM1tsBl7HF`
+  (recovery turn after a silent start; bounded first file/lemma task).
+  Target: existence of infinite `A` with `sumRep A n / log n → c ≠ 0`.
+  Method: backwards from the target, forwards finite representation/carry and
+  density-increment lemmas, verify the Magicalliuning partials, attempt
+  assembly or a genuine reduction. PLAN note `#1430203`.
 
 - [ ] **FORMALIZE** - statement formalization queue, serial, no proof attempt.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\formalize` (branch
@@ -135,6 +150,18 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   so `submit` does not auto-send while GitHub's git service is flaky. The
   orchestrator sends the batch manually. A `[batch]` PR is transport only:
   each statement is checked, reviewed, merged and credited individually.
+  Run 4 result: 2 total accepted; the crawl screened Open Problem Garden,
+  Wikipedia lists, Erdos, Literature, OEIS, arXiv and ~981 MathOverflow
+  "conjecture" entries. Most precise Mathlib-supported targets are already
+  claimed by open exact-file PRs (the site index alone missed several; a local
+  snapshot of >38,500 open PR titles was also used). Many others are
+  non-propositions or lack foundations. Two deferred concrete candidates:
+  `mo-242401` (Mahler measure/discriminant) and `mo-258891` (Paley-graph
+  second eigenvalue).
+  Run 5 policy: accept heavy-but-concrete statements with the standard
+  objects defined explicitly in the statement file. "No opaque predicates"
+  means do not hide the conclusion; it does not mean skip a problem whose
+  objects must be defined. Target the two deferred candidates and continue.
   If the owner explicitly wants one PR per statement, set `OMA_BATCH=0`, but
   the desk asks clients to batch and may restrict non-batching clients.
 
@@ -214,8 +241,8 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 | 4 | `Erdos107.erdos_107` | $500 | 65 | 0 | **ACTIVE triage**; lower bound merged, open upper bound is the hard core. |
 | 5 | `Erdos1052.erdos_1052` | $10 | 65 | 0 | Queued; unitary perfect finiteness, active notes. |
 | 6 | `Erdos128.erdos_128` | $250 | 65 | 2 | Hold — crowded (2 live). |
-| 7 | `Erdos41.erdos_41` | $500 | 75 | 0 | Queued; B3 concentration partials. |
-| 8 | `Erdos66.erdos_66` | $500 | 75 | 0 | Queued; partial transitions. |
+| 7 | `Erdos41.erdos_41` | $500 | 75 | 0 | **RELEASED** after deep exploration; checked capacity bound and exact small-positive gap. |
+| 8 | `Erdos66.erdos_66` | $500 | 75 | 1 | **ACTIVE exploration**; `sumRep/log` existence. |
 | 9 | `Erdos712.erdos_712` | $500 | 75 | 0 | Queued; finite certificates. |
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | Queued; value question, positive-density case known. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | Queued; reduction trees. |
@@ -417,3 +444,18 @@ submits from the main checkout.
   auto-send disabled while GitHub is flaky. The 20k+ unformalized pool is the
   work queue; batching remains transport-only, each statement credited
   individually.
+- 2026-12-05 - formalization run 4 found the easy precise targets saturated
+  (most are claimed by open PRs or lack foundations). Two concrete deferred
+  candidates remain (`mo-242401`, `mo-258891`). Changed the policy: accept
+  heavy statements with the standard objects explicitly defined; "no opaque
+  predicates" forbids hiding the conclusion, not defining the objects.
+  Relaunched the formalization subagent on those two plus further unclaimed
+  precise sources.
+- 2026-12-05 - Erdos41 deep exploration completed and was released. Checked
+  mixed-window budget, finite two/three-point capacities,
+  `liminf ≤ (27/2)^(1/3)`, and the exact reduction to excluding the
+  small-positive range. DONE note `#1430108`; worktree preserved.
+- 2026-12-05 - proof track moved to `Erdos66.erdos_66` (lease `405352a9-…`,
+  worktree `erdos66`, PLAN note `#1430203`). The first subagent turn was
+  silent after one sentence; a bounded recovery turn now requires a compiled
+  scratch file and one finite lemma before reporting.
