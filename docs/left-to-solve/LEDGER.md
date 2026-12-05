@@ -207,6 +207,13 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   surfaces with `c₁² = 17+18n`, `c₂ = 7+6n`), with the standard objects defined
   explicitly in the single statement file; also check whether the Ulam claim
   is still open. At most one accepted statement this run.
+  Run 9 result: 0 new accepted. The faithful partial `CompactComplexSurface`
+  definition is feasible, but `c1Sq`/`c2` need Chern–Weil theory or singular
+  cohomology/Poincaré duality/intersection form/signature, which Mathlib lacks;
+  a one-file structure with those fields would hide the conclusion. The Ulam
+  target is still blocked by open PR #111058. Run 10 is a slow crawl of the
+  remaining ~1,599 unclaimed MathOverflow candidates and unread arXiv papers,
+  at most 2 accepted, recording skips rather than forcing statements.
   If the owner explicitly wants one PR per statement, set `OMA_BATCH=0`, but
   the desk asks clients to batch and may restrict non-batching clients.
 
@@ -532,7 +539,13 @@ submits from the main checkout.
   for the greedy route. No release.
 - 2026-12-05 - formalization run 8 found 0 new accepted. Full-source targets
   are claimed (Ulam PR #111058, Rudin–Keisler #188600) or need multi-theory
-  builds. Run 9 is authorized for one heavy build (`mo-376612`, compact
-  complex surfaces with prescribed Chern numbers) and a Ulam-claim check.
-  The four accepted statements remain staged on the pushed batch branch; PR
-  creation waits for GitHub's API, which is still returning 502.
+  builds. Run 9 was authorized for one heavy build (`mo-376612`) and a
+  Ulam-claim check.
+- 2026-12-05 - formalization run 9 found 0 new accepted: `mo-376612` needs a
+  faithful Chern-class/intersection theory that cannot fit the one-file
+  statement rule; a partial `CompactComplexSurface` definition is recorded.
+  Ulam remains claimed by open PR #111058. Run 10 is a slow crawl of the
+  remaining ~1,599 MathOverflow candidates, at most 2 accepted.
+- 2026-12-05 - a no-model GitHub-API watcher runs every 10 minutes and wakes
+  the session only when the pull-request endpoint returns 200, so the four-file
+  batch PR can be retried promptly after the outage.
