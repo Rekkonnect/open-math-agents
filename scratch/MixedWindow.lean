@@ -1,5 +1,6 @@
 import Mathlib
 import FormalConjectures.ErdosProblems.«41»
+import OMAReductions.R_Erdos41_erdos_41_R1
 
 /-! Signed differences of marked triples in a B₃ set. -/
 
@@ -446,9 +447,39 @@ theorem liminf_le_cube_root_const (A : Set ℕ)
     exact_mod_cast this
   linarith
 
+open Filter in
+/-- The target is equivalent to excluding a positive liminf not exceeding the
+capacity constant `(27/2)^(1/3)`.  This is a genuine reduction: the capacity
+bound removes every larger positive liminf. -/
+theorem erdos_41_iff_no_small_positive_liminf :
+    (type_of% @Erdos41.erdos_41) ↔
+      ∀ A : Set ℕ, Erdos41.NtupleCondition A 3 → A.Infinite →
+        ¬ (0 < Filter.atTop.liminf (fun N : ℕ =>
+              ((A ∩ Set.Icc 1 N).ncard : ℝ) / (N : ℝ)^(1/3 : ℝ)) ∧
+           Filter.atTop.liminf (fun N : ℕ =>
+              ((A ∩ Set.Icc 1 N).ncard : ℝ) / (N : ℝ)^(1/3 : ℝ)) ≤
+             Real.rpow (27/2) (1/3)) := by
+  constructor
+  · intro h A hA hinf hpos
+    have hzero := h A hA hinf
+    rw [hzero] at hpos
+    exact lt_irrefl 0 hpos.1
+  · intro h A hA hinf
+    have hle := liminf_le_cube_root_const A hA hinf
+    have hnn : 0 ≤ Filter.atTop.liminf (fun N : ℕ =>
+        ((A ∩ Set.Icc 1 N).ncard : ℝ) / (N : ℝ)^(1/3 : ℝ)) := by
+      apply Filter.le_liminf_of_le
+        (OMA.R_Erdos41_erdos_41_R1.upper_ratio A hA)
+      exact Eventually.of_forall fun N =>
+        div_nonneg (Nat.cast_nonneg _) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
+    by_contra hne
+    exact h A hA hinf ⟨lt_of_le_of_ne hnn (Ne.symm hne), hle⟩
+
 end Erdos41MixedWindows
 
 #print axioms Erdos41MixedWindows.finite_capacity_bound
 #print axioms Erdos41MixedWindows.count_capacity
 #print axioms Erdos41MixedWindows.exists_large_k
 #print axioms Erdos41MixedWindows.liminf_le_cube_root_const
+
+#print axioms Erdos41MixedWindows.erdos_41_iff_no_small_positive_liminf
