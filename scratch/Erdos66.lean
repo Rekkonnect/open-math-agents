@@ -1303,6 +1303,173 @@ theorem sumRep_concatLow_error_bound (q : ℕ) (L B : Finset ℕ) (r s : ℕ)
       exact mul_le_mul_of_nonneg_right hW hε
     _ = ε := by ring
 
+/-- Absolute contractivity fails for any low set with two distinct digits:
+some residue has total cell weight at least two. -/
+theorem no_absolute_contractivity_of_two_digits (q : ℕ) (L : Finset ℕ)
+    (hL : L ⊆ range q) {a b : ℕ} (ha : a ∈ L) (hb : b ∈ L) (hab : a ≠ b) :
+    ∃ r, r < q ∧ 2 ≤ sumRep (L : Set ℕ) r +
+      sumRep (L : Set ℕ) (r + q) := by
+  classical
+  have haq : a < q := by
+    have := hL ha
+    simpa using this
+  have hbq : b < q := by
+    have := hL hb
+    simpa using this
+  have hpair : 2 ≤ sumRep (L : Set ℕ) (a + b) := by
+    have hsub : ({(a, b), (b, a)} : Finset (ℕ × ℕ)) ⊆
+        ((L.product L).filter (fun p : ℕ × ℕ => p.1 + p.2 = a + b)) := by
+      intro p hp
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hp
+      rw [Finset.mem_filter, Finset.product_eq_sprod, Finset.mem_product]
+      rcases hp with rfl | rfl
+      · exact ⟨⟨ha, hb⟩, rfl⟩
+      · exact ⟨⟨hb, ha⟩, by omega⟩
+    have hcard : ({(a, b), (b, a)} : Finset (ℕ × ℕ)).card = 2 := by
+      have hne : (a, b) ≠ (b, a) := by
+        intro h
+        exact hab (Prod.mk.inj h).1
+      rw [Finset.card_insert_of_notMem (by simpa using hne), Finset.card_singleton]
+    rw [sumRep_coe_finset_eq_filter]
+    calc
+      2 = _ := hcard.symm
+      _ ≤ _ := Finset.card_le_card hsub
+  by_cases hlt : a + b < q
+  · refine ⟨a + b, hlt, ?_⟩
+    have hnonneg : 0 ≤ sumRep (L : Set ℕ) (a + b + q) := Nat.zero_le _
+    omega
+  · have hle : q ≤ a + b := by omega
+    have hr : a + b - q < q := by omega
+    refine ⟨a + b - q, hr, ?_⟩
+    have hsum : a + b - q + q = a + b := by omega
+    rw [hsum]
+    have hnonneg : 0 ≤ sumRep (L : Set ℕ) (a + b - q) := Nat.zero_le _
+    omega
+
+/-- Alternating-error sufficient condition: equal weights and
+`e (t+1) = -e t` cancel the signed two-term error exactly. -/
+theorem alternating_error_cancellation (e : ℕ → ℝ)
+    (he : ∀ t, e (t + 1) = -e t) (w : ℝ) (s : ℕ) :
+    w * e (s + 1) + w * e s = 0 := by
+  rw [he s]
+  ring
+
+/-- One-block exact cancellation at a single target: equal low weights and
+opposite high errors make the signed error vanish. -/
+theorem sumRep_concatLow_cancel_at (q : ℕ) (L B : Finset ℕ) (r s : ℕ)
+    (hq : 0 < q) (hL : L ⊆ range q) (hr : r < q) (g : ℕ → ℝ)
+    (hw : sumRep (L : Set ℕ) r = sumRep (L : Set ℕ) (r + q))
+    (he : ((sumRep (B : Set ℕ) (s + 1) : ℕ) : ℝ) - g (s + 1) =
+      -(((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s)) :
+    ((sumRep (((L.product B).image (fun p => p.1 + q * p.2)) : Set ℕ)
+        (r + q * (s + 1)) : ℕ) : ℝ) =
+      (sumRep (L : Set ℕ) r : ℝ) * g (s + 1) +
+        (sumRep (L : Set ℕ) (r + q) : ℝ) * g s := by
+  have h := sumRep_concatLow_error_eq q L B r s hq hL hr g
+  have hw' : (sumRep (L : Set ℕ) r : ℝ) =
+      (sumRep (L : Set ℕ) (r + q) : ℝ) := by
+    exact_mod_cast hw
+  have he' : (((sumRep (B : Set ℕ) (s + 1) : ℕ) : ℝ) - g (s + 1)) +
+      (((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s) = 0 := by
+    linarith
+  have hzero :
+      (sumRep (L : Set ℕ) r : ℝ) *
+          (((sumRep (B : Set ℕ) (s + 1) : ℕ) : ℝ) - g (s + 1)) +
+        (sumRep (L : Set ℕ) (r + q) : ℝ) *
+          (((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s) = 0 := by
+    rw [hw']
+    calc
+      (sumRep (L : Set ℕ) (r + q) : ℝ) *
+            (((sumRep (B : Set ℕ) (s + 1) : ℕ) : ℝ) - g (s + 1)) +
+          (sumRep (L : Set ℕ) (r + q) : ℝ) *
+            (((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s) =
+          (sumRep (L : Set ℕ) (r + q) : ℝ) *
+            ((((sumRep (B : Set ℕ) (s + 1) : ℕ) : ℝ) - g (s + 1)) +
+              (((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s)) := by ring
+      _ = 0 := by rw [he', mul_zero]
+  rw [hzero] at h
+  linarith
+
+/-- Zero errors are preserved by any further digit block. -/
+theorem sumRep_concatLow_zero_error (q : ℕ) (L B : Finset ℕ) (r s : ℕ)
+    (hq : 0 < q) (hL : L ⊆ range q) (hr : r < q) (g : ℕ → ℝ)
+    (hzero : ∀ t, ((sumRep (B : Set ℕ) t : ℕ) : ℝ) = g t) :
+    ((sumRep (((L.product B).image (fun p => p.1 + q * p.2)) : Set ℕ)
+        (r + q * (s + 1)) : ℕ) : ℝ) =
+      (sumRep (L : Set ℕ) r : ℝ) * g (s + 1) +
+        (sumRep (L : Set ℕ) (r + q) : ℝ) * g s := by
+  have h := sumRep_concatLow_error_eq q L B r s hq hL hr g
+  have h1 := hzero (s + 1)
+  have h2 := hzero s
+  rw [h1, h2] at h
+  simp only [sub_self, mul_zero, add_zero] at h
+  exact sub_eq_zero.mp h
+
+/-- Two-scale cancellation example: `L = {0,1}`, `q = 2`, `B = {0}`, target
+`2`.  The signed error cancels to `0` while the absolute weighted error is `2`. -/
+example :
+    let A : Finset ℕ :=
+      (({0, 1} : Finset ℕ).product ({0} : Finset ℕ)).image
+        (fun p => p.1 + 2 * p.2)
+    let g : ℕ → ℝ := fun t => if t = 0 then 0 else if t = 1 then 1 else 0
+    ((sumRep (A : Set ℕ) 2 : ℕ) : ℝ) = 1 ∧
+      (2 : ℝ) = (sumRep (({0, 1} : Finset ℕ) : Set ℕ) 0 : ℝ) *
+          |((sumRep (({0} : Finset ℕ) : Set ℕ) 1 : ℕ) : ℝ) - g 1| +
+        (sumRep (({0, 1} : Finset ℕ) : Set ℕ) 2 : ℝ) *
+          |((sumRep (({0} : Finset ℕ) : Set ℕ) 0 : ℕ) : ℝ) - g 0| := by
+  dsimp only
+  have hL0 : sumRep (({0, 1} : Finset ℕ) : Set ℕ) 0 = 1 := by
+    rw [sumRep_coe_finset_eq_filter]; decide
+  have hL2 : sumRep (({0, 1} : Finset ℕ) : Set ℕ) 2 = 1 := by
+    rw [sumRep_coe_finset_eq_filter]; decide
+  have hB0 : sumRep (({0} : Finset ℕ) : Set ℕ) 0 = 1 := by
+    rw [sumRep_coe_finset_eq_filter]; decide
+  have hB1 : sumRep (({0} : Finset ℕ) : Set ℕ) 1 = 0 := by
+    rw [sumRep_coe_finset_eq_filter]; decide
+  constructor
+  · have h := sumRep_concatLow_cancel_at (q := 2) (L := {0, 1}) (B := {0})
+        (r := 0) (s := 0) (by norm_num) (by decide) (by norm_num)
+        (fun t => if t = 0 then 0 else if t = 1 then 1 else 0)
+        (by rw [hL0, hL2])
+        (by rw [hB1, hB0]; norm_num)
+    rw [hL0, hL2] at h
+    norm_num at h ⊢
+    exact h
+  · rw [hL0, hL2, hB0, hB1]
+    norm_num
+
+/-- The concatenated set `{a + q*b : a ∈ L, b ∈ B}`. -/
+noncomputable def concatLow (q : ℕ) (L B : Finset ℕ) : Finset ℕ :=
+  (L.product B).image (fun p => p.1 + q * p.2)
+
+/-- Uniform alternating condition: if the low weights are equal at every
+residue and the high errors alternate everywhere, one block zeroes the error
+at every target. -/
+theorem one_block_zero_error_of_alternating (q : ℕ) (L B : Finset ℕ)
+    (hq : 0 < q) (hL : L ⊆ range q) (g : ℕ → ℝ)
+    (hw : ∀ r, r < q → sumRep (L : Set ℕ) r =
+      sumRep (L : Set ℕ) (r + q))
+    (halt : ∀ t, (((sumRep (B : Set ℕ) (t + 1) : ℕ) : ℝ) - g (t + 1)) =
+      -(((sumRep (B : Set ℕ) t : ℕ) : ℝ) - g t)) :
+    ∀ r s, r < q →
+      ((sumRep (concatLow q L B) (r + q * (s + 1)) : ℕ) : ℝ) =
+        (sumRep (L : Set ℕ) r : ℝ) * g (s + 1) +
+          (sumRep (L : Set ℕ) (r + q) : ℝ) * g s := by
+  intro r s hr
+  exact sumRep_concatLow_cancel_at q L B r s hq hL hr g (hw r hr) (halt s)
+
+/-- Once the error is identically zero, any further digit block preserves it.
+This is the K-block induction step after one alternating-cancellation block. -/
+theorem two_block_zero_error (q1 : ℕ) (L1 B : Finset ℕ)
+    (q2 : ℕ) (L2 : Finset ℕ) (r s : ℕ)
+    (hq2 : 0 < q2) (hL2 : L2 ⊆ range q2) (hr : r < q2)
+    (g1 : ℕ → ℝ)
+    (hzero1 : ∀ t, ((sumRep (concatLow q1 L1 B) t : ℕ) : ℝ) = g1 t) :
+    ((sumRep (concatLow q2 L2 (concatLow q1 L1 B)) (r + q2 * (s + 1)) : ℕ) : ℝ) =
+      (sumRep (L2 : Set ℕ) r : ℝ) * g1 (s + 1) +
+        (sumRep (L2 : Set ℕ) (r + q2) : ℝ) * g1 s :=
+  sumRep_concatLow_zero_error q2 L2 (concatLow q1 L1 B) r s hq2 hL2 hr g1 hzero1
+
 /- ## Status of the gap (checked finite reductions, open analytic input)
 
 `H1` is already proved in `proofs/Erdos66.erdos_66.R1.H1.lean` (merged).
@@ -1369,6 +1536,23 @@ low sets `L_k` whose cell-weight sums are uniformly `≤ 1 + o(1)` and whose
 transfer bias is `o(log n)`; iterating the blocks then keeps the error
 `o(log n)`.  The remaining work is the multi-scale construction of such `L_k`
 and the bias estimate, not the carry identity.
+
+The absolute-value condition is formally impossible for low sets with at
+least two digits: `no_absolute_contractivity_of_two_digits` proves that some
+residue always has total weight at least two.  The signed route has a checked
+cancellation mechanism:
+
+* `alternating_error_cancellation`: equal weights and `e (t+1) = -e t`
+  cancel the two-term error exactly;
+* `sumRep_concatLow_cancel_at`: the same cancellation at one concrete target;
+* `one_block_zero_error_of_alternating`: if the equal-weight and alternating
+  conditions hold uniformly, one block makes the error zero at every target;
+* `two_block_zero_error`: once the error is zero, any further block preserves
+  it, which is the finite K-block induction step.
+
+A concrete two-scale example with `q = 2`, `L = {0,1}`, `B = {0}` and target
+`2` has signed error `0` while the absolute weighted error is `2`; it is
+checked by `decide`/`norm_num` in the file.
 
 The remaining gap is the infinite multi-scale iteration of this finite step
 with the density and carry control required by the brief, not the finite
