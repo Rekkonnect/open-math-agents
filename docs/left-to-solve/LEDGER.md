@@ -59,9 +59,8 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 upstream-tree queue below. The `Erdos1135` worker was cancelled before a checked
 step, and the `Erdos28` H2 step was already solved upstream. Formalization is
 paused until a new precise source or multi-file theory route exists. Publishing
-PR #198083 and PR #199099 are open and monitored; a **nine-file** combined batch
-is pushed on `oma/batch-20261205-184948-454a` and waiting for GitHub to accept
-its PR creation.
+PR #198083, PR #199099 and **PR #199615** (the nine-file combined batch) are
+open and monitored.
 
 - [x] **ERDOS-STEPS-EASY-3** - third short open-step batch.
   Worktree removed; branch `worker/easy-steps-3` kept; four files merged into
@@ -74,7 +73,7 @@ its PR creation.
   (dyadic monotonicity of `g`). The fifth target was correctly skipped:
   `Erdos1160…H3` needs the group-count classifications `g 12 = 5`, `g 16 = 14`
   etc., which are the research facts the reduction factored out. The four
-  accepted files were added to the pending combined batch.
+  accepted files were added to the combined batch and are in **PR #199615**.
 
 - [x] **ERDOS-STEPS-EASY-2** - second short open-step batch.
   Worktree removed; branch `worker/easy-steps-2` kept; all five files merged
@@ -82,9 +81,8 @@ its PR creation.
   Worker: DeepSeek subagent `ses_db88d3538ffe3OCNgiqrSw204h` (archived).
   Result: all five proved and accepted (standard axioms only):
   one `Erdos1052` `Nat.log` bound, three `Erdos40` set/Finset/ncard bridges,
-  and one `Erdos1052` unitary-perfect lower bound. The five files are queued
-  on branch `oma/batch-20261205-184948-454a`; the branch is pushed, but
-  GitHub returned 502 on PR creation, so the PR is pending a retry.
+  and one `Erdos1052` unitary-perfect lower bound. The five files are in
+  **PR #199615** on branch `oma/batch-20261205-184948-454a`.
 
 - [x] **ERDOS-STEPS-EASY** - five short open steps, parent prizes vary.
   Worktree removed; branch `worker/easy-steps` kept; all five files merged into
@@ -828,6 +826,12 @@ not their branches.
   keep the branch and batch state and retry with backoff; do not rotate
   credentials, force-push, or discard files. The 20-minute retry timer remains
   active for the nine-file batch.
+- 2026-12-05 - GitHub PR creation recovered on the 20-minute retry. Created
+  **PR #199615** with all nine files, branch
+  `oma/batch-20261205-184948-454a` at `2765db2e4f`, title
+  `[batch] 9 checked Erdos steps`. Reconciled `sent.tsv` to 14 lines and
+  cleared the queue/sending state. The watcher now follows PR #198083,
+  PR #199099 and PR #199615.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
