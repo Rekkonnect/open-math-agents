@@ -99,12 +99,18 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 - [ ] **ERDOS66** - `Erdos66.erdos_66` - $500, difficulty 75, 1 live.
   Lease: `405352a9-cbf1-47e5-b096-971d92339af1`.
   Worktree `worker/erdos66` (spec `ERDOS66`), registered.
-  Worker: DeepSeek exploration subagent `ses_dba2140ecffe6m00iM1tsBl7HF`
-  (recovery turn after a silent start; bounded first file/lemma task).
-  Target: existence of infinite `A` with `sumRep A n / log n → c ≠ 0`.
-  Method: backwards from the target, forwards finite representation/carry and
-  density-increment lemmas, verify the Magicalliuning partials, attempt
-  assembly or a genuine reduction. PLAN note `#1430203`.
+  Worker: DeepSeek exploration subagent `ses_dba2140ecffe6m00iM1tsBl7HF`,
+  second exploration wave.
+  Checked (`scratch/Erdos66.lean`, 313 lines, no sorry; commits
+  `ef4def361f`, `80b512724b`, `e684377872`): `sumRep` antidiagonal identity,
+  total-mass `∑ sumRep = |A|²`, disjoint-union transition, greedy carry
+  telescoping, exact second-difference identity, greedy prefix discrepancy
+  bound, `H2c → H2`, and `H1 + H2c → target`. Existing `R1.H1` proof rechecked.
+  Exact gap: the finite rounding/autocorrelation `H2`/`H2c`; numerical evidence
+  (to `n = 2·10^6`) suggests the greedy rounding does not vanish, so the
+  second wave is pursuing a non-greedy bounded-discrepancy / digit-
+  concatenation construction and, optionally, a formal negative lower bound
+  for the greedy route. PLAN note `#1430203`.
 
 - [ ] **FORMALIZE** - statement formalization queue, serial, no proof attempt.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\formalize` (branch
@@ -169,10 +175,19 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   probability, and the standard "probability tending to one" `O(√(pq))` form.
   `mo-242401` (Mahler) is already claimed by open PR #124657 and batch
   #192852, so it was not submitted.
-  Run 6: long crawl for more precise unclaimed statements (arXiv full sources,
-  MathOverflow beyond the ~981 screened, classification only if a concrete
-  proposition), up to 6 more accepted. Three statements are queued
-  (`mo-312415`, `mo-396891` in `sending.tsv`; `mo-258891` in `queue.tsv`).
+  Run 6 result: **`mo-243624` (I3322 Tsirelson bound) accepted**, commit
+  `98465507d7`, total 4 accepted. Conventions: Pál–Vértesi functional,
+  Schmidt-form finite-dimensional quantum value, sup over finite dimensions,
+  `a n` from the exact tridiagonal matrix, and the documented `-1` offset
+  between the matrix eigenvalue (~1.250875) and the Bell value (~0.250875).
+  The broad MathOverflow sweep collected 2,503 unclaimed candidates, 904
+  concrete-sounding; the rest were classification/algorithmic or needed
+  quantum-information, de Rham/K-theory, planarity, or arithmetic-geometry
+  foundations. `mo-242401` (Mahler) remains blocked by PR #124657/#192852.
+  Run 7: work through the 904 concrete-sounding candidates, up to 6 more
+  accepted, defining standard objects explicitly when needed. Four statements
+  are queued (`mo-312415`, `mo-396891` in `sending.tsv`; `mo-258891`,
+  `mo-243624` in `queue.tsv`).
   If the owner explicitly wants one PR per statement, set `OMA_BATCH=0`, but
   the desk asks clients to batch and may restrict non-batching clients.
 
@@ -472,7 +487,16 @@ submits from the main checkout.
   scratch file and one finite lemma before reporting.
 - 2026-12-05 - formalization run 5 accepted `mo-258891` (Paley-graph second
   eigenvalue, commit `74cdd943930`), total 3 statements. `mo-242401` (Mahler)
-  is blocked by open exact-file PR #124657/#192852. Relaunched with a broad
-  MathOverflow crawl beyond the first 981 entries plus one heavy target
-  (`mo-243624`, I3322 Tsirelson bound), defining standard objects explicitly.
-  The batch send retry is running; the three statements remain queued.
+  is blocked by open exact-file PR #124657/#192852.
+- 2026-12-05 - formalization run 6 accepted `mo-243624` (I3322 Tsirelson,
+  commit `98465507d7`), total 4. The MathOverflow sweep found 2,503 unclaimed
+  candidates (904 concrete-sounding); run 7 is working through that queue.
+- 2026-12-05 - Erdos66 recovery produced a checked 313-line scratch file
+  (`ef4def361f`, `80b512724b`, `e684377872`): antidiagonal/total-mass/union
+  identities, greedy carry and second-difference identities, `H2c → H2`,
+  and `H1 + H2c → target`. Greedy rounding looks numerically blocked; the
+  second wave is pursuing non-greedy/digit-concatenation constructions.
+- 2026-12-05 - batch send: GitHub rejected the push with
+  `fatal error in commit_refs_rules` (server-side). The batch is intact; a
+  retry to a fresh `oma/batch-…` branch is in progress. Four statements are
+  queued.
