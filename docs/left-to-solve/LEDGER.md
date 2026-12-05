@@ -737,6 +737,11 @@ not their branches.
   two `Erdos396` div/mod lemmas, one `padicValNat` zero lemma, one
   `Erdos393` coprime difference/product lemma, one `Erdos936` primorial
   bound. Each accepted step is independently submittable.
+- 2026-12-05 - upstream `main` advanced to `02f4dd58bd` (44,007 proofs,
+  22,952 reductions; +1,082 proofs). Re-checked the five active step targets:
+  none is solved at the new commit, and all five parent reduction files are
+  byte-identical to the old base. The batch remains valid; the queue lists
+  were refreshed to the new upstream tree.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
