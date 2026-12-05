@@ -370,6 +370,20 @@ Worker worktrees share the main checkout's `formal-conjectures` through
 must not push, merge, or open a pull request; the orchestrator verifies and
 submits from the main checkout.
 
+## Worktree cleanup (completed/parked)
+
+These work units are closed or parked; their branches are preserved and their
+commits are merged into the local `main` checkout. The worktrees are removed,
+not their branches.
+
+- [x] **ERDOS64** — worktree removed; branch preserved; checkpoint merged.
+- [x] **ERDOS19** — worktree removed; branch preserved; checkpoint merged.
+- [x] **ERDOS30** — worktree removed; branch preserved; checkpoint merged.
+- [x] **ERDOS41** — worktree removed; branch preserved; checkpoint merged.
+- [x] **ERDOS66** — worktree removed; branch preserved; checkpoint merged.
+- [x] **FORMALIZE** — `formalize`, `formalize-a`, `formalize-b`, `formalize-c`
+  worktrees removed; branches preserved; PR #198083 branch kept on the fork.
+
 ## Session log
 
 - 2026-12-05 00:33 — fork `Rekkonnect/open-math-agents` cloned; session moved
