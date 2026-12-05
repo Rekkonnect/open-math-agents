@@ -219,9 +219,14 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   `formalize-a` (Codex/luna), `formalize-b` (Claude/sonnet), `formalize-c`
   (Codex/luna), each with its own `.oma` batch and no send. Worker B completed
   with 0 accepted and released all four desk leases; analysis/geometry needs
-  Riemannian/K-theory/Lorentzian foundations absent from the pin. Workers A/C
-  are running. Publishing follows `docs/left-to-solve/PUBLISHING.md`; the
-  local quick memory is `.oma/PUBLISHING-QUICK.md`.
+  Riemannian/K-theory/Lorentzian foundations absent from the pin. Worker C
+  also completed with 0 accepted (schemes/GW-DT/Calabi–Yau/planar-graph
+  infrastructure absent); commit `103612c347`. Worker A is still running.
+  Conclusion: the one-file formalize pool is saturated by candidate precision
+  and Mathlib foundations, not by worker concurrency; adding more workers
+  would not produce faithful statements. Publishing follows
+  `docs/left-to-solve/PUBLISHING.md`; local quick memory is
+  `.oma/PUBLISHING-QUICK.md`.
   If the owner explicitly wants one PR per statement, set `OMA_BATCH=0`, but
   the desk asks clients to batch and may restrict non-batching clients.
 
@@ -583,3 +588,9 @@ submits from the main checkout.
   `ff2834cf9c`, `8f70914abb`, `73a0cd9624`. The infinite multi-scale
   iteration remains open; fourth wave is pursuing the multi-block
   induction/limiting set and error budget. No release.
+- 2026-12-05 - formalization worker C completed with 0 accepted
+  (commit `103612c347`); schemes/GW-DT/Calabi–Yau/planar-graph infrastructure
+  absent. B and C both 0 confirms the one-file pool is saturated by candidate
+  quality and foundations, not worker count. Worker A is still running; no
+  further parallel workers are being added until a new candidate source or a
+  multi-file theory route exists.
