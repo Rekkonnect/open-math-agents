@@ -611,17 +611,24 @@ of `|sumConv d d n| / log n` over the ranges 10-100, 100-1000, 1000-10000,
 10000-100000, 100000-200000:
 
   greedy (c = -1)                 1.51, 2.71, 3.13, 3.45, 3.98
-  random thresholds, amp 0.5      1.61, 2.84, 2.63, 3.29, 2.97
-  random thresholds, amp 1.0      1.29, 2.99, 2.70, 3.58, 3.41
+  iid thresholds, amp 0.1-1.0     best 3.29, mean 3.5-3.8 (5 trials per amp)
+  piecewise blocks, L >= 500      best 3.45, typical 3.6-4.2
+  piecewise blocks, L = 20-100    12-15 (much worse)
   alternating -1 / -0.5           2.56, 5.22, 6.81, 8.30, 7.48
   sin period 100                  1.27, 2.45, 2.96, 5.99, 7.83
   rotation thresholds             2.3-2.8, 4-8, 9-15, 19-30, 24-35
 
 So simple non-greedy threshold sequences do not make the normalized
-convolution vanish either; some random sequences reduce the constant somewhat,
-but there is no numerical sign of convergence to zero.  This is evidence, not
-a proof.  The exact remaining analytic gap is `H2t` (or another construction),
-and no claim about the target itself is made here.
+convolution vanish either; random and long-block thresholds reduce the
+constant only modestly, and the plateau remains around 3.5.  This is evidence,
+not a proof.  The exact remaining analytic gap is `H2t` (or another
+construction), and no claim about the target itself is made here.
+
+A rigorous negative result (a lower bound on `limsup |second difference|/log n`
+for the greedy rounding) was not obtained.  The usual energy/Parseval argument
+does not apply: the coefficients here are those of a Cauchy square `D(z)^2`,
+not an autocorrelation `D(z)D(1/z)`, so `sum_n (d*d n)^2` is not `(sum d_i^2)^2`.
+The negative subgoal remains open and is recorded as such.
 -/
 
 end Erdos66Scratch
