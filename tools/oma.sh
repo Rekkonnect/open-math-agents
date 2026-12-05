@@ -801,8 +801,11 @@ if g: print(("ASSEMBLE    " if g.get("action") == "assemble" else "NEXT ACTION "
 check)
   [ $# -ge 1 ] || die "usage: check <id>"
   OMA_FC="$FC" $CHECK "$(file_of "$1")" "$STATE/verdict.json" || true
-  python3 -I -c 'import json;d=json.load(open("'"$STATE"'/verdict.json"));print(d["verdict"].upper()+":", d["reason"]);
-import sys; sys.exit(0 if d["verdict"]=="accepted" else 1)' || { tail -c 3000 <(jget log < "$STATE/verdict.json"); exit 1; }
+  # Windows Python cannot open an MSYS `/c/...` path. Pass the verdict as an
+  # argv in Windows form; bash still understands the POSIX fallback.
+  STATE_WIN="$(cd "$STATE" && pwd -W 2>/dev/null || printf '%s' "$STATE")"
+  python3 -I -c 'import json,sys;d=json.load(open(sys.argv[1]));print(d["verdict"].upper()+":", d["reason"]);
+import sys; sys.exit(0 if d["verdict"]=="accepted" else 1)' "$STATE_WIN/verdict.json" || { tail -c 3000 <(jget log < "$STATE/verdict.json"); exit 1; }
   ;;
 submit)
   [ $# -ge 1 ] || die "usage: submit <id>"
