@@ -198,6 +198,42 @@ theorem h_upper_two_sqrt (N : ℕ) (hN : 1 ≤ N) :
     (Erdos30.h N : ℝ) ≤ 2 * Real.sqrt (N : ℝ) := by
   simpa [Erdos30.h] using Erdos44.maxSidonSubsetCard_icc_bound N hN
 
+/-- The target is exactly boundedness of the error on the square subsequence. -/
+theorem target_iff_square_error_bounded :
+    Target ↔ ∃ C : ℝ, ∀ m : ℕ, |(Erdos30.h (m ^ 2) : ℝ) - (m : ℝ)| ≤ C := by
+  rw [target_iff_squareBound]
+  constructor
+  · rintro ⟨k, hk⟩
+    refine ⟨k, fun m => ?_⟩
+    have h1 : (Erdos30.h (m ^ 2) : ℝ) ≤ (m : ℝ) + k := by exact_mod_cast (hk m).1
+    have h2 : (m : ℝ) ≤ (Erdos30.h (m ^ 2) : ℝ) + k := by exact_mod_cast (hk m).2
+    rw [abs_le]
+    constructor <;> linarith
+  · rintro ⟨C, hC⟩
+    have hCnonneg : 0 ≤ C := by
+      simpa [h_zero] using hC 0
+    refine ⟨Nat.ceil C, fun m => ?_⟩
+    have hle := abs_le.mp (hC m)
+    constructor
+    · have hreal : (Erdos30.h (m ^ 2) : ℝ) ≤ (m : ℝ) + C := by linarith [hle.2]
+      have hc : C ≤ (Nat.ceil C : ℝ) := Nat.le_ceil C
+      have : (Erdos30.h (m ^ 2) : ℝ) ≤ ((m + Nat.ceil C : ℕ) : ℝ) := by
+        push_cast
+        linarith
+      exact_mod_cast this
+    · have hreal : (m : ℝ) ≤ (Erdos30.h (m ^ 2) : ℝ) + C := by linarith [hle.1]
+      have hc : C ≤ (Nat.ceil C : ℝ) := Nat.le_ceil C
+      have : (m : ℝ) ≤ ((Erdos30.h (m ^ 2) + Nat.ceil C : ℕ) : ℝ) := by
+        push_cast
+        linarith
+      exact_mod_cast this
+
+/-- For `m + 1` prime, Ruzsa's construction gives `m ≤ h (m^2 + m)`. -/
+theorem h_of_prime_succ (m : ℕ) (hp : (m + 1).Prime) :
+    m ≤ Erdos30.h (m ^ 2 + m) := by
+  obtain ⟨A, hA, hS, hcard⟩ :=
+    OMA.R_Erdos30_erdos_30_variants_O_one_R1.fits_before_prime m hp
+  exact (fits_iff_le_h (m ^ 2 + m) m).1 ⟨A, hA, hS, hcard⟩
 end OMA.Erdos30OOne
 
 #print axioms OMA.Erdos30OOne.target_iff_upper_lower
@@ -211,3 +247,8 @@ end OMA.Erdos30OOne
 example (hu : OMA.Erdos30OOne.UpperO1) (hl : OMA.Erdos30OOne.LowerO1) :
     type_of% @Erdos30.erdos_30.variants.O_one :=
   OMA.Erdos30OOne.target_of_upper_lower hu hl
+
+#print axioms OMA.Erdos30OOne.target_iff_square_error_bounded
+#print axioms OMA.Erdos30OOne.h_of_prime_succ
+#check OMA.Erdos30OOne.target_iff_square_error_bounded
+#check OMA.Erdos30OOne.h_of_prime_succ
