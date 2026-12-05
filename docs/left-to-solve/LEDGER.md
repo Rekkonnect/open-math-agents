@@ -101,21 +101,24 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   Worktree `worker/erdos66` (spec `ERDOS66`), registered.
   Worker: DeepSeek exploration subagent `ses_dba2140ecffe6m00iM1tsBl7HF`,
   second exploration wave.
-  Checked (`scratch/Erdos66.lean`, 581 lines, no sorry; commits
+  Checked (`scratch/Erdos66.lean`, 936+ lines, no sorry; commits
   `ef4def361f`, `80b512724b`, `e684377872`, `5bf25bddb5`, `cdba9414e6`,
-  `abaca925bc`): `sumRep` antidiagonal identity, total-mass `∑ sumRep = |A|²`,
-  disjoint-union transition, greedy carry telescoping, exact second-difference
-  identities, greedy prefix discrepancy bound, `H2c → H2`, and
-  `H1 + H2c → target`. Second wave added the non-greedy threshold family
-  (`threshE`, `threshX`, `threshE_bounds`, `thresh_discrepancy`,
-  `thresh_prefix`, `sumConv_forward_diff_eq_second_diff`), `H2t → H2`, and
-  `H1 + H2t → target`, plus digit-concatenation carry cells
-  (`low_digit_carry_zero`, `low_digit_carry_one`). Existing `R1.H1` rechecked.
-  Exact gap: `H2t` (threshold carry-state autocorrelation second difference
-  `o(log n)` uniformly). Numerical evidence: simple non-greedy thresholds
-  plateau near 3.5 (greedy ~3.98 at 200k), so neither is shown to vanish.
-  Third wave is pursuing the digit-concatenation assembly or a formal negative
-  lower bound for the greedy route. PLAN note `#1430203`.
+  `abaca925bc`, `cc4c0b20fd`, `ff2834cf9c`, `8f70914abb`, `73a0cd9624`):
+  `sumRep` antidiagonal/total-mass/union identities, greedy carry telescoping,
+  second-difference identities, `H2c → H2`, `H1 + H2c → target`; non-greedy
+  threshold family (`threshE`, `threshX`, `threshE_bounds`,
+  `thresh_discrepancy`, `thresh_prefix`,
+  `sumConv_forward_diff_eq_second_diff`), `H2t → H2`, `H1 + H2t → target`;
+  digit-carry cells (`low_digit_carry_zero/one`, `low_digit_count`), exact
+  `digitPairCount` fiber factorization, `sumRep_concat_carry_succ/…`,
+  `sumRep_concat_error`, and a concrete `q=10`, target 23 `decide` check.
+  Existing `R1.H1` rechecked.
+  Exact gap: infinite multi-scale iteration of the finite digit transfer
+  (density calibration, summable error recurrence, extraction of one infinite
+  set), or the `H2t`/`H2c` analytic inequality. Simple non-greedy thresholds
+  plateau near 3.5 (greedy ~3.98 at 200k), so neither is shown to vanish. The
+  fourth wave is pursuing the multi-block induction/limiting set and the error
+  budget. PLAN note `#1430203`.
 
 - [ ] **FORMALIZE** - statement formalization queue, serial, no proof attempt.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\formalize` (branch
@@ -574,3 +577,9 @@ submits from the main checkout.
   (Codex/luna), each in its own worktree with a separate batch. Worker B
   completed with 0 accepted (analysis/geometry foundations absent) and
   released its leases; A/C are running.
+- 2026-12-05 - Erdos66 third wave completed: exact finite digit-concatenation
+  carry assembly (`sumRep_concat_carry_succ`, fiber factorization,
+  `sumRep_concat_error`, concrete `q=10` check), commits `cc4c0b20fd`,
+  `ff2834cf9c`, `8f70914abb`, `73a0cd9624`. The infinite multi-scale
+  iteration remains open; fourth wave is pursuing the multi-block
+  induction/limiting set and error budget. No release.
