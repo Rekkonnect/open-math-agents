@@ -100,25 +100,28 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   Lease: `405352a9-cbf1-47e5-b096-971d92339af1`.
   Worktree `worker/erdos66` (spec `ERDOS66`), registered.
   Worker: DeepSeek exploration subagent `ses_dba2140ecffe6m00iM1tsBl7HF`,
-  second exploration wave.
-  Checked (`scratch/Erdos66.lean`, 936+ lines, no sorry; commits
+  fifth (final) exploration wave.
+  Checked (`scratch/Erdos66.lean`, 1314 lines, no sorry; commits
   `ef4def361f`, `80b512724b`, `e684377872`, `5bf25bddb5`, `cdba9414e6`,
-  `abaca925bc`, `cc4c0b20fd`, `ff2834cf9c`, `8f70914abb`, `73a0cd9624`):
-  `sumRep` antidiagonal/total-mass/union identities, greedy carry telescoping,
-  second-difference identities, `H2c → H2`, `H1 + H2c → target`; non-greedy
-  threshold family (`threshE`, `threshX`, `threshE_bounds`,
-  `thresh_discrepancy`, `thresh_prefix`,
+  `abaca925bc`, `cc4c0b20fd`, `ff2834cf9c`, `8f70914abb`, `73a0cd9624`,
+  `be88dac81d`, `f6d0083f31`): `sumRep` antidiagonal/total-mass/union
+  identities, greedy carry telescoping, second-difference identities,
+  `H2c → H2`, `H1 + H2c → target`; non-greedy threshold family (`threshE`,
+  `threshX`, `threshE_bounds`, `thresh_discrepancy`, `thresh_prefix`,
   `sumConv_forward_diff_eq_second_diff`), `H2t → H2`, `H1 + H2t → target`;
   digit-carry cells (`low_digit_carry_zero/one`, `low_digit_count`), exact
   `digitPairCount` fiber factorization, `sumRep_concat_carry_succ/…`,
-  `sumRep_concat_error`, and a concrete `q=10`, target 23 `decide` check.
+  `sumRep_concat_error`; sparse low-digit transfer
+  (`digitPairSetLow`, `digitPairCountLow`, `sumRep_concatLow_carry_succ`,
+  `sumRep_concatLow_eq_digitPairCount`), exact signed error identity
+  `sumRep_concatLow_error_eq`, absolute bound and contractive `ε`-budget.
   Existing `R1.H1` rechecked.
-  Exact gap: infinite multi-scale iteration of the finite digit transfer
-  (density calibration, summable error recurrence, extraction of one infinite
-  set), or the `H2t`/`H2c` analytic inequality. Simple non-greedy thresholds
-  plateau near 3.5 (greedy ~3.98 at 200k), so neither is shown to vanish. The
-  fourth wave is pursuing the multi-block induction/limiting set and the error
-  budget. PLAN note `#1430203`.
+  Exact gap: multi-scale construction of low sets/`g_k` with signed
+  cancellation along the carries, transfer bias `o(log n)`, nested infinite
+  `A`, and top-level `(c+o(1)) log n`; absolute contractivity (`w0+w1 ≤ 1`)
+  is too strong for low sets with two digits, so the signed cancellation
+  `sumRep_concatLow_error_eq` is the missing analytic/combinatorial step.
+  Alternative `H2t`/`H2c` remains open. PLAN note `#1430203`.
 
 - [ ] **FORMALIZE** - statement formalization queue, serial, no proof attempt.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\formalize` (branch
@@ -604,3 +607,9 @@ submits from the main checkout.
   file removed (commit `92d79e07af`), correction note `#1435275`. Valid new
   statements from the parallel run: 0. No further workers until a new source
   or multi-file theory route exists.
+- 2026-12-05 - Erdos66 fourth wave completed: sparse low-digit transfer
+  (`sumRep_concatLow_carry_succ`, exact signed error identity
+  `sumRep_concatLow_error_eq`, absolute bound and contractive ε-budget),
+  commits `be88dac81d`, `f6d0083f31`. The remaining gap is signed cancellation
+  across the multi-scale carry tree. Fifth (final) wave is attempting that or
+  a formal negative contractivity lemma before the release decision.
