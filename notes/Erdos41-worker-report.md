@@ -261,11 +261,25 @@ statement is precisely the reduction's hypothesis:
   ¬ (0 < liminf |A ∩ [1,N]| / N^(1/3) ≤ (27/2)^(1/3)).
 ```
 
-Equivalently, one must prove the lower-bound direction of the existing
-`R1.H2.R1` reduction (`H1`: occupied geometric annuli force many short
-pairs).  The capacity lemmas give the opposite direction (an upper bound on
+Equivalently, one must prove the open `H1` of
+`reductions/Erdos41.erdos_41.R1.H2.R1.lean` (the file already proves
+`target ↔ H1` as `erdos41_iff_finite_short_pairs`):
+
+```lean
+def H1 : Prop :=
+  ∀ q C b u₀ : ℕ, 4 ≤ q → 0 < C → ∃ h : ℕ, ∀ S : Finset ℕ,
+    (∀ x ∈ S, x ≤ (q^(b+h+1))^3) →
+    Erdos41.NtupleCondition (S : Set ℕ) 3 →
+    (∀ j : ℕ, b ≤ j → j ≤ b+h → q^j ≤
+      (S.filter (fun x => 8*(q^j)^3 < x ∧ x ≤ (q^(j+1))^3)).card) →
+    ∃ u : ℕ, u₀ ≤ u ∧ u ≤ q^(b+h+1) ∧
+      C*u^2 < ((S ×ˢ S).filter (fun p => p.1 < p.2 ∧ p.2 ≤ p.1+u^3)).card
+```
+
+The capacity lemmas give the opposite direction (an upper bound on
 signed translates); the hard direction is a density-increment / pair-forcing
-statement that is not implied by counting alone.
+statement that is not implied by counting alone.  The finite packing half
+`H2` of the same reduction is already proved (`finite_packing`).
 
 The obstruction is structural, not a missing constant: the continuous
 signed-convolution model satisfies the same linear capacity constraints with
