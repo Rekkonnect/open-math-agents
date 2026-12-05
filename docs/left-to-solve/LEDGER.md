@@ -796,6 +796,12 @@ not their branches.
   lemma, and two `Erdos1160` dyadic monotonicity/comparison steps. All five
   verified absent from `upstream/main proofs/` with parent reductions on
   upstream `main`.
+- 2026-12-05 - housekeeping: added local-only `AGENTS.md` requiring every
+  completed iteration to be pushed to `origin` (the fork) immediately. The
+  file is excluded through `.git/info/exclude` and is never committed or sent
+  upstream; it supplements, not replaces, the global and upstream guidance.
+  Pushed local `main` to `origin/main`; the 11,193-commit backlog is now `0`
+  and both tips are `b2dec9a198`.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
