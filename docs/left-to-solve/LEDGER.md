@@ -40,7 +40,19 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
 
 ## Active slots
 
-**One active slot** (Erdos107 triage); the second is free.
+**Two tracks active** (proof + formalization); both are independent.
+
+- [ ] **FORMALIZE** — statement formalization queue, serial, no proof attempt.
+  Worktree: `C:\Users\kalfa\source\repos\.worktrees\formalize` (branch
+  `worker/formalize`), registered in the lifecycle ledger with spec item
+  `FORMALIZE`.
+  Worker: DeepSeek subagent `ses_dbaa24247ffehWFhOwQVskrfoY`, current provider,
+  serial loop, at most two targets per run.
+  Targets: desk `--kind formalize`, preferring `Erdos Problems (not formalized)`
+  then `Wikipedia (not formalized)`. Each statement is checked with
+  `tools/oma.sh check`, queued with `submit`, and posted as a `DONE:` note.
+  A statement is never submitted if the source equivalence is uncertain.
+  This track uses current-provider quota, not Codex/LongCat.
 
 - [ ] **ERDOS107** — `Erdos107.erdos_107` — $500, difficulty 65, 0 live.
   Lease: `ff4ca451-dc4a-4027-b4da-be2f0d4f64e4`.
@@ -262,3 +274,8 @@ submits from the main checkout.
   note `#1411987`. Step 0 confirms the lower bound is merged and the entire
   open tree is the Happy Ending upper bound (open at n=7). A DeepSeek subagent
   is triaging for a non-hard-core bounded leaf before any worker is created.
+- 2026-12-05 — user set the two-goal plan: statement formalization runs in
+  parallel and serially while proof work continues; quota will be adjusted if
+  it burns too fast. Created the `formalize` worktree, registered the
+  `FORMALIZE` spec item, and launched a DeepSeek formalization subagent
+  (max two targets per run). The Erdos107 proof triage remains independent.
