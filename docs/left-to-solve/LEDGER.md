@@ -822,6 +822,12 @@ not their branches.
   issue rather than payload or branch state. The batch remains intact on
   `oma/batch-20261205-184948-454a`; a longer retry timer is set. Compare link:
   https://github.com/lefttosolve2/open-math-agents/compare/main...Rekkonnect:oma/batch-20261205-184948-454a?expand=1
+- 2026-12-05 - GitHub 5xx policy recorded in the local-only `AGENTS.md`:
+  5xx is a transient service outage (GitHub has recurring partial outages),
+  not an authorization failure; 4xx is the auth/validation signal. On 5xx,
+  keep the branch and batch state and retry with backoff; do not rotate
+  credentials, force-push, or discard files. The 20-minute retry timer remains
+  active for the nine-file batch.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
