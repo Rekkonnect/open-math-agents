@@ -55,18 +55,20 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**Two active proof tracks** (`Erdos1135` and the `Erdos28` reduction step H2);
-formalization is paused until a new precise source or multi-file theory route
-exists. Publishing PR #198083 is open and monitored.
+**One active proof track** (the `Erdos28` reduction step H2); the `Erdos1135`
+worker was cancelled before producing a checked step and is parked. Formalization
+is paused until a new precise source or multi-file theory route exists. Publishing
+PR #198083 is open and monitored.
 
-- [ ] **ERDOS1135** - `Erdos1135.erdos_1135` - $500, difficulty 76, 0 live.
-  Lease `3190016d-7d21-4d4b-ad80-9127e84dc8e6`.
-  Worktree `worker/erdos1135` (spec `ERDOS1135`), registered.
-  Worker: LongCat-2.5 subagent `ses_db8dbf66affe1UecHTZPWS7FiH`.
-  PLAN note `#1453899`. Root is the open Collatz conjecture. The repo already
-  has a merged reduction tree; the worker must verify the tree and target one
-  genuinely open leaf with a checked step proof, not duplicate the root
-  reduction.
+- [x] **ERDOS1135** - `Erdos1135.erdos_1135` - $500, difficulty 76, 0 live.
+  Lease `3190016d-7d21-4d4b-ad80-9127e84dc8e6` (released `too_hard`).
+  Worktree removed; branch `worker/erdos1135` kept.
+  Worker: LongCat-2.5 subagent `ses_db8dbf66affe1UecHTZPWS7FiH` (cancelled,
+  archived).
+  Result: the merged Collatz reduction tree is a deep finite residue
+  decomposition; its remaining leaves are the open core, not a quick
+  submittable step. Scratch (`Affine`, `Bridge`, `IntAPI`, `Iter`, `Names`)
+  archived to `oma-archive\erdos1135`. No submission.
 
 - [ ] **ERDOS28.H2** - step of `Erdos28.erdos_28.R1` - $500 parent,
   difficulty 76. Worktree `worker/erdos28h2` (spec `ERDOS28.H2`), registered.
@@ -353,7 +355,7 @@ exists. Publishing PR #198083 is open and monitored.
 | 8 | `Erdos66.erdos_66` | $500 | 75 | 1 | **RELEASED** after five waves; checked sparse transfer + signed error; multi-scale gap. |
 | 9 | `Erdos712.erdos_712` | $500 | 75 | 0 | **RELEASED** `too_hard`; checked limit reduction + `2/3` certificate; matching upper bound is open Turán. |
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
-| 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **ACTIVE** on a merged reduction leaf; Collatz accelerated-map tree. |
+| 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **ACTIVE step H2**; `sumRep (insert a A) n ≤ sumRep A n + 2`. |
 | 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | Queued. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
@@ -693,6 +695,11 @@ not their branches.
   target carries the sorry-defined placeholder. Posted DEAD END note
   `#1455060`, released lease `2b7db3cc-…` `too_hard`, kept worktree/branch.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
-  (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`) while the
-  Collatz worker continues on a merged reduction leaf. Beats every 7 minutes;
-  PR #198083 remains monitored.
+  (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
+  7 minutes; PR #198083 remains monitored.
+- 2026-12-05 - `Erdos1135` worker cancelled before a checked step. Inspected
+  the worktree: only scratch (`Affine`, `Bridge`, `IntAPI`, `Iter`, `Names`)
+  and no commit. Archived the scratch to `oma-archive\erdos1135`, cleaned the
+  worktree, released lease `3190016d-…` `too_hard`, and will remove the
+  worktree while keeping branch `worker/erdos1135`. The remaining Collatz
+  reduction leaves are the open core, not a quick submission.
