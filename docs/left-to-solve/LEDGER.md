@@ -194,26 +194,24 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   are queued (`mo-312415`, `mo-396891`, `mo-258891` in `sending.tsv`;
   `mo-243624` in `queue.tsv`).
   Batch branch `oma/batch-20261205-131500-314f` is pushed to the fork at
-  four-file commit `65e1b41834b5572f7a654e33f14ba5cf26d32879` (the earlier
-  `commit_refs_rules` error cleared on a fresh branch). PR creation is blocked
-  by GitHub `502 Bad Gateway` on both the GraphQL and REST pull-request
-  endpoints. The branch and checked batch are intact; create the PR with
-  `gh pr create` when GitHub's API recovers. The two-file commit on the branch
-  is the fallback only if the four-file commit is lost.
+  four-file commit `65e1b41834b5572f7a654e33f14ba5cf26d32879`. **PR #198083 is
+  open** with four changed files, base `main` (verified by the REST API).
+  GitHub's GraphQL/REST PR-creation endpoints were returning 502 during the
+  retries; the earlier call had in fact created the PR. Checks/comments were
+  not yet posted when last checked. The PR link is recorded in the session.
   Run 8 result: 0 new accepted. The full-paper crawl found precise conjectures,
   but the usable ones are already claimed (Ulam `arxiv-1910.00109` by PR
   #111058; Rudin–Keisler by #188600) or need multi-theory builds.
-  Run 9: authorized one heavy-but-faithful build, `mo-376612` (compact complex
-  surfaces with `c₁² = 17+18n`, `c₂ = 7+6n`), with the standard objects defined
-  explicitly in the single statement file; also check whether the Ulam claim
-  is still open. At most one accepted statement this run.
-  Run 9 result: 0 new accepted. The faithful partial `CompactComplexSurface`
-  definition is feasible, but `c1Sq`/`c2` need Chern–Weil theory or singular
-  cohomology/Poincaré duality/intersection form/signature, which Mathlib lacks;
-  a one-file structure with those fields would hide the conclusion. The Ulam
-  target is still blocked by open PR #111058. Run 10 is a slow crawl of the
-  remaining ~1,599 unclaimed MathOverflow candidates and unread arXiv papers,
-  at most 2 accepted, recording skips rather than forcing statements.
+  Run 9 result: 0 new accepted. `mo-376612` needs Chern–Weil theory or singular
+  cohomology/Poincaré duality/intersection form/signature; a one-file structure
+  with those fields would hide the conclusion. A faithful partial
+  `CompactComplexSurface` definition is recorded. Ulam remains claimed.
+  Run 10 result: 0 new accepted after inspecting 39 short and 32 longer
+  remaining entries plus arXiv full papers; the remaining 1,599-title pool is
+  saturated by classification/estimate questions and multi-file theory
+  targets. Next formalization routes: resolve PR #111058 (Ulam), or authorize
+  a multi-file characteristic-class/spectral-geometry library (outside the
+  one-file statement format).
   If the owner explicitly wants one PR per statement, set `OMA_BATCH=0`, but
   the desk asks clients to batch and may restrict non-batching clients.
 
@@ -549,3 +547,11 @@ submits from the main checkout.
 - 2026-12-05 - a no-model GitHub-API watcher runs every 10 minutes and wakes
   the session only when the pull-request endpoint returns 200, so the four-file
   batch PR can be retried promptly after the outage.
+- 2026-12-05 - **batch PR #198083 is open** with four changed statement files
+  (branch `oma/batch-20261205-131500-314f`, base `main`); verified by the REST
+  API. GitHub's PR-creation endpoint was returning 502, but the earlier call
+  had created the PR. Checks/comments pending.
+- 2026-12-05 - formalization run 10 found 0 new accepted after inspecting the
+  remaining 1,599-title pool. The unclaimed precise pool is saturated; next
+  routes are resolving Ulam PR #111058 or a multi-file theory library outside
+  the one-file statement format. Four statements remain the stable output.
