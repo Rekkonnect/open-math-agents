@@ -55,26 +55,34 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**Two active proof tracks** (`Erdos161.parts.i`, `Erdos1135`); formalization is
-paused until a new precise source or multi-file theory route exists. Publishing
-PR #198083 is open and monitored.
-
-- [ ] **ERDOS161** - `Erdos161.erdos_161.parts.i` - $500, difficulty 76,
-  0 live. Lease `2b7db3cc-b692-42dc-9579-746c27016050`.
-  Worktree `worker/erdos161` (spec `ERDOS161`), registered.
-  Worker: LongCat-2.5 subagent `ses_db8dbf66bffezZFTCZb689eaBm`.
-  PLAN note `#1453898`. Target is a value problem for the set of
-  `Theta`-equivalent density pairs. Root is blocked by the open
-  `R_3(s,s) <= 2^(O(s^2))` input; the worker is formalizing the exact
-  reductions and finite variants as checked, submittable files.
+**Two active proof tracks** (`Erdos1135` and the `Erdos28` reduction step H2);
+formalization is paused until a new precise source or multi-file theory route
+exists. Publishing PR #198083 is open and monitored.
 
 - [ ] **ERDOS1135** - `Erdos1135.erdos_1135` - $500, difficulty 76, 0 live.
   Lease `3190016d-7d21-4d4b-ad80-9127e84dc8e6`.
   Worktree `worker/erdos1135` (spec `ERDOS1135`), registered.
   Worker: LongCat-2.5 subagent `ses_db8dbf66affe1UecHTZPWS7FiH`.
-  PLAN note `#1453899`. Root is the open Collatz conjecture; the worker is
-  formalizing the accelerated-map affine laws, whole-class descent, residue
-  tables and cycle constraints as checked, submittable variants.
+  PLAN note `#1453899`. Root is the open Collatz conjecture. The repo already
+  has a merged reduction tree; the worker must verify the tree and target one
+  genuinely open leaf with a checked step proof, not duplicate the root
+  reduction.
+
+- [ ] **ERDOS28.H2** - step of `Erdos28.erdos_28.R1` - $500 parent,
+  difficulty 76. Worktree `worker/erdos28h2` (spec `ERDOS28.H2`), registered.
+  Worker: DeepSeek subagent `ses_db8cf4054ffeV27dtgA3OzhrAq`.
+  Target: prove the merged reduction's easy edit lemma
+  `sumRep (insert a A) n ≤ sumRep A n + 2`. A checked step proof is a
+  submittable contribution to the parent problem; no root attempt.
+
+- [x] **ERDOS161** - `Erdos161.erdos_161.parts.i` - $500, difficulty 76,
+  0 live. Lease `2b7db3cc-b692-42dc-9579-746c27016050` (released `too_hard`).
+  Worktree `worker/erdos161` preserved; branch kept.
+  Worker: LongCat-2.5 subagent `ses_db8dbf66bffezZFTCZb689eaBm`.
+  Result: blocked. The target is a value problem whose t=3 zero-vs-positive
+  case needs the open `R_3(s,s) <= 2^(O(s^2))` bound; a reduction is rejected
+  with `sorryAx` because the placeholder's value is skipped only for a full
+  `OMA.solution` answer. DEAD END note `#1455060`.
 
 - [x] **ERDOS712** - `Erdos712.erdos_712` - $500, difficulty 75, 0 live.
   Lease: `617b2a11-0d28-4151-971c-ed9a80802bcc` (released `too_hard`).
@@ -344,9 +352,9 @@ PR #198083 is open and monitored.
 | 7 | `Erdos41.erdos_41` | $500 | 75 | 0 | **RELEASED** after deep exploration; checked capacity bound and exact small-positive gap. |
 | 8 | `Erdos66.erdos_66` | $500 | 75 | 1 | **RELEASED** after five waves; checked sparse transfer + signed error; multi-scale gap. |
 | 9 | `Erdos712.erdos_712` | $500 | 75 | 0 | **RELEASED** `too_hard`; checked limit reduction + `2/3` certificate; matching upper bound is open Turán. |
-| 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **ACTIVE** checked variants; value question, open `R_3` input isolated. |
-| 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **ACTIVE** checked variants; Collatz accelerated-map reductions. |
-| 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | Queued; computational partials. |
+| 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
+| 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **ACTIVE** on a merged reduction leaf; Collatz accelerated-map tree. |
+| 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **ACTIVE step H2**; `sumRep (insert a A) n ≤ sumRep A n + 2`. |
 | 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | Queued. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
@@ -679,6 +687,12 @@ not their branches.
   `Erdos161.erdos_161.parts.i` (lease `2b7db3cc-…`, worktree `erdos161`,
   PLAN `#1453898`, LongCat worker `ses_db8dbf66bffe…`) and
   `Erdos1135.erdos_1135` (lease `3190016d-…`, worktree `erdos1135`,
-  PLAN `#1453899`, LongCat worker `ses_db8dbf66affe…`). Both workers are
-  targeting checked, submittable variant files, not the open roots; beats every
-  7 minutes; PR #198083 remains monitored.
+  PLAN `#1453899`, LongCat worker `ses_db8dbf66affe…`).
+- 2026-12-05 - `Erdos161.parts.i` parked: the value problem's t=3 case needs
+  the open `R_3` bound, and a reduction is rejected with `sorryAx` because the
+  target carries the sorry-defined placeholder. Posted DEAD END note
+  `#1455060`, released lease `2b7db3cc-…` `too_hard`, kept worktree/branch.
+- 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
+  (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`) while the
+  Collatz worker continues on a merged reduction leaf. Beats every 7 minutes;
+  PR #198083 remains monitored.
