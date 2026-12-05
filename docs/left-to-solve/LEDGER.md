@@ -242,3 +242,8 @@ submits from the main checkout.
   Erdos64 H1 scratch grew from 2.6 KiB to ~10.1 KiB, so the disjoint-hexagon
   proof is progressing after the template read. A third checker pass confirms
   the Erdos19 main statement is faithful to the informal EFL statement.
+- 2026-12-05 02:10 — Erdos19 private block grew to ~120 KiB
+  (`priv_block.lean`), H2 file still unchanged; Erdos64 H1 scratch ~11 KiB.
+  The note stream is globally scoped on the desk, so the 7-minute wait now
+  beats silently and wakes only on a 410/STOP or HTTP error; worker session
+  results are the progress source.
