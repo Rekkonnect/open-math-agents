@@ -55,12 +55,21 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; the next batch is selected from the
-upstream-tree queue below. The `Erdos1135` worker was cancelled before a checked
-step, and the `Erdos28` H2 step was already solved upstream. Formalization is
-paused until a new precise source or multi-file theory route exists. Publishing
-PR #198083, PR #199099 and **PR #199615** (the nine-file combined batch) are
-open and monitored.
+**One active proof track** (a fourth batch of four short open steps from
+upstream-merged reductions). The `Erdos1135` worker was cancelled before a
+checked step, and the `Erdos28` H2 step was already solved upstream.
+Formalization is paused until a new precise source or multi-file theory route
+exists. Publishing PR #198083, PR #199099 and **PR #199615** (the nine-file
+combined batch) are open and monitored.
+
+- [ ] **ERDOS-STEPS-EASY-4** - fourth short open-step batch.
+  Worktree `worker/easy-steps-4` (spec `ERDOS-STEPS-EASY-4`), registered.
+  Worker: DeepSeek subagent `ses_db8337286ffe21HAfRLP8gdkXD`.
+  Targets: `Erdos396…H1` (`p ^ (k+1)` divides `t * (k+1)! ^ (k+1)`),
+  `Erdos1052…H3` (a unitary-perfect number is not a prime power),
+  `Erdos1052…H2` (at least two prime factors and not prime), and
+  `Erdos1052…H2` (even with an odd prime factor). All are absent from
+  `upstream/main proofs/` and their parent reductions are on upstream `main`.
 
 - [x] **ERDOS-STEPS-EASY-3** - third short open-step batch.
   Worktree removed; branch `worker/easy-steps-3` kept; four files merged into
@@ -832,6 +841,11 @@ not their branches.
   `[batch] 9 checked Erdos steps`. Reconciled `sent.tsv` to 14 lines and
   cleared the queue/sending state. The watcher now follows PR #198083,
   PR #199099 and PR #199615.
+- 2026-12-05 - started `ERDOS-STEPS-EASY-4` (worktree `easy-steps-4`,
+  DeepSeek worker `ses_db8337286ffe…`) on four more open steps:
+  one `Erdos396` factorial-divisibility lemma and three `Erdos1052`
+  unitary-perfect structural lemmas. All four verified absent from
+  `upstream/main proofs/` with parent reductions on upstream `main`.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
