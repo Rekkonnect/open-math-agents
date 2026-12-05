@@ -79,7 +79,19 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   asymptotic statements, not finite certificates. The checked reduction is a
   useful assembly path for the next agent.
 
-- [ ] **FORMALIZE** — statement formalization queue, serial, no proof attempt.
+- [ ] **ERDOS41** - `Erdos41.erdos_41` - $500, difficulty 75, 0 live.
+  Lease: `01d40557-7755-4f04-9acf-33ec0b3dfa5e`.
+  Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos41` (branch
+  `worker/erdos41`), registered as spec item `ERDOS41`.
+  Worker: DeepSeek exploration subagent `ses_dba5eff2fffegHxpZy4vHcvblN`,
+  current provider, persistent exploration per `WORKER-PROMPT.md`.
+  Target: B3 liminf `liminf |A ∩ [1,N]| / N^(1/3) = 0`. Method: backwards from
+  the target; forwards signed-translate/block/capacity lemmas; verify the
+  mixed-window budget certificate from notes #573731/#573737 and any
+  jeanfelixM partial results; attempt assembly or a genuine reduction.
+  PLAN note `#1423427`.
+
+- [ ] **FORMALIZE** - statement formalization queue, serial, no proof attempt.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\formalize` (branch
   `worker/formalize`), registered in the lifecycle ledger with spec item
   `FORMALIZE`.
@@ -381,3 +393,9 @@ submits from the main checkout.
   `UpperO1 ∧ LowerO1`, Lindström and Bose bounds, and the one-sided
   equivalences. DONE note `#1422668`; lease released `too_hard`. The worktree
   and checked lemmas remain for the next agent.
+- 2026-12-05 - proof track moved to `Erdos41.erdos_41` (lease `01d40557-…`,
+  worktree `erdos41`, PLAN note `#1423427`). A DeepSeek exploration subagent
+  is running the backwards/forwards method, starting from the checked
+  mixed-window budget certificate and verifying it. The formalization batch
+  (`mo-312415`, `mo-396891`) is accepted and queued but its send is waiting on
+  a slow/hanging GitHub `git fetch`; the batch state is preserved.
