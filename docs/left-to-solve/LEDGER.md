@@ -55,21 +55,22 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track** (a second batch of five short open steps from
-upstream-merged reductions). The `Erdos1135` worker was cancelled before a
-checked step, and the `Erdos28` H2 step was already solved upstream.
-Formalization is paused until a new precise source or multi-file theory route
-exists. Publishing PR #198083 is open and monitored, and PR #199099 carries the
-first five new checked steps.
+**No proof track is active right now**; the next batch is selected from the
+upstream-tree queue below. The `Erdos1135` worker was cancelled before a checked
+step, and the `Erdos28` H2 step was already solved upstream. Formalization is
+paused until a new precise source or multi-file theory route exists. Publishing
+PR #198083 and PR #199099 are open and monitored; the second five-step batch is
+pushed and waiting for GitHub to accept its PR creation.
 
-- [ ] **ERDOS-STEPS-EASY-2** - second short open-step batch.
-  Worktree `worker/easy-steps-2` (spec `ERDOS-STEPS-EASY-2`), registered.
-  Worker: DeepSeek subagent `ses_db88d3538ffe3OCNgiqrSw204h`.
-  Targets: `Erdos1052…R2.H2` (`2^a+1 ≤ B → a ≤ Nat.log 2 B`),
-  `Erdos40…R1.H2` (set/cardinality bridge), `Erdos40…R2.H2` (Finset/ncard
-  bridge), a second `Erdos40` set/ncard bridge, and
-  `Erdos1052…H3` (`IsUnitaryPerfect n → 6 ≤ n`). All are absent from
-  `upstream/main proofs/` and have their parent reductions on upstream `main`.
+- [x] **ERDOS-STEPS-EASY-2** - second short open-step batch.
+  Worktree removed; branch `worker/easy-steps-2` kept; all five files merged
+  into local `main` at `03cbf00cc3`.
+  Worker: DeepSeek subagent `ses_db88d3538ffe3OCNgiqrSw204h` (archived).
+  Result: all five proved and accepted (standard axioms only):
+  one `Erdos1052` `Nat.log` bound, three `Erdos40` set/Finset/ncard bridges,
+  and one `Erdos1052` unitary-perfect lower bound. The five files are queued
+  on branch `oma/batch-20261205-184948-454a`; the branch is pushed, but
+  GitHub returned 502 on PR creation, so the PR is pending a retry.
 
 - [x] **ERDOS-STEPS-EASY** - five short open steps, parent prizes vary.
   Worktree removed; branch `worker/easy-steps` kept; all five files merged into
@@ -771,6 +772,12 @@ not their branches.
   set/Finset/ncard bridges, and one `Erdos1052` unitary-perfect lower bound.
   All five verified absent from `upstream/main proofs/` and their parent
   reductions are on upstream `main`.
+- 2026-12-05 - `ERDOS-STEPS-EASY-2` completed: all five accepted with standard
+  axioms; merged into local `main` at `03cbf00cc3` (which also fast-forwarded
+  the local tree to upstream `02f4dd58bd`). The five files were queued on
+  `oma/batch-20261205-184948-454a`; the branch is pushed, but GitHub's
+  GraphQL PR creation returned 502 on repeated attempts. The batch state is
+  kept for a REST retry; worktree removed, session archived, branch kept.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
