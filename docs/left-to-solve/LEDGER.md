@@ -67,8 +67,14 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   both released, no statements, batch empty. The first is already claimed by
   open PR #179449 and its source is a one-sentence under-specified stub; the
   second has undefined source conditions, a stronger catalogue quantifier, and
-  no Mathlib foundations. Relaunched with a source-precision filter; WPC
-  slogans and opaque-predicate translations are skipped.
+  no Mathlib foundations.
+  Run 2: the Erdos `--kind formalize` queue returned `nothing_matches`; the
+  default queue offered the Langlands re-deal and `wpc-weak-cosmic-censorship`,
+  both declined for undefined source conditions and absent Mathlib foundations
+  (Lorentzian/Einstein/null-infinity etc.). No statements, batch empty.
+  **Track paused** until the desk surfaces a precisely quantified target. The
+  four prize-labelled "Erdos Problems (not formalized)" items already have
+  `OMAStatements.S_*` modules, so they are not formalize targets anymore.
 
 - [ ] **ERDOS107** — `Erdos107.erdos_107` — $500, difficulty 65, 0 live.
   **RELEASED** (reason `too_hard`) after a bounded triage. Lease
@@ -309,3 +315,8 @@ submits from the main checkout.
   posted PLAN note `#1415575`. A DeepSeek triage subagent is mapping the
   in-repo tree for a bounded leaf; the external MBimrose swarm notes are not
   merged artifacts. Silent beat active.
+- 2026-12-05 - formalization run 2 returned no statements. The Erdos formalize
+  queue is empty (`nothing_matches`); the default queue offered only WPC
+  stubs, both declined for undefined source conditions and absent Mathlib
+  foundations. Track paused until a precise target appears; no quota is being
+  spent on it.
