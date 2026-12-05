@@ -55,22 +55,26 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track** (a third batch of five short open steps from
-upstream-merged reductions). The `Erdos1135` worker was cancelled before a
-checked step, and the `Erdos28` H2 step was already solved upstream.
-Formalization is paused until a new precise source or multi-file theory route
-exists. Publishing PR #198083 and PR #199099 are open and monitored; the second
-five-step batch is pushed and waiting for GitHub to accept its PR creation.
+**No proof track is active right now**; the next batch is selected from the
+upstream-tree queue below. The `Erdos1135` worker was cancelled before a checked
+step, and the `Erdos28` H2 step was already solved upstream. Formalization is
+paused until a new precise source or multi-file theory route exists. Publishing
+PR #198083 and PR #199099 are open and monitored; a **nine-file** combined batch
+is pushed on `oma/batch-20261205-184948-454a` and waiting for GitHub to accept
+its PR creation.
 
-- [ ] **ERDOS-STEPS-EASY-3** - third short open-step batch.
-  Worktree `worker/easy-steps-3` (spec `ERDOS-STEPS-EASY-3`), registered.
-  Worker: DeepSeek subagent `ses_db86b914effetg1qrCyd1kIkiq`.
-  Targets: `Erdos1052…H2` (`factorization 2`/`Nat.log` bound),
-  `Erdos1052…H1` (`2 ^ padicValNat 2 n` divides and is ≤ n),
-  `Erdos396…H3` (`p.Prime → ¬ p ∣ m → m.factorization p = 0`),
-  `Erdos1160…H2` (dyadic monotonicity of `g`), and
-  `Erdos1160…H3` (three explicit `g` comparisons). All are absent from
-  `upstream/main proofs/` and their parent reductions are on upstream `main`.
+- [x] **ERDOS-STEPS-EASY-3** - third short open-step batch.
+  Worktree removed; branch `worker/easy-steps-3` kept; four files merged into
+  local `main` at `becef69e1c`.
+  Worker: DeepSeek subagent `ses_db86b914effetg1qrCyd1kIkiq` (archived).
+  Result: four accepted with standard axioms — `Erdos1052…H2`
+  (`factorization 2`/`Nat.log` bound), `Erdos1052…H1`
+  (`2 ^ padicValNat 2 n` divides and is ≤ n), `Erdos396…H3`
+  (`p.Prime → ¬ p ∣ m → m.factorization p = 0`), and `Erdos1160…H2`
+  (dyadic monotonicity of `g`). The fifth target was correctly skipped:
+  `Erdos1160…H3` needs the group-count classifications `g 12 = 5`, `g 16 = 14`
+  etc., which are the research facts the reduction factored out. The four
+  accepted files were added to the pending combined batch.
 
 - [x] **ERDOS-STEPS-EASY-2** - second short open-step batch.
   Worktree removed; branch `worker/easy-steps-2` kept; all five files merged
@@ -802,6 +806,15 @@ not their branches.
   upstream; it supplements, not replaces, the global and upstream guidance.
   Pushed local `main` to `origin/main`; the 11,193-commit backlog is now `0`
   and both tips are `b2dec9a198`.
+- 2026-12-05 - `ERDOS-STEPS-EASY-3` completed: four of five accepted
+  (`Erdos1052` log/2-adic pair, `Erdos396` factorization-zero,
+  `Erdos1160` dyadic monotonicity); the fifth needs the group-count
+  classifications `g 12 = 5`, `g 16 = 14`, etc., and was skipped. Merged at
+  `becef69e1c` and pushed to `origin`. The four files were queued and
+  `tools/oma.sh send` folded them into the pending second batch, now a
+  **nine-file** branch `oma/batch-20261205-184948-454a` at `2765db2e4f`.
+  GitHub still returns 502 on PR creation; a fresh retry timer is running and
+  the batch state is preserved.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
