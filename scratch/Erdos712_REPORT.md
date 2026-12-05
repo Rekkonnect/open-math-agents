@@ -216,6 +216,7 @@ and it is exactly the open upper half of Turán's conjecture.
 cmd /c ".oma\lean.cmd C:\...\scratch\Erdos712_squeeze.lean"          -- no errors
 cmd /c ".oma\lean.cmd C:\...\scratch\Erdos712_weighted.lean"         -- no errors
 cmd /c ".oma\lean.cmd C:\...\scratch\Erdos712_edge_indicator.lean"   -- no errors
+cmd /c ".oma\lean.cmd C:\...\scratch\Erdos712_assembly.lean"         -- no errors
 ```
 
 Existing proofs, compiled with `lake env lean` in the pinned
@@ -228,11 +229,12 @@ proofs/Erdos712.erdos_712.variants.graph_case_div_sq.lean     EXIT=0
 proofs/Erdos500.erdos_500.variants.lower_bound.lean           EXIT=0
 ```
 
-The target itself (`Erdos712.erdos_712`) was checked with
-`.oma\oma.cmd check Erdos712.erdos_712` and was rejected by lint with
-`forbidden: 'sorry'`, because the provided skeleton still contains the
-placeholder answer and the `sorry` in `OMA.solution`. No explicit answer
-function is known. No submission, release, push, or pull request was made.
+The target itself (`Erdos712.erdos_712`) was run through the checker
+(`tools/check.sh`, the same checker behind `.oma\oma.cmd check`) and was
+rejected by lint with `forbidden: 'sorry'`, because the provided skeleton still
+contains the placeholder answer and the `sorry` in `OMA.solution`. No explicit
+answer function is known. No submission, release, push, or pull request was
+made.
 
 ## 7. Blocker
 
@@ -248,5 +250,7 @@ the limit-extraction reduction, and the edge-indicator/4-set classification.
 * `d59a135438` — finite weighted certificate (checkpoint; its file was later
   re-written without a BOM and is superseded by the next commit).
 * `283785d7c0` — clean weighted certificate, edge-indicator classification, and
-  this report.
+  the first version of this report.
+* `b3c3a45baa` — target-check verdict and commit list in the report.
+* `66eebfff5f` — assembled `TFree` instance for `K_4^3`-free edge indicators.
 
