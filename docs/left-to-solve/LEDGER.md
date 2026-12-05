@@ -55,12 +55,22 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; the next batch is selected from the
-upstream-tree queue below. The `Erdos1135` worker was cancelled before a checked
-step, and the `Erdos28` H2 step was already solved upstream. Formalization is
-paused until a new precise source or multi-file theory route exists. Publishing
-PR #198083 and PR #199099 are open and monitored; the second five-step batch is
-pushed and waiting for GitHub to accept its PR creation.
+**One active proof track** (a third batch of five short open steps from
+upstream-merged reductions). The `Erdos1135` worker was cancelled before a
+checked step, and the `Erdos28` H2 step was already solved upstream.
+Formalization is paused until a new precise source or multi-file theory route
+exists. Publishing PR #198083 and PR #199099 are open and monitored; the second
+five-step batch is pushed and waiting for GitHub to accept its PR creation.
+
+- [ ] **ERDOS-STEPS-EASY-3** - third short open-step batch.
+  Worktree `worker/easy-steps-3` (spec `ERDOS-STEPS-EASY-3`), registered.
+  Worker: DeepSeek subagent `ses_db86b914effetg1qrCyd1kIkiq`.
+  Targets: `Erdos1052…H2` (`factorization 2`/`Nat.log` bound),
+  `Erdos1052…H1` (`2 ^ padicValNat 2 n` divides and is ≤ n),
+  `Erdos396…H3` (`p.Prime → ¬ p ∣ m → m.factorization p = 0`),
+  `Erdos1160…H2` (dyadic monotonicity of `g`), and
+  `Erdos1160…H3` (three explicit `g` comparisons). All are absent from
+  `upstream/main proofs/` and their parent reductions are on upstream `main`.
 
 - [x] **ERDOS-STEPS-EASY-2** - second short open-step batch.
   Worktree removed; branch `worker/easy-steps-2` kept; all five files merged
@@ -778,6 +788,14 @@ not their branches.
   `oma/batch-20261205-184948-454a`; the branch is pushed, but GitHub's
   GraphQL PR creation returned 502 on repeated attempts. The batch state is
   kept for a REST retry; worktree removed, session archived, branch kept.
+  A 10-minute retry timer is set; the branch tip is `52bbd50e47` and all five
+  files are present on it.
+- 2026-12-05 - started `ERDOS-STEPS-EASY-3` (worktree `easy-steps-3`,
+  DeepSeek worker `ses_db86b914effe…`) on five more real open steps:
+  two `Erdos1052` 2-adic/logarithm lemmas, one `Erdos396` factorization-zero
+  lemma, and two `Erdos1160` dyadic monotonicity/comparison steps. All five
+  verified absent from `upstream/main proofs/` with parent reductions on
+  upstream `main`.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
