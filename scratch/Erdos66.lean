@@ -145,4 +145,195 @@ theorem greedy_discrepancy_eq (p : ℕ → ℝ) (i : ℕ) :
   rw [hF]
   ring
 
+/-- Exact second-difference identity for the greedy discrepancy: the centered
+self-convolution is the second difference of the autocorrelation `c` of the
+fractional-part errors.  This turns the remaining H2 estimate into a statement
+about `c` alone. -/
+theorem sumConv_diff_eq_second_diff (e : ℕ → ℝ) (he0 : e 0 = 0) (n : ℕ) :
+    sumConv (fun i => e i - e (i + 1)) (fun i => e i - e (i + 1)) n =
+      (∑ i ∈ range (n + 1), e i * e (n - i)) -
+        2 * (∑ i ∈ range (n + 2), e i * e (n + 1 - i)) +
+        (∑ i ∈ range (n + 3), e i * e (n + 2 - i)) := by
+  let E : PowerSeries ℝ := PowerSeries.mk e
+  let D : PowerSeries ℝ := PowerSeries.mk (fun i => e i - e (i + 1))
+  have hD : PowerSeries.X * D = (PowerSeries.X - 1) * E := by
+    ext k
+    cases k with
+    | zero => simp [D, E, he0]
+    | succ k => simp [D, E, PowerSeries.coeff_succ_X_mul, sub_mul]
+  have hsq : PowerSeries.X ^ 2 * (D * D) =
+      (PowerSeries.X - 1) ^ 2 * (E * E) := by
+    calc
+      PowerSeries.X ^ 2 * (D * D) =
+          (PowerSeries.X * D) * (PowerSeries.X * D) := by ring
+      _ = ((PowerSeries.X - 1) * E) * ((PowerSeries.X - 1) * E) := by rw [hD]
+      _ = (PowerSeries.X - 1) ^ 2 * (E * E) := by ring
+  have hEE (k : ℕ) : PowerSeries.coeff k (E * E) =
+      ∑ i ∈ range (k + 1), e i * e (k - i) := by
+    rw [PowerSeries.coeff_mul]
+    simpa [E] using
+      (Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => e i * e j) k)
+  have hDD (k : ℕ) : PowerSeries.coeff k (D * D) =
+      sumConv (fun i => e i - e (i + 1)) (fun i => e i - e (i + 1)) k := by
+    rw [PowerSeries.coeff_mul, sumConv]
+    simp only [D, PowerSeries.coeff_mk]
+  have hcoeff := congrArg (fun P : PowerSeries ℝ => PowerSeries.coeff (n + 2) P) hsq
+  rw [show PowerSeries.coeff (n + 2) (PowerSeries.X ^ 2 * (D * D)) =
+      PowerSeries.coeff n (D * D) by
+    simp] at hcoeff
+  rw [hDD n] at hcoeff
+  have hX : (PowerSeries.X - 1 : PowerSeries ℝ) ^ 2 =
+      PowerSeries.X ^ 2 - 2 * PowerSeries.X + 1 := by ring
+  rw [hX] at hcoeff
+  have hX2 : (PowerSeries.X ^ 2 - 2 * PowerSeries.X + 1 : PowerSeries ℝ) * (E * E) =
+      PowerSeries.X ^ 2 * (E * E) - 2 * (PowerSeries.X * (E * E)) + E * E := by
+    ring
+  rw [hX2] at hcoeff
+  simp only [map_add, map_sub, hEE, PowerSeries.coeff_X_pow_mul,
+    PowerSeries.coeff_succ_X_mul, two_mul] at hcoeff
+  rw [show n + (1 + 1) = n + 2 by omega,
+    show n + (2 + 1) = n + 3 by omega] at hcoeff
+  simpa only [two_mul] using hcoeff
+
+/-- Prefix discrepancy of the explicit greedy rounding `x i = ⌊F (i+1)⌋ - ⌊F i⌋`. -/
+theorem greedy_prefix_bound (p : ℕ → ℝ) (hp : ∀ i, 0 ≤ p i) (hp' : ∀ i, p i ≤ 1)
+    (N : ℕ) :
+    let F : ℕ → ℝ := fun n => ∑ i ∈ range n, p i
+    let b : ℕ → ℤ := fun n => ⌊F n⌋
+    let S : Finset ℕ := (range (N + 1)).filter (fun i => b i < b (i + 1))
+    ∀ n ≤ N,
+      |∑ i ∈ range (n + 1), ((if i ∈ S then (1 : ℝ) else 0) - p i)| ≤ 1 := by
+  intro F b S
+  have hF (i : ℕ) : F (i + 1) = F i + p i := Finset.sum_range_succ _ _
+  have hstep (i : ℕ) : b i ≤ b (i + 1) ∧ b (i + 1) ≤ b i + 1 := by
+    dsimp only [b]
+    rw [hF]
+    constructor
+    · exact Int.floor_mono (le_add_of_nonneg_right (hp i))
+    · rw [← Int.floor_add_one]
+      exact Int.floor_mono (add_le_add_right (hp' i) (F i))
+  intro n hn
+  have hi' (i : ℕ) (hi : i ∈ range (n + 1)) :
+      (if i ∈ S then (1 : ℝ) else 0) = (b (i + 1) : ℝ) - b i := by
+    have hiN : i ∈ range (N + 1) := mem_range.mpr (by
+      have := mem_range.mp hi
+      omega)
+    have hmem : i ∈ S ↔ b i < b (i + 1) := by simp [S, hiN]
+    have := hstep i
+    by_cases hlt : b i < b (i + 1)
+    · rw [if_pos (hmem.mpr hlt)]
+      exact_mod_cast (show (1 : ℤ) = b (i + 1) - b i by omega)
+    · rw [if_neg (fun hm => hlt (hmem.mp hm))]
+      exact_mod_cast (show (0 : ℤ) = b (i + 1) - b i by omega)
+  rw [Finset.sum_sub_distrib, Finset.sum_congr rfl hi',
+    Finset.sum_range_sub (fun i => (b i : ℝ)) (n + 1)]
+  have hb0 : b 0 = 0 := by simp [b, F]
+  rw [hb0, Int.cast_zero, sub_zero]
+  change |(⌊F (n + 1)⌋ : ℝ) - F (n + 1)| ≤ 1
+  rw [abs_of_nonpos (sub_nonpos.mpr (Int.floor_le _))]
+  linarith [Int.lt_floor_add_one (F (n + 1))]
+
+/- ## Refined gap: the fractional-part autocorrelation inequality -/
+
+/-- The remaining analytic inequality after the greedy rounding.  The only
+unknown is the second difference of the autocorrelation of the fractional-part
+errors `e i = F i - ⌊F i⌋` of the partial sums of `p`. -/
+def H2c : Prop := ∃ a : ℝ, 0 < a ∧ a ≤ 1 ∧
+  let p : ℕ → ℝ := fun i =>
+    a * Real.sqrt ((1 + Real.log ((i : ℝ) + 1)) / ((i : ℝ) + 1))
+  let F : ℕ → ℝ := fun n => ∑ i ∈ range n, p i
+  let b : ℕ → ℤ := fun n => ⌊F n⌋
+  let e : ℕ → ℝ := fun i => F i - (b i : ℝ)
+  ∃ err : ℕ → ℝ, Tendsto err atTop (𝓝 0) ∧
+    ∀ N : ℕ, ∀ n ≤ N,
+      |((∑ i ∈ range (n + 1), e i * e (n - i)) -
+          2 * (∑ i ∈ range (n + 2), e i * e (n + 1 - i)) +
+          (∑ i ∈ range (n + 3), e i * e (n + 2 - i))) / Real.log n| ≤ err n
+
+/-- The refined inequality implies the finite rounding hypothesis `H2` of the
+in-repo reduction, using the explicit greedy rounding and the second-difference
+identity. -/
+theorem H2c_implies_H2 : H2c → OMA.R_Erdos66_erdos_66_R1.H2 := by
+  intro h
+  obtain ⟨a, ha0, ha1, err, herr, hbound⟩ := h
+  let p : ℕ → ℝ := fun i =>
+    a * Real.sqrt ((1 + Real.log ((i : ℝ) + 1)) / ((i : ℝ) + 1))
+  let F : ℕ → ℝ := fun n => ∑ i ∈ range n, p i
+  let b : ℕ → ℤ := fun n => ⌊F n⌋
+  let e : ℕ → ℝ := fun i => F i - (b i : ℝ)
+  have hp : ∀ i, 0 ≤ p i := by
+    intro i
+    dsimp only [p]
+    positivity
+  have hp1 : ∀ i, p i ≤ 1 := by
+    intro i
+    dsimp only [p]
+    have hx : (0 : ℝ) < (i : ℝ) + 1 := by positivity
+    have hlog : Real.log ((i : ℝ) + 1) ≤ (i : ℝ) := by
+      have := Real.log_le_sub_one_of_pos hx
+      linarith
+    have hratio : (1 + Real.log ((i : ℝ) + 1)) / ((i : ℝ) + 1) ≤ 1 := by
+      rw [div_le_one hx]
+      linarith
+    have hsqrt : Real.sqrt ((1 + Real.log ((i : ℝ) + 1)) / ((i : ℝ) + 1)) ≤ 1 := by
+      calc
+        _ ≤ Real.sqrt 1 := Real.sqrt_le_sqrt hratio
+        _ = 1 := Real.sqrt_one
+    have hsq_nonneg : 0 ≤ Real.sqrt
+        ((1 + Real.log ((i : ℝ) + 1)) / ((i : ℝ) + 1)) := Real.sqrt_nonneg _
+    nlinarith [ha0.le, ha1]
+  refine ⟨a, ha0, 1, by norm_num, err, herr, ?_⟩
+  intro N
+  let S : Finset ℕ := (range (N + 1)).filter (fun i => b i < b (i + 1))
+  refine ⟨S, Finset.filter_subset _ _, ?_⟩
+  change ∀ n ≤ N,
+    |∑ i ∈ range (n + 1), ((if i ∈ S then (1 : ℝ) else 0) - p i)| ≤ 1 ∧
+      |sumConv (fun i => (if i ∈ S then (1 : ℝ) else 0) - p i)
+        (fun i => (if i ∈ S then (1 : ℝ) else 0) - p i) n / Real.log n| ≤ err n
+  intro n hn
+  have hstep (i : ℕ) : b i ≤ b (i + 1) ∧ b (i + 1) ≤ b i + 1 := by
+    dsimp only [b]
+    rw [show F (i + 1) = F i + p i from Finset.sum_range_succ _ _]
+    constructor
+    · exact Int.floor_mono (le_add_of_nonneg_right (hp i))
+    · rw [← Int.floor_add_one]
+      exact Int.floor_mono (add_le_add_right (hp1 i) (F i))
+  have hmem (i : ℕ) (hiN : i ≤ N) : i ∈ S ↔ b i < b (i + 1) := by
+    simp only [S, Finset.mem_filter, Finset.mem_range]
+    omega
+  have hx (i : ℕ) (hiN : i ≤ N) :
+      (if i ∈ S then (1 : ℝ) else 0) = (b (i + 1) - b i : ℝ) := by
+    have hs := hstep i
+    by_cases hlt : b i < b (i + 1)
+    · rw [if_pos ((hmem i hiN).mpr hlt)]
+      exact_mod_cast (show (1 : ℤ) = b (i + 1) - b i by omega)
+    · rw [if_neg (fun hm => hlt ((hmem i hiN).mp hm))]
+      exact_mod_cast (show (0 : ℤ) = b (i + 1) - b i by omega)
+  have hd (i : ℕ) (hi : i ≤ n) :
+      (if i ∈ S then (1 : ℝ) else 0) - p i = e i - e (i + 1) := by
+    rw [hx i (hi.trans hn)]
+    have hg := greedy_discrepancy_eq p i
+    simpa only [F, b, e] using hg
+  constructor
+  · simpa only [S, F, b] using greedy_prefix_bound p hp hp1 N n hn
+  · have hconv : sumConv (fun i => (if i ∈ S then (1 : ℝ) else 0) - p i)
+        (fun i => (if i ∈ S then (1 : ℝ) else 0) - p i) n =
+        sumConv (fun i => e i - e (i + 1)) (fun i => e i - e (i + 1)) n := by
+      rw [sumConv, sumConv]
+      refine Finset.sum_congr rfl ?_
+      intro q hq
+      have hq' : q.1 + q.2 = n := Finset.HasAntidiagonal.mem_antidiagonal.mp hq
+      have h1 : q.1 ≤ n := by omega
+      have h2 : q.2 ≤ n := by omega
+      rw [hd q.1 h1, hd q.2 h2]
+    have he0 : e 0 = 0 := by simp [e, F, b]
+    rw [hconv, sumConv_diff_eq_second_diff e he0 n]
+    exact hbound N n hn
+
+/-- The reduction assembled from the in-repo `R1` chain: `H1` is already proved;
+the only remaining input is `H2c`. -/
+theorem H2c_implies_target (h1 : OMA.R_Erdos66_erdos_66_R1.H1) (h2 : H2c) :
+    type_of% @Erdos66.erdos_66 :=
+  OMA.R_Erdos66_erdos_66_R1.main h1 (H2c_implies_H2 h2)
+
 end Erdos66Scratch
