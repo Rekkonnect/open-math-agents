@@ -94,8 +94,15 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
   default queue offered the Langlands re-deal and `wpc-weak-cosmic-censorship`,
   both declined for undefined source conditions and absent Mathlib foundations
   (Lorentzian/Einstein/null-infinity etc.). No statements, batch empty.
-  **Track paused** until the desk surfaces a precisely quantified target. The
-  four prize-labelled "Erdos Problems (not formalized)" items already have
+  Run 3 (owner correction): the site has **21,681 open problems waiting for a
+  first Lean statement**, so the earlier "empty queue" conclusion was based on
+  a too-narrow filter. The API lists 316 `Open Problem Garden` and 614
+  `Wikipedia` problems, plus other sources. The track is active again with a
+  source/field crawl: Open Problem Garden, Wikipedia, Wikipedia-not-formalized,
+  Erdos-not-formalized, then fields. A target is skipped if its skeleton
+  already imports an `OMAStatements.S_*` module, if the source is a slogan with
+  undefined qualifiers, or if the needed Mathlib objects are absent. The four
+  prize-labelled "Erdos Problems (not formalized)" items already have
   `OMAStatements.S_*` modules, so they are not formalize targets anymore.
 
 - [ ] **ERDOS107** — `Erdos107.erdos_107` — $500, difficulty 65, 0 live.
@@ -348,3 +355,9 @@ submits from the main checkout.
   the exploration rule. Created the `erdos30` worktree and redirected the
   Erdos30.O_one subagent to a persistent exploration run (not a map), with a
   10-attempt minimum and a checked-fragments/reduction deliverable.
+- 2026-12-05 - owner correction on formalization: the site has 21,681
+  unformalized open problems; the earlier empty-queue conclusion was too
+  narrow. Confirmed API sources: 316 Open Problem Garden, 614 Wikipedia, plus
+  other lists. The formalization subagent is relaunched with a source/field
+  crawl and a screen that skips already-formalized skeletons, slogan sources,
+  and absent-Mathlib targets.
