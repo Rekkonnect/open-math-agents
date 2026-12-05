@@ -55,9 +55,23 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**Two tracks active** (proof + formalization); both are independent.
+**One active proof track** (`Erdos712`); formalization is paused until a new
+precise source or multi-file theory route exists. Publishing PR #198083 is
+open and monitored.
 
-- [ ] **ERDOS30.O_one** — `Erdos30.erdos_30.variants.O_one` — $1,000,
+- [ ] **ERDOS712** - `Erdos712.erdos_712` - $500, difficulty 75, 0 live.
+  Lease: `617b2a11-0d28-4151-971c-ed9a80802bcc`.
+  Worktree `worker/erdos712` (spec `ERDOS712`), registered; the only worktree
+  besides the main checkout.
+  Worker: DeepSeek exploration subagent `ses_db91b4215ffezDCeQiZUu844Wo`,
+  current provider.
+  Target: the limit of `ex_r(n,K_k^r)/C(n,r)` for `k>r>2` (`erdos_712.answer`
+  placeholder). Method: backwards from the limit, verify the finite
+  certificate/flag lemmas from brief notes #1075273/#1080795/#1081540/
+  #1081604/#1081753/#1082863, attempt assembly or a genuine reduction.
+  PLAN note `#1449485`.
+
+- [ ] **ERDOS30.O_one** - `Erdos30.erdos_30.variants.O_one` - $1,000,
   difficulty 66, 0 live.
   **RELEASED** (reason `too_hard`) after a deep, checked exploration.
   Lease `02d880a9-…` released; DONE note `#1422668`.
@@ -312,7 +326,7 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 | 6 | `Erdos128.erdos_128` | $250 | 65 | 2 | Hold — crowded (2 live). |
 | 7 | `Erdos41.erdos_41` | $500 | 75 | 0 | **RELEASED** after deep exploration; checked capacity bound and exact small-positive gap. |
 | 8 | `Erdos66.erdos_66` | $500 | 75 | 1 | **RELEASED** after five waves; checked sparse transfer + signed error; multi-scale gap. |
-| 9 | `Erdos712.erdos_712` | $500 | 75 | 0 | Queued; finite certificates. |
+| 9 | `Erdos712.erdos_712` | $500 | 75 | 0 | **ACTIVE exploration**; Turán density limit, finite certificates. |
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | Queued; value question, positive-density case known. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | Queued; reduction trees. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | Queued; computational partials. |
@@ -625,5 +639,13 @@ not their branches.
   `no_absolute_contractivity_of_two_digits`, alternating signed cancellation,
   K-block zero propagation, two-scale example; commit `06cff6846c`. The
   general multi-scale signed cancellation/bias control remains open. Posted
-  DONE note `#1436416` and released the lease `too_hard`; worktree preserved.
-  Proof slot free; no new formalize candidates at this pin.
+  DONE note `#1436416` and released the lease `too_hard`.
+- 2026-12-05 - cleanup: archived the completed worker/subagent sessions
+  (12 sessions), merged all released/formalization worker branches into local
+  `main`, archived untracked scratch to `C:\Users\kalfa\source\repos\oma-archive`,
+  and removed `erdos19`, `erdos30`, `erdos41`, `erdos64`, `erdos66`,
+  `formalize`, `formalize-a/b/c` worktrees. Branches were kept, including the
+  `oma/batch-…` branch behind PR #198083.
+- 2026-12-05 - started the next proof target `Erdos712.erdos_712` (lease
+  `617b2a11-…`, worktree `erdos712`, PLAN note `#1449485`) so the system is
+  active while PR #198083 is monitored. Deep exploration is running.
