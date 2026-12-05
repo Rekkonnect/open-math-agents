@@ -9,8 +9,20 @@ import OMAReductions.R_Erdos19_erdos_19_R1_H1_R1_H3_R1_H1_R1
 The `private` closure lemmas of
 `reductions/Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.lean` are copied here verbatim
 (renamed only by `private` -> public) because they are unreachable from `proofs/`.
-Everything below the `H2` argument is proved; the final `n`-colouring is the
-single remaining goal.
+
+## Why route (b) of `.oma/codex-plan.md` does not close this leaf
+
+The plan shaves "the one-colour deficit between `(5u-10)/2 + 1` and `|b| + 1`".  That
+premise is false here.  With `u = n - |b|` the deficit is
+`(5u-10)/2 - |b|`, and under the `H2` band it is not `1` but grows with `n`:
+`n = 20` gives `10`, `n = 40` gives `25`, `n = 60` gives `40`.  No constant number of
+packed pairs removes a growing deficit.  The plan's own `u = 18`, `D_b <= 2` engine
+lives in the unmerged `R2` file (PR #182796), which is absent from this worktree, so
+its `q_core`, `T_full`, `U_high`, `E19ChangLawler` machinery cannot be reused.
+
+What is proved below: the band arithmetic, the completeness and linearity of the
+outside family `L_U(b)`, and the exact deficit.  The `n`-colouring is the single
+remaining goal.
 -/
 
 namespace OMA.H2Local
