@@ -55,11 +55,20 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; the next target comes from the
-upstream-tree queue below. The `Erdos1135` worker was cancelled before a checked
-step, and the `Erdos28` H2 step was already solved upstream. Formalization is
-paused until a new precise source or multi-file theory route exists. Publishing
+**One active proof track** (a batch of five short open steps from merged
+reduction trees). The `Erdos1135` worker was cancelled before a checked step,
+and the `Erdos28` H2 step was already solved upstream. Formalization is paused
+until a new precise source or multi-file theory route exists. Publishing
 PR #198083 is open and monitored.
+
+- [ ] **ERDOS-STEPS-EASY** - five short open steps, parent prizes vary.
+  Worktree `worker/easy-steps` (spec `ERDOS-STEPS-EASY`), registered.
+  Worker: DeepSeek subagent `ses_db8aecea2ffetc56BZCf3PiT48`.
+  Targets (all on upstream `main`, all currently without a proof):
+  `Erdos396…R3.H2` (div/mod identity), `Erdos396…R3.H3` (mod/dvd),
+  `Erdos396…R3.H3` (`padicValNat` zero), `Erdos393…H2` (coprime difference
+  and product), `Erdos936…H3` (factorial prime-factor product ≤ primorial).
+  Any accepted step is independently submittable; no root attempt.
 
 - [x] **ERDOS1135** - `Erdos1135.erdos_1135` - $500, difficulty 76, 0 live.
   Lease `3190016d-7d21-4d4b-ad80-9127e84dc8e6` (released `too_hard`).
@@ -722,6 +731,12 @@ not their branches.
   `git ls-tree upstream/main proofs/` and `reductions/`, not from a possibly
   stale local `proofs/` working tree. The local worktree was missing the
   already-merged H2 file, which caused this false target.
+- 2026-12-05 - started `ERDOS-STEPS-EASY` (worktree `easy-steps`, DeepSeek
+  worker `ses_db8aecea2ffe…`): five short open steps from upstream-merged
+  reductions, all verified absent from `upstream/main proofs/`. First batch:
+  two `Erdos396` div/mod lemmas, one `padicValNat` zero lemma, one
+  `Erdos393` coprime difference/product lemma, one `Erdos936` primorial
+  bound. Each accepted step is independently submittable.
 - 2026-12-05 - started the small submittable step `Erdos28.erdos_28.R1.H2`
   (worktree `erdos28h2`, DeepSeek worker `ses_db8cf4054ffe…`). Beats every
   7 minutes; PR #198083 remains monitored.
