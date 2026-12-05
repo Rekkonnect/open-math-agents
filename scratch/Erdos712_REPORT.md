@@ -105,13 +105,25 @@ inequality.
   one of the four triples.
 * `edgeA H i j k`: the indicator of `{i,j,k} ∈ H` with distinctness.
 * `edgeA_01`, `edgeA_zero_of_eq`, `edgeA_symm12`, `edgeA_symm13`,
-  `edgeA_symm23`, `edgeA_eq_one_iff`.
+  `edgeA_symm23`, `edgeA_eq_one_iff`, `sum_unif_inv`.
 * `edgeA_tet`: if `H` is `K_4^3`-free, then the edge indicator satisfies the
   local tetrahedron condition.
 
-These are all the non-trivial fields of the `TFree` instance for a
-`K_4^3`-free `H` with uniform weights `1/n`; the remaining field
-`∑ i, (n : ℝ)⁻¹ = 1` is elementary for `n > 0`.
+### C'. `scratch/Erdos712_assembly.lean` (checked)
+
+This file concatenates the weighted certificate and the edge-indicator file and
+proves the assembled instance:
+
+```lean
+lemma OMA.Erdos712.tfree_edgeA {n : ℕ} (hn : 0 < n)
+    (H : Finset (Finset (Fin n)))
+    (hfree : ¬ H.ContainsCompleteHypergraph 3 4) :
+    TFree (Test2.edgeA H) (fun _ => (n : ℝ)⁻¹)
+```
+
+Thus every `K_4^3`-free `H` has the weighted certificate
+`P (edgeA H) (fun _ => (n : ℝ)⁻¹) ≤ 2/3`. The only unformalized step left in
+this route is the counting identity `P = 6 * H.card / n³`.
 
 ### D. Existing checked proofs reused
 
@@ -137,8 +149,9 @@ The natural assembly is:
 6. Use `exists_extremal_hypergraph` (or the sup definition) and the squeeze
    reduction with `c = 5/9` once the matching upper bound is available.
 
-Steps 1–4 are checked at the level of the ingredients. Step 5 is the remaining
-finite bridge.
+Steps 1–4 are checked: `tfree_edgeA` in `scratch/Erdos712_assembly.lean` gives
+the `TFree` instance and `P_le_two_thirds` gives `P ≤ 2/3`. Step 5 is the
+remaining finite bridge.
 
 ## 4. Exact remaining gap
 

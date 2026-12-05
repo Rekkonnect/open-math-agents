@@ -126,6 +126,11 @@ lemma edgeA_eq_one_iff (H) {i j k : Fin n} (hij : i ≠ j) (hik : i ≠ k) (hjk 
   · rw [if_neg (by rintro ⟨-, -, -, h⟩; exact hmem h)]
     exact ⟨fun h => by norm_num at h, fun h => absurd h hmem⟩
 
+/-- The uniform weights sum to one. -/
+lemma sum_unif_inv (hn : 0 < n) : (∑ _ : Fin n, (n : ℝ)⁻¹) = 1 := by
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+  simp [Nat.cast_ne_zero.mpr hn.ne']
+
 /-- The edge indicator of a K_4^3-free 3-graph satisfies the local tetrahedron
 condition. -/
 lemma edgeA_tet (H : Finset (Finset (Fin n)))
