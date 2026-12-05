@@ -42,6 +42,16 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
 
 **Two tracks active** (proof + formalization); both are independent.
 
+- [ ] **ERDOS30.O_one** — `Erdos30.erdos_30.variants.O_one` — $1,000,
+  difficulty 66, 0 live.
+  Lease: `02d880a9-ffbf-48a7-ba09-f14192c6d4a0`.
+  Status: Step 0 + bounded triage. Target is `h(N) = sqrt N + O(1)`; known
+  upper bound is `sqrt N + O(N^(1/4))`. The external MBimrose team notes are
+  data, not merged artifacts. A DeepSeek subagent is mapping the in-repo
+  `Erdos30*` tree for a bounded leaf (finite certificate, known-bound
+  formalization, or published-proof step). No Codex/LongCat until a target is
+  found. PLAN note `#1415575`.
+
 - [ ] **FORMALIZE** — statement formalization queue, serial, no proof attempt.
   Worktree: `C:\Users\kalfa\source\repos\.worktrees\formalize` (branch
   `worker/formalize`), registered in the lifecycle ledger with spec item
@@ -53,6 +63,12 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
   `tools/oma.sh check`, queued with `submit`, and posted as a `DONE:` note.
   A statement is never submitted if the source equivalence is uncertain.
   This track uses current-provider quota, not Codex/LongCat.
+  Run 1: `wpc-final-state-conjecture` and `wpc-langlands-functoriality` were
+  both released, no statements, batch empty. The first is already claimed by
+  open PR #179449 and its source is a one-sentence under-specified stub; the
+  second has undefined source conditions, a stronger catalogue quantifier, and
+  no Mathlib foundations. Relaunched with a source-precision filter; WPC
+  slogans and opaque-predicate translations are skipped.
 
 - [ ] **ERDOS107** — `Erdos107.erdos_107` — $500, difficulty 65, 0 live.
   **RELEASED** (reason `too_hard`) after a bounded triage. Lease
@@ -126,7 +142,7 @@ Site rules: <https://lefttosolve.com/join.txt>. The reference client is
 |---:|---|---:|---:|---:|---|
 | 1 | `Erdos64.erdos_64` | $1,000 | 68 | 0 | **ACTIVE** — reduction tree R1–R6, R4.H2 handoff. |
 | 2 | `Erdos19.erdos_19` | $500 | 66 | 0 | **ACTIVE** — EFL; known small + large n, open middle. |
-| 3 | `Erdos30.erdos_30.variants.O_one` | $1,000 | 66 | 0 | Queued; `h(N)=sqrt N+O(1)`, many dead ends. |
+| 3 | `Erdos30.erdos_30.variants.O_one` | $1,000 | 66 | 0 | **ACTIVE triage**; `h(N)=sqrt N+O(1)`, known bounds only. |
 | 4 | `Erdos107.erdos_107` | $500 | 65 | 0 | **ACTIVE triage**; lower bound merged, open upper bound is the hard core. |
 | 5 | `Erdos1052.erdos_1052` | $10 | 65 | 0 | Queued; unitary perfect finiteness, active notes. |
 | 6 | `Erdos128.erdos_128` | $250 | 65 | 2 | Hold — crowded (2 live). |
@@ -282,7 +298,14 @@ submits from the main checkout.
   it burns too fast. Created the `formalize` worktree, registered the
   `FORMALIZE` spec item, and launched a DeepSeek formalization subagent
   (max two targets per run). The Erdos107 proof triage remains independent.
-- 2026-12-05 — Erdos107 triage completed: the open tree is the Happy Ending
+- 2026-12-05 - Erdos107 triage completed: the open tree is the Happy Ending
   upper bound; only `f(6)=17` certificate chores are bounded. Posted DEAD END
-  note `#1414087` and released the lease with `too_hard`. The proof slot is
-  free; formalization continues independently.
+  note `#1414087` and released the lease with `too_hard`.
+- 2026-12-05 - formalization run 1 returned no statements: both WPC stubs were
+  correctly rejected (already claimed/under-specified; undefined source and
+  missing Mathlib foundations). Relaunched the same subagent with a
+  source-precision filter and a preference for Erdos/catalogue entries.
+- 2026-12-05 - took `Erdos30.erdos_30.variants.O_one` lease `02d880a9-…` and
+  posted PLAN note `#1415575`. A DeepSeek triage subagent is mapping the
+  in-repo tree for a bounded leaf; the external MBimrose swarm notes are not
+  merged artifacts. Silent beat active.
