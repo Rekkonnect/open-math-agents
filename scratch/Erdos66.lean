@@ -907,6 +907,33 @@ example :
   rw [sumRep_coe_finset_eq_filter, sumRep_coe_finset_eq_filter]
   decide
 
+/-- Finite error transfer across one digit block: the representation error of
+the concatenated set is bounded by the two weighted high-set errors. -/
+theorem sumRep_concat_error (q : ℕ) (B : Finset ℕ) (r s : ℕ)
+    (hq : 0 < q) (hr : r < q) (g : ℕ → ℝ) :
+    |(((sumRep ((((range q).product B).image (fun p => p.1 + q * p.2)) : Set ℕ)
+        (r + q * (s + 1)) : ℕ) : ℝ) -
+      ((r + 1 : ℝ) * g (s + 1) + ((q - 1 - r : ℕ) : ℝ) * g s))| ≤
+    (r + 1 : ℝ) * |((sumRep (B : Set ℕ) (s + 1) : ℕ) : ℝ) - g (s + 1)| +
+      ((q - 1 - r : ℕ) : ℝ) * |((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s| := by
+  rw [sumRep_concat_carry_succ q B r s hq hr]
+  push_cast
+  have h1 : (0 : ℝ) ≤ (r : ℝ) + 1 := by positivity
+  have h2 : (0 : ℝ) ≤ ((q - 1 - r : ℕ) : ℝ) := by positivity
+  calc
+    |((r : ℝ) + 1) * (sumRep (B : Set ℕ) (s + 1) : ℝ) +
+        ((q - 1 - r : ℕ) : ℝ) * (sumRep (B : Set ℕ) s : ℝ) -
+      (((r : ℝ) + 1) * g (s + 1) + ((q - 1 - r : ℕ) : ℝ) * g s)| =
+        |((r : ℝ) + 1) * ((sumRep (B : Set ℕ) (s + 1) : ℝ) - g (s + 1)) +
+          ((q - 1 - r : ℕ) : ℝ) * ((sumRep (B : Set ℕ) s : ℝ) - g s)| := by
+      ring
+    _ ≤ |((r : ℝ) + 1) * ((sumRep (B : Set ℕ) (s + 1) : ℝ) - g (s + 1))| +
+        |((q - 1 - r : ℕ) : ℝ) * ((sumRep (B : Set ℕ) s : ℝ) - g s)| :=
+      abs_add_le _ _
+    _ = (r + 1 : ℝ) * |((sumRep (B : Set ℕ) (s + 1) : ℕ) : ℝ) - g (s + 1)| +
+        ((q - 1 - r : ℕ) : ℝ) * |((sumRep (B : Set ℕ) s : ℕ) : ℝ) - g s| := by
+      rw [abs_mul, abs_of_nonneg h1, abs_mul, abs_of_nonneg h2]
+
 /- ## Status of the gap (checked finite reductions, open analytic input)
 
 `H1` is already proved in `proofs/Erdos66.erdos_66.R1.H1.lean` (merged).
@@ -941,6 +968,11 @@ direct assembly
   `sumRep_concat_carry_succ`:
     `sumRep {a + q*b} (r + q*(s+1)) =
        (r+1) * sumRep B (s+1) + (q-1-r) * sumRep B s`.
+
+`sumRep_concat_error` is the corresponding finite error recurrence: the
+concatenated-set error is at most the two weighted high-set errors.  An
+infinite multi-scale iteration would need to control this recurrence together
+with the density calibration; that remains the gap.
 
 The remaining gap is the infinite multi-scale iteration of this finite step
 with the density and carry control required by the brief, not the finite
