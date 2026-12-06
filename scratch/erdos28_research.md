@@ -483,9 +483,16 @@ So **cap-7 finite-group bases exist for every large m**.
 Why this does not contradict the conjecture: a periodic set
 `A = S + mℕ` with `S+S = ℤ/m` has `r_A(n) ~ n/m` in ℕ (the wraparound
 solutions accumulate linearly), so `R_m` controls only the *compact* group,
-not the archimedean growth.  The finite analog is a genuinely different
-problem.  It does show that no argument based only on `A mod q` for a single
-`q` can exclude cap 7; the disk argument must use the scale `t → 0`.
+not the archimedean growth.  More precisely, for `n < m` the integer
+representations of `n` by `A` are exactly the pairs `(s,t) ∈ S²` with
+`s+t = n`; the modular representations with `s+t = n+m` wrap around and do
+**not** cover `n` as an integer.  A lift that avoids this would need periods
+`k_s` with `k_s+k_t = (n−s−t)/m` for every covered `n`, a cocycle condition
+that a single choice of representatives cannot satisfy for all `n`.  So the
+Ruzsa sets give modular covers, not interval covers.  The finite analog is a
+genuinely different problem.  It does show that no argument based only on
+`A mod q` for a single `q` can exclude cap 7; the disk argument must use the
+scale `t → 0`.
 
 Outcome: **no contradiction; useful guard against mod-q-only arguments.**
 
