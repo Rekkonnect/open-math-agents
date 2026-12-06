@@ -97,6 +97,16 @@ manually at iteration boundaries, not by an idle watcher.
   block-gluing, Tao's K-scale toy problem, Ruzsa's number, and the finite
   interval-cover frontier. No release or submission without an explicit
   infinite verification.
+  Findings: the finite Bhalla block `A(p)` and packet `Q(p,k)` verify
+  (max r ≤ 40 tested, middle-interval coverage with zero misses), and the
+  dense gluing gives **cofinite coverage** unconditionally. But the
+  representation bound is `O(log n)`, not bounded: at the J=10,k=4 maximum
+  n=6,826,933, r=1252 with 20 nonzero packet pairs, including far scales
+  (0,9) and (0,10). Erratum note `#1619146`. The decisive remaining step is
+  the uniform cross-correlation sum bound `S(n) ≤ C` or pointwise decay at
+  every `t`; the worker was resumed to attack resonance-killing offsets,
+  super-exponential scales, hierarchical gluing, and a finite overlap≤2
+  induction.
 
 - [x] **ERDOS-STEPS-EASY-4** - fourth short open-step batch.
   Worktree removed; branch `worker/easy-steps-4` kept; four files merged into
@@ -919,3 +929,11 @@ not their branches.
   `ERDOS28-BUILD` (worktree `erdos28-build`, DeepSeek worker
   `ses_db356b40affe…`) to pursue an explicit counterexample or the #749
   lower-density construction via lacunary finite-field/Sidon gluing.
+- 2026-12-06 - `ERDOS28-BUILD` first pass: the Bhalla block/packet are
+  finite-verified (middle-interval coverage, bounded internal r), and the
+  dense lacunary gluing gives cofinite coverage, but the total representation
+  function is `O(log n)` due to `O(log n)` resonant packet pairs; erratum
+  note `#1619146`. The worker was resumed on the decisive subproblem: a
+  uniform cross-correlation sum bound / pointwise decay, via
+  resonance-killing offsets, super-exponential scales, hierarchical gluing,
+  or a finite overlap-≤2 induction. No counterexample or proof claimed.
