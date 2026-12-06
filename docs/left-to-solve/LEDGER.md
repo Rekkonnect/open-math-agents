@@ -87,18 +87,21 @@ by an idle watcher.
   maximum 14 at n=308, so BCC does not settle R1.H1. Compactness still forces
   a finite interval endpoint, but it may be far beyond 328. Note `#1618341`;
   periodic Ruzsa lifts fail on wraparound/cocycle conditions.
-  Threshold search: the L=330 interval cover fails at n=332 (r=8) and has
-  gaps at 340/348/349; Cadical is bracketing L=331…340. Monotonicity is
-  decisive: a cover of `[0,L+1]` restricts to a cover of `[0,L]` (sums
-  `n ≤ L` use only elements `≤ L`), so the first UNSAT `L₀` proves the
-  interval obstruction for every larger `L`. If `L₀ ≈ 331`, a DRAT/LRAT
-  certificate would prove the cap-7 interval obstruction, hence
-  `limsup r ≥ 8`, independently of the unresolved Abel/Taylor normalization.
-  The worker is prioritizing the exact first UNSAT and a checkable proof.
-  Progress: the search reached L=338 and slowed sharply (a possible first
-  UNSAT); the proof-emitting solver (`erdos28_sat_proof.py 338 7 3600
-  --check`) and the complete DFS are both running. If either returns UNSAT
-  with a verified DRAT/LRAT, the cap-7 interval obstruction is proved.
+  Threshold search (corrected): cap-7 interval covers exist for every
+  `L ≤ 364` (complete DFS and warm-started Cadical; L=347..364 in under a
+  second each). **L=365 is the first unresolved instance**; Cadical195 with
+  proof, CP-SAT, HiGHS and a solver portfolio are still running. Rigorous
+  bracket: `[365, 1313]`. The halving argument gives `L ≤ 1313` from BCC's
+  global E(7) degree 328: `T = S ∩ [0,⌊L/2⌋]` is a globally capped cap-7
+  prefix with `⌊L/2⌋ ≤ 2 max(T)`. Checked Lean:
+  `no_cover_of_global_degree`, `no_cover_1314`, `restrict_cover`,
+  `h1_of_no_cover`.
+  Scope: UNSAT at `L₀` proves the cap-7 interval obstruction for all larger
+  `L`, but this is the **exact-basis** theorem (`A+A = ℕ`, `r ≤ 7`; BCC).
+  For an asymptotic basis (`A+A` cofinite), the finite edit `F ∪ A` has cap
+  `7+2|F|`, so g=7 alone does not rule it out; the lead's analytic transfer
+  or the full all-g `R1.H1` is still needed. DRAT pipeline validated on
+  L=70,g=5 (949,728 B proof, 655,971 B core, both VERIFIED) and L=20,g=3.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1004,3 +1007,10 @@ not their branches.
   and the only remaining gap is `c_K→∞` with bounded window/copy-index count.
   Research merged at `48e0eb0cd4`; worktree removed, branch kept, session
   archived. No counterexample or proof of #28.
+- 2026-12-07 - corrected cap-7 threshold: interval covers exist for every
+  `L ≤ 364`; L=365 is the first unresolved instance, with a rigorous bracket
+  `[365,1313]` from the halving argument and BCC's global E(7) degree 328.
+  The finite route proves the **exact-basis** cap-7 theorem only; the
+  asymptotic target needs the finite edit `7+2|F|` or the lead's analytic
+  transfer / full all-g `R1.H1`. DRAT pipeline validated; L=365 proof
+  search still running.
