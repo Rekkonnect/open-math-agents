@@ -79,12 +79,16 @@ only (no floating point in the final comparison).
    convolution structure, correlations between scales, or `r(n)` vs `r(2n)`).
 
 5. **The finite interval-cover problem is equivalent to the conjecture**
-   (compactness).  A complete backtracking search finds cap-7 interval covers
-   `[0,L] ⊆ S+S`, `r_S ≤ 7` for `L = 40, 60, 80, 120, 150, 200, 300` (and
-   probably beyond); cap 5 stops at `L = 70` in agreement with the published
-   endpoint.  Thus the cap-7 finite route is *not* a short computation: the
-   endpoint (if finite) is at least 300.  The search is a direct
-   counterexample search because of the compactness equivalence.
+   (compactness).  Complete/warm-started searches find cap-7 interval covers
+   `[0,L] ⊆ S+S`, `r_S ≤ 7` for every `L ≤ 364` (cap 5 stops at `L = 70`,
+   matching the published endpoint).  `L = 365` is the first unresolved
+   instance: the L=364 witness covers 365 but has `r(365) = 12`; HiGHS MILP
+   timed out at 900 s, CP-SAT returned UNKNOWN at 1200 s, and Cadical195 with
+   proof ran for over 75 minutes without a verdict.  So the exact threshold
+   is in `[365, 1313]`: the upper bound is the halving argument plus BCC's
+   `E(7)` degree 328, checked in Lean.  The exact `L₀` and its DRAT proof are
+   still open; the DRAT pipeline itself is validated (`L=70,g=5`: 950 KB
+   proof, drat-trim VERIFIED, 656 KB core).
 
 ---
 
@@ -531,14 +535,14 @@ Problem: for given g and L, find `S ⊆ [0,L]` with `[0,L] ⊆ S+S` and
   135,148,161,174,187,200,204,217,230,243,256,269,282,298,311,324,340,346,347}`,
   size 44.  Warm-starting Cadical from this witness then solved
   **every L = 348,...,364 in under one second each**, so the threshold is at
-  least **365**.  L=365 is the current critical instance: the L=364 witness
-  covers 365 but has `r(365) = 12` (the step-13 block 122,135,...,282 plus
-  small pairs), a much stronger overflow than the 347 transition
-  (`r(347)=8`).  The HiGHS MILP on L=365 reached its 900 s limit with no
-  primal solution; Cadical195 (with proof), a Cadical300/Glucose4/Maple
-  portfolio, and the warm-started climb are all still running on L=365.
-  If 365 is UNSAT it is the exact threshold; the DRAT proof is being
-  generated.  Example at L = 120:
+  least **365**.  L=365 is the first unresolved instance: the L=364 witness covers 365 but
+  has `r(365)=12` (the step-13 block 122,135,...,282 plus small pairs), a
+  much stronger overflow than the 347 transition (`r(347)=8`).  HiGHS MILP
+  reached its 900 s limit with no primal solution; CP-SAT (16 workers)
+  returned UNKNOWN at 1200 s; Cadical195 with proof ran for over 75 minutes
+  without a verdict; a Cadical300/Glucose4/Maple portfolio, the warm-started
+  climb, and a randomised DFS are still running.  No UNSAT is claimed.
+  For reference, the L=120 witness is
   `S = {0,1,2,3,4,5,7,9,11,13,17,21,27,32,46,47,52,61,64,76,85,95,100,114,120}`,
   size 25, max ordered r = 7.  The deterministic search times out at
   `L = 350` (5·10^7 nodes, 4501 s) and `L = 500, 800, 1200` (2·10^7 nodes
