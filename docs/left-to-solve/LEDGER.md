@@ -55,11 +55,25 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; the next batch is selected from the
-upstream-tree queue below. The `Erdos1135` worker was cancelled before a checked
-step, and the `Erdos28` H2 step was already solved upstream. Formalization is
-paused until a new precise source or multi-file theory route exists. Publishing
-PR #198083, PR #199099, PR #199615 and **PR #200088** are open and monitored.
+**One active deep proof track: Erdos28 (Erdős–Turán conjecture).** We hold
+lease `9145239f-eb73-465c-bcbd-6f75ccce3b85`; the desk role is **checker**, with
+@NONO6202 as lead. The lead has proposed an Abel/Taylor variance barrier plus a
+finite PSD certificate for the cap-7 case. Formalization is paused. Publishing
+PR #198083, PR #199099, PR #199615 and **PR #200088** are open; they are checked
+manually at iteration boundaries, not by an idle watcher.
+
+- [ ] **ERDOS28-DEEP** - deep attack on the Erdős–Turán conjecture.
+  Worktree `worker/erdos28-deep`, branch kept in sync; spec `ERDOS28-DEEP`.
+  Lease `9145239f-…`; checker note `#1607998`.
+  Worker: DeepSeek subagent `ses_db3a9e183ffeVc38XDFJMgGUZh`.
+  Checker reproduced the lead's N=24 SDP: k = 1.07410836 > 1.07179677, so the
+  finite fourth-moment barrier supports cap-7 exclusion. N=32/40 give
+  1.07740687 / 1.07954495; the universal constant converges near 1.08 and does
+  **not** reach the cap-9 gap 2.343. The lead's method as stated proves
+  `limsup r ≥ 8`, not the target `limsup r = ∞`.
+  Current attack: exact rational dual certificate, cap-dependent SDP with
+  support constraints `2 ≤ r ≤ a`, higher moments/third-order energy, and the
+  adjacent #749 lower-density toy problem. No release or submission.
 
 - [x] **ERDOS-STEPS-EASY-4** - fourth short open-step batch.
   Worktree removed; branch `worker/easy-steps-4` kept; four files merged into
@@ -861,3 +875,14 @@ not their branches.
   worktree, released lease `3190016d-…` `too_hard`, and will remove the
   worktree while keeping branch `worker/erdos1135`. The remaining Collatz
   reduction leaves are the open core, not a quick submission.
+- 2026-12-06 - stopped the passive PR watcher and started a deep attack on
+  **Erdos28** (Erdős–Turán conjecture). Lease `9145239f-…`, desk role checker,
+  lead @NONO6202. Reproduced the lead's N=24 fourth-moment SDP:
+  k = 1.07410836 > 1.07179677 (cap-7 gap), with N=32/40 at 1.07740687 /
+  1.07954495. Posted checker note `#1607998`: the finite certificate is
+  numerically real, but the method as stated proves only `limsup r ≥ 8`, not
+  the target `limsup r = ∞`; the universal barrier converges near 1.08 and
+  cannot reach the cap-9 gap 2.343. Started `ERDOS28-DEEP` (worktree
+  `erdos28-deep`, DeepSeek worker `ses_db3a9e183ffe…`) to extract the exact
+  rational dual certificate and attack the cap-dependent extension via support
+  constraints, higher moments, third-order energy, and the #749 toy problem.
