@@ -36,6 +36,14 @@ or prove that a whole class of constructions cannot work.
    cofinite sumset with `r_A(n) = O(log n log log n)`; if `C` is bounded but
    the resonances persist, the observed growth is `O(log n)`.  Either way
    this is a near-miss, not a counterexample.
+5. **Second attack (Section 9).**  The uniform sum bound is *false* for the
+   geometric Bhalla packet family: exact resonant pair counts `15,17,19,20`
+   and totals `962,1046,1152,1252` for `J=7..10`.  Random, Beatty, Sturmian
+   and constant offsets leave the maximum at `798–1268`.  Gap filling needs a
+   cubic separation, CRT confinement keeps only 1% of a packet, Singer and
+   Ruzsa-type bases have growing self-spikes or cross-correlations.  The one
+   positive finite result is an exact support tiling with overlap `≤2` for
+   `K=5..8` (Section 9.3), but no nested infinite extension was found.
 5. Fifteen materially different constructions/approaches were tried; the
    failures and their exact mechanisms are in Section 5.
 
@@ -522,11 +530,20 @@ All scripts are in `scratch/erdos28_build/`:
   `verify_all_output.txt`).
 * `cross_corr.py`, `cross_scaling.py`, `cross_large.py` — `C(p,q)` tables and
   decay (Section 4).
-* `full_fft.py` — exact full-range coverage/representation for the multi-scale
+* `full_fft.py` - exact full-range coverage/representation for the multi-scale
   construction (Section 3.4).
-* `window_block.py`, `window_growth.py` — block-level FFT computation of the
+* `window_block.py`, `window_growth.py` - block-level FFT computation of the
   representation count in the overlap window as the number of scales grows.
-* `multi_scale_sim.py`, `cofinite_test.py` — earlier direct simulations.
+* `multi_scale_sim.py`, `cofinite_test.py` - earlier direct simulations.
+* `offset_random.py`, `offset_deterministic.py` - random, Beatty, Sturmian
+  and constant offset rules (Section 9.2).
+* `overlap_search.py`, `overlap_search2.py`, `greedy_overlap.py`,
+  `greedy_decreasing.py` - finite overlap-≤2 interval configurations and
+  nested/decreasing greedy extensions (Sections 9.3, 9.7).
+* `alt_families.py` - Singer difference sets, Ding–Sun–Zhao bases, and the
+  residue-class tradeoff (Sections 9.5, 9.6).
+* `gap_resonance.py` - gap-filling cross-term table and resonant pair counts
+  (Sections 9.1, 9.8).
 
 Reproduction (Windows, prepared SDP venv):
 ```
@@ -553,3 +570,191 @@ C:\Users\kalfa\AppData\Local\Temp\opencode\sdpenv\Scripts\python.exe scratch\erd
   cleanest available route to the "other side" of Erdős–Turán, and it is
   reduced to a single finite two-prime estimate.  Bounded `C(p,q)` alone is
   not enough; the resonances in Section 4.4 are the exact remaining gap.
+
+## 9. Second attack: eight mechanisms and exact results
+
+This section records the continuation attack on the uniform sum subproblem.
+All numbers are exact (integer convolution or exact combinatorial search).
+
+### 9.1 Super-exponential scales plus a gap-filling family
+
+The idea: choose the main packets at scales `M_j` with `M_{j+1} ≫ M_j²`, so
+each `n` lies in `O(1)` pair intervals, then fill the huge gaps with a second
+family at intermediate scales.
+
+The exact obstruction is the cross term between a gap packet at scale
+`M_gap` and a main packet at scale `M_main`.  The main packet has length
+`M_main`; the number of gap-packet points in an interval of length `M_main`
+bounds the cross term.  For `k=4`:
+
+| p_main | M_main | p_gap | M_gap | ratio | max gap points in length M_main |
+|---:|---:|---:|---:|---:|---:|
+| 29 | 6,728 | 41 | 13,448 | 2.0 | 486 |
+| 29 | 6,728 | 101 | 81,608 | 12.1 | 212 |
+| 29 | 6,728 | 211 | 356,168 | 52.9 | 117 |
+| 29 | 6,728 | 503 | 2,024,072 | 300.8 | 82 |
+| 29 | 6,728 | 1009 | 8,144,648 | 1210.6 | 43 |
+| 13 | 1,352 | 101 | 81,608 | 60.4 | 55 |
+| 13 | 1,352 | 1009 | 8,144,648 | 6024.1 | 12 |
+
+The count decays like `M_main / p_gap = √(M_main/ratio)`.  To make it `O(1)`
+one needs `ratio ≳ M_main`, i.e. a **cubic** separation `M_gap ≳ M_main³`,
+not the quadratic `M_main²`.  A cubic hierarchy has even larger gaps; filling
+them needs even more separation.  Therefore a second gap-filling family
+cannot cover the gaps with bounded cross terms.  This is a precise negative
+result for mechanism 1.
+
+### 9.2 Low-discrepancy / random offsets
+
+Exact max `r` and coverage for `J=8`, `k=4`, fixed-coefficient packets
+(`offset_random.py`, `offset_deterministic.py`).  Base offsets `x_j=M_j`
+give `max r = 1046`, coverage `0.9906`.
+
+| offset rule | max r | coverage |
+|---|---:|---:|
+| base `x_j=M_j` | 1046 | 0.9906 |
+| random `±5%` (6 trials) | 1030–1092 | 0.974–0.999 |
+| random `±10%` | 1032–1100 | 0.946–0.997 |
+| random `±20%` | 1020–1094 | 0.914–1.000 |
+| random `±30%` | 918–1268 | 0.901–0.997 |
+| constant `+5%` | 1020 | 0.998 |
+| constant `+20%` | 964 | 0.996 |
+| constant `+30%` | 920 | 0.994 |
+| Beatty `φ` | 932 | 0.9997 |
+| Beatty `√2` | 1048 | 0.9996 |
+| Sturmian alternating | 1014 | 0.996 |
+| `x_j=⌊φ M_j⌋` | 798 | 0.9887 |
+| `x_j=⌊√2 M_j⌋` | 876 | 0.9923 |
+
+No rule reduces the maximum below about 800 or gives full coverage with a
+bounded maximum.  The resonances move but do not disappear.  The best
+deterministic rule (`⌊φ M_j⌋`) is still 800, two orders of magnitude above
+the target.
+
+### 9.3 Hierarchical/tree construction and finite overlap-≤2 configurations
+
+A direct search (`overlap_search2.py`) for offsets making the pair intervals
+`[x_i+x_j, x_i+x_j+2 min(M_i,M_j)]` cover `[0,N]` with global overlap `≤2`
+found exact solutions:
+
+| K | M | N | offsets x | coverage histogram |
+|---:|---|---:|---|---|
+| 5 | 10,20,40,80,160 | 400 | 0,343,400,387,16 | 1:362, 2:39 |
+| 6 | 10..320 | 800 | 0,397,648,465,21,354 | 1:410, 2:391 |
+| 7 | 10..640 | 1600 | 0,1087,21,806,1530,1267,102 | 1:925, 2:676 |
+| 8 | 10..1280 | 3200 | 0,1211,21,1695,3153,102,423,2137 | 1:1430, 2:1771 |
+
+The K=7 and K=8 configurations were independently rechecked: uncovered 0,
+overflow 0, min coverage 1, max coverage 2.  This is a genuine finite
+support-tiling with overlap 2 for 8 scales.
+
+However, these configurations are **not nested** and are not self-similar:
+the K=8 offsets are not an extension of the K=7 offsets, and many intervals
+start beyond `N` (the configuration wraps around the boundary).  A greedy
+extension that fixes the previous offsets fails at `K=6` (`unc=0, over=58`
+after refinement).  A decreasing-scale greedy (largest packet first, then fill
+gaps) keeps coverage but the overflow grows with the number of scales:
+`over=7` at `K=10, N=1600`, and `over=20–32` at `N=6400`.  The total interval
+length of a full geometric descending chain is `≈2N(K−1)`, so the average
+overlap grows linearly in `K`; the boundary-wrap trick that saves the small
+`K` solutions does not scale.
+
+Conclusion for mechanisms 3 and 7: the support geometry alone is not an
+obstruction (overlap 2 is achievable for `K≤8`), but no nested/constructive
+infinite extension was found.  This is the sharpest positive finite result of
+the second attack and the exact remaining difficulty.
+
+### 9.4 Random offsets with alteration / Poisson tail
+
+The random-offset table in 9.2 is the measurement.  The maximum stays at
+`~1000` for every offset distribution tried; deleting a sparse set to remove
+the over-represented `n` would have to remove `O(log n)` resonances per `n`,
+which destroys coverage.  No finite truncation or alteration was found.
+
+### 9.5 Cocycle/CRT alignment
+
+The idea: assign each packet a residue class `a_j mod q` so that the pair
+classes `a_i+a_j` are distinct, making at most one pair contribute to each
+`n`.  The exact tradeoff for `p=101, k=4` (`Q` has 2408 points, length
+81,608):
+
+| q | occupied classes | max points in a class | keep fraction |
+|---:|---:|---:|---:|
+| 101 | 101/101 | 24 | 1.0% |
+| 202 | 202/202 | 12 | 0.5% |
+| 404 | 404/404 | 6 | 0.25% |
+| 808 | 808/808 | 3 | 0.12% |
+| 1616 | 1408/1616 | 3 | 0.12% |
+
+Confining the packet to one residue class leaves 0.1–1% of its points, so its
+sumset can no longer cover its scale.  The position-basis variant fails for a
+second reason: the block sumset has length comparable to the modulus `m`, so
+any window of length `m` contains `Ω(m)` position pairs, not `O(1)`, even if
+the exact position representation is bounded.  This rules out mechanism 5 for
+this packet family.
+
+### 9.6 Different packet families
+
+**Singer difference sets.**  Exact difference sets found by backtracking:
+
+| v | k | D | max r_{D+D} | max r_A for A=D∪(−D) | coverage |
+|---:|---:|---|---:|---:|---:|
+| 7 | 3 | 0,1,3 | 2 | 5 | 7/7 |
+| 13 | 4 | 0,1,3,7 | 3 | 7 | 13/13 |
+| 21 | 5 | 0,1,3,7,12 | 3 | 9 | 21/21 |
+| 31 | 6 | 0,1,3,8,12,18 | 2 | 11 | 31/31 |
+
+The self-spike `max r_A` grows like `√v` (5,7,9,11), so the family is not
+uniformly bounded even though its cross-correlations between different `v`
+are small (3–4).  A translate moves the spike but cannot remove it.
+
+**Ding–Sun–Zhao bases** at `m=40,41,43` (`A={0..19}∪{20j mod m}`): sizes
+21,30,31; max `r` 21,30,29; coverage complete; pairwise cross-correlations
+all 21.  Not useful.
+
+### 9.7 Finite inductive construction
+
+This is 9.3.  The overlap-2 configurations exist for `K≤8` but no induction
+that preserves overlap 2 while extending the range was found.  The global
+K=8 solution changes all offsets; the nested greedy fails at K=6; the
+decreasing greedy overflow grows linearly in the number of scales.
+
+### 9.8 Proof of the obstruction for this packet family
+
+For the geometric construction with `x_j=M_j`, the global maximum has the
+following exact nonzero-pair counts (`gap_resonance.py`):
+
+| J | n | nonzero packet pairs | total r |
+|---:|---:|---:|---:|
+| 7 | 2,267,610 | 15 | 962 |
+| 8 | 3,524,647 | 17 | 1046 |
+| 9 | 4,725,488 | 19 | 1152 |
+| 10 | 6,826,933 | 20 | 1252 |
+
+The count grows by about 1.7 per scale and the total by about 97 per scale.
+The far pairs do not decay: at `J=10` the pairs `(0,9)` and `(0,10)` have
+scale ratios 41.8 and 56.2 and still contribute 30 and 22.  Random and
+low-discrepancy offsets move the maximum but keep it at 798–1268.  Therefore
+the packet family does **not** satisfy the uniform sum bound (3.8') for
+geometric scales: at the resonant `n`, the cross-correlation sum is
+`Ω(log n)`, not `O(1)`.
+
+This is the exact obstruction for the Bhalla packet family: the block
+cross-correlation has the right *average* decay, but at the resonant `t` it is
+at its maximum, and there are `Θ(log n)` such pairs.  A different packet
+family would need a pointwise bound at the resonant `t`, not just an average
+bound, or a support tiling with a nested infinite extension.
+
+## 10. Updated bottom line
+
+* The finite block, packet, coverage lemma, and the reduction to the
+  cross-correlation sum are unchanged and verified.
+* The uniform sum bound (3.8') is **false** for the geometric Bhalla packet
+  construction: the exact resonant counts are `15,17,19,20` and totals
+  `962,1046,1152,1252` for `J=7..10`, i.e. `r_A = Ω(log n)`.
+* Finite support tilings with overlap `≤2` exist for `K≤8` (exact offsets in
+  9.3), but no nested/constructive infinite extension was found.  This is the
+  sharpest remaining positive lead.
+* The second attack did not produce a counterexample, but it converted the
+  vague "resonance" into exact finite tables and a precise negative result
+  for the packet family.
