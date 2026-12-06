@@ -55,15 +55,15 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active deep proof track on Erdos28**: the **asymptotic cap-7 analytic
-transfer**. The finite threshold is paused at L=365 (bracket `[365,1313]`,
-exact-basis scope only), and the construction/counterexample track is closed
-with a family-independent obstruction. We hold lease
+**One active deep proof track on Erdos28**: the full `limsup r = ∞` problem,
+after the paper-level **`limsup r ≥ 8`** transfer for asymptotic bases. The
+finite threshold is paused at L=365 (bracket `[365,1313]`, exact-basis scope
+only), and the construction/counterexample track is closed with a
+family-independent obstruction. We hold lease
 `9145239f-eb73-465c-bcbd-6f75ccce3b85`; the desk role is **checker**, with
-@NONO6202 as lead. The lead has proposed an Abel/Taylor variance barrier plus
-a finite PSD certificate for the cap-7 case. Formalization is paused.
-Publishing PR #198083, PR #199099, PR #199615 and **PR #200088** are open;
-they are checked manually at iteration boundaries, not by an idle watcher.
+@NONO6202 as lead. Formalization is paused. Publishing PR #198083,
+PR #199099, PR #199615 and **PR #200088** are open; they are checked manually
+at iteration boundaries, not by an idle watcher.
 
 - [ ] **ERDOS28-DEEP** - deep attack on the Erdős–Turán conjecture.
   Worktree `worker/erdos28-deep`, branch kept in sync; spec `ERDOS28-DEEP`.
@@ -103,13 +103,20 @@ they are checked manually at iteration boundaries, not by an idle watcher.
   `7+2|F|`, so g=7 alone does not rule it out; the lead's analytic transfer
   or the full all-g `R1.H1` is still needed. DRAT pipeline validated on
   L=70,g=5 (949,728 B proof, 655,971 B core, both VERIFIED) and L=20,g=3.
-  Pivot: the finite threshold is paused at L=365. The worker is resumed on
-  the **asymptotic** Abel/Taylor transfer: the corrected normalized random
-  holomorphic function, the moment identifications `E|f(0)|²=M`,
-  `E|f(z)|²=M/(1-|z|²)^{1/2}`, `E|f(z)|⁴=K/(1-|z|²)`, the radial trace
-  bound, the cutoff/translation errors, and the final cap-7 contradiction
-  for asymptotic bases. This is the central remaining path to
-  `limsup r ≥ 8`; the full `limsup r = ∞` still needs a new mechanism.
+  Pivot: the finite threshold is paused at L=365. The asymptotic transfer is
+  now **completed at paper level**: the earlier "gap" was an arithmetic error
+  (`E_θ|F|² = F(e^{−2t Re w})`, not its square; the old profile script had
+  computed `E|F|⁴`). With `f(z)=(2t)^{1/4}(1−z)^{−1/2}F(e^{iθ}e^{−tw})1_{|θ|>L}`,
+  the second moment is `E|f(z)|²→√μ/√(1−|z|²)`, the deleted arc carries
+  exactly `μ²`, the full fourth moment is `ν/(1−|z|²)`, `K=ν−μ²`, and the SDP
+  gives `k=(ν−μ²)/μ>1.07403`. Off the diagonal `r∈{2,4,6}`, so `ν≤8μ−12` and
+  `k≤8−4√3<1.07403`, a contradiction. Hence **`limsup r ≥ 8` for asymptotic
+  bases** — paper level, with the Lean scope lemmas checked
+  (`fano_support_le`, `centered_cap_bound`, `cap_seven_from_moments`); the
+  analytic estimates still need Lean formalization.
+  The full `limsup r = ∞` still needs a new mechanism. The worker is resumed
+  on cap-support SDP constraints, sixth/eighth moments, `r(n)` vs `r(2n)`,
+  the 0/1 convolution identity, Erdős–Fuchs, and a cap-dependent barrier.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1029,3 +1036,11 @@ not their branches.
   cutoff/translation errors, and the final cap-7 contradiction for asymptotic
   bases. This is the central remaining path to `limsup r ≥ 8`; the finite
   L=365 search is paused.
+- 2026-12-07 - asymptotic transfer **completed at paper level**: the
+  normalization is fixed, `E|f(z)|²→√μ/√(1−|z|²)`, the deleted arc carries
+  exactly `μ²`, `K=ν−μ²`, and the exact SDP certificate gives
+  `k>1.07403`. With off-diagonal `r∈{2,4,6}` and `ν≤8μ−12`, this yields
+  `k≤8−4√3<1.07403`, so **`limsup r ≥ 8` for asymptotic bases**. Lean scope
+  lemmas checked; analytic estimates still to formalize. The worker is
+  resumed on the full `limsup r = ∞` problem via cap-support SDP, higher
+  moments, `r(n)` vs `r(2n)`, the 0/1 convolution, and Erdős–Fuchs.
