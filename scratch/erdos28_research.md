@@ -28,10 +28,12 @@ only (no floating point in the final comparison).
    both constants.  The N = 24 certificate is the one the lead quoted; the
    margin over `8 − 4√3` is about `2.23e−3`.
 
-   This is a statement about the SDP, conditional on the analytic transfer
-   from a bounded-`r` basis to the SDP constraints (§2.1).  The certificate
-   itself is unconditional and exactly checked; the *derivation* of the SDP
-   constraints is the remaining gap.
+   This is an exact statement about the SDP; the corrected Abel/Taylor transfer
+   in `scratch/erdos28_abel_transfer.md` connects it to an asymptotic basis
+   (the earlier "normalization gap" in §2.1 was an arithmetic error:
+   `E|F|²=F(e^{−2t})`, not `F(e^{−2t})²`).  The certificate itself is
+   unconditional; the paper-level transfer uses only the standard uniform
+   Abel/deletion estimates listed in that document.
 
 2. **The argument proves `limsup r ≥ 8`, not `limsup r = ∞`.**  The cap
    calculation is: if `b ≤ r ≤ a` eventually then the normalised barrier `k`
@@ -219,82 +221,33 @@ Nothing in the exact check depends on the numerical solver beyond producing
 the integer matrices, and any integer matrices satisfying the identity would
 do.
 
-### 2.1 The precise gap: normalization and moment profiles
+### 2.1 Correction: the normalization is consistent (superseded)
 
-The note #1592595 as transcribed defines
+An earlier version of this log claimed the transcribed formula
+`f(z) = (2t)^{1/4}(1−z)^{−1/2}F(e^{iθ}e^{−t(1+z)/(1−z)})` gives a divergent
+`E|f(0)|²` and a non-radial profile.  **That was an arithmetic error**: the
+correct second moment is
 
-`f(z) = (2t)^{1/4}(1−z)^{−1/2} F(e^{iθ} e^{−t(1+z)/(1−z)})`
+`E_θ|F(e^{iθ}e^{−tw})|² = Σ_{a∈A} e^{−2t a Re w} = F(e^{−2t Re w})`,
 
-and claims
+not `F(e^{−2tRe w})²` (the latter is `Σ r(n)e^{−2tRe w n}`, the second moment
+of `F`, not of `|F|`).  My old `erdos28_profile_test.py` computed
+`Σ r(n)|φ|^{2n} = E|F|⁴`, i.e. the fourth moment, so its non-radial
+`|1−z|/(1−|z|²)` was the fourth-moment profile, not the second.
 
-`E|f(0)|² → M`, `E|f(z)|² → M/(1−|z|²)^{1/2}`,
-`E|f(z)|⁴ → K/(1−|z|²)`, `E|[z^n]f²|² → k = K/M²`.
+With the correct `E|F|² = F(e^{−2tRe w})`,
 
-A direct computation with the transcribed formula gives, for `z` fixed and
-`t → 0` (writing `t' = t(1−|z|²)/|1−z|²` and using
-`Σ r(n)w^n = μ(t')/(1−w)` with `w = |φ(z)|²`),
+`E|f(z)|² = (2t)^{1/2}|1−z|^{−1}F(e^{−2tRe w}) → √μ/√(1−|z|²)`,
 
-`E|f(z)|² = (2t)^{1/2}|1−z|^{−1} Σ r(n)|φ(z)|^{2n}`
-`         ≈ (2t)^{1/2}|1−z|^{−1} · μ|1−z|²/(2t(1−|z|²))`
-`         = μ|1−z|/(√(2t)(1−|z|²))`.
-
-In particular `E|f(0)|² ≈ μ/√(2t) → ∞` (for `μ ≥ b > 0`), and the profile is
-`|1−z|/(1−|z|²)`, not `(1−|z|²)^{−1/2}`.  The fourth moment is
-`E|f(0)|⁴ = (2t)Σ r(n)²e^{−2tn} ≈ 2t·μ'/(2t) = μ'`, finite.  So the raw
-formula has a divergent second moment and a non-radial profile.
-
-I checked this numerically (`scratch/erdos28_profile_test.py`) for
-`A = {⌊k²/2⌋}`, `t = 1e−3`:
-
-```
-z=0.3   M/M0=0.760   |1-z|/(1-r2)=0.769   (1-r2)^-1/2=1.048
-z=0.6   M/M0=0.604   |1-z|/(1-r2)=0.625   (1-r2)^-1/2=1.250
-z=0.9   M/M0=0.473   |1-z|/(1-r2)=0.526   (1-r2)^-1/2=2.294
-z=0.9i  M/M0=7.248   |1-z|/(1-r2)=7.081   (1-r2)^-1/2=2.294
-```
-
-The exact sum follows the non-radial `|1−z|/(1−|z|²)` profile, not the
-claimed radial one.  (The model's `r` is unbounded, so the Abel asymptotic is
-only approximate; the qualitative non-radial factor `|1−z|` is however forced
-by the algebra for any `r` with a finite Abel mean, and the divergence at
-`z=0` is independent of `r`.)
-
-Conclusion: **the transcribed formula cannot be the exact normalized object of
-the proof.**  Either a normalization factor is missing from the brief, or the
-sampling/substitution differs.  The finite certificate is unaffected, but the
-constants `1.074` and `8−4√3` are only meaningful once the corrected
-normalization and the moment-identification lemmas are supplied.  This is the
-precise gap I could not close from the available notes.  COBOL0825's own note
-lists exactly this ("the Fourier coefficients of the sampled generating
-function, cutoff/window integrals and identification of the limiting Gram
-entries") as remaining source work.
-
-A second, independent check of the same gap: the disk construction samples
-`F` at `e^{iθ−t}` with `θ` uniform.  For a random set the sum
-`F(e^{iθ−t})` has `~1/t` terms with independent phases, so `|F|²`
-concentrates: its variance is `~1/t` while its mean squared is `~1/t²`, i.e.
-the coefficient of variation is `O(√t)`.  A positive `k = Var/mean²` at scale
-`t` therefore cannot come from the `θ`-average of `|F|²` alone; the exact
-normalization must use a different (probably `θ`-dependent or Taylor-coefficient)
-functional.  The SDP's `k` is not the variance of `|F|²` in the naive
-normalization.
-
-The desired profiles are exactly those of the Gaussian analytic function with
-covariance kernel `(1−z\bar w)^{−1/2}`: its Taylor coefficients are
-independent Gaussian with `E|a_i|² = c_i`, its second moment is
-`(1−|z|²)^{−1/2}`, and its fourth moment is `2(1−|z|²)^{−1}`.  The actual `f`
-is a non-Gaussian perturbation with the same second/fourth profiles; the SDP
-constant `1.074` is the minimum of `k` over all such perturbations, while a
-true basis would have some `k ∈ [1.074, 2]`.  The cap contradiction needs only
-the universal lower bound `k ≥ 1.074` and the cap upper bound
-`k ≤ (√a−√b)²`, both in the *same* normalization; the missing piece is
-precisely that the normalization used for the cap bound is the one for which
-the SDP constraints hold.
-
-
-This does **not** show the lead's argument is wrong: it shows the brief does
-not determine the analytic object well enough for an independent end-to-end
-check, and the paper-level transfer remains to be written/formalised.
+and `M²=μ`, finite.  The fourth moment is `ν/(1−|z|²)`; the deleted arc
+carries exactly `μ²/(1−|z|²)` by the Poisson-kernel identity
+`⟨V,H⟩=μ_t` with `‖H‖₂=1`; hence the deleted fourth moment is
+`K=ν−μ²`, and `k=K/M²=(ν−μ²)/μ`.  The full derivation, with the exact
+constant 1 in the arc bound, is in `scratch/erdos28_abel_transfer.md`.
+`scratch/erdos28_transfer_check.py` confirms the second/fourth profile
+ratios to 0.1–0.6% at `t=3·10⁻⁴` (see that file).  This closes the
+normalization gap; the remaining paper-level work is the standard uniform
+error bookkeeping, not a defect of the constants.
 
 
 ---
@@ -376,6 +329,17 @@ from this family of constraints is `limsup r ≥ ?`: the cap at `a=8` gives
 `(√8−√2)² = 2`, which is not strictly below 2, so even the ideal `k_∞ = 2`
 would not exclude cap 9.  Thus the fourth-order method is *provably* capped at
 cap 7.
+
+Clarification after the corrected transfer.  The SDP's `H_n` are the Gram
+matrices of the coefficients of the **deleted** `f`; its raw anti-diagonal
+fourth moment is already the centered `K=ν−μ²`, because the arc (which
+carries `μ²`) has been removed.  The Gaussian point above has no deleted arc;
+it is a feasible point of the *relaxation* defined by the PSD and lag
+constraints alone.  Its role is only to show that the relaxation's optimum is
+at most `2`; it does not represent a true basis and does not weaken the lower
+bound `k ≥ 1.074` for the true class.  For cap 7 the true class has
+`k ≤ 8−4√3 = 1.0718`, which is *below* the relaxation's lower bound — that is
+the contradiction.
 
 Higher-order (6th/8th moment) hierarchies are not covered by this particular
 feasible point.  They add constraints on `r^{*p}` that the Gaussian profile
@@ -767,6 +731,10 @@ Outcome: **no route past cap 7 found.**
 * `scratch/erdos28_cert_check.py` — primal-side check of the dual algebra.
 * `scratch/erdos28_ksweep.py` — k_N sweep.
 * `scratch/erdos28_gaussian.py` — Gaussian feasible point (k=2 obstruction).
+* `scratch/erdos28_abel_transfer.md` — corrected paper-level Abel/Taylor
+  transfer for asymptotic bases (profiles, arc/kernel constant 1, cap-7
+  contradiction, scope).
+* `scratch/erdos28_transfer_check.py` — numerical profile checks.
 * `scratch/erdos28_finite.py` — finite interval-cover backtracking.
 * `scratch/erdos28_profile_test.py` — second-moment profile computation.
 * `scratch/erdos28_moment_test.py` — n-independence test of `v'Hv`.

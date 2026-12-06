@@ -64,6 +64,18 @@ theorem fano_support_le (a b mu : ℝ) (hb : 0 ≤ b) (hba : b ≤ a) :
     ring
   nlinarith [sq_nonneg (mu - Real.sqrt (a * b))]
 
+/-- The centered fourth-moment cap step.  If `ν ≤ (a+b)μ − ab` (the pointwise
+bound `r² ≤ (a+b)r − ab`), then the deleted/centered ratio
+`(ν − μ²)/μ` is at most `(√a − √b)²`. -/
+theorem centered_cap_bound (a b mu nu : ℝ) (hb : 0 ≤ b) (hba : b ≤ a)
+    (hmu : 0 < mu) (hnu : nu ≤ (a + b) * mu - a * b) :
+    (nu - mu ^ 2) / mu ≤ (Real.sqrt a - Real.sqrt b) ^ 2 := by
+  rw [div_le_iff₀ hmu]
+  have h1 : nu - mu ^ 2 ≤ (a + b) * mu - a * b - mu ^ 2 := by linarith
+  have h2 : (a + b) * mu - a * b - mu ^ 2 = (a - mu) * (mu - b) := by ring
+  have h3 := fano_support_le a b mu hb hba
+  nlinarith
+
 /-- The cap threshold: if `2 ≤ a` and `(√a − √2)²` reaches the certified
 barrier then `a > 6`.  Contrapositive: every even cap `a ≤ 6` is excluded. -/
 theorem cap_exceeds_six (a : ℝ) (ha2 : 2 ≤ a)
