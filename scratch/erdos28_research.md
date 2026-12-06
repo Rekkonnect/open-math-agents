@@ -529,7 +529,10 @@ Problem: for given g and L, find `S ⊆ [0,L]` with `[0,L] ⊆ S+S` and
   the L=347 witness is
   `{0,1,2,3,4,5,6,9,10,12,20,21,25,36,43,50,52,63,72,80,87,94,100,108,122,
   135,148,161,174,187,200,204,217,230,243,256,269,282,298,311,324,340,346,347}`,
-  size 44.  So the threshold is at least **348**.  Example at L = 120:
+  size 44.  Warm-starting Cadical from this witness then solved
+  **every L = 348,...,364 in under one second each**, so the threshold is at
+  least **365**.  L=365 is the current critical instance (materially harder
+  than 348–364; see below).  Example at L = 120:
   `S = {0,1,2,3,4,5,7,9,11,13,17,21,27,32,46,47,52,61,64,76,85,95,100,114,120}`,
   size 25, max ordered r = 7.  The deterministic search times out at
   `L = 350` (5·10^7 nodes, 4501 s) and `L = 500, 800, 1200` (2·10^7 nodes
