@@ -706,17 +706,64 @@ Outcome: **no route past cap 7 found.**
 
 ---
 
+## 5A. Full-target attacks F1–F8 (after the cap-7 theorem)
+
+The detailed write-up with exact numbers is `scratch/erdos28_full_attacks.md`.
+Summary of the eight materially different attacks on `limsup r = ∞`:
+
+* **F1 (cap support in the SDP).** Support-only moment problem: the optimum
+  is the two-point law, value `(√a−√b)²`; `1.074` beats it only for `a≤6`.
+  The fourth-order relaxation is capped at `k≤2` by the Gaussian point.
+* **F2 (sixth/eighth moments).** `E|f(0)|^6 ≍ t^{−1/2}` because
+  `F³=1_A*r` has coefficients `≍|A|`; the ratio `E6/E4^{3/2} ≍ t^{−1/2}`
+  diverges numerically (7.36, 12.16, 25.22 at `t=3e−3,1e−3,3e−4`).  No
+  single normalization makes the fourth and sixth moments finite.
+* **F3 (`r(n)` vs `r(2n)`).** The dilation correlation is
+  `C/k²≈2.12–2.17` for the interval witnesses, near the coverage baseline,
+  far below the cap; the trivial bounds give no growing inequality.
+* **F4 (periodic/Ruzsa).** A periodic lift has positive density and
+  `E|f(0)|²≍t^{−1/2}` (12.8→40.4); it is outside the zero-density profile
+  class, so `R_m=6` cannot test the corrected profiles.
+* **F5 (Erdős–Fuchs).** The cumulative average has residual `Θ(√N)`
+  (numerically `1.42–1.49√N`), far above the `N^{1/4}log^{−1/2}` threshold;
+  EF does not exclude a bounded-`r` basis.
+* **F6 (cap-dependent centered fourth moment / 0/1 convolution).** The
+  two-point law `r∈{2,g}` **is finitely realizable**: g=4 SAT at L=30,60 and
+  NONE at 70+; g=6 SAT at L=30,35,40,45 (L=45 witness
+  `{0,1,3,5,7,8,14,15,22,23,28,31,37,41}`, 26 twos and 11 sixes).  So the
+  0/1 convolution does not exclude the extremal law pointwise; the
+  obstruction is global extension.
+* **F7 (new barrier: dichotomy/singularity/skewness).** The barrier forces
+  the local mean outside `F_a` (`F_8≈(2.48,6.44)`); a two-point `{2,8}` law
+  with 8% mass on 8 sits on the boundary, has the right `√N` partial sums,
+  and satisfies EF's sparse-exception bound.  The third cumulant changes sign
+  with the mean.  No growing barrier.
+* **F8 (precise obstruction).** Any proof of `limsup r=∞` must use a
+  functional of the 0/1 convolution that is not a single-scale moment of `r`
+  (nor a fixed-order Taylor moment of the deleted `f`).  The two candidates
+  are a cross-scale inequality between Abel distributions at two scales, or a
+  higher-order additive-energy/corner inequality seeing `1_A*r` without the
+  divergent normalization.
+
+**No proof of `limsup r=∞` is claimed.**  The cap-7 theorem and the
+paper-level transfer remain the verified partial result.
+
+---
+
 ## 6. Recommendations
 
 1. The cap-7 result should be stated and submitted as `limsup r ≥ 8` (or the
    density version), **not** as the full conjecture.  The exact target needs
    `limsup = ⊤`; the current argument gives only the lower bound 8.
-2. The most valuable next step is to find an arithmetic constraint that
-   survives the Gaussian feasible point.  Candidates: a quantitative
-   `r(n)`–`r(2n)` or `r(n)`–`r(n+1)` inequality derived from
-   `r = 1_A * 1_A`; a third-order (corner) inequality that fails for the
-   Gaussian; or a compactness/limit argument that uses the *covering* of all
-   n, not just the moments at one scale.
+2. The full target `limsup r = ∞` needs a genuinely new mechanism.  The
+   eight attacks F1–F8 (`erdos28_full_attacks.md`) leave the following precise
+   obstruction: the fourth-order hierarchy is capped at `k≤2` by the Gaussian
+   relaxation; the support bound is maximized (and finitely realized) by the
+   two-point law; the sixth/eighth moments see `1_A*r` and diverge like
+   `t^{−1/2}`.  The next step is a cross-scale arithmetic inequality or a
+   higher-order additive-energy/corner inequality that is not a single-scale
+   moment.  The sharpest computational targets are the two-point thresholds
+   (g=4: between 60 and 69; g=6: at least 46), not the general SDP.
 3. The finite interval-cover problem is equivalent to the conjecture; a
    cap-7 endpoint computation would be a finite verification but is not
    currently feasible (SAT through L=300, search cost growing fast).
@@ -734,6 +781,11 @@ Outcome: **no route past cap 7 found.**
 * `scratch/erdos28_abel_transfer.md` — corrected paper-level Abel/Taylor
   transfer for asymptotic bases (profiles, arc/kernel constant 1, cap-7
   contradiction, scope).
+* `scratch/erdos28_full_attacks.md` — eight full-target attacks F1–F8 and the
+  precise surviving obstruction.
+* `scratch/erdos28_twovalued.py` — two-valued 0/1 convolution search.
+* `scratch/erdos28_attacks.py`, `scratch/erdos28_attacks2.py` — higher-moment
+  scaling, periodic lift, dilation correlation, EF error, support values.
 * `scratch/erdos28_transfer_check.py` — numerical profile checks.
 * `scratch/erdos28_finite.py` — finite interval-cover backtracking.
 * `scratch/erdos28_profile_test.py` — second-moment profile computation.
