@@ -56,10 +56,12 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active deep proof track on Erdos28**: the full `limsup r = ∞` problem,
-after the paper-level **`limsup r ≥ 8`** transfer for asymptotic bases. The
-finite threshold is paused at L=365 (bracket `[365,1313]`, exact-basis scope
-only), and the construction/counterexample track is closed with a
-family-independent obstruction. We hold lease
+currently attacking the F7 reduction (**`limsup r ≥ 9`** via excluding cap-8
+interval covers with extreme Abel mean), after the paper-level
+**`limsup r ≥ 8`** transfer for asymptotic bases. The finite threshold is
+paused at L=365 (bracket `[365,1313]`, exact-basis scope only), and the
+construction/counterexample track is closed with a family-independent
+obstruction. We hold lease
 `9145239f-eb73-465c-bcbd-6f75ccce3b85`; the desk role is **checker**, with
 @NONO6202 as lead. Formalization is paused. Publishing PR #198083,
 PR #199099, PR #199615 and **PR #200088** are open; they are checked manually
@@ -114,9 +116,19 @@ at iteration boundaries, not by an idle watcher.
   bases** — paper level, with the Lean scope lemmas checked
   (`fano_support_le`, `centered_cap_bound`, `cap_seven_from_moments`); the
   analytic estimates still need Lean formalization.
-  The full `limsup r = ∞` still needs a new mechanism. The worker is resumed
-  on cap-support SDP constraints, sixth/eighth moments, `r(n)` vs `r(2n)`,
-  the 0/1 convolution identity, Erdős–Fuchs, and a cap-dependent barrier.
+  Eight full-∞ attacks: cap-support SDP is saturated at the two-point law
+  `(√a−√b)²`; the exact certificate beats it only for `a≤6`; sixth/eighth
+  moments diverge like `t^{−1/2}`; `r(n)` vs `r(2n)` gives no growing
+  inequality; periodic/Ruzsa lifts are a different density regime; Erdős–Fuchs
+  is too weak. The two-point extremal is finitely realizable (g=4 threshold
+  L=69; g=6 SAT at L=45), so the 0/1 convolution does not exclude it
+  pointwise; the obstruction is global extension. F7 reduction: a cap-8
+  counterexample must have Abel mean outside `(2.4835,6.4425)`; hence
+  **`limsup r ≥ 9`** follows if cap-8 interval covers with extreme mean are
+  excluded for all L. F8 exact surviving obstruction: a cross-scale Abel
+  inequality or a higher-order additive-energy/corner inequality seeing
+  `1_A*r` without the divergent normalization. The worker is resumed on F7
+  with SAT/MILP/CP-SAT extreme-mean constraints, F8 as fallback.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1044,3 +1056,13 @@ not their branches.
   lemmas checked; analytic estimates still to formalize. The worker is
   resumed on the full `limsup r = ∞` problem via cap-support SDP, higher
   moments, `r(n)` vs `r(2n)`, the 0/1 convolution, and Erdős–Fuchs.
+- 2026-12-07 - full-∞ eight-attack report: no growing barrier. Cap-support
+  SDP is saturated at the two-point law; sixth/eighth moments diverge like
+  `t^{−1/2}`; `r(n)` vs `r(2n)` gives no growing inequality; periodic lifts
+  are outside the zero-density profile; Erdős–Fuchs is too weak; the
+  two-point extremal is finitely realizable (g=4 threshold 69, g=6 SAT at 45).
+  F7 reduction: a cap-8 counterexample requires Abel mean outside
+  `(2.4835,6.4425)`, so **`limsup r ≥ 9`** follows if cap-8 covers with
+  extreme mean are excluded for all L. F8 precise obstruction: a cross-scale
+  Abel inequality or higher-order additive-energy/corner inequality. Worker
+  resumed on F7 with SAT/MILP/CP-SAT extreme-mean constraints.
