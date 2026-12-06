@@ -45,7 +45,10 @@ or prove that a whole class of constructions cannot work.
    positive finite result is an exact support tiling with overlap `≤2` for
    `K=5..8` and overlap `≤3` for `K=9..14` (Section 9.3); however, the small
    packets' offsets grow with the largest scale, so the configurations do not
-   compactify to an infinite set, and no nested extension was found.
+   compactify to an infinite set, and no nested extension was found.  The
+   periodic chain of the overlap-2 block has support overlap 6 and constant
+   uncovered set, but the copy-index factor `s+1` or the Sidon window count
+   makes `r_A` unbounded (Section 9.9).
 5. Fifteen materially different constructions/approaches were tried; the
    failures and their exact mechanisms are in Section 5.
 
@@ -547,6 +550,8 @@ All scripts are in `scratch/erdos28_build/`:
   residue-class tradeoff (Sections 9.5, 9.6).
 * `gap_resonance.py` - gap-filling cross-term table and resonant pair counts
   (Sections 9.1, 9.8).
+* `periodic_chain.py` - periodic chain of the K=8 overlap-2 block and the
+  window-count obstruction (Section 9.9).
 
 Reproduction (Windows, prepared SDP venv):
 ```
@@ -771,6 +776,39 @@ cross-correlation has the right *average* decay, but at the resonant `t` it is
 at its maximum, and there are `Θ(log n)` such pairs.  A different packet
 family would need a pointwise bound at the resonant `t`, not just an average
 bound, or a support tiling with a nested infinite extension.
+
+### 9.9 Periodic chain of the overlap-2 block and the window-count obstruction
+
+Take the K=8 block `B` (Section 9.3) and place copies at spacing `L`:
+`A = ⋃_{k≥0}(B + kL)`.  The support of `A+A` is `B+B + Lℕ`.  Exact
+computation (`periodic_chain.py`):
+
+| L | copies | max support overlap | uncovered | integral |
+|---:|---:|---:|---:|---:|
+| 3200 | 2 | 5 | 281 | 20152 |
+| 3200 | 3 | 6 | 281 | 30228 |
+| 3200 | 8 | 6 | 281 | 80608 |
+| 4000 | 8 | 4 | 330 | 80608 |
+| 4800 | 8 | 4 | 2248 | 80608 |
+| 6400 | 8 | 4 | 2248 | 80608 |
+
+At `L=N=3200` the support overlap stabilizes at `6` and the uncovered set is
+constant (`281` points, all at the ends), so the *support* tiling is
+excellent.  But the copy index set is `ℕ`, and
+```
+r_A(n) = ∑_{s≥0} (s+1) r_B(n−sL),
+```
+because `s=k+l` has `s+1` ordered index pairs.  The factor `s+1` grows
+linearly, so `r_A` is unbounded even though the support overlap is 6.
+
+If one replaces `ℕ` by a Sidon index set `T` to make `r_T≤1`, then `T+T` has
+density at most `1/2` (Kiss–Sándor), so a window of length `N` contains
+`Ω(N)` values of `s` with `n−s∈B+B`; the sum is `Ω(N)`.  This is the
+**window-count obstruction**: the block length `N` must be `O(1)` to keep the
+window sum bounded, but then the block cannot fill the gaps in `T+T`.  The
+finite support tiling cannot be converted into an infinite set without
+solving the index-set covering problem, which is the original #28/#749
+question at the index level.
 
 ## 10. Updated bottom line
 
