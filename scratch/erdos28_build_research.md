@@ -20,14 +20,22 @@ or prove that a whole class of constructions cannot work.
    `M_{j+1}/M_j ≤ (4k−1)/(2k+1)`, then `A+A` is cofinite.  The
    representation bound reduces to one explicit finite quantity
    `C(p,q) = max_n r_{A(p),A(q)}(n)`.
-3. **If `sup_{p≠q} C(p,q) < ∞`, then Erdős–Turán #28 is false.**  This is a
-   precise conditional reduction.  Numerically `C(p,q) ≤ 40` for all tested
-   `p,q ≤ 1200`, and `C(p,q) ≈ 25 (p/q)^{1/2}` for `p < q` (Section 4).
-   The missing ingredient is a proof that `C` is bounded (or even that
-   `C(p,q) ≪ (q/p)^α` with a uniform constant).
-4. If instead `C(p,q)` grows like `log p` (the Poisson-tail heuristic for a
-   random block), the same construction gives a **cofinite** sumset with
-   `r_A(n) = O(log log n)`, a near-miss but not a counterexample.
+3. **Bounded `C(p,q)` alone does not give bounded `r_A`.**  There are
+   `O(log n)` packet pairs whose cross-support contains `n`, and at a
+   resonant `n` the far pairs still contribute constants.  The exact
+   diagnostic in Section 4.4 gives `r_A(n) ≈ 1000–1250` for `J=7–10` and a
+   linear growth in the number of scales, i.e. `r_A = Ω(log n)`.  What would
+   suffice is a uniform bound on the *cross-correlation sum*
+   `S(n) = ∑_{i,j} r_{Q_i,Q_j}(n−M_i−M_j)`, or a decay of the cross-
+   correlations *at the resonant `n`* strong enough to make the geometric
+   series converge.  Bounded `C` and the empirical average decay
+   `≈25(q/p)^{−1/2}` are necessary but not sufficient.
+4. If the resonant cross-correlations decay like `(p_i/p_j)^α` with a
+   uniform constant *at every `n`*, the sum converges and #28 is false.
+   If `C(p,q)` itself grows like `log p`, the same construction gives a
+   cofinite sumset with `r_A(n) = O(log n log log n)`; if `C` is bounded but
+   the resonances persist, the observed growth is `O(log n)`.  Either way
+   this is a near-miss, not a counterexample.
 5. Fifteen materially different constructions/approaches were tried; the
    failures and their exact mechanisms are in Section 5.
 
@@ -175,19 +183,26 @@ The pairs `(i,j)` that can contribute are those with
 ```
 M_i + M_j ≤ n ≤ 2M_i + 2M_j.         (3.7)
 ```
-For `M_j = ρ^j M_1`, the number of such pairs is `O(log n)`; for a fixed `i`
-there are `O(1)` values of `j`.  If `C(p_i,p_j) ≤ C_0` for all `i,j`, then
+For `M_j = ρ^j M_1`, the number of such pairs is `O(log n)`: for a fixed `i`
+there are `O(1)` values of `j`, and `i` ranges over `O(log n)` scales.  If
+`C(p_i,p_j) ≤ C_0` for all `i,j`, then
 ```
-r_A(n) ≤ (#self pairs)·144k + (#cross pairs)·C_0 = O_{k,ρ}(1),   (3.8)
+r_A(n) ≤ (#self pairs)·144k + (#cross pairs)·C_0 = O_{k,ρ}(C_0 log n).   (3.8)
 ```
-because the number of self pairs is `O(1)` and the number of cross pairs is
-`O(1)` for a fixed `n` when the scales are geometric with ratio bounded away
-from 1 (the number of pairs with (3.7) is at most
-`2 log_ρ 2 + O(1)`; for `ρ` close to `ρ_k` this is a small constant).
+The self pairs are `O(1)`; the cross pairs are `O(log n)`.  **Bounded `C_0`
+therefore does not give a bounded `r_A`; it gives `O(log n)`.**  A sufficient
+condition for boundedness is the uniform cross-correlation sum bound
+```
+S(n) := ∑_{i,j: M_i+M_j ≤ n ≤ 2M_i+2M_j} r_{Q_i,Q_j}(n−M_i−M_j) ≤ C_1,  (3.8')
+```
+or a pointwise decay `r_{Q_i,Q_j}(t) ≤ C_1 (M_i/M_j)^α` for all `t` and all
+`i<j`.  The empirical *average* decay (4.1) is not enough: at resonant `n`
+the far pairs are still at constant size (Section 4.4).
 
-**Conditional theorem.**  If `sup_{p≠q} C(p,q) = C_0 < ∞`, then the set
-(3.2) has `A+A` cofinite and `r_A(n) ≤ C(k,ρ,C_0)` for all `n`.  In
-particular, Erdős–Turán #28 is false.
+**Conditional theorem.**  If the uniform sum bound (3.8') holds, then the set
+(3.2) has `A+A` cofinite and `r_A(n) ≤ O(C_1 + 144k)` for all `n`.  In
+particular, Erdős–Turán #28 is false.  The bound (3.8') is strictly stronger
+than boundedness of `C(p,q)`.
 
 ### 3.4 Numerical coverage check
 
@@ -260,9 +275,13 @@ The product `max·√(q/p)` is stable at 17–27.  This is consistent with
 ```
 C(p,q) ≤ C_1 √(q/p)   (p ≤ q),        (4.1)
 ```
-with `C_1 ≈ 30`.  If (4.1) holds with a uniform constant, then in (3.8) the
-sum over `i` of `C(p_i,p_j)` is dominated by a geometric series
-`∑ (M_i/M_j)^{1/4}` and is `O(1)`; the construction gives **bounded** `r_A`.
+with `C_1 ≈ 30`.  If (4.1) holds with a uniform constant, then each term in
+(3.8) decays geometrically with the scale ratio, and the *average* over `n`
+of the cross-correlation sum is `O(1)`.  This is not enough for a pointwise
+bound: at a resonant `n` the far pairs can still sit at their maximum, and
+the sum over `O(log n)` pairs can grow (Section 4.4).  A pointwise version of
+(4.1), uniform in `n`, would give bounded `r_A`; the empirical data supports
+the average but not yet the pointwise statement.
 
 ### 4.3 The precise gap
 
@@ -286,10 +305,52 @@ is a two-prime Weyl/Dedekind-type sum problem.  We did not find a clean
 reference or a short proof.
 
 If `C(p,q)` grows like `log(min(p,q))`, then (3.8) gives
-`r_A(n) = O(log log n)` (the `log p_j` factor times the convergent geometric
-sum).  This is a near-miss: it would produce a **cofinite** sumset with
-`r_A(n) ≪ log log n`, far better than the classical `log n` bases, but not a
-counterexample to #28.
+`r_A(n) = O(log n · log log n)` (the `O(log n)` pair count times the
+`log p_j` factor).  If `C` is bounded but the resonances persist, the count
+is `O(log n)`.  Either way this is a near-miss: it produces a **cofinite**
+sumset with `r_A(n)` logarithmic or slightly worse, far better than the
+classical `log n` bases in the constant, but not a counterexample to #28.
+
+### 4.4 Why bounded `C(p,q)` is not enough: the resonant sum
+
+The exact diagnostic `scratch/erdos28_build/pair_contrib.py` takes the global
+maximum `n = 6,826,933` of the fixed-coefficient construction at `J=10`
+(`k=4`, primes `101,149,173,229,269,317,373,461,541,653,757`) and lists the
+contribution of every packet pair.  The total is `1252`; there are 20
+nonzero pairs, including far pairs:
+
+```
+(7,9) 136   (7,8) 118   (6,9) 96   (5,10) 88   (3,9) 84
+(5,9) 82    (8,8) 82    (3,10) 68  (8,9) 68   (6,10) 64
+(4,9) 62    (4,10) 56   (2,9) 52   (1,10) 40  (2,10) 34
+(7,10) 34   (1,9) 32    (0,9) 30   (0,10) 22  (6,8) 4
+```
+
+The pairs `(0,9)` and `(0,10)` have scale ratio `41.8` and `56.2`, yet still
+contribute `30` and `22`.  Their *average* cross-correlation is `~1` and
+`~0.5`, so the resonant `n` enhances them by a factor 20–40.  As `J`
+increases, new far pairs `(0,J)`, `(1,J)`, ... are added at constant size, so
+the sum grows linearly in `J`, i.e. logarithmically in the scale.
+
+The full-range maxima confirm this:
+
+| J | p_J | M_J | max r over [1,4M_J] |
+|---:|---:|---:|---:|
+| 7 | 461 | 1,700,168 | 962 |
+| 8 | 541 | 2,341,448 | 1046 |
+| 9 | 653 | 3,411,272 | 1152 |
+| 10 | 757 | 4,584,392 | 1252 |
+
+The increments `84, 106, 100` are roughly constant, so `r_A = Ω(log n)` for
+this construction.  This is the precise obstruction: the cross-correlation
+*maximum* decays on average but not at the resonant `n`, and the number of
+resonant pairs is `O(log n)`.
+
+A uniform bound on the *sum* (3.8'), or a pointwise decay of
+`r_{Q_i,Q_j}(t)` at *every* `t` (including the resonances), is what would
+close the construction.  Randomizing the offsets `x_j` would move the
+resonances, but a union bound over all `n` reintroduces a logarithmic loss;
+a subrandom (low-discrepancy) choice of offsets is the natural next attempt.
 
 ## 5. Approaches tried, with exact failure mechanisms
 
@@ -413,17 +474,21 @@ analytic transfer.  Nothing in this hierarchy produces a construction.
 ### 5.15 Cross-prime dense-scale gluing (the promising one)
 
 This is Section 3.  It is the only approach that gives **cofinite** coverage
-with a representation bound that is *constant in the number of scales*,
-conditional only on `sup C(p,q) < ∞`.  The numerical evidence is strong but
-not a proof.
+with a representation bound that is constant in the number of scales, but the
+constant is not automatic: it requires the uniform cross-correlation *sum*
+bound (3.8').  Bounded `C(p,q)` alone gives `O(log n)` because of the
+resonant pairs (Section 4.4).  The coverage half is unconditional; the
+representation half is a precise open finite estimate.
 
 ## 6. What would close the construction
 
 A proof of any of the following would turn Section 3 into a disproof of #28:
 
-1. `sup_{p≠q} C(p,q) < ∞` (best).
-2. `C(p,q) ≤ C_1 (q/p)^α` for some `α>0` and uniform `C_1` (then the geometric
-   sum converges; a `log` factor would still give `O(log log n)`).
+1. The uniform sum bound (3.8'): `∑_{i,j} r_{Q_i,Q_j}(n−M_i−M_j) ≤ C_1`
+   for all `n` (best; it is strictly stronger than bounded `C(p,q)`).
+2. A pointwise decay `r_{Q_i,Q_j}(t) ≤ C_1 (M_i/M_j)^α` for some `α>0` and
+   uniform `C_1`, valid at *every* `t` (including the resonant `t`).  This
+   would make the geometric series in (3.8) converge.
 3. A different block family with *exactly* bounded pairwise cross-correlations
    and one-step coverage.  This is a finite combinatorial design problem:
    a family `{A_p}` of subsets of `[0,m_p)` with
@@ -465,10 +530,15 @@ C:\Users\kalfa\AppData\Local\Temp\opencode\sdpenv\Scripts\python.exe scratch\erd
   bounds, the one-step residue coverage, the middle-interval coverage, the
   coverage half of the dense-scale gluing, and the reduction (3.6).
 * **Numerically supported, not proved**: `C(p,q) ≤ 40` for `p,q ≤ 1200`, and
-  the decay `C(p,q) ≈ 25 (q/p)^{−1/2}`.
+  the *average* decay `C(p,q) ≈ 25 (q/p)^{-1/2}`.
+* **Numerically observed obstruction**: at resonant `n` the cross-correlation
+  sum grows linearly in the number of scales; the full-range maxima are
+  `962, 1046, 1152, 1252` for `J=7,8,9,10`, i.e. `r_A = Ω(log n)` for this
+  construction.
 * **Not claimed**: a counterexample to #28 or #749, or a proof that no
   construction works.
-* **If the cross-correlation hypothesis holds**, the construction in Section 3
-  is an explicit infinite `A` with `A+A` cofinite and `r_A` bounded.  This is
-  the cleanest available route to the "other side" of Erdős–Turán, and it is
-  reduced to a single finite two-prime estimate.
+* **If the uniform sum bound (3.8') holds**, the construction in Section 3 is
+  an explicit infinite `A` with `A+A` cofinite and `r_A` bounded.  This is the
+  cleanest available route to the "other side" of Erdős–Turán, and it is
+  reduced to a single finite two-prime estimate.  Bounded `C(p,q)` alone is
+  not enough; the resonances in Section 4.4 are the exact remaining gap.
