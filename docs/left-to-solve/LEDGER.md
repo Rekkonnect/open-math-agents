@@ -55,7 +55,7 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active deep proof track: Erdos28 (Erdős–Turán conjecture).** We hold
+**Two active deep proof tracks on Erdos28 (Erdős–Turán conjecture).** We hold
 lease `9145239f-eb73-465c-bcbd-6f75ccce3b85`; the desk role is **checker**, with
 @NONO6202 as lead. The lead has proposed an Abel/Taylor variance barrier plus a
 finite PSD certificate for the cap-7 case. Formalization is paused. Publishing
@@ -74,6 +74,25 @@ manually at iteration boundaries, not by an idle watcher.
   Current attack: exact rational dual certificate, cap-dependent SDP with
   support constraints `2 ≤ r ≤ a`, higher moments/third-order energy, and the
   adjacent #749 lower-density toy problem. No release or submission.
+  Findings: the exact N=24/N=40 certificates are verified with integer
+  arithmetic (k ≥ 1.07403025 / 1.07938810); the fourth-order Taylor hierarchy
+  is saturated at k ≤ 2 by an i.i.d. Gaussian feasible point, so it can never
+  reach cap 9; and the transcribed normalization has a precise gap (the raw
+  `f` has divergent second moment and a non-radial profile). The finite
+  interval-cover problem is equivalent to the conjecture by compactness;
+  cap-7 covers exist through L=300.
+
+- [ ] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
+  Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
+  `9145239f-…`.
+  Worker: DeepSeek subagent `ses_db356b40affew8ZUPIQbhPlUeT`.
+  Goal: an explicit infinite `A` with `A+A` cofinite and bounded ordered
+  representations, or the adjacent #749 lower-density construction (bounded
+  representations with sumset lower density arbitrarily close to 1), starting
+  from Bhalla's finite-field/Sidon-block lacunary gluing, Ruzsa's 1990
+  block-gluing, Tao's K-scale toy problem, Ruzsa's number, and the finite
+  interval-cover frontier. No release or submission without an explicit
+  infinite verification.
 
 - [x] **ERDOS-STEPS-EASY-4** - fourth short open-step batch.
   Worktree removed; branch `worker/easy-steps-4` kept; four files merged into
@@ -886,3 +905,13 @@ not their branches.
   `erdos28-deep`, DeepSeek worker `ses_db3a9e183ffe…`) to extract the exact
   rational dual certificate and attack the cap-dependent extension via support
   constraints, higher moments, third-order energy, and the #749 toy problem.
+- 2026-12-06 - `ERDOS28-DEEP` report: exact integer dual certificates verify
+  k ≥ 1.07403025 (N=24) and 1.07938810 (N=40), both above 8−4√3; the
+  fourth-order Taylor hierarchy is saturated at k ≤ 2 by a Gaussian feasible
+  point, so the method cannot reach cap 9; and the lead's transcribed
+  normalization is genuinely incomplete (raw second moment diverges, profile
+  is non-radial). The finite interval-cover problem is equivalent to the
+  conjecture by compactness; cap-7 covers exist through L=300. Started
+  `ERDOS28-BUILD` (worktree `erdos28-build`, DeepSeek worker
+  `ses_db356b40affe…`) to pursue an explicit counterexample or the #749
+  lower-density construction via lacunary finite-field/Sidon gluing.
