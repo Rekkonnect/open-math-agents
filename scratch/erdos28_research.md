@@ -552,9 +552,12 @@ is free); coverage is one clause per n.  Validated at L=120 (SAT, size 24,
 verified independently).  An independent MILP formulation
 (`scratch/erdos28_milp.py`, HiGHS via `scipy.optimize.milp`) uses the same
 variables with the three linear `y = x_a ∧ x_b` inequalities; validated at
-L=120 (feasible, size 23, coverage and max 7 checked).  L=347 is running on
-both the SAT and MILP sides, together with the complete DFS and a randomised
-DFS; the first decisive answer wins.
+L=120 (feasible, size 23, coverage and max 7 checked).  A CP-SAT formulation
+(`scratch/erdos28_cpsat.py`, OR-Tools) uses `AddMultiplicationEquality` for
+`y = x_a x_b` and native cardinality; it solves L=120 in 0.3 s.  L=365 is
+running on the SAT, MILP and CP-SAT sides, together with complete and
+randomised DFS; the HiGHS MILP reached its 900 s limit with no primal
+solution, and the SAT proof solver exceeded one hour (see below).
 
 Monotonicity (important).  If `S'` is a cap-g cover of `[0,L']`, then for any
 `L ≤ L'` the set `S' ∩ [0,L]` is a cap-g cover of `[0,L]`: every
