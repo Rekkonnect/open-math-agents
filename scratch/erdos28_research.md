@@ -301,6 +301,15 @@ version recorded by the lead: for cap `q+1`, `q` even,
 so for `q=6`, `k=1.07398`, `δ ≥ 0.00063014499`.  For `δ = 0` (asymptotic
 basis) the cap-7 contradiction is unconditional.
 
+Context.  For bases that are positive at *every* index (not just eventually),
+`sup_n r(n) ≥ 8` is Borwein–Choi–Chu (Math. Comp. 75 (2006)), proved by the
+finite computation `|E(7)| = 1,268,361,281,038` with maximal prefix length 41
+and degree 328.  Their computation is for everywhere-positive squares and does
+not give the eventual/asymptotic statement.  The lead's contribution, once the
+analytic transfer is supplied, is the eventual version (`A+A` cofinite) and
+the density threshold `δ < 0.00063`; the cap-7 arithmetic itself is the same
+`8−4√3` boundary.
+
 **Not proved:** `limsup r = ∞`.  The cap bound grows like `a` while the
 barrier is a constant.  The threshold is
 
@@ -494,7 +503,8 @@ Problem: for given g and L, find `S ⊆ [0,L]` with `[0,L] ⊆ S+S` and
   27s, with 20 to 174843 search nodes).  Example at L = 120:
   `S = {0,1,2,3,4,5,7,9,11,13,17,21,27,32,46,47,52,61,64,76,85,95,100,114,120}`,
   size 25, max ordered r = 7.  L = 500 exceeded a 2·10^7-node limit after
-  29 minutes (no conclusion); L = 350/400 are being run with 5·10^7 nodes.
+  29 minutes (no conclusion); L = 350 and L = 400 were launched with a
+  5·10^7-node limit and were still running when this log was written.
 
 Compactness: if such `S_L` exist for arbitrarily large L, then a diagonal
 subsequence converges on every finite prefix to `A ⊆ ℕ` with `A+A = ℕ` and
