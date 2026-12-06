@@ -55,19 +55,14 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active deep proof track on Erdos28**: the full `limsup r = ∞` problem,
-currently attacking the F7 reduction (**`limsup r ≥ 9`** via excluding cap-8
-interval covers with extreme Abel mean), after the paper-level
-**`limsup r ≥ 8`** transfer for asymptotic bases. The finite threshold is
-paused at L=365 (bracket `[365,1313]`, exact-basis scope only), and the
-construction/counterexample track is closed with a family-independent
-obstruction. We hold lease
-`9145239f-eb73-465c-bcbd-6f75ccce3b85`; the desk role is **checker**, with
-@NONO6202 as lead. Formalization is paused. Publishing PR #198083,
-PR #199099, PR #199615 and **PR #200088** are open; they are checked manually
-at iteration boundaries, not by an idle watcher.
+**One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu).
+Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
+bases, the exact SDP certificate, and a precise full-infinity obstruction; its
+research is merged and branch preserved. Publishing PR #198083, PR #199099,
+PR #199615 and **PR #200088** are open; they are checked manually at iteration
+boundaries, not by an idle watcher.
 
-- [ ] **ERDOS28-DEEP** - deep attack on the Erdős–Turán conjecture.
+- [x] **ERDOS28-DEEP** - deep attack on the Erdős–Turán conjecture.
   Worktree `worker/erdos28-deep`, branch kept in sync; spec `ERDOS28-DEEP`.
   Lease `9145239f-…`; checker note `#1607998`.
   Worker: DeepSeek subagent `ses_db3a9e183ffeVc38XDFJMgGUZh`.
@@ -129,6 +124,24 @@ at iteration boundaries, not by an idle watcher.
   inequality or a higher-order additive-energy/corner inequality seeing
   `1_A*r` without the divergent normalization. The worker is resumed on F7
   with SAT/MILP/CP-SAT extreme-mean constraints, F8 as fallback.
+  Final: F7 was sign-corrected — the Abel mean must lie **inside**
+  `(2.4835,6.4425)`, so F7 does not give `limsup r ≥ 9`; six F8 mechanisms
+  found no growing barrier. The paper-level `limsup r ≥ 8`, exact certificate,
+  corrected transfer and Lean artifacts are preserved. The precise surviving
+  obstruction is a cross-scale Abel inequality or a higher-order
+  additive-energy/corner inequality seeing `1_A*r` without the divergent
+  sixth-moment normalization. Research merged at `bce5ff940e`; worktree
+  removed, branch kept, session archived; lease released `other`.
+
+- [ ] **ERDOS713-CHECK** - checker on `Erdos713.erdos_713.parts.i`.
+  Worktree `worker/erdos713-check`; lease `901c0c3c-2077-4dc7-83c4-3cea8f8e0346`;
+  desk role checker, lead @mkahugu.
+  Worker: DeepSeek subagent `ses_db24f684affeYLQEQiHh32F6S7`.
+  Focus: verify the 22-vertex `F` finite charging/stability route, the
+  unresolved weighted multiple-completion estimate `W=o(n²)`, the coset host
+  `P_Q` saturation/robustness lemmas, and the arithmetic stability argument.
+  Look for a counterexample or a gap; run exact finite/Lean checks. No
+  release or submission without the full target.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -540,8 +553,8 @@ at iteration boundaries, not by an idle watcher.
 | 9 | `Erdos712.erdos_712` | $500 | 75 | 0 | **RELEASED** `too_hard`; checked limit reduction + `2/3` certificate; matching upper bound is open Turán. |
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
-| 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | H2 step already solved upstream; alternative proof archived, not submitted. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | Queued. |
+| 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE checker**: 22-vertex charging/stability route; weighted-completion gap. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | Queued. |
@@ -1066,3 +1079,11 @@ not their branches.
   extreme mean are excluded for all L. F8 precise obstruction: a cross-scale
   Abel inequality or higher-order additive-energy/corner inequality. Worker
   resumed on F7 with SAT/MILP/CP-SAT extreme-mean constraints.
+- 2026-12-07 - F7 sign correction: the Abel mean must lie **inside**
+  `(2.4835,6.4425)`, so F7 does not yield `limsup r ≥ 9`; six F8 mechanisms
+  found no growing barrier. Erdos28 parked with the paper-level
+  `limsup r ≥ 8`, exact certificate and precise ∞ obstruction; research
+  merged at `bce5ff940e`, lease released `other`, session archived, worktree
+  removed, branch kept. Started `ERDOS713-CHECK` (lease `901c0c3c-…`,
+  checker role, lead @mkahugu, worker `ses_db24f684affe…`) on the 22-vertex
+  charging/stability route and the unresolved weighted-completion estimate.
