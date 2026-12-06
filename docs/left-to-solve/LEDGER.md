@@ -80,7 +80,11 @@ manually at iteration boundaries, not by an idle watcher.
   reach cap 9; and the transcribed normalization has a precise gap (the raw
   `f` has divergent second moment and a non-radial profile). The finite
   interval-cover problem is equivalent to the conjecture by compactness;
-  cap-7 covers exist through L=300.
+  cap-7 covers exist through L=300. BCC's E(7) bounds the stronger **global**
+  cap, while R1.H1 only bounds the interval cap; the L=300 cover has global
+  maximum 14 at n=308, so BCC does not settle R1.H1. Compactness still forces
+  a finite interval endpoint, but it may be far beyond 328. Note `#1618341`;
+  periodic Ruzsa lifts fail on wraparound/cocycle conditions.
 
 - [ ] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
