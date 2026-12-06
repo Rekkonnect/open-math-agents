@@ -352,6 +352,17 @@ close the construction.  Randomizing the offsets `x_j` would move the
 resonances, but a union bound over all `n` reintroduces a logarithmic loss;
 a subrandom (low-discrepancy) choice of offsets is the natural next attempt.
 
+**Scale-set recursion.**  At the level of the packet positions, the problem
+is again a #749-type question: the positions `x_j` must have the property
+that the pair intervals `[x_i+x_j, x_i+x_j+2 min(M_i,M_j)]` cover `[1,N]`
+with bounded multiplicity.  If the scale set `{x_j}` is a Sidon set, every
+pair sum is hit at most once, but a Sidon set's pair sums have density at
+most `1/4`, so the coverage is at most `1/4`.  Covering density 1 forces
+pair-sum collisions, and the resonant collisions are exactly the `O(log n)`
+pairs of Section 4.4.  Thus the block-gluing problem contains a scale-level
+copy of the original covering-vs-multiplicity tradeoff; it is not a way
+around #749, but a renormalization of it.
+
 ## 5. Approaches tried, with exact failure mechanisms
 
 ### 5.1 Bhalla lacunary gluing (upper density only)
