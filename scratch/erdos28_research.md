@@ -28,6 +28,11 @@ only (no floating point in the final comparison).
    both constants.  The N = 24 certificate is the one the lead quoted; the
    margin over `8 − 4√3` is about `2.23e−3`.
 
+   This is a statement about the SDP, conditional on the analytic transfer
+   from a bounded-`r` basis to the SDP constraints (§2.1).  The certificate
+   itself is unconditional and exactly checked; the *derivation* of the SDP
+   constraints is the remaining gap.
+
 2. **The argument proves `limsup r ≥ 8`, not `limsup r = ∞`.**  The cap
    calculation is: if `b ≤ r ≤ a` eventually then the normalised barrier `k`
    satisfies `k ≤ (√a − √b)²`.  With `b = 2` (r is even off the diagonal) and
@@ -206,6 +211,71 @@ paper-level are (i) the second/fourth moment profiles of the sampled `f` and
 Nothing in the exact check depends on the numerical solver beyond producing
 the integer matrices, and any integer matrices satisfying the identity would
 do.
+
+### 2.1 The precise gap: normalization and moment profiles
+
+The note #1592595 as transcribed defines
+
+`f(z) = (2t)^{1/4}(1−z)^{−1/2} F(e^{iθ} e^{−t(1+z)/(1−z)})`
+
+and claims
+
+`E|f(0)|² → M`, `E|f(z)|² → M/(1−|z|²)^{1/2}`,
+`E|f(z)|⁴ → K/(1−|z|²)`, `E|[z^n]f²|² → k = K/M²`.
+
+A direct computation with the transcribed formula gives, for `z` fixed and
+`t → 0` (writing `t' = t(1−|z|²)/|1−z|²` and using
+`Σ r(n)w^n = μ(t')/(1−w)` with `w = |φ(z)|²`),
+
+`E|f(z)|² = (2t)^{1/2}|1−z|^{−1} Σ r(n)|φ(z)|^{2n}`
+`         ≈ (2t)^{1/2}|1−z|^{−1} · μ|1−z|²/(2t(1−|z|²))`
+`         = μ|1−z|/(√(2t)(1−|z|²))`.
+
+In particular `E|f(0)|² ≈ μ/√(2t) → ∞` (for `μ ≥ b > 0`), and the profile is
+`|1−z|/(1−|z|²)`, not `(1−|z|²)^{−1/2}`.  The fourth moment is
+`E|f(0)|⁴ = (2t)Σ r(n)²e^{−2tn} ≈ 2t·μ'/(2t) = μ'`, finite.  So the raw
+formula has a divergent second moment and a non-radial profile.
+
+I checked this numerically (`scratch/erdos28_profile_test.py`) for
+`A = {⌊k²/2⌋}`, `t = 1e−3`:
+
+```
+z=0.3   M/M0=0.760   |1-z|/(1-r2)=0.769   (1-r2)^-1/2=1.048
+z=0.6   M/M0=0.604   |1-z|/(1-r2)=0.625   (1-r2)^-1/2=1.250
+z=0.9   M/M0=0.473   |1-z|/(1-r2)=0.526   (1-r2)^-1/2=2.294
+z=0.9i  M/M0=7.248   |1-z|/(1-r2)=7.081   (1-r2)^-1/2=2.294
+```
+
+The exact sum follows the non-radial `|1−z|/(1−|z|²)` profile, not the
+claimed radial one.  (The model's `r` is unbounded, so the Abel asymptotic is
+only approximate; the qualitative non-radial factor `|1−z|` is however forced
+by the algebra for any `r` with a finite Abel mean, and the divergence at
+`z=0` is independent of `r`.)
+
+Conclusion: **the transcribed formula cannot be the exact normalized object of
+the proof.**  Either a normalization factor is missing from the brief, or the
+sampling/substitution differs.  The finite certificate is unaffected, but the
+constants `1.074` and `8−4√3` are only meaningful once the corrected
+normalization and the moment-identification lemmas are supplied.  This is the
+precise gap I could not close from the available notes.  COBOL0825's own note
+lists exactly this ("the Fourier coefficients of the sampled generating
+function, cutoff/window integrals and identification of the limiting Gram
+entries") as remaining source work.
+
+A second, independent check of the same gap: the disk construction samples
+`F` at `e^{iθ−t}` with `θ` uniform.  For a random set the sum
+`F(e^{iθ−t})` has `~1/t` terms with independent phases, so `|F|²`
+concentrates: its variance is `~1/t` while its mean squared is `~1/t²`, i.e.
+the coefficient of variation is `O(√t)`.  A positive `k = Var/mean²` at scale
+`t` therefore cannot come from the `θ`-average of `|F|²` alone; the exact
+normalization must use a different (probably `θ`-dependent or Taylor-coefficient)
+functional.  The SDP's `k` is not the variance of `|F|²` in the naive
+normalization.
+
+This does **not** show the lead's argument is wrong: it shows the brief does
+not determine the analytic object well enough for an independent end-to-end
+check, and the paper-level transfer remains to be written/formalised.
+
 
 ---
 
@@ -403,7 +473,8 @@ Problem: for given g and L, find `S ⊆ [0,L]` with `[0,L] ⊆ S+S` and
 * g = 7: SAT at L = 40, 60, 80, 100, 120, 150, 200, 300 (found in 0.0s to
   27s, with 20 to 174843 search nodes).  Example at L = 120:
   `S = {0,1,2,3,4,5,7,9,11,13,17,21,27,32,46,47,52,61,64,76,85,95,100,114,120}`,
-  size 25, max ordered r = 7.
+  size 25, max ordered r = 7.  L = 500 exceeded a 2·10^7-node limit after
+  29 minutes (no conclusion); L = 350/400 are being run with 5·10^7 nodes.
 
 Compactness: if such `S_L` exist for arbitrarily large L, then a diagonal
 subsequence converges on every finite prefix to `A ⊆ ℕ` with `A+A = ℕ` and
@@ -527,3 +598,14 @@ Outcome: **no route past cap 7 found.**
 * `scratch/erdos28_ksweep.py` — k_N sweep.
 * `scratch/erdos28_gaussian.py` — Gaussian feasible point (k=2 obstruction).
 * `scratch/erdos28_finite.py` — finite interval-cover backtracking.
+* `scratch/erdos28_profile_test.py` — second-moment profile computation.
+* `scratch/erdos28_moment_test.py` — n-independence test of `v'Hv`.
+* `research/Erdos28/Scope.lean` — checked Lean scope lemmas:
+  `cap_six_sq : (√6−√2)² = 8−4√3`,
+  `cap_six_lt_certified : 8−4√3 < 10739/10000`,
+  `cap_seven_contradiction : k ≥ 10739/10000 → k ≤ (√6−√2)² → False`,
+  `fano_support_le : (a−μ)(μ−b) ≤ (√a−√b)²μ`,
+  `cap_exceeds_six : 2 ≤ a → 10739/10000 ≤ (√a−√2)² → 6 < a`,
+  `even_cap_ge_eight : 6 < a → Even a → 8 ≤ a`.
+  Compiles with only `propext, Classical.choice, Quot.sound`.
+
