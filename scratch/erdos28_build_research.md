@@ -42,13 +42,13 @@ or prove that a whole class of constructions cannot work.
    and constant offsets leave the maximum at `798–1268`.  Gap filling needs a
    cubic separation, CRT confinement keeps only 1% of a packet, Singer and
    Ruzsa-type bases have growing self-spikes or cross-correlations.  The
-   positive finite result is an exact support tiling with overlap `≤2` for
-   `K=5..8` and overlap `≤3` for `K=9..14` (Section 9.3); however, the small
-   packets' offsets grow with the largest scale, so the configurations do not
-   compactify to an infinite set, and no nested extension was found.  The
-   periodic chain of the overlap-2 block has support overlap 6 and constant
-   uncovered set, but the copy-index factor `s+1` or the Sidon window count
-   makes `r_A` unbounded (Section 9.9).
+   finite self-interval tilings (`2 min(M_i,M_j)`) have overlap `≤2` for
+   `K=5..8` and `≤3` for `K=9..14` (Section 9.3), but with the correct
+   cross-support length `M_i+M_j` the overlap is `6,10,13,12,15` for
+   `K=8,10,11,12,14` (Section 9.10), and the average cross-support overlap is
+   `Ω(K)` (Theorem 9.11).  The periodic chain of the self-interval block has
+   support overlap 6 and constant uncovered set, but the copy-index factor
+   `s+1` or the Sidon window count makes `r_A` unbounded (Section 9.9).
 5. Fifteen materially different constructions/approaches were tried; the
    failures and their exact mechanisms are in Section 5.
 
@@ -653,8 +653,13 @@ found exact solutions:
 | 8 | 10..1280 | 3200 | 0,1211,21,1695,3153,102,423,2137 | 1:1430, 2:1771 |
 
 The K=7 and K=8 configurations were independently rechecked: uncovered 0,
-overflow 0, min coverage 1, max coverage 2.  This is a genuine finite
-support-tiling with overlap 2 for 8 scales.
+overflow 0, min coverage 1, max coverage 2.  **Warning:** these numbers use
+interval length `2 min(M_i,M_j)`, which is the *self-sum* length of the
+smaller packet.  The cross term `Q_i+Q_j` has support length `M_i+M_j`,
+which is larger.  The correct cross-support overlap is computed in Section
+9.10; it is `6` for K=8, not `2`.  The table is a genuine tiling by the self
+intervals, but it is **not** the cross-support tiling needed for the
+representation bound.
 
 With `C=3` the same search (`overlap_C.py`) finds full coverage and overlap
 `≤3` for every tested `K` up to 14:
@@ -810,6 +815,88 @@ finite support tiling cannot be converted into an infinite set without
 solving the index-set covering problem, which is the original #28/#749
 question at the index level.
 
+### 9.10 Correct cross-support length: the overlap is not 2 or 3
+
+The support of `Q_i+Q_j` is `[x_i+x_j, x_i+x_j+M_i+M_j]`, length
+`M_i+M_j`, not `2 min(M_i,M_j)`.  Recomputing the finite tilings from 9.3
+with the correct length (`overlap_correct.py`, `overlap_scaling.py`):
+
+| K | self-interval max overlap (2min) | correct cross-support max | clipped average |
+|---:|---:|---:|---:|
+| 8 | 2 | 6 | 3.57 |
+| 10 | 3 | 10 | 6.97 |
+| 11 | 3 | 13 | 7.59 |
+| 12 | 3 | 12 | 7.71 |
+| 14 | 3 | 15 | 7.80 |
+
+The correct overlap is `Ω(K)`, not `O(1)`.  Searching with the correct
+conditions (coverage by the self middle intervals, overlap of the full cross
+supports, offsets `x_i ≤ 2M_i`) gives:
+
+| K | minimal max overlap found | clipped average |
+|---:|---:|---:|
+| 14 | 26 | 11.7 |
+| 16 | 28 | 11.2 |
+| 18 | 32 | 11.4 |
+| 20 | 54 | 16.8 |
+| 24 | 52 | 19.7 |
+| 28 | 70 | 23.0 |
+| 32 | 62 | 26.2 |
+
+The clipped average grows roughly linearly (about `0.8` per scale), and the
+max grows with it.  This is the exact correction to the earlier "overlap ≤2"
+claim: the self intervals can be tiled, but the cross supports cannot.
+
+### 9.11 Theorem: geometric-scale cross-support lower bound
+
+**Theorem.**  Let `M_1<...<M_K` with `M_{i+1}/M_i ≤ ρ < 2`, and let
+`x_i ∈ [0,cM_i]`.  Put `I_{ij}=[x_i+x_j, x_i+x_j+M_i+M_j]` for `i≤j`.
+Let `N ≥ (2c+2)M_{K−1}`.  Then the average overlap of the `I_{ij}` over
+`[0,N]` is
+```
+(1/N) ∑_{i≤j} |I_{ij} ∩ [0,N]|  ≥  C(ρ,c) · K,
+```
+and hence `max_n #{ (i,j) : n ∈ I_{ij} } = Ω(K)`.  In particular no fixed
+overlap bound `C` works as `K→∞`.
+
+*Proof sketch.*  The intervals with `i,j ≤ K−1` have starts
+`x_i+x_j ≤ 2cM_{K−1}` and lengths `M_i+M_j`.  Their total length is
+`∑_{i,j≤K−1}(M_i+M_j) ≈ K M_{K−1} ≈ K M_K/ρ`.  Since
+`N ≥ (2c+2)M_{K−1}`, a constant fraction of each such interval lies in
+`[0,N]`, so the clipped integral is `Ω(K M_K)`.  Dividing by `N=O(M_K)`
+gives `Ω(K)`.  The maximum is at least the average.  ∎
+
+This is **family-independent**: it does not use the Bhalla block, only the
+support length `M_i+M_j` and the geometric scale sequence.  It rules out the
+entire geometric block-gluing class, including all the finite self-interval
+tilings of 9.3 and the compactness idea.  The earlier resonant pair counts
+(9.8) are the sharp finite manifestation of this lower bound.
+
+### 9.12 Pointwise-decay packet family: internal block shifts
+
+The last idea for B was to shift the block *inside* each packet,
+`Q_j = ⋃_{u<k}(A(p_j)+t_j+u m_j)`, and compensate the packet position so
+coverage is preserved while the cross-correlation sample at the resonant
+`n` is randomized.  Exact results (`internal_shift.py`, `J=8`, `k=4`,
+primes 101..541):
+
+| internal shifts t_j | max r | coverage |
+|---|---:|---:|
+| base (all t_j=0) | 1046 | 0.9906 |
+| random `t_j ≤ 0.02 M_j` | 1036–1066 | 0.988–0.991 |
+| random `t_j ≤ 0.05 M_j` | 1020–1044 | 0.979–0.991 |
+| random `t_j ≤ 0.10 M_j` | 1032–1070 | 0.969–0.990 |
+| random `t_j ≤ 0.20 M_j` | 1004–1050 | 0.944–0.990 |
+
+The maximum is **unchanged** (about 1000).  The resonance is not a
+block-alignment artifact of the Bhalla block; it is the cross-support
+overlap of the near packets.  Random signs/thinning would reduce coverage
+without removing the overlap; Singer difference sets and Ding–Sun–Zhao
+bases have growing self-spikes (9.6); cubic curves have lift spikes (5.12).
+By Theorem 9.11, no pointwise decay of the block cross-correlation can fix
+the geometric-scale support overlap.  B is therefore dead for geometric
+scales.
+
 ## 10. Updated bottom line
 
 * The finite block, packet, coverage lemma, and the reduction to the
@@ -817,9 +904,18 @@ question at the index level.
 * The uniform sum bound (3.8') is **false** for the geometric Bhalla packet
   construction: the exact resonant counts are `15,17,19,20` and totals
   `962,1046,1152,1252` for `J=7..10`, i.e. `r_A = Ω(log n)`.
-* Finite support tilings with overlap `≤2` exist for `K≤8` (exact offsets in
-  9.3), but no nested/constructive infinite extension was found.  This is the
-  sharpest remaining positive lead.
-* The second attack did not produce a counterexample, but it converted the
-  vague "resonance" into exact finite tables and a precise negative result
-  for the packet family.
+* **Correction.**  The finite "overlap ≤2/3" configurations of 9.3 use the
+  self-sum length `2 min(M_i,M_j)`.  The correct cross-support length is
+  `M_i+M_j`, and the overlap is `6,10,13,12,15` for `K=8,10,11,12,14`
+  (Section 9.10).  The compactness/overlap-2 route is therefore not a valid
+  counterexample lead.
+* **Theorem 9.11.**  For any geometric scale sequence and offsets
+  `x_i ≤ cM_i`, the average cross-support overlap over the coverage range is
+  `Ω(K)`, hence the maximum overlap is `Ω(log n)`.  This rules out the entire
+  geometric block-gluing class, independent of the packet family.  The
+  resonant pair counts are its finite manifestation.
+* **B (pointwise decay)** is dead for geometric scales: internal block shifts
+  leave the maximum at ~1000, and Theorem 9.11 is family-independent.
+* The remaining options are non-geometric scale sequences or constructions
+  that are not a union of translated blocks.  No counterexample or proof of
+  #28 is claimed.
