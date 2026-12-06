@@ -85,6 +85,14 @@ manually at iteration boundaries, not by an idle watcher.
   maximum 14 at n=308, so BCC does not settle R1.H1. Compactness still forces
   a finite interval endpoint, but it may be far beyond 328. Note `#1618341`;
   periodic Ruzsa lifts fail on wraparound/cocycle conditions.
+  Threshold search: the L=330 interval cover fails at n=332 (r=8) and has
+  gaps at 340/348/349; Cadical is bracketing L=331…340. Monotonicity is
+  decisive: a cover of `[0,L+1]` restricts to a cover of `[0,L]` (sums
+  `n ≤ L` use only elements `≤ L`), so the first UNSAT `L₀` proves the
+  interval obstruction for every larger `L`. If `L₀ ≈ 331`, a DRAT/LRAT
+  certificate would prove the cap-7 interval obstruction, hence
+  `limsup r ≥ 8`, independently of the unresolved Abel/Taylor normalization.
+  The worker is prioritizing the exact first UNSAT and a checkable proof.
 
 - [ ] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -937,3 +945,10 @@ not their branches.
   uniform cross-correlation sum bound / pointwise decay, via
   resonance-killing offsets, super-exponential scales, hierarchical gluing,
   or a finite overlap-≤2 induction. No counterexample or proof claimed.
+- 2026-12-06 - `ERDOS28-DEEP` threshold bracket: the L=330 cap-7 interval
+  cover fails at n=332 and has gaps at 340/348/349; Cadical is bracketing
+  L=331…340. Monotonicity (`[0,L+1]` cover restricts to `[0,L]`) means the
+  first UNSAT L₀ proves the cap-7 interval obstruction for all larger L. If
+  L₀ is near 331, a DRAT/LRAT certificate would prove `limsup r ≥ 8`
+  independently of the Abel/Taylor normalization. The worker is prioritizing
+  the exact first UNSAT and a checkable proof.
