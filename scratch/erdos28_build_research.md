@@ -41,9 +41,11 @@ or prove that a whole class of constructions cannot work.
    and totals `962,1046,1152,1252` for `J=7..10`.  Random, Beatty, Sturmian
    and constant offsets leave the maximum at `798–1268`.  Gap filling needs a
    cubic separation, CRT confinement keeps only 1% of a packet, Singer and
-   Ruzsa-type bases have growing self-spikes or cross-correlations.  The one
+   Ruzsa-type bases have growing self-spikes or cross-correlations.  The
    positive finite result is an exact support tiling with overlap `≤2` for
-   `K=5..8` (Section 9.3), but no nested infinite extension was found.
+   `K=5..8` and overlap `≤3` for `K=9..14` (Section 9.3); however, the small
+   packets' offsets grow with the largest scale, so the configurations do not
+   compactify to an infinite set, and no nested extension was found.
 5. Fifteen materially different constructions/approaches were tried; the
    failures and their exact mechanisms are in Section 5.
 
@@ -538,8 +540,9 @@ All scripts are in `scratch/erdos28_build/`:
 * `offset_random.py`, `offset_deterministic.py` - random, Beatty, Sturmian
   and constant offset rules (Section 9.2).
 * `overlap_search.py`, `overlap_search2.py`, `greedy_overlap.py`,
-  `greedy_decreasing.py` - finite overlap-≤2 interval configurations and
-  nested/decreasing greedy extensions (Sections 9.3, 9.7).
+  `greedy_decreasing.py`, `overlap_C.py`, `greedy_offset_order.py` - finite
+  overlap-≤C interval configurations and nested/decreasing greedy extensions
+  (Sections 9.3, 9.7).
 * `alt_families.py` - Singer difference sets, Ding–Sun–Zhao bases, and the
   residue-class tradeoff (Sections 9.5, 9.6).
 * `gap_resonance.py` - gap-filling cross-term table and resonant pair counts
@@ -647,6 +650,30 @@ found exact solutions:
 The K=7 and K=8 configurations were independently rechecked: uncovered 0,
 overflow 0, min coverage 1, max coverage 2.  This is a genuine finite
 support-tiling with overlap 2 for 8 scales.
+
+With `C=3` the same search (`overlap_C.py`) finds full coverage and overlap
+`≤3` for every tested `K` up to 14:
+
+| K | M | N | offsets x (abbreviated) | coverage histogram |
+|---:|---|---:|---|---|
+| 11 | 10..10240 | 25600 | 0,2883,3821,3628,21,2924,13545,8743,12505,18092,342 | 1:7343, 2:9761, 3:8497 |
+| 12 | 10..20480 | 51200 | 0,357,2267,20931,21,392,946,2922,12135,3720,18034,31693 | 1:11669, 2:32104, 3:7428 |
+| 14 | 10..81920 | 204800 | 0,84716,16073,113611,23441,131438,130157,79319,47769,21,53246,167242,10115,84858 | 1:52223, 2:116266, 3:36312 |
+
+`C=4` also succeeds for these `K`.  So a fixed overlap bound `C=3` is
+achievable for every `K` tested up to 14.  This is a positive finite result:
+the support geometry is not the obstruction.
+
+**Why this does not compactify.**  The offsets of the small packets grow with
+the *largest* scale.  In the `K=14` solution, `x_1=84,716` and `x_13=84,858`,
+while `M_1=20`; normalized by their own scale they diverge.  A diagonal
+compactness argument would normalize by `M_K`, sending the small-packet
+offsets to infinity rather than to a finite limit.  The configurations are
+"one-scale gadgets": the small packets are placed near the large scale to
+fill its gaps, not at their natural positions.  This is why no nested limit
+was found.  A nested greedy in offset order (fix previous offsets, add a new
+packet with an adaptive scale) also fails: `C=2` fails at step 3 and `C=3` at
+step 4 (`greedy_offset_order.py`).
 
 However, these configurations are **not nested** and are not self-similar:
 the K=8 offsets are not an extension of the K=7 offsets, and many intervals
