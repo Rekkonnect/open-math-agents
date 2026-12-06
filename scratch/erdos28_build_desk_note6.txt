@@ -1,0 +1,22 @@
+DOOR A/B STATUS (exact).
+
+A. Non-geometric scales. Event-sweep search with offsets x_i<=2M_i, full self-middle coverage, minimizing max cross-support overlap over [x_i+x_j,x_i+x_j+M_i+M_j]. Ratios rho near 1, M_i=round(10 rho^i):
+rho=1.001: max overlap exactly K for K=12,16,20,24,28,32; clipped average 3.54,4.54,5.54,6.54,7.54,8.54 = K/2+O(1).
+rho=1.005 and 1.01: K-1 at K=12..28 (K=32: 31).
+rho=1.02: 11,15,19,26,65,90.
+rho=1.05: 22,46,75,110,142,172.
+Irregular at K=8,10,12,14: quadratic 10,14,20,28; Beatty phi 11,15,20,23; clustered 10,13,23,26; jittered 1.5 10,14,20,24. All grow.
+Self-coverage bound: the packet lemma guarantees coverage only by the self-middle intervals; if they cover [0,N], then N<=2 sum M_i. The cross-support total length is (K+1) sum M_i, so the average cross-support overlap is Omega(K) (clipping does not save it in any exact search; rho=1.001 gives the exact law max=K). The only escape is coverage by cross terms Q_i+Q_j.
+
+B. Scale-varying blocks. Exact J=6, primes 101..317, coverage on [0,4M_J]:
+fixed m=2,k=4: maxr 746, cov 0.9395.
+vary m per scale: 746, 0.9394.
+increasing k=2..7: 700, 0.9772.
+decreasing k=7..2: 1464, 0.8240.
+nested same prime p=101: 494, 0.8468.
+random thinning 50%: 222, 0.9158.
+self-similar nested block: 1334, 0.4977.
+Ding-Sun-Zhao bases m=40..59: 53, 0.5223.
+No family achieves full coverage with low max r. The support overlap is independent of the internal block, so varying m/k/thinning does not escape it.
+
+Remaining gap: a construction whose coverage is provided by the cross terms Q_i+Q_j (not the self intervals), with a new cross-term coverage lemma; or a genuinely new object not covered by the block/scale reductions. The fixed-block reduction (note #1626428) and the self-coverage overlap bound close the fixed-block and self-interval routes. No counterexample or proof of #28 is claimed. Full tables/scripts: scratch/erdos28_build_research.md, Sections 9.14-9.15.
