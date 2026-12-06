@@ -536,8 +536,12 @@ cases.  Variables `x_a` and `y_{a,b}` (`a<b`), with `y ↔ x_a ∧ x_b`; the cap
 7 on ordered representations is exactly "at most 3 off-diagonal unordered
 pairs per sum" (4 off-diagonal pairs give 8 ordered, the diagonal adds 1 and
 is free); coverage is one clause per n.  Validated at L=120 (SAT, size 24,
-verified independently).  L=350/400/500 are being run with a 20-minute
-per-instance limit.
+verified independently).  An independent MILP formulation
+(`scratch/erdos28_milp.py`, HiGHS via `scipy.optimize.milp`) uses the same
+variables with the three linear `y = x_a ∧ x_b` inequalities; validated at
+L=120 (feasible, size 23, coverage and max 7 checked).  L=347 is running on
+both the SAT and MILP sides, together with the complete DFS and a randomised
+DFS; the first decisive answer wins.
 
 Monotonicity (important).  If `S'` is a cap-g cover of `[0,L']`, then for any
 `L ≤ L'` the set `S' ∩ [0,L]` is a cap-g cover of `[0,L]`: every
@@ -758,6 +762,7 @@ Outcome: **no route past cap 7 found.**
   `restrict_cover` and `h1_of_no_cover` (no cap-g cover at `L₀` implies the
   `R1.H1` conclusion for this budget at every `L ≥ L₀`).
 * `scratch/erdos28_sat.py` — SAT encoding of the cap-7 interval problem.
+* `scratch/erdos28_milp.py` — MILP encoding (HiGHS) for cross-checking.
 * `scratch/erdos28_sat_inc.py` — incremental threshold search.
 * `scratch/erdos28_sat_proof.py` — DIMACS + DRAT proof emission and check.
 * `scratch/drat-trim.c`, `scratch/drat-trim.exe` — upstream DRAT checker
