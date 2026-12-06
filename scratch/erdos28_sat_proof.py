@@ -6,7 +6,7 @@ off-diagonal unordered pairs per sum" (the diagonal adds at most 1), so the
 encoding is the same as erdos28_sat.py with bound m.
 
 Usage:
-  python erdos28_sat_proof.py L g [timeout] [--check]
+  python erdos28_sat_proof.py L g [timeout] [--check] [--solver=NAME] [--trim]
 """
 import os
 import subprocess
@@ -16,7 +16,7 @@ import time
 
 from pysat.card import CardEnc, EncType
 from pysat.formula import IDPool
-from pysat.solvers import Cadical195
+import pysat.solvers as solvers
 
 
 def build(L, g):
@@ -63,17 +63,26 @@ def write_cnf(path, clauses, top):
 
 
 def main():
-    L = int(sys.argv[1])
-    g = int(sys.argv[2])
-    timeout = int(sys.argv[3]) if len(sys.argv) > 3 else 1200
-    check = "--check" in sys.argv
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    flags = [a for a in sys.argv[1:] if a.startswith("--")]
+    L = int(args[0])
+    g = int(args[1])
+    timeout = int(args[2]) if len(args) > 2 else 1200
+    check = "--check" in flags
+    trim = "--trim" in flags
+    solver_name = "Cadical195"
+    for f in flags:
+        if f.startswith("--solver="):
+            solver_name = f.split("=", 1)[1]
+    Solver = getattr(solvers, solver_name)
+
     t0 = time.time()
     x, clauses, top = build(L, g)
     base = f"erdos28_L{L}_g{g}"
     write_cnf(base + ".cnf", clauses, top)
     print(f"CNF {base}.cnf: vars={top} clauses={len(clauses)} build={time.time()-t0:.1f}s", flush=True)
 
-    s = Cadical195(bootstrap_with=clauses, with_proof=True)
+    s = Solver(bootstrap_with=clauses, with_proof=True)
     timer = threading.Timer(max(1, timeout), s.interrupt)
     timer.daemon = True
     timer.start()
@@ -82,7 +91,7 @@ def main():
     finally:
         timer.cancel()
     dt = time.time() - t0
-    print(f"solve: {'SAT' if ok else ('UNSAT' if ok is False else 'TIMEOUT')} ({dt:.1f}s)", flush=True)
+    print(f"solve ({solver_name}): {'SAT' if ok else ('UNSAT' if ok is False else 'TIMEOUT')} ({dt:.1f}s)", flush=True)
     if ok is False:
         proof = s.get_proof()
         with open(base + ".drat", "w") as f:
@@ -95,6 +104,16 @@ def main():
                                capture_output=True, text=True)
             print(r.stdout[-2000:], flush=True)
             print(r.stderr[-500:], flush=True)
+            if trim:
+                core = base + "_core.drat"
+                r2 = subprocess.run([exe, base + ".cnf", base + ".drat", "-l", core],
+                                    capture_output=True, text=True)
+                print("trim:", r2.stdout[-800:], flush=True)
+                if os.path.exists(core):
+                    print(f"core size={os.path.getsize(core)} bytes", flush=True)
+                    r3 = subprocess.run([exe, base + ".cnf", core],
+                                        capture_output=True, text=True)
+                    print("core check:", r3.stdout[-800:], flush=True)
     elif ok:
         model = s.get_model()
         S = [a for a in range(L + 1) if model[x[a] - 1] > 0]
