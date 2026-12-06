@@ -137,8 +137,10 @@ g=8: NONE at L=30; timeout at L=60
 ```
 
 The g=4 threshold 69/70 coincides with the published cap-five endpoint 70
-(Grekos–Haddad–Helou–Pihko; BCC E(5)).  The two-point `{2,4}` covers are a
-subset of the cap-5 covers, and they already attain the same endpoint.
+(Grekos–Haddad–Helou–Pihko; BCC E(5)), but this is a **parity triviality**, not
+evidence of extremality: for cap 5, `r≤5` and `r` is even off the diagonal, so
+the off-diagonal values are automatically `{2,4}`.  Every cap-5 cover is
+two-valued off the diagonal; the g=4 search is just the cap-5 interval search.
 
 For g=6 the contrast is sharp: the two-point covers stop at `L≥46`, while the
 general cap-7 interval covers reach `L≥365` (`erdos28_research.md`).  So the

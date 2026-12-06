@@ -92,6 +92,19 @@ only (no floating point in the final comparison).
    still open; the DRAT pipeline itself is validated (`L=70,g=5`: 950 KB
    proof, drat-trim VERIFIED, 656 KB core).
 
+6. **The full target `limsup r = ∞` remains open.**  Eight materially
+   different attacks F1–F8 (`scratch/erdos28_full_attacks.md`) found no
+   growing barrier.  The precise obstruction: the fourth-order hierarchy is
+   capped at `k ≤ 2` by the Gaussian relaxation; the support bound is
+   maximized, and finitely realized, by the two-point law (g=4 exact
+   threshold 69; g=6 two-valued covers through L=45); the sixth/eighth
+   moments see `1_A*r` and diverge like `t^{−1/2}`.  Any proof must use a
+   functional of the 0/1 convolution that is not a single-scale moment of
+   `r` (cross-scale inequality or higher-order additive energy).  New
+   necessary condition for the first open case: a cap-8 counterexample must
+   have Abel mean `≤2.4835` or `≥6.4425` at every subsequential scale,
+   otherwise the barrier is violated.  No claim of `limsup r = ∞`.
+
 ---
 
 ## 1. The lead's argument, reconstructed
