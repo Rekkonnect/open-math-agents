@@ -42,24 +42,26 @@ only (no floating point in the final comparison).
 
    `a*(k) = (√2 + √k)²`.
 
-   With the strongest certified value `k = 1.0793881` this is `6.0317...`, so
+   With the strongest certified value `k = 1.0793881` this is `6.018...`, so
    the method excludes exactly the even caps `a ≤ 6`, i.e. eventual cap 7.
 
-3. **The Taylor-moment hierarchy is saturated at `k ≤ 2`.**  The entire
-   infinite hierarchy (all lags `d`, not just `d ≤ 2N`) admits an explicit
-   feasible point with `k = 2`: the Gaussian moment sequence
+3. **The fourth-order Taylor-moment hierarchy is saturated at `k ≤ 2`.**  The
+   entire infinite hierarchy (all lags `d`, not just `d ≤ 2N`) admits an
+   explicit feasible point with `k = 2`: the Gaussian moment sequence
    `a_i` i.i.d. complex Gaussian with `E|a_i|² = c_i = C(2i,i)/4^i`.  For it
    `H_n` is diagonal, every `C_d` is positive semidefinite, `v'H_nv = 2` for
    every n, and the radial trace bound holds with room (`∑ s^n tr H_n ≈ 14.98
    ≤ 2/(1−s) = 50`).  Consequently:
 
-   * no extension of this holomorphic moment hierarchy (higher degree,
-     higher moments, more lags) can certify `k > 2`;
+   * no extension of the fourth-order hierarchy (higher degree, more lags,
+     higher-degree 4th-order PSD matrices) can certify `k > 2`;
    * since excluding cap 9 needs `k > 2`, the method can never prove more than
      `limsup r ≥ 8` (cap 7) — in particular it cannot reach `limsup ≥ 10`.
 
-   This is a statement about the method, not about the truth of the
-   conjecture.
+   Extensions that add *sixth/eighth-moment* constraints are a different
+   hierarchy; they are not excluded by this Gaussian check, though the
+   natural Gaussian profile suggests the same ceiling (§5 A2).  This is a
+   statement about the method, not about the truth of the conjecture.
 
 4. **The cap bound is sharp for support-only information.**  For any
    `0 < b < a` the maximum of the Fano factor `Var/mean` over probability
@@ -307,8 +309,8 @@ cap a excluded  ⇔  (√a − √2)² < k_certified
                 ⇔  a < (√2 + √k_certified)².
 ```
 
-With `k = 1.0793881` (N=40) the threshold is `6.0317`; with `k = 1.0740303`
-(N=24) it is `6.0057`.  Both exclude only `a ≤ 6` (cap 7).  To exclude cap 9
+With `k = 1.0793881` (N=40) the threshold is `6.018`; with `k = 1.0740303`
+(N=24) it is `6.005`.  Both exclude only `a ≤ 6` (cap 7).  To exclude cap 9
 (`a = 8`) one needs `k > 2`; to exclude cap 11 (`a = 10`) one needs
 `k > (√10−√2)² = 3.372...`; and so on.  The barrier would have to grow with
 `a`, which the holomorphic hierarchy cannot do (§4).
@@ -339,13 +341,20 @@ Consequences (checked for `N = 60`, i.e. `n,d ≤ 120`):
 * the radial trace bound `∑_{n≤2N} s^n tr H_n ≤ 2/(1−s)` holds:
   the truncated sum is `14.98` against the bound `50`.
 
-So the *infinite* hierarchy is feasible with `k = 2`.  Therefore
-`k_∞ ≤ 2`, and no amount of raising `N`, adding higher lags, or (for the
-holomorphic part) adding higher moments can certify `k > 2` — Gaussian
-moments satisfy the full Lasserre hierarchy.  The best possible conclusion
+So the *infinite* fourth-order hierarchy is feasible with `k = 2`.  Therefore
+`k_∞ ≤ 2`, and no amount of raising `N`, adding lags, or enlarging the
+fourth-order matrices can certify `k > 2` — Gaussian moments satisfy the full
+Lasserre hierarchy of the fourth-order problem.  The best possible conclusion
 from this family of constraints is `limsup r ≥ ?`: the cap at `a=8` gives
 `(√8−√2)² = 2`, which is not strictly below 2, so even the ideal `k_∞ = 2`
-would not exclude cap 9.  Thus the method is *provably* capped at cap 7.
+would not exclude cap 9.  Thus the fourth-order method is *provably* capped at
+cap 7.
+
+Higher-order (6th/8th moment) hierarchies are not covered by this particular
+feasible point.  They add constraints on `r^{*p}` that the Gaussian profile
+may or may not satisfy exactly; §5 A2 explains why the natural Gaussian
+profile suggests the same finite ceiling, but that is not a verified
+statement here.
 
 A second, simpler obstruction: the cap inequality itself.  For any
 `0 < b < a` and any `μ ∈ [b,a]`,
@@ -378,6 +387,16 @@ numerical SDP at N=24 with the cap bound substituted reproduces
 SDP would need variables for `r` itself and the convolution relation
 `r = 1_A * 1_A`, which is not a moment constraint (see A2/A8).
 
+Numerical confirmation (`scratch/erdos28_cap_sdp.py`): adding the single
+constraint `k ≤ (√a−√2)²` to the N=24 SDP gives
+`a=4,5` infeasible; `a=6` is at the exact boundary and SCS returns a
+spurious "optimal" point at `k=1.0585` (below the exact certificate
+`1.07403`, hence infeasible; SCS is unreliable within `2e−3` of the
+boundary); `a=7,8,9,10` feasible (the unconstrained optimum `1.0741` is below
+the bounds `1.5167, 2, 2.5147, 3.0557`).  The exact certificate, not the
+solver status, is the authority at `a=6`.
+
+
 ### A2. Higher moments (6th/8th) and third-order additive energy
 
 Idea: use `E|f(0)|^{2p}` and the `p`-fold convolution `r^{*p}`, or the
@@ -388,18 +407,17 @@ What is true: the `2p`-th moment of `f` is the squared `L²` norm of the
 
 `E|F(e^{iθ−t})|^{2p} = ∑_M |r^{*p}(M)|² e^{−2tM}` (θ-average),
 
-so the hierarchy sees `r^{*p}`, not just `r`.  The Gaussian model also
-satisfies the natural `p`-th order proportionality constraints (its `p`-th
-moment profile is the Gaussian one, `E|f|^{2p} = p!(1−|z|²)^{−p/2}` times the
-right constant), so the *holomorphic* hierarchy at every `p` is feasible with
-a finite constant.  To use the cap `r ≤ a` one must bound `r^{*p}` by `a`
-somewhere, but `r^{*p}` is a convolution and can be as large as
-`a^{p−1}·(number of compositions)`, which is not controlled by `a` alone.
+so the hierarchy sees `r^{*p}`, not just `r`.  The Gaussian model satisfies
+the fourth-order constraints exactly and has the Gaussian `p`-th moment
+profile `p!(1−|z|²)^{−p/2}`; whether the disk construction imposes exactly
+this profile at every order is part of the unverified transfer (§2.1).  If it
+does (as the CLT heuristic suggests), the Gaussian is feasible at every order
+and the hierarchy is saturated.  To use the cap `r ≤ a` one must bound
+`r^{*p}` by `a` somewhere, but `r^{*p}` is a convolution and can be as large
+as `a^{p−1}·(number of compositions)`, which is not controlled by `a` alone.
 No inequality of the form `(r^{*p})² ≤ C(a,p) r` with a useful `C` was found;
 the trivial bound grows with `M` and does not produce a cap-dependent
-constant.  Numerically, the 6th-moment constraint `E|[z^n]f³|² ∝ ((2n+1)c_n)²`
-is satisfied by the Gaussian with the Gaussian constant, so it does not
-exclude the `k=2` point.
+constant.
 
 Outcome: **no cap-dependent improvement; the `k ≤ 2` Gaussian obstruction
 survives.**  A third-order SDP with `r` variables and `r = 1_A*1_A` is
@@ -422,26 +440,28 @@ consequences are the level-density constraints `∑_{even} ℓ_j = 1−δ`,
 `∑ j ℓ_j = μ`; the variance/disk argument adds the `L²` inequality.  What is
 missing is a nonlinear use of the *indicator* identity.  Attempts:
 
-* Sum the identity against `g` or `g(z²)`: gives the energy identity
-  `∑ r(n)² = ∑ d(t)²` and the counting sandwich, already used.
-* Square the identity: gives `∑_{even} S_j` (disjoint supports), no new
-  information.
-* Multiply two shifted copies: gives `r(n)r(n+1)` correlations; upper bounds
-  are `a·k²`, lower bounds are only the trivial positivity, no contradiction.
-* The two-valued ansatz `r ∈ {2,a}` off the diagonal gives
-  `g² = 2/(1−z) + (a−2)G` with `G` a 0/1 series.  This is a genuine
-  functional equation.  For `a = 4` the parity identity gives
-  `g² ≡ g(z²) (mod 2)`, which is automatic, so no contradiction.  For general
-  `a` the equation is consistent with a 0/1 `g` (take `G` sparse); no
-  contradiction found.
-* The case `r` eventually constant: `g² = c/(1−z) + P(z)`; a singularity
-  analysis at `z=1` gives coefficients `~ √c·C(2n,n)/4^n → 0`, contradicting
-  0/1 coefficients *provided* the square root has no other unit-circle
-  singularity.  Controlling those zeros needs an argument (the algebraic
-  function `√(c/(1−z)+P)` has finitely many singularities, and a P-recursive
-  0/1 sequence is eventually periodic, which `c/(1−z)` is not).  This is a
-  plausible small lemma but was not formalised here; it does not address
-  bounded non-constant `r`.
+* **Two-valued ansatz `r ∈ {2,a}` off the diagonal.**  Then
+  `g² = 2/(1−z) + (a−2)G + H`, where `G` is the 0/1 series of the level
+  `r=a` and `H` is supported on the diagonal `2A` (where `r` is odd).  The
+  pole at `z=1` gives only `μ = 2+(a−2)ρ`, i.e. the two-point mean, no new
+  constraint.  The mod-3 idea (evaluate at a primitive cube root `ζ`,
+  multiply by `1−ζ`, reduce mod 3) *looks* like a contradiction (the left has
+  zero constant term in `𝔽₃[ε]/(ε²)`, the right has 2), but it is invalid:
+  `G(ζ)` and `H(ζ)` are Abel sums of divergent series, not convergent
+  algebraic integers, and reduction mod 3 does not commute with Abel
+  summation.  For a finite truncation the identity has boundary errors that
+  do not vanish mod 3.  So the two-valued case reduces to the two-point
+  extremal model already covered by the sharp support bound.
+* **Eventually constant `r`.**  This is a theorem of Dirac (the
+  representation function of an asymptotic basis of order 2 cannot be
+  eventually constant); the Erdős–Fuchs/Dirac–Newman mean-square theorem is
+  the L² ancestor of the lead's barrier (the average cannot approach a
+  constant `c>0` in mean square).  Both give constant, not growing, lower
+  bounds, so they do not help with larger caps.
+* **Square the identity / multiply shifted copies.**  Gives the energy
+  identity `∑ r(n)² = ∑ d(t)²` and the counting sandwich, already used; the
+  `r(n)r(n+1)` correlation has only trivial bounds.
+
 
 Outcome: **partial identities, no contradiction for bounded non-constant r.**
 
