@@ -55,8 +55,12 @@ or prove that a whole class of constructions cannot work.
    `N ≤ 2∑M_i` with cross-support length `(K+1)∑M_i` gives `Ω(K)`.  Door B
    (varying blocks) is closed for comparable scales: six exact families give
    max `r` 53–1464 and coverage 0.50–0.98, none full with low max `r`.
-   The exact remaining gap is a construction whose coverage is provided by
-   the cross terms `Q_i+Q_j`, with a new cross-term coverage lemma.
+   The cross-term coverage escape was also tested: with coverage by the full
+   cross supports, the minimal max overlap still grows
+   (`5..17` for `c=4`, `9..31` for `c=1`, `K=8..20`).  The only remaining
+   escape is offsets growing with the largest scale (`c_K→∞`), the
+   one-scale-gadget regime excluded by the fixed-block and window-count
+   reductions.
 5. Fifteen materially different constructions/approaches were tried; the
    failures and their exact mechanisms are in Section 5.
 
@@ -564,6 +568,8 @@ All scripts are in `scratch/erdos28_build/`:
   scale sequences and the linear overlap law for ratios near 1 (Section 9.14).
 * `varying_blocks.py` - six scale-varying block families, exact max r and
   coverage (Section 9.15).
+* `cross_coverage.py` - cross-term coverage escape: full cross supports cover,
+  overlap still grows (Section 9.16).
 
 Reproduction (Windows, prepared SDP venv):
 ```
@@ -1015,6 +1021,31 @@ nested and DSZ families are far from covering.  The support overlap
 escape it for comparable scales.  The fixed-block theorem (9.13) rules out
 the nested/self-similar variants when they are translates of one block.
 
+### 9.16 Cross-term coverage escape: still growing overlap
+
+The last escape from the self-coverage bound is to let the *cross terms*
+`Q_i+Q_j` provide the coverage.  Search with both coverage and overlap
+measured on the full cross supports, no self-interval requirement
+(`cross_coverage.py`, geometric `M_i=10·2^i`, `N=2.5M_K`):
+
+| c (offsets `x_i≤cM_i`) | K=8 | K=10 | K=12 | K=14 | K=16 | K=20 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1.0 max overlap | 9 | 11 | 13 | 17 | 25 | 31 |
+| 1.0 avg | 6.38 | 8.00 | 9.60 | 11.20 | 12.80 | 16.00 |
+| 2.0 max | 7 | 9 | 11 | 13 | 15 | 19 |
+| 2.0 avg | 3.80 | 5.00 | 6.20 | 7.40 | 8.60 | 11.01 |
+| 4.0 max | 5 | 7 | 10 | 12 | 14 | 17 |
+| 4.0 avg | 2.42 | 3.11 | 4.21 | 4.90 | 5.50 | 6.95 |
+
+Coverage is full (`unc=0`) in every row, so cross-term coverage is possible;
+but the minimal max overlap still grows with `K` for every fixed `c`.  The
+only remaining way to lower it is to let `c_K→∞`, i.e. push the offsets to
+grow with the largest scale.  That is the one-scale-gadget regime already
+excluded by the fixed-block reduction (9.13) and the window-count
+obstruction (9.9): the small packets no longer compactify, and the copy-index
+or window count grows.  Thus the cross-term coverage escape is closed for
+bounded-relative offsets.
+
 ## 10. Updated bottom line
 
 * The finite block, packet, coverage lemma, and the reduction to the
@@ -1048,8 +1079,14 @@ the nested/self-similar variants when they are translates of one block.
   thinning, self-similar, DSZ) give max `r` 53–1464 and coverage 0.50–0.98;
   none achieves full coverage with low max `r` (Section 9.15).  The support
   overlap is independent of the internal block.
-* **Exact remaining gap:** a construction whose coverage is provided by the
-  *cross terms* `Q_i+Q_j` rather than the self-middle intervals, together
-  with a new cross-term coverage lemma; or a genuinely new object not covered
-  by the block/scale reductions.  No counterexample or proof of #28 is
-  claimed.
+* **Cross-term coverage escape (Section 9.16).**  Even when coverage is
+  allowed by the full cross supports, the minimal max overlap grows
+  `9,11,13,17,25,31` for `c=1`, `7,9,11,13,15,19` for `c=2`, and
+  `5,7,10,12,14,17` for `c=4` at `K=8,10,12,14,16,20`.  Full coverage is
+  possible, but the overlap grows.  The only remaining escape is
+  `c_K→∞` (offsets grow with the largest scale), the one-scale-gadget regime
+  already excluded by the fixed-block and window-count reductions.
+* **Exact remaining gap:** a construction whose offsets grow with the
+  largest scale but which nevertheless has a bounded window/copy-index count,
+  or a genuinely new object not covered by the block/scale reductions.
+  No counterexample or proof of #28 is claimed.
