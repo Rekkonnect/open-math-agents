@@ -93,6 +93,10 @@ manually at iteration boundaries, not by an idle watcher.
   certificate would prove the cap-7 interval obstruction, hence
   `limsup r ≥ 8`, independently of the unresolved Abel/Taylor normalization.
   The worker is prioritizing the exact first UNSAT and a checkable proof.
+  Progress: the search reached L=338 and slowed sharply (a possible first
+  UNSAT); the proof-emitting solver (`erdos28_sat_proof.py 338 7 3600
+  --check`) and the complete DFS are both running. If either returns UNSAT
+  with a verified DRAT/LRAT, the cap-7 interval obstruction is proved.
 
 - [ ] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
