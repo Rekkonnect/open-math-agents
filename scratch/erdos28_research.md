@@ -500,9 +500,10 @@ Problem: for given g and L, find `S ⊆ [0,L]` with `[0,L] ⊆ S+S` and
 * g = 7: SAT at L = 40, 60, 80, 100, 120, 150, 200, 300 (found in 0.0s to
   27s, with 20 to 174843 search nodes).  Example at L = 120:
   `S = {0,1,2,3,4,5,7,9,11,13,17,21,27,32,46,47,52,61,64,76,85,95,100,114,120}`,
-  size 25, max ordered r = 7.  L = 500 exceeded a 2·10^7-node limit after
-  29 minutes (no conclusion); L = 350 and L = 400 were launched with a
-  5·10^7-node limit and were still running when this log was written.
+  size 25, max ordered r = 7.  The deterministic search then times out at
+  `L = 500, 800, 1200` (2·10^7 nodes each, 1742–2659 s); `L = 350` and
+  `L = 400` were launched with a 5·10^7-node limit and were still running.
+  Inconclusive: timeout is not evidence of UNSAT.
 
 Compactness: if such `S_L` exist for arbitrarily large L, then a diagonal
 subsequence converges on every finite prefix to `A ⊆ ℕ` with `A+A = ℕ` and
@@ -512,6 +513,17 @@ elements up to L).  Hence **the finite interval-cover problem is equivalent
 to the conjecture**, not a weakening.  The cap-7 search is therefore a direct
 counterexample search; SAT through L=300 is evidence that the endpoint, if
 finite, is not small, but proves nothing by itself.
+
+Relation to Borwein–Choi–Chu.  Their `E(7)` computation uses the *global*
+condition `max_i B_i ≤ 7` for all coefficients of `s_n²`, not only for
+`i ≤ δ_n`; it is strictly stronger than the interval-cap condition above.
+It proves `sup r ≥ 8` for everywhere-positive bases (max prefix length 41,
+degree 328), but it does **not** bound the interval-cap endpoint.  The L=300
+interval solution above has global maximum 14 at n=308, so it is not
+globally capped; the relaxation is genuine.  The compactness equivalence for
+the asymptotic conjecture uses the interval-cap version, which is why the
+BCC computation does not settle the lead's eventual statement.
+
 
 Outcome: **equivalence proved (informally); cap-7 SAT through 300; no
 disproof (an infinite construction would be needed).**
