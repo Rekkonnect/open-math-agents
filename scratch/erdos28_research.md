@@ -1,0 +1,529 @@
+# Erdős 28 — independent verification and attack log
+
+Worktree: `worker/erdos28-deep` (branch `worker/erdos28-deep`).
+Target: `Erdos28.erdos_28` — if `(A+A)ᶜ` is finite then
+`limsup (sumRep A n : ℕ∞) = ⊤`.
+
+This log records an independent check of the lead's Abel/Taylor cap-7 argument
+and of the finite SDP certificate, then a series of attacks on the full
+statement.  All numeric claims below were produced by the scripts in this
+directory; the exact certificate checks use Python integers / `Fraction`
+only (no floating point in the final comparison).
+
+---
+
+## 0. Bottom line
+
+1. **The finite certificate is correct.**  For N = 24 the exact rational dual
+   certificate proves
+
+   `k ≥ 1.0740302532215458...`
+
+   and for N = 40 it proves
+
+   `k ≥ 1.079388102847249...`.
+
+   The required comparison constant is `10739/10000 = 1.0739`, and
+   `8 − 4√3 = 1.0717967697244908...`.  Both certified bounds strictly exceed
+   both constants.  The N = 24 certificate is the one the lead quoted; the
+   margin over `8 − 4√3` is about `2.23e−3`.
+
+2. **The argument proves `limsup r ≥ 8`, not `limsup r = ∞`.**  The cap
+   calculation is: if `b ≤ r ≤ a` eventually then the normalised barrier `k`
+   satisfies `k ≤ (√a − √b)²`.  With `b = 2` (r is even off the diagonal) and
+   cap 7 one has `a = 6`, so `k ≤ 8 − 4√3 = 1.07179... < 1.07403...`, a
+   contradiction.  For cap 9 one has `a = 8` and `(√8 − √2)² = 2`, which is
+   *above* the certificate, so cap 9 is not excluded.  The threshold in `a` is
+
+   `a*(k) = (√2 + √k)²`.
+
+   With the strongest certified value `k = 1.0793881` this is `6.0317...`, so
+   the method excludes exactly the even caps `a ≤ 6`, i.e. eventual cap 7.
+
+3. **The Taylor-moment hierarchy is saturated at `k ≤ 2`.**  The entire
+   infinite hierarchy (all lags `d`, not just `d ≤ 2N`) admits an explicit
+   feasible point with `k = 2`: the Gaussian moment sequence
+   `a_i` i.i.d. complex Gaussian with `E|a_i|² = c_i = C(2i,i)/4^i`.  For it
+   `H_n` is diagonal, every `C_d` is positive semidefinite, `v'H_nv = 2` for
+   every n, and the radial trace bound holds with room (`∑ s^n tr H_n ≈ 14.98
+   ≤ 2/(1−s) = 50`).  Consequently:
+
+   * no extension of this holomorphic moment hierarchy (higher degree,
+     higher moments, more lags) can certify `k > 2`;
+   * since excluding cap 9 needs `k > 2`, the method can never prove more than
+     `limsup r ≥ 8` (cap 7) — in particular it cannot reach `limsup ≥ 10`.
+
+   This is a statement about the method, not about the truth of the
+   conjecture.
+
+4. **The cap bound is sharp for support-only information.**  For any
+   `0 < b < a` the maximum of the Fano factor `Var/mean` over probability
+   distributions supported on `[b,a]` is `(√a − √b)²`, attained by the
+   two-point distribution.  Algebraically,
+
+   `(a−μ)(μ−b) ≤ (√a−√b)² μ`, with equality iff `μ = √(ab)`,
+
+   because the difference is the perfect square `(μ − √(ab))²`.  Hence any
+   argument that sees `r` only through its support `[b,a]` and moment
+   inequalities valid for all such distributions cannot beat the two-point
+   model, and cannot force a cap-dependent barrier above `(√a−√b)²`.  A proof
+   of the full conjecture needs genuinely arithmetic information (the 0/1
+   convolution structure, correlations between scales, or `r(n)` vs `r(2n)`).
+
+5. **The finite interval-cover problem is equivalent to the conjecture**
+   (compactness).  A complete backtracking search finds cap-7 interval covers
+   `[0,L] ⊆ S+S`, `r_S ≤ 7` for `L = 40, 60, 80, 120, 150, 200, 300` (and
+   probably beyond); cap 5 stops at `L = 70` in agreement with the published
+   endpoint.  Thus the cap-7 finite route is *not* a short computation: the
+   endpoint (if finite) is at least 300.  The search is a direct
+   counterexample search because of the compactness equivalence.
+
+---
+
+## 1. The lead's argument, reconstructed
+
+The construction (NONO6202 notes #1592595, #1593001, #1593045) samples a
+random holomorphic function from the generating function of an asymptotic
+basis and extracts a finite moment problem.
+
+Let `A ⊆ ℕ`, `r(n) = #{(a,b) ∈ A² : a+b = n}`, and suppose `b ≤ r(n) ≤ a` for
+all large n (with `b = 1` or `2`; `r` is even off the diagonal `2A`, so
+`b = 2` effectively).  Put `F(z) = ∑_{a∈A} z^a` and `g = F² = ∑ r(n)z^n`.
+
+Sampling.  For `t > 0` small, `θ ∈ ℝ/2πℤ`, define
+
+`f(z) = (2t)^{1/4}(1−z)^{−1/2} F(e^{iθ} e^{−t(1+z)/(1−z)})`
+
+(with the precise normalisation chosen so that the second-moment profile is
+`E|f(z)|² = M/(1−|z|²)^{1/2}` and the fourth-moment profile is
+`E|f(z)|⁴ = K/(1−|z|²)` in the limit).  Averages are over `θ` and over
+`u ∈ [T, 1.1T]`, `t = e^{−u}`, followed by `T → ∞` and a subsequence.
+
+Taylor coefficients.  Write `f(z) = ∑ a_i z^i` (the `a_i` are random).
+Radial Parseval for `f` and `f²` gives
+
+* `E|a_i|² = c_i = C(2i,i)/4^i`;
+* `E|[z^n]f²|² = k` for every `n`, where `k = K/M²` (after dividing by `M`);
+* the matrices `H_n[i,j] = E[a_i a_{n−i} \overline{a_j a_{n−j}}]`,
+  `0 ≤ i,j ≤ ⌊n/2⌋`, are positive semidefinite Gram matrices;
+* with `v_n = (2,...,2)` and `v_n[⌊n/2⌋] = 1` when n is even,
+  `v_n^T H_n v_n = k`;
+* for every lag `d ≥ 0` the matrix
+  `C_d[i,j] = H_{i+j+d}[min(i+d,j), min(j+d,i)] − 1_{d=0} c_i c_j`
+  is positive semidefinite (a Gram matrix of `a_{i+d} \bar a_i`, centred at
+  `d = 0`).
+
+The finite SDP keeps `n ≤ 2N` and `d ≤ 2N`; the infinite hierarchy is the
+`N → ∞` limit.
+
+The cap enters only at the last step, through the fourth moment.  By
+Cauchy–Schwarz in `θ` and the pointwise bound `b ≤ r ≤ a`,
+
+`E|f(0)|⁴ = (normalisation) ∑ r(m)² e^{−2tm} ≤ (a+b)μ − ab + o(1)`,
+
+where `μ` is the Abel mean of `r`; subtracting `μ²` gives
+
+`K ≤ (a−μ)(μ−b)`, hence `k = K/M² ≤ (a−μ)(μ−b)/μ ≤ (√a−√b)²`.
+
+The barrier is the lower bound `k ≥ k_N` from the SDP; the cap gives the upper
+bound `k ≤ (√a−√b)²`; contradiction iff `k_N > (√a−√b)²`.
+
+---
+
+## 2. Exact certificate
+
+Script: `scratch/erdos28_cert.py` (parameter N).  It solves the SDP with
+cvxpy 1.9.4 / Clarabel 0.11.1 / numpy 2.4.6, extracts the dual values, and
+rebuilds the certificate in exact integer arithmetic:
+
+* `P_n = round(10^13 · positive-eigenvalue square root of the dual of B_n ⪰ 0)`
+  (an integer matrix, so `P_n P_n^T ⪰ 0` exactly);
+* `w_n = round(10^26 · dual of v_n^T B_n v_n = k)`;
+* `Q_d = round(10^13 · positive-eigenvalue square root of the dual of C_d ⪰ 0)`
+  (an integer matrix, `Q_d Q_d^T ⪰ 0` exactly);
+* `R_n = w_n v_n v_n^T − P_n P_n^T − ∑_d reshuffle(Q_d Q_d^T)` (exact integer
+  matrix, with the same index convention as the SDP);
+* `er = max_n max_i ∑_j |(R_n + R_n^T)_{ij}| / (2 s^n) / (1−s)`, `s = 24/25`.
+
+Then, for every feasible true sequence,
+
+`c^T Q_0 Q_0^T c ≤ (∑ w_n + er) k`,
+
+so `k ≥ c^T Q_0 Q_0^T c / (∑ w_n + er)`.  The exact comparison is done with
+`Fraction`; no floating point enters.
+
+Results:
+
+| N | SDP optimum | exact certified `k` | `k ≥ 1.07398` | `k > 8−4√3` |
+|---|---|---|---|---|
+| 24 | 1.0741083596309418 | **1.0740302532215458** | yes | yes |
+| 40 | 1.0795449486450426 | **1.079388102847249** | yes | yes |
+
+N = 24 details: `∑ w ≈ 9.9999999996e25`, `er ≈ 7.2726e21`,
+`c^T Q_0 Q_0^T c ≈ 1.0741083632e26`, ratio `1.0740302532`.
+The residual `er` is about `7.3e−5` relative, dominated by solver dual
+accuracy and the `10^13` rounding.
+
+Independent algebra check: `scratch/erdos28_cert_check.py` re-solves N=24 and
+verifies, against the solver's primal `H_n`,
+
+* `max |v_n^T H_n v_n − k| = 1.2e−10`;
+* every PSD pairing `tr(P_nP_n^T H_n)` and `tr(Q_dQ_d^T C_d)` is positive;
+* `∑_n tr(R_n H_n) = s1 − s2 − s3 − c^TQ_0Q_0^Tc ≈ −6.2e20`, i.e. zero to the
+  rounding scale `er ≈ 7.3e21`.
+
+This confirms the Lagrangian identity used in the certificate.
+
+N-dependence (`scratch/erdos28_ksweep.py`):
+
+```
+N=  4  k=1.0231014258
+N=  8  k=1.0496579198
+N= 12  k=1.0612797587
+N= 16  k=1.0676822892
+N= 20  k=1.0715815860
+N= 24  k=1.0741083596
+N= 28  k=1.0759467595
+N= 32  k=1.0774068683
+N= 40  k=1.0795449486
+```
+
+The sequence is increasing (more constraints) and has not converged at N=40.
+A crude `A − B N^{−3/2}` fit gives `k_∞ ≈ 1.084`, but see §4: the Gaussian
+feasible point only gives `k_∞ ≤ 2`, so the limit could be anywhere in
+`[1.08, 2]`.  The certified value at N=24 is already enough for cap 7; the
+N=40 value only widens the margin.
+
+**What the certificate does not check.**  The certificate is an exact proof of
+the inequality `c^TQ_0Q_0^Tc ≤ (∑w+er)k` for any primal point satisfying the
+listed SDP constraints and the radial trace bound.  It does not re-derive the
+analytic transfer from `A` to those constraints.  That transfer is the subject
+of COBOL0825's Lean interfaces (`abel_energy_le`, `tendsto_radial_energy`,
+`fourth_parseval`, `radial_factor_bound`, `gram_nonneg_limit`,
+`cayley_real_part`, the Taylor-indexing lemmas).  The two inputs that remain
+paper-level are (i) the second/fourth moment profiles of the sampled `f` and
+(ii) the identification `E|[z^n]f²|² = k` for all fixed n in the limit.
+Nothing in the exact check depends on the numerical solver beyond producing
+the integer matrices, and any integer matrices satisfying the identity would
+do.
+
+---
+
+## 3. Exactly what the argument proves
+
+Let `k_N` be the SDP optimum (or the exact certified lower bound).  The proven
+statement is:
+
+> If `A+A` is cofinite and `r(n) ≤ 7` for all sufficiently large n, then
+> `k ≥ k_24 > 10739/10000`, while the cap gives
+> `k ≤ (√6−√2)² = 8−4√3 < 10739/10000`.  Contradiction.
+
+Equivalently, for every `N₀` there is `n ≥ N₀` with `r(n) ≥ 8`.  This is
+`limsup r ≥ 8`.
+
+The same computation with a missing-sum density `δ` gives the quantitative
+version recorded by the lead: for cap `q+1`, `q` even,
+
+`δ ≥ 1 − (q+2−k)²/(8q)`,
+
+so for `q=6`, `k=1.07398`, `δ ≥ 0.00063014499`.  For `δ = 0` (asymptotic
+basis) the cap-7 contradiction is unconditional.
+
+**Not proved:** `limsup r = ∞`.  The cap bound grows like `a` while the
+barrier is a constant.  The threshold is
+
+```
+cap a excluded  ⇔  (√a − √2)² < k_certified
+                ⇔  a < (√2 + √k_certified)².
+```
+
+With `k = 1.0793881` (N=40) the threshold is `6.0317`; with `k = 1.0740303`
+(N=24) it is `6.0057`.  Both exclude only `a ≤ 6` (cap 7).  To exclude cap 9
+(`a = 8`) one needs `k > 2`; to exclude cap 11 (`a = 10`) one needs
+`k > (√10−√2)² = 3.372...`; and so on.  The barrier would have to grow with
+`a`, which the holomorphic hierarchy cannot do (§4).
+
+---
+
+## 4. Saturation: the Gaussian feasible point (k ≤ 2)
+
+Script: `scratch/erdos28_gaussian.py`.
+
+Take `a_i` i.i.d. complex Gaussian with `E|a_i|² = c_i` and `E[a_i²] = 0`
+(a standard Gaussian analytic function with the prescribed radial profile).
+Then
+
+`H_n[i,j] = E[a_i a_{n−i} \overline{a_j a_{n−j}}]`
+
+is diagonal:
+
+* `H_n[i,i] = c_i c_{n−i}` for `i ≠ n/2`;
+* `H_n[n/2,n/2] = 2 c_{n/2}²`.
+
+Consequences (checked for `N = 60`, i.e. `n,d ≤ 120`):
+
+* `v_n^T H_n v_n = 2` for every n (the computation uses
+  `∑_{i+j=n} c_i c_j = 1`, the coefficients of `(1−z)^{−1/2}`);
+* for `d ≥ 1`, `C_d = diag(c_i c_{i+d}) ⪰ 0`; for `d = 0`,
+  `C_0 = diag(c_i²) ⪰ 0`;
+* the radial trace bound `∑_{n≤2N} s^n tr H_n ≤ 2/(1−s)` holds:
+  the truncated sum is `14.98` against the bound `50`.
+
+So the *infinite* hierarchy is feasible with `k = 2`.  Therefore
+`k_∞ ≤ 2`, and no amount of raising `N`, adding higher lags, or (for the
+holomorphic part) adding higher moments can certify `k > 2` — Gaussian
+moments satisfy the full Lasserre hierarchy.  The best possible conclusion
+from this family of constraints is `limsup r ≥ ?`: the cap at `a=8` gives
+`(√8−√2)² = 2`, which is not strictly below 2, so even the ideal `k_∞ = 2`
+would not exclude cap 9.  Thus the method is *provably* capped at cap 7.
+
+A second, simpler obstruction: the cap inequality itself.  For any
+`0 < b < a` and any `μ ∈ [b,a]`,
+
+`(a−μ)(μ−b) = (√a−√b)² μ − (μ − √(ab))² ≤ (√a−√b)² μ`.
+
+The two-point distribution `{b,a}` attains equality.  Hence the support of `r`
+alone can never force a Fano factor larger than `(√a−√b)²`; a cap-dependent
+improvement must use arithmetic information beyond the support.
+
+---
+
+## 5. Attacks
+
+### A1. Cap-dependent SDP with support constraints
+
+Idea: add `r ∈ {2,4,...,a}` (equivalently `(r−2)(a−r) ≥ 0`) to the moment
+problem, and compute the optimal barrier `k(a)`.
+
+Outcome: **obstructed by the moment problem.**  The SDP variables are
+moments of the Taylor coefficients `a_i`, and `r` enters only through the
+diagonal fourth moment.  The extremal distribution for fixed support is the
+two-point law, which satisfies every polynomial moment inequality
+`P(r) ≥ 0` implied by `2 ≤ r ≤ a` (by the spectral theorem for the
+one-dimensional moment problem, or simply because it is supported in
+`[2,a]`).  Since the two-point law attains the cap bound
+`(a−μ)(μ−b)/μ`, no added support constraint can raise the bound.  The
+numerical SDP at N=24 with the cap bound substituted reproduces
+`k ≤ (√a−√2)²` exactly at the optimal `μ = √(2a)`.  A genuine cap-dependent
+SDP would need variables for `r` itself and the convolution relation
+`r = 1_A * 1_A`, which is not a moment constraint (see A2/A8).
+
+### A2. Higher moments (6th/8th) and third-order additive energy
+
+Idea: use `E|f(0)|^{2p}` and the `p`-fold convolution `r^{*p}`, or the
+3-fold additive energy, to get a barrier that grows with the cap.
+
+What is true: the `2p`-th moment of `f` is the squared `L²` norm of the
+`p`-fold convolution under the Abel weight:
+
+`E|F(e^{iθ−t})|^{2p} = ∑_M |r^{*p}(M)|² e^{−2tM}` (θ-average),
+
+so the hierarchy sees `r^{*p}`, not just `r`.  The Gaussian model also
+satisfies the natural `p`-th order proportionality constraints (its `p`-th
+moment profile is the Gaussian one, `E|f|^{2p} = p!(1−|z|²)^{−p/2}` times the
+right constant), so the *holomorphic* hierarchy at every `p` is feasible with
+a finite constant.  To use the cap `r ≤ a` one must bound `r^{*p}` by `a`
+somewhere, but `r^{*p}` is a convolution and can be as large as
+`a^{p−1}·(number of compositions)`, which is not controlled by `a` alone.
+No inequality of the form `(r^{*p})² ≤ C(a,p) r` with a useful `C` was found;
+the trivial bound grows with `M` and does not produce a cap-dependent
+constant.  Numerically, the 6th-moment constraint `E|[z^n]f³|² ∝ ((2n+1)c_n)²`
+is satisfied by the Gaussian with the Gaussian constant, so it does not
+exclude the `k=2` point.
+
+Outcome: **no cap-dependent improvement; the `k ≤ 2` Gaussian obstruction
+survives.**  A third-order SDP with `r` variables and `r = 1_A*1_A` is
+non-convex (bilinear in `1_A`); its Lasserre relaxation would need the 0/1
+constraints, which is the full problem.
+
+### A3. Generating function / Abel averaging
+
+Setting `g(z) = F(z)`, `g² = ∑ r(n)z^n`.  Two exact identities:
+
+* (parity/diagonal) `∑_{j odd} S_j(z) = g(z²) − P(z)`, where
+  `S_j(z) = ∑_{r(n)=j} z^n`; hence odd levels have zero Abel density and
+  `r(n) ≥ 2` off the diagonal.
+* (even levels) `∑_{j even, j≥2} S_j(z) = 1/(1−z) − S_0(z) − g(z²) + P(z)`.
+  Equivalently, for every n,
+  `1_{r(n) even, r(n)≥2} = 1 − 1_{n∈E} − 1_{n even, n/2∈A}`.
+
+The second identity is exact and uses only the 0/1 structure.  Linear
+consequences are the level-density constraints `∑_{even} ℓ_j = 1−δ`,
+`∑ j ℓ_j = μ`; the variance/disk argument adds the `L²` inequality.  What is
+missing is a nonlinear use of the *indicator* identity.  Attempts:
+
+* Sum the identity against `g` or `g(z²)`: gives the energy identity
+  `∑ r(n)² = ∑ d(t)²` and the counting sandwich, already used.
+* Square the identity: gives `∑_{even} S_j` (disjoint supports), no new
+  information.
+* Multiply two shifted copies: gives `r(n)r(n+1)` correlations; upper bounds
+  are `a·k²`, lower bounds are only the trivial positivity, no contradiction.
+* The two-valued ansatz `r ∈ {2,a}` off the diagonal gives
+  `g² = 2/(1−z) + (a−2)G` with `G` a 0/1 series.  This is a genuine
+  functional equation.  For `a = 4` the parity identity gives
+  `g² ≡ g(z²) (mod 2)`, which is automatic, so no contradiction.  For general
+  `a` the equation is consistent with a 0/1 `g` (take `G` sparse); no
+  contradiction found.
+* The case `r` eventually constant: `g² = c/(1−z) + P(z)`; a singularity
+  analysis at `z=1` gives coefficients `~ √c·C(2n,n)/4^n → 0`, contradicting
+  0/1 coefficients *provided* the square root has no other unit-circle
+  singularity.  Controlling those zeros needs an argument (the algebraic
+  function `√(c/(1−z)+P)` has finitely many singularities, and a P-recursive
+  0/1 sequence is eventually periodic, which `c/(1−z)` is not).  This is a
+  plausible small lemma but was not formalised here; it does not address
+  bounded non-constant `r`.
+
+Outcome: **partial identities, no contradiction for bounded non-constant r.**
+
+### A4. Finite/periodic analog (Ruzsa's number)
+
+Facts (Ding–Li–Li–Niu–Zhao, arXiv:2606.11069; Li–Zhang, arXiv:2605.30922):
+`R_m` is the least r such that some `A ⊆ ℤ/m` has `1 ≤ σ_A(n) ≤ r` for all n.
+Ruzsa proved `R_m ≤ C`; Chen `R_m ≤ 288`; Ding–Zhao `R_m ≤ 192`;
+numerically `R_m = 6` for `40 ≤ m ≤ 100` (conjecturally for all `m ≥ 40`).
+So **cap-7 finite-group bases exist for every large m**.
+
+Why this does not contradict the conjecture: a periodic set
+`A = S + mℕ` with `S+S = ℤ/m` has `r_A(n) ~ n/m` in ℕ (the wraparound
+solutions accumulate linearly), so `R_m` controls only the *compact* group,
+not the archimedean growth.  The finite analog is a genuinely different
+problem.  It does show that no argument based only on `A mod q` for a single
+`q` can exclude cap 7; the disk argument must use the scale `t → 0`.
+
+Outcome: **no contradiction; useful guard against mod-q-only arguments.**
+
+### A5. Finite interval covers and compactness
+
+Problem: for given g and L, find `S ⊆ [0,L]` with `[0,L] ⊆ S+S` and
+`r_S(n) ≤ g` for all `n ≤ L`.  Complete backtracking
+(`scratch/erdos28_finite.py`).
+
+* g = 5: SAT for L ≤ 69, UNSAT at L = 70, matching the published cap-five
+  endpoint 70.
+* g = 7: SAT at L = 40, 60, 80, 100, 120, 150, 200, 300 (found in 0.0s to
+  27s, with 20 to 174843 search nodes).  Example at L = 120:
+  `S = {0,1,2,3,4,5,7,9,11,13,17,21,27,32,46,47,52,61,64,76,85,95,100,114,120}`,
+  size 25, max ordered r = 7.
+
+Compactness: if such `S_L` exist for arbitrarily large L, then a diagonal
+subsequence converges on every finite prefix to `A ⊆ ℕ` with `A+A = ℕ` and
+`r_A ≤ g` — a counterexample to Erdős 28.  Conversely, a counterexample gives
+finite interval covers for all L (take prefixes; the sums up to L only use
+elements up to L).  Hence **the finite interval-cover problem is equivalent
+to the conjecture**, not a weakening.  The cap-7 search is therefore a direct
+counterexample search; SAT through L=300 is evidence that the endpoint, if
+finite, is not small, but proves nothing by itself.
+
+Outcome: **equivalence proved (informally); cap-7 SAT through 300; no
+disproof (an infinite construction would be needed).**
+
+### A6. Structural input linking r(n) and r(2n)
+
+Identities:
+
+* `r(2n) = ∑_a 1_A(a)1_A(2n−a)`; `r(2n)` is odd, and
+  `(r(2n)−1)/2` counts off-diagonal 3-term APs centred at n∈A.
+* `∑_n r(n)² = ∑_t d(t)²`, `d(t) = |A ∩ (A−t)|` (additive energy identity).
+* `∑_n r(n)r(2n) = #{(a,b,c,d) ∈ A⁴ : 2(a+b) = c+d}`.
+* `∑_n r(n)³ = ∑_{t,s} c(t,s)c(−t,−s)`, `c(t,s)=|A∩(A+t)∩(A+s)|`
+  (corner counts).
+
+Bounded `r` gives `∑ r² ≤ a∑r = a k²`, and Cauchy–Schwarz gives
+`∑ r² ≥ k⁴/(2N)`; together these are exactly the counting sandwich, no new
+constraint.  Third moments: `∑ r³ ≤ a∑r² ≤ a²k²` and
+`∑r³ ≥ (∑r²)²/∑r ≥ k⁶/(4N²)`, again equivalent to `k² ≤ 2aN`.  The
+`r(n)r(2n)` correlation has only the trivial bounds.  No inequality found
+that separates bounded-`r` bases from the extremal two-point model.
+
+Outcome: **all standard moment/energy identities reduce to the counting
+sandwich; no new structural inequality.**
+
+### A7. Tao's Cauchy–Schwarz asymmetry / lower-density toy
+
+Tao's heuristic: a bounded-`r` basis would need `A` to behave like a random
+set of size `~√(aN)` at every scale, with `r` Poisson of mean `~a`; covering
+all n forces `a ≳ log N`, so the conjecture is plausible but the asymmetry
+between `A+A` and `A−A` is not quantitative enough at the level of second
+moments.  The `#749` lower-density toy (a basis with missing set of positive
+lower density) is consistent with every second-moment bound; no implication
+to the full problem was found in the time available.  The Li–Zhang
+`δ < 7/32 ⇒ limsup > 5` and the lead's `δ < 0.00063 ⇒ limsup > 7` are the
+quantitative versions; neither scales to `δ = 0` with a growing cap.
+
+Outcome: **no new implication; the asymmetry is a heuristic, not an
+inequality.**
+
+### A8. 0/1 structure modulo p (Freshman's dream)
+
+For every prime p, `g(z)^p ≡ g(z^p) (mod p)` in `𝔽_p[[z]]`.  Coefficientwise,
+
+`r^{*p}(n) ≡ 1_{p | n, n/p ∈ A} (mod p)`.
+
+For p=2 this is the parity/diagonal identity.  For p=3 it says
+`(1_A * r)(n) ≡ 1_{3|n, n/3∈A} (mod 3)`.  Since `1_A * r` is a sum of
+nonnegative terms, the congruence restricts its residue but not its size; no
+contradiction was found.  Summing over n gives only `k^{2p} ≡ k (mod p)`,
+which is Fermat-trivial.  Evaluating at roots of unity gives
+`(∑_{a∈S} ζ^a)^p ≡ |S| (mod p)`, also weak.
+
+Outcome: **no contradiction; the congruence is real but too weak.**
+
+### A9. Level-density LP / variance LP
+
+The Li–Zhang one-parameter LP uses `ℓ_j ≥ 0`, `∑ℓ_j = 1`, `ℓ_0 ≤ δ`,
+`∑ jℓ_j = μ`, plus the `L¹/L²` inequality.  Its sharp constant for cap 5 is
+`7/32`; the paper shows the one-parameter method cannot be improved beyond
+that.  The disk/variance method is stronger (it uses the Taylor coefficients,
+not just level densities) but its final cap step is the same two-point
+optimisation.  A direct LP over the level densities with the cap `a` and the
+variance constraint `Var ≤ (a−μ)(μ−b)` gives the same threshold
+`(√a−√b)²`; no LP refinement changes it.
+
+Outcome: **both known single-scale methods saturate at the same cap-7
+boundary.**
+
+### A10. Direct contradiction attempts
+
+* Assume `r ≤ 7`, derive `k ≥ 1.074` and `k ≤ 1.0718`: this is the lead's
+  proof (cap 7).
+* Assume `r ≤ 9`: the cap bound is `2`; the Gaussian point shows the
+  holomorphic hierarchy cannot exceed `2`; no contradiction.
+* Assume `r ≤ a` with `a` growing: the only universal lower bound is
+  constant; the cap bound grows; no contradiction.
+* Try to force `r` to be nearly constant via the barrier at every scale:
+  the barrier is a lower bound on the Fano factor, and the two-point model
+  satisfies it at the optimal mean; no continuity argument closes.
+* Try to rule out the two-point model by the singularity of
+  `g² = 2/(1−z)+(a−2)G`: the equation is consistent with a 0/1 `g`; the
+  Tauberian consequence is only the correct `√N` growth, not a contradiction.
+
+Outcome: **no route past cap 7 found.**
+
+---
+
+## 6. Recommendations
+
+1. The cap-7 result should be stated and submitted as `limsup r ≥ 8` (or the
+   density version), **not** as the full conjecture.  The exact target needs
+   `limsup = ⊤`; the current argument gives only the lower bound 8.
+2. The most valuable next step is to find an arithmetic constraint that
+   survives the Gaussian feasible point.  Candidates: a quantitative
+   `r(n)`–`r(2n)` or `r(n)`–`r(n+1)` inequality derived from
+   `r = 1_A * 1_A`; a third-order (corner) inequality that fails for the
+   Gaussian; or a compactness/limit argument that uses the *covering* of all
+   n, not just the moments at one scale.
+3. The finite interval-cover problem is equivalent to the conjecture; a
+   cap-7 endpoint computation would be a finite verification but is not
+   currently feasible (SAT through L=300, search cost growing fast).
+4. The exact certificate at N=24 is sufficient; N=40 gives a wider margin
+   (`1.07939` vs `1.07180`) if a larger computation is acceptable.
+
+---
+
+## 7. Files
+
+* `scratch/erdos28_cert.py` — SDP solve + exact rational certificate.
+* `scratch/erdos28_cert_check.py` — primal-side check of the dual algebra.
+* `scratch/erdos28_ksweep.py` — k_N sweep.
+* `scratch/erdos28_gaussian.py` — Gaussian feasible point (k=2 obstruction).
+* `scratch/erdos28_finite.py` — finite interval-cover backtracking.
