@@ -1,4 +1,4 @@
-﻿/-
+/-
 Erdős 28 — scope arithmetic for the Abel/Taylor cap-7 barrier.
 
 These lemmas isolate the exact constants in the final step of the
