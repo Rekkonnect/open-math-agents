@@ -58,10 +58,11 @@ only (no floating point in the final comparison).
    * since excluding cap 9 needs `k > 2`, the method can never prove more than
      `limsup r ≥ 8` (cap 7) — in particular it cannot reach `limsup ≥ 10`.
 
-   Extensions that add *sixth/eighth-moment* constraints are a different
-   hierarchy; they are not excluded by this Gaussian check, though the
-   natural Gaussian profile suggests the same ceiling (§5 A2).  This is a
-   statement about the method, not about the truth of the conjecture.
+   Extensions that add *sixth/eighth-moment* constraints see `1_A^{*(p−2)} * r`
+   (e.g. `1_A * r` for p=3), which the cap on `r` does not control (§5 A2);
+   they do not give a cap-dependent barrier from the support of `r` alone.
+   This is a statement about the method, not about the truth of the
+   conjecture.
 
 4. **The cap bound is sharp for support-only information.**  For any
    `0 < b < a` the maximum of the Fano factor `Var/mean` over probability
@@ -411,22 +412,19 @@ solver status, is the authority at `a=6`.
 Idea: use `E|f(0)|^{2p}` and the `p`-fold convolution `r^{*p}`, or the
 3-fold additive energy, to get a barrier that grows with the cap.
 
-What is true: the `2p`-th moment of `f` is the squared `L²` norm of the
-`p`-fold convolution under the Abel weight:
+What is true: the `2p`-th moment of `F` is the squared `L²` norm of the
+`p`-th power `F^p`, and `F^p = 1_A^{*(p−2)} * r` for `p ≥ 2` (with `F² = r`).
+Under the θ-average,
 
-`E|F(e^{iθ−t})|^{2p} = ∑_M |r^{*p}(M)|² e^{−2tM}` (θ-average),
+`E|F(e^{iθ−t})|^{2p} = ∑_M |[z^M]F^p|² e^{−2tM}`,
 
-so the hierarchy sees `r^{*p}`, not just `r`.  The Gaussian model satisfies
-the fourth-order constraints exactly and has the Gaussian `p`-th moment
-profile `p!(1−|z|²)^{−p/2}`; whether the disk construction imposes exactly
-this profile at every order is part of the unverified transfer (§2.1).  If it
-does (as the CLT heuristic suggests), the Gaussian is feasible at every order
-and the hierarchy is saturated.  To use the cap `r ≤ a` one must bound
-`r^{*p}` by `a` somewhere, but `r^{*p}` is a convolution and can be as large
-as `a^{p−1}·(number of compositions)`, which is not controlled by `a` alone.
-No inequality of the form `(r^{*p})² ≤ C(a,p) r` with a useful `C` was found;
-the trivial bound grows with `M` and does not produce a cap-dependent
-constant.
+so the hierarchy sees `1_A^{*(p−2)} * r`, not just `r`.  For `p=2` this is
+`r`; for `p=3` it is `1_A * r = Σ_{a∈A} r(M−a)`, which can be as large as
+`a·|A∩[0,M]| ~ a√M` and is **not controlled by the cap** on `r`.  The cap
+`r ≤ a` therefore does not bound the 6th moment in any useful way; one would
+need to model the set `A` itself (the 0/1 structure), which is the full
+problem.  This is the precise reason the higher-moment hierarchy does not
+yield a cap-dependent barrier from the support of `r` alone.
 
 Outcome: **no cap-dependent improvement; the `k ≤ 2` Gaussian obstruction
 survives.**  A third-order SDP with `r` variables and `r = 1_A*1_A` is
