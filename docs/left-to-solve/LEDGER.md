@@ -55,12 +55,14 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**Two active deep proof tracks on Erdos28 (Erdős–Turán conjecture).** We hold
-lease `9145239f-eb73-465c-bcbd-6f75ccce3b85`; the desk role is **checker**, with
-@NONO6202 as lead. The lead has proposed an Abel/Taylor variance barrier plus a
-finite PSD certificate for the cap-7 case. Formalization is paused. Publishing
-PR #198083, PR #199099, PR #199615 and **PR #200088** are open; they are checked
-manually at iteration boundaries, not by an idle watcher.
+**One active deep proof track on Erdos28** (cap-7 finite certificate); the
+construction/counterexample track is closed with a family-independent
+obstruction. We hold lease `9145239f-eb73-465c-bcbd-6f75ccce3b85`; the desk role
+is **checker**, with @NONO6202 as lead. The lead has proposed an Abel/Taylor
+variance barrier plus a finite PSD certificate for the cap-7 case.
+Formalization is paused. Publishing PR #198083, PR #199099, PR #199615 and
+**PR #200088** are open; they are checked manually at iteration boundaries, not
+by an idle watcher.
 
 - [ ] **ERDOS28-DEEP** - deep attack on the Erdős–Turán conjecture.
   Worktree `worker/erdos28-deep`, branch kept in sync; spec `ERDOS28-DEEP`.
@@ -98,7 +100,7 @@ manually at iteration boundaries, not by an idle watcher.
   --check`) and the complete DFS are both running. If either returns UNSAT
   with a verified DRAT/LRAT, the cap-7 interval obstruction is proved.
 
-- [ ] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
+- [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
   `9145239f-…`.
   Worker: DeepSeek subagent `ses_db356b40affew8ZUPIQbhPlUeT`.
@@ -145,6 +147,20 @@ manually at iteration boundaries, not by an idle watcher.
   overlap. Remaining options: non-geometric scale sequences, or blocks that
   vary with the scale and are not translates of a fixed block. No
   counterexample or proof claimed.
+  Fourth attack — both doors closed for bounded-relative offsets. For
+  `M_i=round(10ρ^i)` and `ρ=1.001`, the minimal maximum cross-support overlap
+  is exactly `K` for every tested K=12..32; ratios 1.005–1.05 and
+  quadratic/Beatty/clustered sequences grow. Self-interval coverage gives
+  `N≤2∑M_i`, while the full cross supports have total length `(K+1)∑M_i`;
+  hence the average overlap is `Ω(K)` (the clipped-fraction lemma is unproved
+  but holds in every exact search). Scale-varying blocks, internal shifts,
+  Singer/DSZ/cubic packets, and cross-term coverage do not give a fixed
+  overlap. The one exact remaining gap is offsets growing with the largest
+  scale (`c_K→∞`) while keeping the window/copy-index count bounded; that is
+  the one-scale-gadget regime already excluded by the fixed-block and
+  window-count reductions. A genuinely new mechanism outside the block/scale
+  class is needed for a counterexample. Research merged at `48e0eb0cd4`;
+  worktree removed, branch kept, session archived.
 
 - [x] **ERDOS-STEPS-EASY-4** - fourth short open-step batch.
   Worktree removed; branch `worker/easy-steps-4` kept; four files merged into
@@ -982,3 +998,9 @@ not their branches.
   L₀ is near 331, a DRAT/LRAT certificate would prove `limsup r ≥ 8`
   independently of the Abel/Taylor normalization. The worker is prioritizing
   the exact first UNSAT and a checkable proof.
+- 2026-12-06 - `ERDOS28-BUILD` closed with a family-independent obstruction:
+  non-geometric scales still give Ω(K) average cross-support overlap under
+  self-interval coverage, scale-varying blocks/internal shifts do not help,
+  and the only remaining gap is `c_K→∞` with bounded window/copy-index count.
+  Research merged at `48e0eb0cd4`; worktree removed, branch kept, session
+  archived. No counterexample or proof of #28.
