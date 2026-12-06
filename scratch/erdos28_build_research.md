@@ -851,7 +851,7 @@ claim: the self intervals can be tiled, but the cross supports cannot.
 
 **Theorem.**  Let `M_1<...<M_K` with `M_{i+1}/M_i ≤ ρ < 2`, and let
 `x_i ∈ [0,cM_i]`.  Put `I_{ij}=[x_i+x_j, x_i+x_j+M_i+M_j]` for `i≤j`.
-Let `N ≥ (2c+2)M_{K−1}`.  Then the average overlap of the `I_{ij}` over
+Let `N ≥ (2c+1)M_{K−1}`.  Then the average overlap of the `I_{ij}` over
 `[0,N]` is
 ```
 (1/N) ∑_{i≤j} |I_{ij} ∩ [0,N]|  ≥  C(ρ,c) · K,
@@ -860,11 +860,12 @@ and hence `max_n #{ (i,j) : n ∈ I_{ij} } = Ω(K)`.  In particular no fixed
 overlap bound `C` works as `K→∞`.
 
 *Proof sketch.*  The intervals with `i,j ≤ K−1` have starts
-`x_i+x_j ≤ 2cM_{K−1}` and lengths `M_i+M_j`.  Their total length is
-`∑_{i,j≤K−1}(M_i+M_j) ≈ K M_{K−1} ≈ K M_K/ρ`.  Since
-`N ≥ (2c+2)M_{K−1}`, a constant fraction of each such interval lies in
-`[0,N]`, so the clipped integral is `Ω(K M_K)`.  Dividing by `N=O(M_K)`
-gives `Ω(K)`.  The maximum is at least the average.  ∎
+`x_i+x_j ≤ 2cM_{K−1}` and lengths `M_i+M_j ≤ 2M_{K−1}`.  Since
+`N ≥ (2c+1)M_{K−1}`, we have `N − (x_i+x_j) ≥ M_{K−1}`, so at least half
+of each such interval lies in `[0,N]`.  Their total length is
+`∑_{i,j≤K−1}(M_i+M_j) ≈ 2K M_{K−1} ≈ 2K M_K/ρ`.  Hence the clipped
+integral is `Ω(K M_K)`.  Dividing by `N=O(M_K)` gives `Ω(K)`.  The maximum
+is at least the average.  ∎
 
 This is **family-independent**: it does not use the Bhalla block, only the
 support length `M_i+M_j` and the geometric scale sequence.  It rules out the
