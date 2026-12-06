@@ -608,6 +608,22 @@ lead's analytic transfer is still needed.  The Lean file
 (`restrict_cover`, `h1_of_no_cover`); it takes the absence of a cap-g cover at
 `L₀` as a hypothesis, so the DRAT certificate is the external input.
 
+Halving bound (BCC + truncation).  There is a second, self-contained route to
+a finite cap-7 obstruction that avoids the SAT search.  Let `S` cover `[0,L]`
+with `r_S(n) ≤ 7` for `n ≤ L`, put `M = ⌊L/2⌋` and `T = S ∩ [0,M]`.  Then
+`T` covers `[0,M]` (a representation of `n ≤ M` uses only elements `≤ n ≤ M`),
+and every sum of two elements of `T` is at most `2M ≤ L`, so `r_T(m) ≤ 7` for
+**all** m.  Thus `T` is a globally capped cap-7 prefix.  If `δ = max T`, then
+`M ≤ 2δ` (M itself is a sum of two elements of T, both ≤ δ).  BCC's E(7)
+computation gives `δ ≤ 328` (largest degree 328).  Hence
+`M ≤ 656`, `L ≤ 1313`: **no cap-7 interval cover exists for L ≥ 1313**,
+using only BCC's published computation.  This bounds the finite threshold by
+`L* ≤ 1313`, so the SAT search is guaranteed to terminate at or before 1313.
+It is a reduction of the interval problem to the global (BCC) problem; for a
+fully self-contained certificate one still wants the exact smaller threshold
+and its DRAT proof.
+
+
 
 
 Outcome: **equivalence proved (informally); cap-7 SAT through 300; no
