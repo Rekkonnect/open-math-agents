@@ -522,9 +522,16 @@ Problem: for given g and L, find `S ⊆ [0,L]` with `[0,L] ⊆ S+S` and
   L = 120:
   `S = {0,1,2,3,4,5,7,9,11,13,17,21,27,32,46,47,52,61,64,76,85,95,100,114,120}`,
   size 25, max ordered r = 7.  The deterministic search times out at
-  `L = 500, 800, 1200` (2·10^7 nodes each, 1742–2659 s); `L = 350` and
-  `L = 400` were launched with a 5·10^7-node limit.  Inconclusive: timeout is
-  not evidence of UNSAT.
+  `L = 350` (5·10^7 nodes, 4501 s) and `L = 500, 800, 1200` (2·10^7 nodes
+  each, 1742–2659 s).  Inconclusive: timeout is not evidence of UNSAT.
+
+A SAT encoding (`scratch/erdos28_sat.py`) replaces the DFS for the larger
+cases.  Variables `x_a` and `y_{a,b}` (`a<b`), with `y ↔ x_a ∧ x_b`; the cap
+7 on ordered representations is exactly "at most 3 off-diagonal unordered
+pairs per sum" (4 off-diagonal pairs give 8 ordered, the diagonal adds 1 and
+is free); coverage is one clause per n.  Validated at L=120 (SAT, size 24,
+verified independently).  L=350/400/500 are being run with a 20-minute
+per-instance limit.
 
 Compactness: if such `S_L` exist for arbitrarily large L, then a diagonal
 subsequence converges on every finite prefix to `A ⊆ ℕ` with `A+A = ℕ` and
