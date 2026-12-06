@@ -518,14 +518,15 @@ Problem: for given g and L, find `S ⊆ [0,L]` with `[0,L] ⊆ S+S` and
 * g = 5: SAT for L ≤ 69, UNSAT at L = 70, matching the published cap-five
   endpoint 70.
 * g = 7: SAT at L = 40, 60, 80, 100, 120, 150, 200, 300, 305, 310, 315, 320,
-  325, 330, 331, 332, 333, 334, 335, 336 (found in 0.0s to 111s, with 20 to
-  1.22M search nodes).  Example at L = 120:
+  325, 330, 331, 332, 333, 334, 335, 336, 337 (found in 0.0s to 111s, with
+  20 to 1.22M search nodes).  Example at L = 120:
   `S = {0,1,2,3,4,5,7,9,11,13,17,21,27,32,46,47,52,61,64,76,85,95,100,114,120}`,
   size 25, max ordered r = 7.  The L=330 witness is still valid at L=331 (its
-  first overflow is at n=332, outside the L=331 cap); the L=335/336 witnesses
-  coincide (size 41, last 331).  The deterministic search times out at
-  `L = 350` (5·10^7 nodes, 4501 s) and `L = 500, 800, 1200` (2·10^7 nodes
-  each, 1742–2659 s).  Inconclusive: timeout is not evidence of UNSAT.
+  first overflow is at n=332, outside the L=331 cap); the L=335, 336, 337
+  witnesses coincide (size 41, last 331).  So the threshold is at least 338.
+  The deterministic search times out at `L = 350` (5·10^7 nodes, 4501 s) and
+  `L = 500, 800, 1200` (2·10^7 nodes each, 1742–2659 s).  Inconclusive:
+  timeout is not evidence of UNSAT.
 
 A SAT encoding (`scratch/erdos28_sat.py`) replaces the DFS for the larger
 cases.  Variables `x_a` and `y_{a,b}` (`a<b`), with `y ↔ x_a ∧ x_b`; the cap
