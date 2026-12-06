@@ -76,6 +76,19 @@ theorem centered_cap_bound (a b mu nu : ℝ) (hb : 0 ≤ b) (hba : b ≤ a)
   have h3 := fano_support_le a b mu hb hba
   nlinarith
 
+/-- The cap-7 contradiction from the corrected transfer's moment inputs:
+`2 ≤ μ` (off-diagonal support), `ν ≤ 8μ−12` (the pointwise bound
+`r² ≤ 8r−12`), and the exact certificate `(ν−μ²)/μ ≥ 10739/10000`.
+This is the checked algebraic endpoint of `erdos28_abel_transfer.md`. -/
+theorem cap_seven_from_moments (mu nu : ℝ) (hmu2 : 2 ≤ mu)
+    (hnu : nu ≤ 8 * mu - 12)
+    (hcert : (10739 : ℝ) / 10000 ≤ (nu - mu ^ 2) / mu) : False := by
+  have hmu : 0 < mu := by linarith
+  have hcap : (nu - mu ^ 2) / mu ≤ (Real.sqrt 6 - Real.sqrt 2) ^ 2 := by
+    apply centered_cap_bound 6 2 mu nu (by norm_num) (by norm_num) hmu
+    linarith
+  exact cap_seven_contradiction ((nu - mu ^ 2) / mu) hcert hcap
+
 /-- The cap threshold: if `2 ≤ a` and `(√a − √2)²` reaches the certified
 barrier then `a > 6`.  Contrapositive: every even cap `a ≤ 6` is excluded. -/
 theorem cap_exceeds_six (a : ℝ) (ha2 : 2 ≤ a)
