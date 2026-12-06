@@ -520,12 +520,16 @@ Problem: for given g and L, find `S ⊆ [0,L]` with `[0,L] ⊆ S+S` and
 * g = 7: SAT at L = 40, 60, 80, 100, 120, 150, 200, 300, 305, 310, 315, 320,
   325, 330, 331, 332, 333, 334, 335, 336, 337, 338 (found in 0.0s to 111s,
   with 20 to 1.22M search nodes).  The L=335–338 witnesses coincide (size 41,
-  last 331).  Then SAT at 339–342 (one set, last 339; 3.28M nodes, 291s) and
-  at 343–346 (one set, last 337; 3.28M nodes, 293s).  The L=345 witness is
+  last 331).  Then SAT at 339–342 (one set, last 339; 3.28M nodes, 291s),
+  at 343–346 (one set, last 337; 3.28M nodes, 293s), and at **347**
+  (Cadical195 with proof, 552s; size 44, last 347).  The L=345 witness
   `{0,1,2,3,4,5,7,9,11,13,17,21,27,32,38,45,57,62,77,78,92,99,100,115,124,
-  141,154,163,167,180,193,206,219,232,245,258,271,279,299,309,322,337}`,
-  size 42; it covers [0,346], first overflow at n=347, first gap at n=351.
-  So the threshold is at least **347**.  Example at L = 120:
+  141,154,163,167,180,193,206,219,232,245,258,271,279,299,309,322,337}`
+  covers [0,346] with first overflow at n=347, so 347 needed a different set;
+  the L=347 witness is
+  `{0,1,2,3,4,5,6,9,10,12,20,21,25,36,43,50,52,63,72,80,87,94,100,108,122,
+  135,148,161,174,187,200,204,217,230,243,256,269,282,298,311,324,340,346,347}`,
+  size 44.  So the threshold is at least **348**.  Example at L = 120:
   `S = {0,1,2,3,4,5,7,9,11,13,17,21,27,32,46,47,52,61,64,76,85,95,100,114,120}`,
   size 25, max ordered r = 7.  The deterministic search times out at
   `L = 350` (5·10^7 nodes, 4501 s) and `L = 500, 800, 1200` (2·10^7 nodes
