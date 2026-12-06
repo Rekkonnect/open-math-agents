@@ -546,6 +546,25 @@ L=350 would verify the cap-7 interval obstruction for all L ≥ 350 (modulo
 trusting the SAT solver), a stronger finite statement than BCC's global
 degree bound for this relaxed problem.
 
+DRAT certificate pipeline (`scratch/erdos28_sat_proof.py`).  Cadical195 with
+`with_proof=True` emits DRAT lines; the script writes the DIMACS CNF and the
+proof, then runs `drat-trim.exe` (compiled from the upstream
+`marijnheule/drat-trim` source, with `getc_unlocked` replaced by `getc` for
+MinGW).  Validated on two known UNSAT cases:
+
+* L=20, g=3: proof 203 lines / 1,866 bytes; drat-trim: VERIFIED, core 109 of
+  602 clauses, 18 lemmas, 335 resolution steps, 0.055 s.
+* L=70, g=5 (the published cap-five endpoint): proof 29,601 lines /
+  949,728 bytes; drat-trim: VERIFIED, core 6,143 of 9,326 clauses, 7,915
+  lemmas, 391,990 resolution steps, 0.178 s.
+
+The proof files are checkable independently of the solver.  For the cap-7
+threshold, L=331 is the current critical instance (SAT at 330); Cadical and a
+portfolio (Cadical300/153, Glucose4, MapleChrono) are running.  If UNSAT, the
+same pipeline emits the DRAT proof at L=331 and drat-trim verifies it; if the
+proof is large, `drat-trim -l core.drat` / `-L core.lrat` extracts the core.
+
+
 Compactness: if such `S_L` exist for arbitrarily large L, then a diagonal
 subsequence converges on every finite prefix to `A ⊆ ℕ` with `A+A = ℕ` and
 `r_A ≤ g` — a counterexample to Erdős 28.  Conversely, a counterexample gives
