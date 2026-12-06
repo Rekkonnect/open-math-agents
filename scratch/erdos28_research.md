@@ -533,6 +533,19 @@ is free); coverage is one clause per n.  Validated at L=120 (SAT, size 24,
 verified independently).  L=350/400/500 are being run with a 20-minute
 per-instance limit.
 
+Monotonicity (important).  If `S'` is a cap-g cover of `[0,L']`, then for any
+`L ≤ L'` the set `S' ∩ [0,L]` is a cap-g cover of `[0,L]`: every
+representation of `n ≤ L` uses elements `≤ n ≤ L`, and the cap is inherited.
+Hence SAT(L') ⇒ SAT(L) for all `L ≤ L'`.  The feasible lengths form an
+initial interval `{0,...,L*}` (or all of ℕ).  Therefore **UNSAT at a single L
+proves the cap-g obstruction for every length ≥ L**, and the search is a
+threshold search: test increasing L until UNSAT.  The lead's theorem (no
+infinite cap-7 cover) is exactly `L* < ∞`; BCC's cap-7 theorem gives
+finiteness non-effectively via compactness.  A computational UNSAT at, say,
+L=350 would verify the cap-7 interval obstruction for all L ≥ 350 (modulo
+trusting the SAT solver), a stronger finite statement than BCC's global
+degree bound for this relaxed problem.
+
 Compactness: if such `S_L` exist for arbitrarily large L, then a diagonal
 subsequence converges on every finite prefix to `A ⊆ ℕ` with `A+A = ℕ` and
 `r_A ≤ g` — a counterexample to Erdős 28.  Conversely, a counterexample gives
