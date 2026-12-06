@@ -115,6 +115,18 @@ manually at iteration boundaries, not by an idle watcher.
   every `t`; the worker was resumed to attack resonance-killing offsets,
   super-exponential scales, hierarchical gluing, and a finite overlap≤2
   induction.
+  Second attack: the geometric Bhalla family is ruled out — the global
+  maximum grows with the number of scales (J=7..10 maxima 962, 1046, 1152,
+  1252 with 15–20 nonzero packet pairs; far scales still contribute 30/22).
+  Random, Beatty, Sturmian and constant offsets leave the maximum at
+  798–1268; super-exponential scales cannot fill gaps with bounded cross
+  terms. Exact full-coverage support tilings with overlap ≤2 exist for
+  K=5..8 and overlap ≤3 for K=9..14, but they do not compactify (offsets grow
+  with the largest scale) and the periodic chain has unbounded window counts.
+  This is the exact window-count obstruction. Remaining options: a nested
+  infinite overlap-C tiling, or a packet family with pointwise decay at the
+  resonant `t` (the Bhalla block has only average decay). The worker is being
+  resumed on these two narrow options.
 
 - [x] **ERDOS-STEPS-EASY-4** - fourth short open-step batch.
   Worktree removed; branch `worker/easy-steps-4` kept; four files merged into
