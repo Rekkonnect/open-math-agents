@@ -504,13 +504,14 @@ Problem: for given g and L, find `S ⊆ [0,L]` with `[0,L] ⊆ S+S` and
 
 * g = 5: SAT for L ≤ 69, UNSAT at L = 70, matching the published cap-five
   endpoint 70.
-* g = 7: SAT at L = 40, 60, 80, 100, 120, 150, 200, 300 (found in 0.0s to
-  27s, with 20 to 174843 search nodes).  Example at L = 120:
+* g = 7: SAT at L = 40, 60, 80, 100, 120, 150, 200, 300, 305, 310, 315, 320,
+  325, 330 (found in 0.0s to 107s, with 20 to 1.22M search nodes).  Example at
+  L = 120:
   `S = {0,1,2,3,4,5,7,9,11,13,17,21,27,32,46,47,52,61,64,76,85,95,100,114,120}`,
-  size 25, max ordered r = 7.  The deterministic search then times out at
+  size 25, max ordered r = 7.  The deterministic search times out at
   `L = 500, 800, 1200` (2·10^7 nodes each, 1742–2659 s); `L = 350` and
-  `L = 400` were launched with a 5·10^7-node limit and were still running.
-  Inconclusive: timeout is not evidence of UNSAT.
+  `L = 400` were launched with a 5·10^7-node limit.  Inconclusive: timeout is
+  not evidence of UNSAT.
 
 Compactness: if such `S_L` exist for arbitrarily large L, then a diagonal
 subsequence converges on every finite prefix to `A ⊆ ℕ` with `A+A = ℕ` and
@@ -525,11 +526,21 @@ Relation to Borwein–Choi–Chu.  Their `E(7)` computation uses the *global*
 condition `max_i B_i ≤ 7` for all coefficients of `s_n²`, not only for
 `i ≤ δ_n`; it is strictly stronger than the interval-cap condition above.
 It proves `sup r ≥ 8` for everywhere-positive bases (max prefix length 41,
-degree 328), but it does **not** bound the interval-cap endpoint.  The L=300
-interval solution above has global maximum 14 at n=308, so it is not
-globally capped; the relaxation is genuine.  The compactness equivalence for
-the asymptotic conjecture uses the interval-cap version, which is why the
-BCC computation does not settle the lead's eventual statement.
+degree 328), but it does **not** directly bound the interval-cap endpoint.
+The L=300 interval solution above has global maximum 14 at n=308, so it is
+not globally capped; the relaxation is genuine.  The compactness equivalence
+for the asymptotic conjecture uses the interval-cap version.
+
+Logical note (important).  The interval-cap endpoint *is* finite, but only
+non-effectively: if interval covers existed for all L, compactness would give
+`A` with `A+A = ℕ` and `r_A ≤ 7` for **all** n, which is exactly an
+everywhere-positive cap-7 basis, excluded by BCC Theorem 1.1.  So the SAT
+results through L=330 cannot continue forever.  But this gives no explicit
+bound (the endpoint may be enormous), and it does not give the asymptotic
+statement: a finite edit of an asymptotic cap-7 basis raises the cap to
+`7 + 2|F|`, which BCC's cap-7 theorem does not cover.  The lead's analytic
+argument is the route to the asymptotic/density version; the finite search is
+not a shortcut to the conjecture.
 
 
 Outcome: **equivalence proved (informally); cap-7 SAT through 300; no
