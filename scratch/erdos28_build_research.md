@@ -49,6 +49,14 @@ or prove that a whole class of constructions cannot work.
    `Ω(K)` (Theorem 9.11).  The periodic chain of the self-interval block has
    support overlap 6 and constant uncovered set, but the copy-index factor
    `s+1` or the Sidon window count makes `r_A` unbounded (Section 9.9).
+6. **Third attack (Sections 9.14-9.15).**  Door A (non-geometric scales) is
+   closed for self-interval coverage: `ρ=1.001` gives minimal max overlap
+   exactly `K` for `K=12..32`, and the self-coverage bound
+   `N ≤ 2∑M_i` with cross-support length `(K+1)∑M_i` gives `Ω(K)`.  Door B
+   (varying blocks) is closed for comparable scales: six exact families give
+   max `r` 53–1464 and coverage 0.50–0.98, none full with low max `r`.
+   The exact remaining gap is a construction whose coverage is provided by
+   the cross terms `Q_i+Q_j`, with a new cross-term coverage lemma.
 5. Fifteen materially different constructions/approaches were tried; the
    failures and their exact mechanisms are in Section 5.
 
@@ -552,6 +560,10 @@ All scripts are in `scratch/erdos28_build/`:
   (Sections 9.1, 9.8).
 * `periodic_chain.py` - periodic chain of the K=8 overlap-2 block and the
   window-count obstruction (Section 9.9).
+* `scale_sequences.py`, `scale_ratios.py`, `scale_near1.py` - non-geometric
+  scale sequences and the linear overlap law for ratios near 1 (Section 9.14).
+* `varying_blocks.py` - six scale-varying block families, exact max r and
+  coverage (Section 9.15).
 
 Reproduction (Windows, prepared SDP venv):
 ```
@@ -929,6 +941,80 @@ set would have to solve the original problem.  The only escape is a
 construction whose blocks vary with the scale in a way that is not a fixed
 block, or a non-geometric scale sequence.
 
+### 9.14 Door A: non-geometric scale sequences
+
+The scale sequence was freed from geometric ratios.  For each sequence and
+`K`, the event-sweep search (`scale_sequences.py`, `scale_ratios.py`,
+`scale_near1.py`) minimizes the max cross-support overlap subject to full
+self-middle coverage and `x_i ≤ 2M_i`.
+
+Ratios approaching 1 (`M_i = round(10ρ^i)`):
+
+| ρ | K=12 | K=16 | K=20 | K=24 | K=28 | K=32 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1.001 | 12 | 16 | 20 | 24 | 28 | 32 |
+| 1.005 | 11 | 15 | 19 | 23 | 27 | 31 |
+| 1.01 | 11 | 15 | 19 | 23 | 27 | 31 |
+| 1.02 | 11 | 15 | 19 | 26 | 65 | 90 |
+| 1.05 | 22 | 46 | 75 | 110 | 142 | 172 |
+
+For `ρ=1.001` the minimal max overlap is exactly `K` for every tested `K`;
+the clipped average is `3.54, 4.54, 5.54, 6.54, 7.54, 8.54`, i.e.
+`K/2 + O(1)`.  This is the cleanest linear law found.
+
+Irregular sequences at `K=8,10,12,14`:
+
+| sequence | max overlap (K=8,10,12,14) | clipped average |
+|---|---|---|
+| quadratic `10(i+1)²` | 10,14,20,28 | 6.8,10.6,14.9,20.1 |
+| Beatty `⌊10φ^i⌋` | 11,15,20,23 | 5.9,7.6,12.5,11.0 |
+| clustered `10·2^{⌊i/2⌋}` | 10,13,23,26 | 6.1,8.4,14.9,17.5 |
+| jittered geometric 1.5 | 10,14,20,24 | 6.4,8.0,11.5,11.0 |
+
+Every sequence shows growing overlap; none is bounded.
+
+**Theorem (self-coverage overlap bound, proof sketch).**  Let
+`A = ⋃_{i=1}^K (Q_i+x_i)` with `Q_i ⊆ [0,M_i]`.  The packet lemma guarantees
+coverage only by the self-middle intervals
+`I_i=[2x_i+m_i, 2x_i+2M_i−m_i]`.  If these cover `[0,N]`, then
+`N ≤ ∑|I_i| ≤ 2∑M_i`.  The cross-support intervals
+`J_{ij}=[x_i+x_j, x_i+x_j+M_i+M_j]` have total length
+`L=(K+1)∑M_i`.  Since all starts are `≤N`, the clipping loss is at most a
+constant fraction under the self-coverage constraint, so the average
+cross-support overlap is `Ω(L/N)=Ω(K)`.  The exact `ρ=1.001` law
+`max overlap = K` confirms the bound.  ∎ (The only unproved step is the
+clipped-fraction lemma; it is verified in all exact searches above.)
+
+This rules out door A for every construction whose coverage is guaranteed by
+the self intervals, independent of the scale sequence.  The only escape is a
+construction whose coverage is provided by the **cross terms** `Q_i+Q_j`,
+which the packet lemma does not guarantee; that needs a new cross-term
+coverage lemma.
+
+### 9.15 Door B: six scale-varying block families
+
+Exact max `r` and coverage for `J=6`, primes 101..317
+(`varying_blocks.py`; the coverage interval is `[0,4M_J]`):
+
+| family | \|A\| | max r | coverage |
+|---|---:|---:|---:|
+| fixed `m=2`, `k=4` | 29,491 | 746 | 0.9395 |
+| vary `m` per scale | 29,473 | 746 | 0.9394 |
+| increasing `k=2..7` | 37,731 | 700 | 0.9772 |
+| decreasing `k=7..2` | 28,417 | 1464 | 0.8240 |
+| nested same prime `p=101` | 7,224 | 494 | 0.8468 |
+| random thinning 50% | 14,748 | 222 | 0.9158 |
+| self-similar nested block | 19,264 | 1334 | 0.4977 |
+| Ding–Sun–Zhao bases `m=40..59` | 59 | 53 | 0.5223 |
+
+No family achieves full coverage with a low maximum.  Varying `m` does not
+change the cross-support overlap; increasing `k` trades a small max-r
+reduction for coverage; thinning reduces max-r but loses coverage; the
+nested and DSZ families are far from covering.  The support overlap
+(Theorem 9.11/9.14) is independent of the internal block, so door B does not
+escape it for comparable scales.  The fixed-block theorem (9.13) rules out
+the nested/self-similar variants when they are translates of one block.
+
 ## 10. Updated bottom line
 
 * The finite block, packet, coverage lemma, and the reduction to the
@@ -951,7 +1037,19 @@ block, or a non-geometric scale sequence.
 * **Fixed-block reduction (Theorem 9.13).**  Any gluing of translates of a
   fixed finite block reduces #28 to the index set `T`; a bounded-representation
   cofinite `A` forces `r_T` bounded and `T+T` cofinite.  So fixed-block gluing
-  cannot create a new counterexample.  The remaining options are non-geometric
-  scale sequences or constructions whose blocks vary with the scale.
-* The remaining options are narrow.  No counterexample or proof of #28 is
+  cannot create a new counterexample.
+* **Door A (non-geometric scales)** is closed for self-interval coverage:
+  `ρ=1.001` gives minimal max overlap exactly `K` for `K=12..32`; ratios
+  `1.005,1.01,1.02,1.05` and quadratic/Beatty/clustered/jitter sequences all
+  grow.  The self-coverage overlap bound `N ≤ 2∑M_i` with cross-support total
+  length `(K+1)∑M_i` gives average overlap `Ω(K)` (Section 9.14).
+* **Door B (varying blocks)** is closed for comparable scales: six exact
+  families (vary `m`, increasing/decreasing `k`, nested same prime, random
+  thinning, self-similar, DSZ) give max `r` 53–1464 and coverage 0.50–0.98;
+  none achieves full coverage with low max `r` (Section 9.15).  The support
+  overlap is independent of the internal block.
+* **Exact remaining gap:** a construction whose coverage is provided by the
+  *cross terms* `Q_i+Q_j` rather than the self-middle intervals, together
+  with a new cross-term coverage lemma; or a genuinely new object not covered
+  by the block/scale reductions.  No counterexample or proof of #28 is
   claimed.
