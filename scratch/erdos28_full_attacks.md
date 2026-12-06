@@ -129,10 +129,22 @@ law realizable by a genuine 0/1 convolution?  The `erdos28_twovalued.py`
 search imposes exactly this and checks it at complete covers:
 
 ```
-g=4: SAT at L=30 (size 11), SAT at L=60 (size 16), NONE at L=70,80,90
+g=4: SAT at L=30 (size 11), L=60,61,65,68,69; NONE at L=70,80,90
+     => the two-point {2,4} interval threshold is exactly 69
 g=6: SAT at L=30 (size 11), L=35,L=40,L=45 (size 14); timeout at L=50
+     => threshold >= 46
 g=8: NONE at L=30; timeout at L=60
 ```
+
+The g=4 threshold 69/70 coincides with the published cap-five endpoint 70
+(Grekos–Haddad–Helou–Pihko; BCC E(5)).  The two-point `{2,4}` covers are a
+subset of the cap-5 covers, and they already attain the same endpoint.
+
+For g=6 the contrast is sharp: the two-point covers stop at `L≥46`, while the
+general cap-7 interval covers reach `L≥365` (`erdos28_research.md`).  So the
+two-point extremal law is **not** the extremal finite object for larger caps;
+the cap-5 coincidence is special.  Ruling out two-point covers would be far
+from the full conjecture.
 
 The g=6, L=45 witness is
 `S={0,1,3,5,7,8,14,15,22,23,28,31,37,41}`, with
@@ -171,6 +183,21 @@ Third cumulant: for `{b,a}`, the third central moment is
 `(a−μ)(μ−b)(a+b−2μ)`, which changes sign at `μ=(a+b)/2`; the cap does not
 fix its sign, and the finite two-point witnesses at different means realize
 both signs.  No universal skewness barrier.
+
+**New reduction from the dichotomy.**  For a counterexample with cap `a`, the
+barrier plus the cap bound force the Abel mean at every subsequential scale
+outside `F_a`.  For the first open case `a=8` (cap 8, i.e. `limsup≥9`), this
+is the necessary condition
+
+`μ ≤ 2.48`  or  `μ ≥ 6.44`  at every scale.
+
+This is a genuine extra constraint: a cap-8 counterexample must have an
+*extreme* Abel mean at every scale.  Equivalently, `limsup r ≥ 9` follows if
+one proves that no cap-8 interval covers exist for all `L` with the Abel mean
+avoiding `(2.48,6.44)`.  This is a sharper finite target than the full cap-8
+problem, but it is still a global-extension statement, not a single-scale
+inequality.  (For `a=6`, `F_6` is all of `[2,6]`, which is the cap-7
+exclusion.)
 
 No growing barrier was found from the dichotomy, the singularity, or the
 third cumulant.  The precise reason is A6: the two-point law is finitely

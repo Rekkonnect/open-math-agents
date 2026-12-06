@@ -728,16 +728,22 @@ Summary of the eight materially different attacks on `limsup r = ∞`:
   (numerically `1.42–1.49√N`), far above the `N^{1/4}log^{−1/2}` threshold;
   EF does not exclude a bounded-`r` basis.
 * **F6 (cap-dependent centered fourth moment / 0/1 convolution).** The
-  two-point law `r∈{2,g}` **is finitely realizable**: g=4 SAT at L=30,60 and
-  NONE at 70+; g=6 SAT at L=30,35,40,45 (L=45 witness
-  `{0,1,3,5,7,8,14,15,22,23,28,31,37,41}`, 26 twos and 11 sixes).  So the
-  0/1 convolution does not exclude the extremal law pointwise; the
-  obstruction is global extension.
+  two-point law `r∈{2,g}` **is finitely realizable**: g=4 SAT at L=30,…,69
+  and NONE at L=70 (exact threshold 69, matching the cap-five endpoint 70);
+  g=6 SAT at L=30,35,40,45 (L=45 witness
+  `{0,1,3,5,7,8,14,15,22,23,28,31,37,41}`, 26 twos and 11 sixes), timeout at
+  50.  So the 0/1 convolution does not exclude the extremal law pointwise;
+  the obstruction is global extension.  For g=6 the general cap-7 covers
+  reach L≥365, far beyond the two-point L≥46, so the two-point law is not the
+  extremal finite object for larger caps.
 * **F7 (new barrier: dichotomy/singularity/skewness).** The barrier forces
-  the local mean outside `F_a` (`F_8≈(2.48,6.44)`); a two-point `{2,8}` law
-  with 8% mass on 8 sits on the boundary, has the right `√N` partial sums,
+  the local mean outside `F_a` (`F_8≈(2.4835,6.4425)`); a two-point `{2,8}`
+  law with 8% mass on 8 sits on the boundary, has the right `√N` partial sums,
   and satisfies EF's sparse-exception bound.  The third cumulant changes sign
-  with the mean.  No growing barrier.
+  with the mean.  No growing barrier.  New reduction for the first open case:
+  a cap-8 counterexample must have Abel mean `≤2.4835` or `≥6.4425` at every
+  subsequential scale; `limsup r≥9` follows if one excludes cap-8 covers with
+  such extreme means for all `L`.
 * **F8 (precise obstruction).** Any proof of `limsup r=∞` must use a
   functional of the 0/1 convolution that is not a single-scale moment of `r`
   (nor a fixed-order Taylor moment of the deleted `f`).  The two candidates
