@@ -596,6 +596,19 @@ statement: a finite edit of an asymptotic cap-7 basis raises the cap to
 argument is the route to the asymptotic/density version; the finite search is
 not a shortcut to the conjecture.
 
+Precise scope of a finite UNSAT at L₀ (g=7).  It proves the cap-7 interval
+obstruction at L₀ and, by monotonicity, at every L ≥ L₀.  Hence there is no
+`A` with `A+A = ℕ` and `r_A ≤ 7` (an exact cap-7 basis): this is the
+exact-basis cap-7 theorem of Borwein–Choi–Chu, re-proved without the
+Abel/Taylor normalization.  For an *asymptotic* basis (`A+A` cofinite), the
+finite edit `F ∪ A` has cap `7 + 2|F|`, so the `g=7` instance of
+`R1.H1` does not by itself rule it out; the full `R1.H1` (all `g`) or the
+lead's analytic transfer is still needed.  The Lean file
+`research/Erdos28/FiniteMonotonicity.lean` formalizes the monotonicity step
+(`restrict_cover`, `h1_of_no_cover`); it takes the absence of a cap-g cover at
+`L₀` as a hypothesis, so the DRAT certificate is the external input.
+
+
 
 Outcome: **equivalence proved (informally); cap-7 SAT through 300; no
 disproof (an infinite construction would be needed).**
