@@ -131,6 +131,20 @@ manually at iteration boundaries, not by an idle watcher.
   infinite overlap-C tiling, or a packet family with pointwise decay at the
   resonant `t` (the Bhalla block has only average decay). The worker is being
   resumed on these two narrow options.
+  Third attack — correction and obstruction: the finite "overlap ≤2/3"
+  tilings used self-sum lengths `2min(M_i,M_j)`; the cross term has support
+  length `M_i+M_j`. With the correct length the overlap is 6/10/15 for
+  K=8/10/14, average 3.57/6.97/7.80. Theorem: for geometric scales with
+  ratio `ρ<2`, offsets `x_i≤cM_i`, and `N≥(2c+1)M_{K−1}`, the average overlap
+  is `Ω(K)`, so the maximum is `Ω(K)`. This rules out the entire geometric
+  block-gluing class, not just the Bhalla packet. Fixed-block reduction: if a
+  fixed finite `B` with `B+B` containing an interval is glued to translates
+  `B+T`, then a bounded-representation cofinite `B+T` forces `T` itself to be
+  a counterexample; gluing fixed blocks cannot create a new one. Internal
+  shifts/Singer/Ding–Sun–Zhao/cubic packets do not fix the cross-support
+  overlap. Remaining options: non-geometric scale sequences, or blocks that
+  vary with the scale and are not translates of a fixed block. No
+  counterexample or proof claimed.
 
 - [x] **ERDOS-STEPS-EASY-4** - fourth short open-step batch.
   Worktree removed; branch `worker/easy-steps-4` kept; four files merged into
