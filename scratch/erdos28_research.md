@@ -275,6 +275,19 @@ normalization must use a different (probably `θ`-dependent or Taylor-coefficien
 functional.  The SDP's `k` is not the variance of `|F|²` in the naive
 normalization.
 
+The desired profiles are exactly those of the Gaussian analytic function with
+covariance kernel `(1−z\bar w)^{−1/2}`: its Taylor coefficients are
+independent Gaussian with `E|a_i|² = c_i`, its second moment is
+`(1−|z|²)^{−1/2}`, and its fourth moment is `2(1−|z|²)^{−1}`.  The actual `f`
+is a non-Gaussian perturbation with the same second/fourth profiles; the SDP
+constant `1.074` is the minimum of `k` over all such perturbations, while a
+true basis would have some `k ∈ [1.074, 2]`.  The cap contradiction needs only
+the universal lower bound `k ≥ 1.074` and the cap upper bound
+`k ≤ (√a−√b)²`, both in the *same* normalization; the missing piece is
+precisely that the normalization used for the cap bound is the one for which
+the SDP constraints hold.
+
+
 This does **not** show the lead's argument is wrong: it shows the brief does
 not determine the analytic object well enough for an independent end-to-end
 check, and the paper-level transfer remains to be written/formalised.
