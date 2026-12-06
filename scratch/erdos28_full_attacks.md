@@ -159,52 +159,77 @@ extension (the finite thresholds), not a local inequality.  This is the key
 negative result for any cap-dependent improvement that tries to rule out the
 two-point law from level-set/moment information at one scale.
 
-## A7. A new barrier?  Dichotomy, singularity, and the extreme means
+## A7. Correction: the cap-8 mean condition is interior, not extreme
 
-The cap bound and the barrier `k≥1.074` force the local mean `μ` outside the
-interval
-`F_a = {μ : (a−μ)(μ−2)/μ < 1.074}`.
-For `a=8`, `F_8 ≈ (2.48, 6.44)`; for `a=6`, `F_6` is all of `[2,6]` (this is
-the cap-7 exclusion).  For large `a`, `F_a` is a wide interval and the mean
-must lie near `2` or near `a`.  A continuity/window-average argument would
-then force a global dichotomy: either the Abel mean is near 2 at almost all
-scales, or near `a`.
+The cap bound is `k ≤ (a−μ)(μ−2)/μ` and the barrier is `k ≥ 1.07403`.  A
+counterexample requires
 
-Two-point law at the boundary: for `a=8`, a mixture `{2,8}` with mass
-`p≈0.08` on 8 has mean `2.48` and `k≈1.074`; it lies exactly on the allowed
-boundary.  Its generating function is
-`g² = 2/(1−z) + 6G` with `G` a 0/1 set of density `p`; the leading residue is
-`2.48`, and `g` can have 0/1 coefficients with the required `√N` partial
-sums.  The singularity/Tauberian argument does **not** rule it out: a 0/1
-series can have `F(r)~√μ(1−r)^{−1/2}` (the Tauberian theorem gives the
-partial sums, not the individual coefficients), and Erdős–Fuchs only forces
-the exceptional set to be `Ω(N^{1/4}log^{−1/2}N)`, which the sparse/two-point
-model can satisfy.
+`(a−μ)(μ−2)/μ ≥ 1.07403`.
 
-Third cumulant: for `{b,a}`, the third central moment is
-`(a−μ)(μ−b)(a+b−2μ)`, which changes sign at `μ=(a+b)/2`; the cap does not
-fix its sign, and the finite two-point witnesses at different means realize
-both signs.  No universal skewness barrier.
+For `a=8` this holds **iff**
 
-**New reduction from the dichotomy.**  For a counterexample with cap `a`, the
-barrier plus the cap bound force the Abel mean at every subsequential scale
-outside `F_a`.  For the first open case `a=8` (cap 8, i.e. `limsup≥9`), this
-is the necessary condition
+`2.4835 < μ < 6.4425`.
 
-`μ ≤ 2.48`  or  `μ ≥ 6.44`  at every scale.
+So a cap-8 counterexample must have its Abel mean **inside** `F_8`, not
+outside it.  The earlier statement of F7 ("outside `F_8`") was sign-reversed;
+the extremes `μ≤2.4835` and `μ≥6.4425` are the ones the barrier already
+forbids.  The correct consequences are:
 
-This is a genuine extra constraint: a cap-8 counterexample must have an
-*extreme* Abel mean at every scale.  Equivalently, `limsup r ≥ 9` follows if
-one proves that no cap-8 interval covers exist for all `L` with the Abel mean
-avoiding `(2.48,6.44)`.  This is a sharper finite target than the full cap-8
-problem, but it is still a global-extension statement, not a single-scale
-inequality.  (For `a=6`, `F_6` is all of `[2,6]`, which is the cap-7
-exclusion.)
+- The extreme-mean finite search (low `μ≤2.49` or high `μ≥6.43`) targets
+  covers that cannot be limits of a counterexample; excluding them would
+  only re-derive a consequence of the barrier, not prove cap 8.
+- The correct finite target would be the *interior* mean, but the general
+  cap-8 covers live there: the cap-7 L=345 witness has Abel mean `3.358` at
+  `t=1/345` (uniform mean `5.11`), inside `F_8`, and it extends to L≥365.
+  There is no finite threshold in the interior.
+- Finite data from the mean-constrained CP-SAT (`erdos28_cpsat_mean.py`):
+  low-mean cap-8 covers exist at L=20,30,40,50,60,75,100 with
+  `μ=2.451,2.360,2.452,2.349,2.410,2.376,2.483` (all at or below the
+  forbidden boundary); the high branch `μ≥6.43` was INFEASIBLE at L=20,30,40
+  (truncated mean).  These are forbidden extremes, not counterexample
+  candidates.
+- The two-point `{2,8}` law with density `p` has
+  `(8−μ)(μ−2)/μ≥1.074` exactly for `p∈[0.0805,0.740]`; it is the extremal
+  *interior* model and is not excluded by the barrier.
 
-No growing barrier was found from the dichotomy, the singularity, or the
-third cumulant.  The precise reason is A6: the two-point law is finitely
-realizable and satisfies the singularity/EF constraints, so any contradiction
-must use the *global extension*, not a single-scale inequality.
+**F7 therefore does not yield `limsup r ≥ 9`.**  Its finite extreme-mean
+search is the wrong target; the interior is populated.  This is a precise
+negative result and a correction to the earlier F7 formulation.
+
+## A7b. Six F8 mechanisms (cross-scale / higher-order)
+
+The surviving obstruction (A8) is that the fourth-order hierarchy is capped
+and the sixth moment diverges.  Six mechanisms were tried against it:
+
+1. **Two-point Abel-density path.**  For a two-point `{2,8}` model, the
+   barrier is a quadratic condition on the Abel density `p_t` of the level 8,
+   giving `p_t∈[0.0805,0.740]` at every scale.  A set of density `1/2` (or any
+   `p_t` staying in the interval) satisfies it; complete monotonicity of
+   `p_t` does not force a crossing.  No contradiction.
+2. **Third-order additive energy / corner counts.**  `Σr³≤aΣr²≤a²k²`, while
+   the corners theorem at density `1/√N` gives only `Ω(√N)` corners.  For
+   fixed `a` the upper bound `a²N` is far larger; no growth.
+3. **Centered sixth cumulant.**  `E|f(0)|⁶≍t^{−1/2}`; after subtracting the
+   divergent `1_A*r` terms the remainder is a cumulant of the local `r`.
+   The two-point model's cumulants are explicit and the cap allows them; no
+   holomorphic lower bound is known.  (The sixth-order profile is not derived
+   by the corrected transfer.)
+4. **Root-of-unity level identity.**  `S_even=1/(1−z)−g(z²)−S_0` at a root
+   `ζ` relates the level series to `g(ζ²)`.  The naive mod-3 contradiction
+   fails because the values at `ζ` are Abel sums of divergent series; finite
+   two-point witnesses satisfy the identity exactly, so no local
+   contradiction.
+5. **Difference positive-definiteness.**  `d(t)=|A∩(A−t)|` is positive
+   definite and `Σr²=Σd²`, but the cap bounds `r`, not `d`; the coverage
+   forces the sumset to be large but leaves `d` spread out
+   (`max d ≳ k/√a`).  No contradiction.
+6. **Two-point finite thresholds in `a`.**  Exact `g=4` threshold 69;
+   `g=6 ≥46`; `g=8 ≥31` (L=30 NONE, L=35–50 timeout).  The two-point
+   thresholds do not grow with `a` in the observed range, while the general
+   interval thresholds do (cap 5: 70; cap 7: ≥365).  The two-point law is
+   not the extremal finite object for `a≥8`; no reduction to it.
+
+None of the six gives a growing barrier.  The A8 obstruction stands.
 
 ## A8. The precise surviving obstruction
 
@@ -233,6 +258,8 @@ exact cap-7 certificate remain valid; the full target is not reached.
 ## Scripts and exact data
 
 - `scratch/erdos28_twovalued.py` — two-valued 0/1 convolution search.
+- `scratch/erdos28_cpsat_mean.py` — cap-8 covers with the (truncated) Abel
+  mean constraint; used to test the F7 extreme-mean regimes.
 - `scratch/erdos28_attacks.py` — higher-moment scaling, periodic lift,
   dilation correlation.
 - `scratch/erdos28_attacks2.py` — cumulative-average error and support

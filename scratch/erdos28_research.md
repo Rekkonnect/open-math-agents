@@ -100,10 +100,12 @@ only (no floating point in the final comparison).
    threshold 69; g=6 two-valued covers through L=45); the sixth/eighth
    moments see `1_A*r` and diverge like `t^{−1/2}`.  Any proof must use a
    functional of the 0/1 convolution that is not a single-scale moment of
-   `r` (cross-scale inequality or higher-order additive energy).  New
+   `r` (cross-scale inequality or higher-order additive energy).  Corrected
    necessary condition for the first open case: a cap-8 counterexample must
-   have Abel mean `≤2.4835` or `≥6.4425` at every subsequential scale,
-   otherwise the barrier is violated.  No claim of `limsup r = ∞`.
+   have Abel mean **inside** `(2.4835, 6.4425)` at every subsequential scale
+   (the extremes lie below the barrier); the general cap-8 covers live in
+   this interior, so this gives no finite threshold.  No claim of
+   `limsup r = ∞` or `limsup r ≥ 9`.
 
 ---
 
@@ -749,20 +751,23 @@ Summary of the eight materially different attacks on `limsup r = ∞`:
   the obstruction is global extension.  For g=6 the general cap-7 covers
   reach L≥365, far beyond the two-point L≥46, so the two-point law is not the
   extremal finite object for larger caps.
-* **F7 (new barrier: dichotomy/singularity/skewness).** The barrier forces
-  the local mean outside `F_a` (`F_8≈(2.4835,6.4425)`); a two-point `{2,8}`
-  law with 8% mass on 8 sits on the boundary, has the right `√N` partial sums,
-  and satisfies EF's sparse-exception bound.  The third cumulant changes sign
-  with the mean.  No growing barrier.  New reduction for the first open case:
-  a cap-8 counterexample must have Abel mean `≤2.4835` or `≥6.4425` at every
-  subsequential scale; `limsup r≥9` follows if one excludes cap-8 covers with
-  such extreme means for all `L`.
+* **F7 (corrected: the cap-8 mean condition is interior).**  A counterexample
+  needs `(8−μ)(μ−2)/μ ≥ 1.07403`, i.e. `μ ∈ (2.4835, 6.4425)`, not the
+  extremes.  The earlier "outside" formulation was sign-reversed; the
+  extreme-mean finite search is the wrong target (the general cap-8 covers
+  have `μ≈5.1` in the interior and extend to L≥365).  Finite data:
+  low-mean cap-8 covers exist at L=50–100 with `μ=2.35–2.48` (forbidden
+  extremes); high branch `μ≥6.43` infeasible at L=20–40 (truncated mean).
+  F7 does **not** yield `limsup r ≥ 9`.
 * **F8 (precise obstruction).** Any proof of `limsup r=∞` must use a
   functional of the 0/1 convolution that is not a single-scale moment of `r`
   (nor a fixed-order Taylor moment of the deleted `f`).  The two candidates
   are a cross-scale inequality between Abel distributions at two scales, or a
   higher-order additive-energy/corner inequality seeing `1_A*r` without the
-  divergent normalization.
+  divergent normalization.  Six F8 mechanisms were tried (two-point
+  Abel-density path, third-order corner counts, centered sixth cumulant,
+  root-of-unity level identity, difference positive-definiteness, two-point
+  thresholds in `a`); none yields a growing barrier.
 
 **No proof of `limsup r=∞` is claimed.**  The cap-7 theorem and the
 paper-level transfer remain the verified partial result.
@@ -803,6 +808,8 @@ paper-level transfer remain the verified partial result.
 * `scratch/erdos28_full_attacks.md` — eight full-target attacks F1–F8 and the
   precise surviving obstruction.
 * `scratch/erdos28_twovalued.py` — two-valued 0/1 convolution search.
+* `scratch/erdos28_cpsat_mean.py` — cap-8 covers with the truncated Abel-mean
+  constraint (F7 correction).
 * `scratch/erdos28_attacks.py`, `scratch/erdos28_attacks2.py` — higher-moment
   scaling, periodic lift, dilation correlation, EF error, support values.
 * `scratch/erdos28_transfer_check.py` — numerical profile checks.
