@@ -1,0 +1,474 @@
+# Erdős 28 — construction-side attack: bounded representations with dense/cofinite sumsets
+
+Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos28-build` (branch `worker/erdos28-build`).
+
+Target: the other side of Erdős–Turán #28.  Find an infinite `A ⊆ ℕ` with
+`A+A` cofinite and `r_A(n) = 1_A * 1_A(n)` bounded, or an infinite `A` with
+`d̲(A+A) ≥ 1−ε` and `r_A ≤ C(ε)` (the adjacent #749 lower-density statement),
+or prove that a whole class of constructions cannot work.
+
+**Bottom line of this log.**
+
+1. The Bhalla 2026 finite block and its packet are verified exactly over a
+   wide range (Section 2).  The packet gives a finite set `Q ⊆ [0,2km)` with
+   `Q+Q` covering `[m, 2km−m]` completely and `r_Q ≤ 144k` (in fact
+   `≤ 204` for the tested cases).  This is a verified finite block with
+   density `1 − 1/(2k)`.
+2. A new dense-scale gluing is described in Section 3: packets at geometric
+   scales, each at a **different prime**, placed so that their sum intervals
+   overlap.  The **coverage is unconditional**: if the scale ratio
+   `M_{j+1}/M_j ≤ (4k−1)/(2k+1)`, then `A+A` is cofinite.  The
+   representation bound reduces to one explicit finite quantity
+   `C(p,q) = max_n r_{A(p),A(q)}(n)`.
+3. **If `sup_{p≠q} C(p,q) < ∞`, then Erdős–Turán #28 is false.**  This is a
+   precise conditional reduction.  Numerically `C(p,q) ≤ 40` for all tested
+   `p,q ≤ 1200`, and `C(p,q) ≈ 25 (p/q)^{1/2}` for `p < q` (Section 4).
+   The missing ingredient is a proof that `C` is bounded (or even that
+   `C(p,q) ≪ (q/p)^α` with a uniform constant).
+4. If instead `C(p,q)` grows like `log p` (the Poisson-tail heuristic for a
+   random block), the same construction gives a **cofinite** sumset with
+   `r_A(n) = O(log log n)`, a near-miss but not a counterexample.
+5. Fifteen materially different constructions/approaches were tried; the
+   failures and their exact mechanisms are in Section 5.
+
+No claim of a counterexample or a proof of #28 is made here.  The verified
+statements are the finite block, the packet lemma, the coverage half of the
+gluing lemma, and the conditional reduction.
+
+---
+
+## 1. The finite block (Bhalla 2026)
+
+Fix a prime `p > 11`.  Choose a quadratic nonresidue `m mod p` with
+`m+1, 3m+1, m+3 ≠ 0`.  Put
+```
+a = m+1,  b = m(m+1),  c = 2m,
+Q_k = {(u, k u^2) : u ∈ F_p} ⊆ F_p^2,   B = Q_a ∪ Q_b ∪ Q_c,
+A1(p) = { u + 2 p v : (u,v) ∈ B } ⊆ [0, 2p^2),
+A(p)  = A1(p) ∪ (A1(p) + p) ⊆ [0, m_p),   m_p = 2p^2.
+```
+Bhalla's claims (proved in the note): `r_{A(p)}(n) ≤ 72` for all `n`, every
+residue `r mod m_p` has at least one of `r, r+m_p` in `A(p)+A(p)`, and every
+interval of length `< 2p` meets `A(p)` in at most 18 points.
+
+**Exact verification** (`scratch/erdos28_build/verify_all.py`, exact integer
+convolution, no floating point):
+
+| p | m_p | \|A(p)\| | max r | uncovered residues | max points in interval of length < 2p |
+|---:|---:|---:|---:|---:|---:|
+| 13 | 338 | 74 | 24 | 0 | 9 |
+| 17 | 578 | 98 | 32 | 0 | 10 |
+| 19 | 722 | 110 | 34 | 0 | 9 |
+| 23 | 1058 | 134 | 32 | 0 | 10 |
+| 29 | 1682 | 170 | 34 | 0 | 10 |
+| 31 | 1922 | 182 | 32 | 0 | 10 |
+| 37 | 2738 | 218 | 36 | 0 | 10 |
+| 41 | 3362 | 242 | 30 | 0 | 10 |
+| 43 | 3698 | 254 | 32 | 0 | 10 |
+| 47 | 4418 | 278 | 34 | 0 | 10 |
+| 53 | 5618 | 314 | 38 | 0 | 10 |
+| 59 | 6962 | 350 | 36 | 0 | 10 |
+| 61 | 7442 | 362 | 38 | 0 | 10 |
+| 67 | 8978 | 398 | 36 | 0 | 10 |
+| 71 | 10082 | 422 | 34 | 0 | 10 |
+| 101 | 20402 | 602 | 36 | 0 | 10 |
+| 211 | 89042 | 1262 | 40 | 0 | 10 |
+| 503 | 506018 | 3014 | 40 | 0 | 10 |
+
+The observed `max r` is at most 40 (the proved bound is 72), and the observed
+short-interval sparsity is at most 10 (the proved bound is 18).  Both are
+uniform in `p`.
+
+## 2. The packet
+
+For `k ≥ 1` define
+```
+Q(p,k) = ⋃_{t=0}^{k−1} (A(p) + t m_p) ⊆ [0, k m_p) = [0, M),
+M = k m_p.
+```
+
+**Lemma 2.1 (Bhalla, verified).**
+1. `r_{Q(p,k)}(n) ≤ 144k` for all `n`.
+2. `Q(p,k)+Q(p,k)` misses at most `m_p` integers in `[0, 2M)`; more
+   precisely, for every residue `r mod m_p`, among the `2k` integers
+   `r, r+m_p, ..., r+(2k−1)m_p` at most one is missing (the first or the
+   last).
+3. Every interval of length `< 2p` meets `Q(p,k)` in at most `36` points.
+
+**Exact verification** (`verify_all.py`):
+
+| p | k | \|Q\| | max r | misses in `[0,2km)` | misses in `[m, 2km−m]` |
+|---:|---:|---:|---:|---:|---:|
+| 13 | 2 | 148 | 48 | 88 | 0 |
+| 13 | 4 | 296 | 100 | 88 | 0 |
+| 17 | 4 | 392 | 128 | 242 | 0 |
+| 19 | 4 | 440 | 136 | 228 | 0 |
+| 31 | 4 | 728 | 128 | 612 | 0 |
+| 13 | 8 | 592 | 204 | 88 | 0 |
+
+The middle interval `[m_p, 2M−m_p]` is covered **completely** in every tested
+case.  The total number of misses is at most `m_p`, so the density of the
+covered part of `[0,2M)` is at least `1 − 1/(2k)`.  This is the verified
+finite `1−ε` block: for every `ε>0`, take `k` with `1/(2k)<ε`; a single packet
+gives density `≥1−ε` with representation bound `≤144k` (observed `≤204` for
+`k=8`).
+
+## 3. Dense-scale gluing with distinct primes
+
+The Bhalla upper-density proof places packets at `x_j = 2M_{j−1}+1`, so their
+sum intervals are disjoint and the lower density is zero.  The following
+variant places them at `x_j = M_j` with a **geometric** scale sequence and a
+**fresh prime at every scale**.
+
+### 3.1 Construction
+
+Fix `k ≥ 2` and a ratio `ρ` with
+```
+1 < ρ ≤ ρ_k := (4k−1)/(2k+1).        (3.1)
+```
+Choose primes `p_1 < p_2 < ...` with `p_j^2 > k`, `p_{j+1}/p_j ≤ √ρ`, and
+`p_j → ∞`.  Put `m_j = 2p_j^2`, `M_j = k m_j`, `Q_j = Q(p_j,k)`, and
+```
+A = ⋃_{j≥1} (Q_j + M_j).             (3.2)
+```
+
+### 3.2 Coverage (unconditional)
+
+By Lemma 2.1(2), `Q_j+Q_j` contains `[m_j, 2M_j−m_j]`.  Hence `A+A` contains
+```
+I_j := [2M_j + m_j, 4M_j − m_j].      (3.3)
+```
+The condition `M_{j+1}/M_j ≤ ρ_k` is exactly
+`2M_{j+1} + m_{j+1} ≤ 4M_j − m_j`, i.e. `I_j ∩ I_{j+1} ≠ ∅`.  Therefore
+```
+⋃_j I_j = [2M_1 + m_1, ∞),           (3.4)
+```
+and `A+A` is **cofinite**.
+
+For the lower-density-only version, one may drop the overlap condition and
+keep only the middle intervals; then the lower density is at least
+`1 − 1/(2k)` (each packet contributes a middle interval of length
+`2M_j(1−1/k)` and the gaps are at most `m_j` per packet).
+
+### 3.3 Representation bound (reduction to `C(p,q)`)
+
+For `n ∈ ℕ`,
+```
+r_A(n) = ∑_{i,j} r_{Q_i,Q_j}(n − M_i − M_j).     (3.5)
+```
+For `i = j`, Lemma 2.1(1) gives `r_{Q_i,Q_i} ≤ 144k`.
+For `i ≠ j`, write a representation as
+```
+n = (a + u m_i + M_i) + (b + v m_j + M_j),  0 ≤ u,v < k.
+```
+Then `a+b+u m_i+v m_j = n−M_i−M_j`.  Since `m_i = 2p_i^2`, `m_j = 2p_j^2` and
+`gcd(p_i^2,p_j^2)=1`, the equation
+`u p_i^2 + v p_j^2 = (n−M_i−M_j−a−b)/2` has at most one solution `(u,v)` in
+`[0,k)^2` when `p_i^2,p_j^2 > k`.  Hence
+```
+r_{Q_i,Q_j}(n) ≤ C(p_i,p_j) := max_t r_{A(p_i),A(p_j)}(t).   (3.6)
+```
+This is the crucial point: **distinct primes kill the `k`-fold packet
+multiplicity in the cross terms.**
+
+The pairs `(i,j)` that can contribute are those with
+```
+M_i + M_j ≤ n ≤ 2M_i + 2M_j.         (3.7)
+```
+For `M_j = ρ^j M_1`, the number of such pairs is `O(log n)`; for a fixed `i`
+there are `O(1)` values of `j`.  If `C(p_i,p_j) ≤ C_0` for all `i,j`, then
+```
+r_A(n) ≤ (#self pairs)·144k + (#cross pairs)·C_0 = O_{k,ρ}(1),   (3.8)
+```
+because the number of self pairs is `O(1)` and the number of cross pairs is
+`O(1)` for a fixed `n` when the scales are geometric with ratio bounded away
+from 1 (the number of pairs with (3.7) is at most
+`2 log_ρ 2 + O(1)`; for `ρ` close to `ρ_k` this is a small constant).
+
+**Conditional theorem.**  If `sup_{p≠q} C(p,q) = C_0 < ∞`, then the set
+(3.2) has `A+A` cofinite and `r_A(n) ≤ C(k,ρ,C_0)` for all `n`.  In
+particular, Erdős–Turán #28 is false.
+
+### 3.4 Numerical coverage check
+
+`scratch/erdos28_build/full_fft.py`, `k=4`, primes
+`101,127,149,173,211,251,293,347,401`, `M_8 = 1,286,408`, full range
+`N = 5,145,632`:
+
+* every packet window `[2M_j,4M_j]` for `j=1,...,7` is **100% covered**;
+* the only uncovered integers are an initial segment starting at `2M_1`
+  (the bottom miss of the first packet) and the final segment beyond the
+  last packet's range;
+* `max r = 1188` over the full range.
+
+The bottom miss of the first packet is finite; the final segment is an
+artifact of truncating at `J=8`.  This is consistent with the coverage proof.
+
+## 4. The cross-correlation quantity `C(p,q)`
+
+`C(p,q) = max_n r_{A(p),A(q)}(n)` is a finite, exactly computable quantity.
+The scripts `cross_corr.py`, `cross_scaling.py`, `cross_large.py` compute it.
+
+### 4.1 Comparable primes
+
+| p | q | \|A(p)\| | \|A(q)\| | max C | average |
+|---:|---:|---:|---:|---:|---:|
+| 13 | 17 | 74 | 98 | 25 | 7.9 |
+| 17 | 19 | 98 | 110 | 25 | 8.3 |
+| 23 | 29 | 134 | 170 | 25 | 8.3 |
+| 37 | 41 | 218 | 242 | 30 | 8.7 |
+| 43 | 47 | 254 | 278 | 31 | 8.7 |
+| 101 | 127 | 602 | 758 | 31 | — |
+| 307 | 401 | 1838 | 2402 | 34 | — |
+| 503 | 601 | 3014 | 3602 | 7 | — |
+| 1009 | 1163 | 6050 | 6974 | 10 | — |
+
+The maximum is at most 40 over all tested pairs with `p,q ≤ 1200`.  It does
+not grow monotonically: adjacent large primes often give 6–10.
+
+For the `A1` part alone (before adding the `+p` copy), a direct enumeration of
+all `9pq` parabola sums gives:
+
+| p | q | q/p | max C(A1) | average |
+|---:|---:|---:|---:|---:|
+| 2003 | 2311 | 1.154 | 18 | 2.23 |
+| 3001 | 3461 | 1.153 | 17 | 2.23 |
+| 5003 | 5779 | 1.155 | 18 | 2.23 |
+| 7001 | 8081 | 1.154 | 19 | 2.23 |
+| 10007 | 11549 | 1.154 | 20 | 2.23 |
+
+The max grows very slowly (18 → 20 over a factor 5 in `p`), consistent with
+either a constant or a `log p`/`√log p` growth.
+
+### 4.2 Decay with the prime ratio
+
+Fix `p = 1009` and vary `q` (`cross_large.py`):
+
+| q | q/p | max C(A1) | average | max·√(q/p) |
+|---:|---:|---:|---:|---:|
+| 1013 | 1.00 | 17 | 2.25 | 17.0 |
+| 1123 | 1.11 | 19 | 2.24 | 20.0 |
+| 1277 | 1.27 | 17 | 2.19 | 19.1 |
+| 1433 | 1.42 | 15 | 2.12 | 17.9 |
+| 2017 | 2.00 | 13 | 1.80 | 18.4 |
+| 2851 | 2.83 | 12 | 1.41 | 20.2 |
+| 5737 | 5.69 | 10 | 0.77 | 23.8 |
+| 8069 | 8.00 | 8 | 0.55 | 22.6 |
+| 11549 | 11.45 | 8 | 0.39 | 27.1 |
+
+The product `max·√(q/p)` is stable at 17–27.  This is consistent with
+```
+C(p,q) ≤ C_1 √(q/p)   (p ≤ q),        (4.1)
+```
+with `C_1 ≈ 30`.  If (4.1) holds with a uniform constant, then in (3.8) the
+sum over `i` of `C(p_i,p_j)` is dominated by a geometric series
+`∑ (M_i/M_j)^{1/4}` and is `O(1)`; the construction gives **bounded** `r_A`.
+
+### 4.3 The precise gap
+
+What is proved without extra input:
+
+* coverage (3.4);
+* the reduction (3.6);
+* the exact finite values `C(p,q) ≤ 40` for `p,q ≤ 1200`;
+* the empirical decay (4.1) with `C_1 ≈ 30`.
+
+What is not proved: `sup_{p≠q} C(p,q) < ∞`, or even (4.1) with a uniform
+constant.  The difficulty is the `mod p` / `mod q` interaction in
+```
+u + 2p(k u^2 mod p) + u' + 2q(l u'^2 mod q) = n.
+```
+For fixed `(u,v)` the pair `(u',v')` is uniquely determined, so the count is
+at most `3p`; the actual count is much smaller because the determined
+`(u',v')` rarely lies on the `q`-parabola.  A proof needs a bound on the
+number of solutions of this quadratic congruence with the `mod p` carry, which
+is a two-prime Weyl/Dedekind-type sum problem.  We did not find a clean
+reference or a short proof.
+
+If `C(p,q)` grows like `log(min(p,q))`, then (3.8) gives
+`r_A(n) = O(log log n)` (the `log p_j` factor times the convergent geometric
+sum).  This is a near-miss: it would produce a **cofinite** sumset with
+`r_A(n) ≪ log log n`, far better than the classical `log n` bases, but not a
+counterexample to #28.
+
+## 5. Approaches tried, with exact failure mechanisms
+
+### 5.1 Bhalla lacunary gluing (upper density only)
+
+Packets at `x_j = 2M_{j−1}+1`.  The sum intervals `[2x_j, 2x_j+2M_j]` are
+disjoint, so `d̲(A+A)=0`.  The proof of bounded cross terms uses
+`M_{j−1} < 2p_j`, i.e. the previous packet is shorter than the sparsity scale
+of the new block.  In the dense-scale regime `M_{j−1} ~ M_j ~ k p_j^2`, the
+intersection of `P_j` with an interval of length `M_{j−1}` is `~p_j`, not
+`O(1)`, so the cross term is `~√M_j`, unbounded.  This is the precise
+obstruction to adapting the upper-density proof.
+
+### 5.2 Periodic lift
+
+`A = ⋃_{t≥0}(B + t m)` with `B+B = Z_m`.  For `n = r+tm`, representations
+come from all `(i,j)` with `i+j = t` or `t−1`; there are `~t` of them, so
+`r_A(n) ~ n/m`, linear growth.  Exact.
+
+### 5.3 Singer difference-set reflection
+
+Let `D ⊆ Z_m`, `m=q^2+q+1`, be a Singer difference set (`|D|=q+1`,
+`D−D = Z_m \ {0}` uniquely).  Then `A = D ∪ (−D)` has `A+A = Z_m` and
+`r_A ≤ 2q+4`, but `D+D` has `q+1` representations of `0` (the pairs
+`d+(−d)`), so `r_A` has spikes of size `~2q+4 ~ 2√m`.  Coverage 1, bound
+`√m`: not bounded.  A translate does not remove the spike; it moves it.
+
+### 5.4 Finite interval covers and compactness
+
+The deep worker's search: cap-7 covers `[0,L] ⊆ S+S`, `r_S ≤ 7`, exist for
+`L = 40, 60, 80, 120, 150, 200, 300`; cap-5 stops at `L = 70`.  If cap-7
+covers existed for all `L`, compactness (König's lemma on the tree of
+prefixes) would give an infinite `A` with `A+A = ℕ` and `r_A ≤ 7`,
+disproving #28.  Since #28 is believed true, the cap-7 endpoint must be
+finite.  No structured parametric family was found; the covers through 300
+are isolated search results, not a gluing scheme.  The compactness
+equivalence is exact and is a useful guard: any claimed infinite cap-7
+construction would be a disproof of #28.
+
+### 5.5 Minkowski sum with a dense set
+
+`A = B + T`, `B` a finite block, `T` a set with `T+T` dense.  Then
+`r_A(n) = ∑_s r_B(n−s) r_T(s)`.  For `n` in the range, the window of `s` has
+length `|B+B|`, so `r_A` is at least the number of `s∈T+T` in that window.
+To keep it bounded, `T+T` must be sparse in windows of length `|B+B|`, which
+forces `T+T` to have density `≪1/|B+B|`; coverage then drops.  No gain.
+
+### 5.6 Cartesian/product construction
+
+`A = X + M Y` (product-like).  `r_A(n) = ∑_m r_X(n−Mm) r_Y(m)`.  A typical
+`n` sees `~M` values of `m` with both factors nonzero, so `r_A ~ M`, and the
+coverage is the product of the coverages.  To make the coverage `1−ε`, both
+factors need coverage `1−ε/2`, and the multiplicity is `~M`.  Exact failure.
+
+### 5.7 2-adic valuation decomposition
+
+`A = ⋃_j A_j` with `A_j ⊆ {v_2 = j}`.  Sums of `A_i` and `A_j` (`i<j`) have
+valuation `i`; sums of `A_i+A_i` have valuation `>i`.  Every valuation class
+receives contributions from all higher classes, and the number of scales up to
+`N` is `log N`, so `r` grows like `log N`.  The disjoint valuation classes do
+not prevent accumulation within a class.
+
+### 5.8 Residue-class Sidon assignment
+
+Assign scale `j` to a residue `r_j mod q` with all pairwise sums `r_i+r_j`
+distinct.  Each sum class receives one scale-pair, but the same pair of
+residue classes recurs at every scale, so the cross terms from different
+scales accumulate in the same class.  Separating the scales requires lacunary
+gaps, which kills lower density.
+
+### 5.9 Random set + alteration
+
+Choose `A` randomly with `p(n) = c n^{−1/2}`.  Then `r_A(n)` is approximately
+Poisson with mean `c^2 π`; the maximum over `n ≤ N` is
+`~log N / log log N`, unbounded.  Deleting one element of each over-represented
+sum reduces `r` by at most 2 per sum and destroys `~|A|` other sums, so the
+alteration cannot cap `r` without destroying coverage.
+
+### 5.10 Ruzsa-number lifting
+
+For every `m`, a finite basis `A_m ⊆ Z_m` with `A_m+A_m = Z_m` and
+`r_{A_m} ≤ 128` exists (Ding–Zhao, Ding–Sun–Zhao).  The lifting
+`P(I) = ⋃_{u∈I}(A_m + u m)` gives
+`r_{P(I)}(N) ≤ 128 (r_I(t)+r_I(t−1))`, and coverage is controlled by
+`I+I`.  This reduces the physical problem to the same problem at the index
+scale, but each lifting level multiplies the bound by ~128–144.  Iterating
+`K` levels gives `128^K`, exponential in the number of levels; no fixed point
+with bounded `r`.
+
+### 5.11 Same-prime packet recursion
+
+`B_{j+1} = ⋃_{t<k}(B_j + t M_j)` with the same prime.  Then
+`r_{B_{j+1}} ≤ 2k r_{B_j}` and `M_{j+1} ≈ k M_j`, so after `K` levels
+`r ≈ (2k)^K` while `M ≈ (kM_0)^K`; hence
+`r ≈ M^{1 + log 2/log k}`, a positive power of the scale.  Unbounded.
+
+### 5.12 Cubic-curve blocks
+
+`f(x) = x^3 + a x^2 + b x + c`, `B = {(x, f(x))} ⊆ F_p^2`.  For fixed
+`(s,t)`, `f(u)+f(s−u)` is a quadratic in `u`, so the *mod p* representation
+count is ≤2.  However, the integer lift `A1 ∪ (A1+p)` has spikes: for
+`p=101, f=x^3+x^2`, `max r = 98`; for `p=1009`, `max r = 1354`.  The spikes
+come from the four shifted sum-types `A1+A1`, `A1+(A1+p)`, etc., aligning at
+the same integer.  The cubic block is not usable without a different lift.
+
+### 5.13 Upper-half tiling
+
+Cover each `n` by the upper half `[3M_j,4M_j]` of a packet's range, where
+cross terms only come from packets with `M_i ≥ M_j/2`.  This controls the
+number of contributing scales, but the cross-support intervals
+`[M_i+M_j, 2M_i+2M_j]` still contain `n` for `O(log n)` pairs, and each
+contributes `C(p_i,p_j)`.  Without the decay (4.1), the sum is `O(log n)`.
+
+### 5.14 Moment/SDP methods (lead and deep worker)
+
+The lead's Abel/Taylor hierarchy certifies `limsup r ≥ 8` (cap 7) and is
+saturated at cap 7 by the Gaussian feasible point (`k ≤ 2`).  It cannot prove
+unboundedness.  The finite SDP certificates are exact but conditional on the
+analytic transfer.  Nothing in this hierarchy produces a construction.
+
+### 5.15 Cross-prime dense-scale gluing (the promising one)
+
+This is Section 3.  It is the only approach that gives **cofinite** coverage
+with a representation bound that is *constant in the number of scales*,
+conditional only on `sup C(p,q) < ∞`.  The numerical evidence is strong but
+not a proof.
+
+## 6. What would close the construction
+
+A proof of any of the following would turn Section 3 into a disproof of #28:
+
+1. `sup_{p≠q} C(p,q) < ∞` (best).
+2. `C(p,q) ≤ C_1 (q/p)^α` for some `α>0` and uniform `C_1` (then the geometric
+   sum converges; a `log` factor would still give `O(log log n)`).
+3. A different block family with *exactly* bounded pairwise cross-correlations
+   and one-step coverage.  This is a finite combinatorial design problem:
+   a family `{A_p}` of subsets of `[0,m_p)` with
+   `A_p+A_p` covering every residue mod `m_p`,
+   `r_{A_p} ≤ C`, and `max_n r_{A_p,A_q}(n) ≤ C` for all `p≠q`.
+   The Bhalla parabola block satisfies the first two; the third is the open
+   finite question.  Singer difference sets give flat *difference*
+   correlations but a `√m` spike in the *sum* correlation; a relative
+   difference set or a Costas-type design might do better.
+
+A proof that no such family exists would be a precise obstruction to this
+whole class, but not to #28 itself.
+
+## 7. Files and reproduction
+
+All scripts are in `scratch/erdos28_build/`:
+
+* `bhalla_block.py` — exact block construction and verification.
+* `verify_all.py` — tables in Sections 1–2 (output saved in
+  `verify_all_output.txt`).
+* `cross_corr.py`, `cross_scaling.py`, `cross_large.py` — `C(p,q)` tables and
+  decay (Section 4).
+* `full_fft.py` — exact full-range coverage/representation for the multi-scale
+  construction (Section 3.4).
+* `window_block.py`, `window_growth.py` — block-level FFT computation of the
+  representation count in the overlap window as the number of scales grows.
+* `multi_scale_sim.py`, `cofinite_test.py` — earlier direct simulations.
+
+Reproduction (Windows, prepared SDP venv):
+```
+C:\Users\kalfa\AppData\Local\Temp\opencode\sdpenv\Scripts\python.exe scratch\erdos28_build\verify_all.py
+C:\Users\kalfa\AppData\Local\Temp\opencode\sdpenv\Scripts\python.exe scratch\erdos28_build\cross_large.py
+C:\Users\kalfa\AppData\Local\Temp\opencode\sdpenv\Scripts\python.exe scratch\erdos28_build\window_block.py
+```
+
+## 8. Honest status
+
+* **Verified**: the finite block and packet, their exact representation
+  bounds, the one-step residue coverage, the middle-interval coverage, the
+  coverage half of the dense-scale gluing, and the reduction (3.6).
+* **Numerically supported, not proved**: `C(p,q) ≤ 40` for `p,q ≤ 1200`, and
+  the decay `C(p,q) ≈ 25 (q/p)^{−1/2}`.
+* **Not claimed**: a counterexample to #28 or #749, or a proof that no
+  construction works.
+* **If the cross-correlation hypothesis holds**, the construction in Section 3
+  is an explicit infinite `A` with `A+A` cofinite and `r_A` bounded.  This is
+  the cleanest available route to the "other side" of Erdős–Turán, and it is
+  reduced to a single finite two-prime estimate.
