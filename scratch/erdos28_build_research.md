@@ -897,6 +897,37 @@ By Theorem 9.11, no pointwise decay of the block cross-correlation can fix
 the geometric-scale support overlap.  B is therefore dead for geometric
 scales.
 
+### 9.13 Fixed-block reduction: block gluing cannot create a new counterexample
+
+**Theorem.**  Let `B ⊂ ℤ` be finite and suppose `B+B` contains an interval
+`I` of length `N`.  Let `T ⊂ ℤ` and `A = B + T`.  If `A+A` is cofinite and
+`r_A(n) ≤ C` for all `n`, then:
+
+1. `N ≤ 2C`;
+2. `r_T(s) ≤ C` for all `s`;
+3. `T+T` has bounded gaps (at most `diam(B+B)`).
+
+Hence `T` (after adding a finite interval to fill the gaps) is an asymptotic
+basis with bounded representation, i.e. a counterexample to #28.
+
+*Proof.*  (1) `A+A = B+B+T+T`.  Since `A+A` is cofinite and `B+B` is
+bounded, `T+T` covers a long interval up to bounded gaps.  For such an
+interval `[0,L]`, `|T∩[0,L]|² ≥ L`.  The average over windows of length `N`
+of `∑_{s∈window} r_T(s)` is at least `N/2`; choose a window with at least
+`N/2` pairs and an `n` whose window is `n−I`.  Then
+`r_A(n) ≥ ∑_{s∈n−I} r_T(s) ≥ N/2`, so `C ≥ N/2`.
+(2) For `s=t_1+t_2` and `t=b_1+b_2 ∈ I`, the pair
+`(b_1+t_1, b_2+t_2)` represents `s+t`, so `r_A(s+t) ≥ r_T(s)` and
+`r_T(s) ≤ C`.
+(3) Immediate from `A+A` cofinite and `B+B` bounded.  ∎
+
+Consequences: a construction that glues translates of a *fixed* finite block
+cannot produce a counterexample to #28 unless the index set `T` already is
+one.  This is why the finite overlap tilings cannot be iterated: the index
+set would have to solve the original problem.  The only escape is a
+construction whose blocks vary with the scale in a way that is not a fixed
+block, or a non-geometric scale sequence.
+
 ## 10. Updated bottom line
 
 * The finite block, packet, coverage lemma, and the reduction to the
@@ -916,6 +947,10 @@ scales.
   resonant pair counts are its finite manifestation.
 * **B (pointwise decay)** is dead for geometric scales: internal block shifts
   leave the maximum at ~1000, and Theorem 9.11 is family-independent.
-* The remaining options are non-geometric scale sequences or constructions
-  that are not a union of translated blocks.  No counterexample or proof of
-  #28 is claimed.
+* **Fixed-block reduction (Theorem 9.13).**  Any gluing of translates of a
+  fixed finite block reduces #28 to the index set `T`; a bounded-representation
+  cofinite `A` forces `r_T` bounded and `T+T` cofinite.  So fixed-block gluing
+  cannot create a new counterexample.  The remaining options are non-geometric
+  scale sequences or constructions whose blocks vary with the scale.
+* The remaining options are narrow.  No counterexample or proof of #28 is
+  claimed.
