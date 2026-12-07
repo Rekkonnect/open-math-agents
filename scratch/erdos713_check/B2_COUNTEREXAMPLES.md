@@ -112,6 +112,25 @@ SAT F=False in 59.6 s.
 The 4-fold Tutte 12-cage (H(2)) is also verified `n=315, e=756,
 biconnected=True, bipartite=True`.
 
+A denser variant uses a bipartite subgraph of `P_Q` instead of the hexagon.
+A subgraph of `P_Q` is F-free (monotonicity), and a bipartition keeps it
+bipartite; the parity 2-sum with `K_{9,12}` is 2-connected, bipartite,
+F-free, and reaches coefficient about 0.53 at `Q=9`:
+
+```
+P_9 bipartite subgraph: n=27 e=59 coeff=0.4205
+2-sum with K_{9,12}:    n=46 e=166 biconnected=True bipartite=True
+                        coeff=0.5321 W/n^2=0.2807
+SAT F=False in 22.7 s.
+```
+
+For `Q -> infinity` with a constant cut fraction and `M = c Q^2`, this gives
+a 2-connected high-W F-free family with coefficient
+`(cut fraction) * (sqrt(3)/2)/(1+c)^{3/2}`, still below `sqrt(3)/2`, and
+`W = Theta(n^2)`.  The maximum cut fraction of `P_Q` was about 0.59 at
+`Q=27` in the local-search test, so the coefficient is bounded well below
+`sqrt(3)/2`; the extremal 0.866 host remains the non-bipartite `P_Q` itself.
+
 ## 3. Why the target is not refuted
 
 The bridge family has `e/m^{3/2} -> (sqrt(3)/2)/(1+alpha)^{3/2}` and

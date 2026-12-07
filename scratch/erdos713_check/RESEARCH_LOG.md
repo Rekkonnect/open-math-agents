@@ -2145,6 +2145,23 @@ SAT F=False in 59.6 s.
 The 4-fold Tutte 12-cage/H(2) is also verified `n=315, e=756,
 biconnected=True, bipartite=True`.
 
+A denser parity variant uses a bipartite subgraph of `P_Q` (subgraphs of
+`P_Q` are F-free) instead of the hexagon.  At `Q=9`:
+
+```
+P_9 bipartite subgraph: n=27 e=59 coeff=0.4205
+2-sum with K_{9,12}:    n=46 e=166 biconnected=True bipartite=True
+                        coeff=0.5321 W/n^2=0.2807
+SAT F=False in 22.7 s.
+```
+
+For `Q -> infinity` with a constant cut fraction and `M=cQ^2`, this gives a
+2-connected high-W F-free family with coefficient
+`(cut fraction)*(sqrt(3)/2)/(1+c)^{3/2}`, still below `sqrt(3)/2`.  The local
+search found a `P_9` cut fraction of 0.66 and a `P_27` fraction of 0.59, so
+the 2-connected high-W coefficient reaches at least ~0.5 but not the
+extremal 0.866; the 0.866 host `P_Q` is non-bipartite.
+
 ## 10.3 The separated/overlapping dichotomy
 
 The two ways of combining a high-W book with a dense `P_Q` core are:
