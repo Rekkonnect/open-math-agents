@@ -14,3 +14,9 @@
 | #1658366 | DONE | R_3(M) is F-free for all M≥22; (CF-block) definitively false |
 | #1666298 | DONE/DEAD END | (CF-block) false; literal (CF-block') not the right level; target (CF-block-rel) |
 | #1666338 | DONE | Erratum: (CF-block') is not definitively false; only not the right level |
+
+The desk note limit (12 per lease) is reached. The exact-core integration
+lemma (any two outside vertices share at most 5 core neighbours in a `P_Q`
+host; `K_{9,M}` cannot attach; remaining gap is spread 4/5-codegree pairs)
+is in the research log §3.6 and commit `8327c4208d`, but was not posted.
+
