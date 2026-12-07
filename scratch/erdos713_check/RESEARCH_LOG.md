@@ -436,12 +436,84 @@ Then `W = o(n^2)` for every `F`-free host with
   (using `W_i ≤ Σ_p c(p) ≤ n_i^2`).
 * Hence `W = o(n^2)`.
 
-The missing input is exactly (CF).  The `K_{9,M}` family has `X=A` (size 9)
-and outside degree at most 9 plus a matching in `B`; the `K_{11,11}` core has
-size 22; `K_9 ∨ I_M` has `X` the 9-clique and outside degree 9.  These are the
-extremal models.  The hard case for (CF) is a dense outside graph attached to
-the small 9-core; this is the lead's cross-interface problem
+The missing input in this component form is (CF).  The `K_{9,M}` family has
+`X=A` (size 9) and outside degree at most 9 plus a matching in `B`; the
+`K_{11,11}` core has size 22; `K_9 ∨ I_M` (if `F`-free) has `X` the 9-clique
+and outside degree 9.  The hard case for (CF) is a dense outside graph attached
+to the small 9-core; this is the lead's cross-interface problem
 (#1272401/#1272722), not a new obstruction.
+
+**Correction.**  (CF) is **false** as stated; the bridge counterexample in
+§3.3 violates it.  The correct statement is (CF-block) for 2-connected blocks,
+which is not affected by the bridge.  The component reduction above should be
+read with (CF-block) and the block-cut decomposition of §3.3.1.
+
+## 3.3 (CF) is false as stated: the bridge counterexample
+
+The connected-component form of (CF) is **false**.  Let
+
+```
+G = P_Q  ⊔  K_{9,12}  +  one bridge edge
+```
+
+joining a vertex of `P_Q` to a vertex of the `K_{9,12}`.
+
+* `F` is 2-connected.  NetworkX confirms `nx.is_biconnected(F) = True`, no cut
+  vertices, minimum degree 2; the Wang–Zhao paper also proves it.
+* A 2-connected graph has no bridge.  The bridge is the only edge between the
+  two parts, so any `F`-copy lies entirely in `P_Q` or in `K_{9,12}`.  Both are
+  `F`-free, so `G` is `F`-free.
+* `G` is connected.
+* `K_{9,12}` contains a pair of codegree 9 (two vertices of the 12-side share
+  the 9-side), so `G` has a pair of codegree at least 4.
+* `P_Q` has `N = Q^2/3` vertices, each of degree `Q` or `Q-1`.  For any fixed
+  constant `C`, choose `Q > C+1`; then more than 22 vertices of `P_Q` have
+  degree greater than `C`.  Any set `X` of at most 22 vertices leaves some
+  `P_Q` vertex outside `X` of degree greater than `C`.  So (CF) fails for
+  every fixed `C`.
+
+SAT sanity check on the small case `P_9 ⊔ K_{9,12}` plus a bridge (`n=48`,
+`e=226`): no `F` (UNSAT, 341 s).  The same graph with `K_{9,14}` (`n=50`) is
+also `F`-free (UNSAT, 301 s).
+
+However, this does **not** refute `W = o(n^2)`: `W(G) = W(P_Q) + W(K_{9,12}) =
+0 + O(1) = o(n^2)`.  The bridge counterexample refutes the *connected-component*
+reduction, not the W estimate.  The correct structural statement is the block
+version:
+
+> **(CF-block)** There is an absolute constant `C` such that every
+> **2-connected** `F`-free graph containing a pair of codegree at least 4 has a
+> set `X` of at most 22 vertices with every vertex outside `X` of degree at
+> most `C`.
+
+This is the right form because `F` is 2-connected and `F`-freeness is
+block-wise.  The `K_{9,M}` and `K_{11,11}` models satisfy (CF-block); the
+bridge counterexample does not apply to a single 2-connected block.
+
+### 3.3.1 Block-decomposition reduction
+
+Let `B` run over the blocks (maximal 2-connected subgraphs and bridges) of an
+`F`-free host.  Since `F` is 2-connected, every block is `F`-free.  A pair with
+codegree at least 2 lies in a single block (two vertices in different blocks
+share at most one cut vertex), so `W = Σ_B W_B`.
+
+* A block satisfying (CF-block) has `e_B = O(n_B)`.
+* A block not satisfying (CF-block) has max codegree ≤ 3, hence is
+  `K_{2,4}`-free; the paper gives
+  `e_B ≤ (sqrt(3)/2) n_B^(3/2) + O(n_B)` and `W_B = o(n_B^2)` when the block
+  is at the extremal coefficient.
+* The block-cut tree has `Σ_B n_B ≤ 2n` (each block adds its non-cut vertices
+  plus one cut vertex).  The edge lower bound `e ≥ (sqrt(3)/2-o(1))n^(3/2)`
+  forces one `K_{2,4}`-free block to have `n_B = (1-o(1))n` and to be at the
+  extremal coefficient; the other blocks have total size `o(n)`.
+* The big block has `W_B = o(n^2)` by the paper.  The other blocks contribute
+  at most `Σ n_B^2 ≤ (max n_B) Σ n_B = o(n^2)`.
+* Hence `W = o(n^2)`.
+
+So (CF-block) ⇒ `W = o(n^2)`.  The remaining open case is a **2-connected**
+`F`-free graph containing both a dense `P_Q`-like part and a codegree-≥4 book.
+The bridge trick cannot separate them; the column-confinement/spectral bounds
+are exactly the tools needed to rule this out.
 
 ## 4. The decisive gap: `W = o(n^2)`
 
@@ -579,6 +651,8 @@ python scratch\erdos713_check\k9m_bpaths.py    # K_{9,M} B-path -> F
 python scratch\erdos713_check\k9m_bedges.py    # K_{9,M} B-matching stays F-free
 python scratch\erdos713_check\pq_books.py      # Q=9 safe-book test
 python scratch\erdos713_check\k11_split.py     # K_{11,11} split-degree SAT (slow)
+python scratch\erdos713_check\pq_bridge.py     # P_9 + K_{9,12} + bridge: F-free
+python scratch\erdos713_check\F_biconn.py      # F is 2-connected
 .\.oma\lean.cmd C:/Users/kalfa/source/repos/.worktrees/erdos713-check/scratch/erdos713_check/LeanTest.lean
 ```
 
@@ -595,6 +669,8 @@ python scratch\erdos713_check\k11_split.py     # K_{11,11} split-degree SAT (slo
 | 7 | Sharpened column confinement and safe books | 3 non-collinear neighbours suffice; collinear books have `W=o(n^2)` at the extremal coefficient |
 | 8 | High-codegree reduction | `W=o(n^2)` follows from (CF); (CF) is the precise missing structural lemma |
 | 9 | Component decomposition and the paper's `K_{2,4}`-free Lemma 3.2 | high-codegree components sparse ⇒ `W=o(n^2)`; low-density components dilute |
+| 10 | Bridge counterexample `P_Q ⊔ K_{9,12}` + bridge | **(CF) as stated is false**; `F` is 2-connected, so the host is `F`-free; W is still `o(n^2)` |
+| 11 | Block decomposition and (CF-block) | `(CF-block) ⇒ W=o(n^2)`; the correct 2-connected form survives the bridge counterexample |
 
 ## 8. Conclusion
 
@@ -610,8 +686,9 @@ python scratch\erdos713_check\k11_split.py     # K_{11,11} split-degree SAT (slo
 | Reciprocal-witness step | literal parenthetical false in general; repaired by (C) |
 | `K_{9,M}` fringe | proved: outside degree to `B` ≤1; `B`-induced graph is a matching (`M` large) |
 | Sharpened column confinement | three non-collinear common core neighbours suffice; lead's "3" bound not sharp |
-| High-codegree reduction | `W = o(n^2)` follows from the core-fringe conjecture (CF); (CF) is the remaining structural input |
-| `W = o(n^2)` | **open**; finite `F`-free examples with `W = Θ(n^2)` exist but fail the asymptotic density |
+| High-codegree reduction | `(CF)` is **false** (bridge counterexample); the correct form is `(CF-block)` for 2-connected blocks |
+| Block reduction | `(CF-block) ⇒ W = o(n^2)` via block-cut decomposition and the paper's `K_{2,4}`-free Lemma 3.2 |
+| `W = o(n^2)` | **open**; the precise missing lemma is `(CF-block)`, i.e. no 2-connected `F`-free graph has a dense `P_Q`-like part attached to a codegree-≥4 book |
 
 No full proof or refutation of the target is claimed.  The verified pieces
 support the lead's route; the decisive gap is exactly `W = o(n^2)`.
