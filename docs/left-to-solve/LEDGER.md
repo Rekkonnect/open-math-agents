@@ -55,17 +55,17 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713 W-ext checker** on `parts.i` (the
-quantitative linear-space hexagon lemma and the 4-lemma overlap). Erdos713
-parts.ii is parked with a checked new special case (θ(3,3) has
-`ex = Θ(n^{4/3})`, and `C6 ⊆ G ⊆ θ33`), Erdos39 at the exact `PrefixDomination`
-frontier, and Erdos564 at `R2.H2`. Erdos713 parts.ii still needs one of
-R1.H2/R2.H2/R3.H1/R3.H2 (rationality for connected bipartite min-degree-2
-cores). Erdos39 delivered a verified compactness equivalence; Erdos564 has
-checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT certificate, and
-`R2.H1` at constant `1/16`.
+**No proof track is active right now**; the next queue item is being selected.
+The W-ext checker corrected the frontier: the literal `e≥C v` linear-space
+hexagon lemma is false, while the high-W/full-linear-space density lemma
+(`b=o(v²)`, `e=ω(v)`, a line of size ≥4 ⇒ F, unless near-pencil) and the
+6-line pattern sublemma remain open. Erdos713 parts.ii is parked with a checked
+θ(3,3) special case (`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination`
+frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness
+equivalence; Erdos564 has checked LCA no-go lemmas, switch avoidance, the
+`d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
 
-- [ ] **ERDOS713-WCHECK** - checker pass on the W-ext frontier of
+- [x] **ERDOS713-WCHECK** - checker pass on the W-ext frontier of
   `Erdos713.erdos_713.parts.i`.
   Worktree `worker/erdos713-wcheck`; lease `910c4d9b-0628-44f8-9577-dcc07bd22b3b`;
   checker role, lead @mkahugu.
@@ -75,6 +75,17 @@ checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT certificate, and
   `e≥C v` contains the F-hexagon S unless it is near-pencil/few-long-lines.
   Also rechecks the 4-lemma overlap, line-book dilution, Q=27 certificate, and
   P_Q host. No target claim without a complete proof.
+  Result: the **literal lemma is false** (disjoint 4-lines with all other pairs
+  as 2-point lines; split Cayley hexagon `H(q)`; even five disjoint 4-lines),
+  but those are low-W and harmless. The high-W version is the
+  **full-linear-space density lemma**: `b=o(v²)`, `e=ω(v)`, a line of size ≥4
+  ⇒ F, unless near-pencil. Partial Cauchy/de Bruijn–Erdős reduction and the
+  finite 6-line pattern sublemma are recorded; W-ext remains open. The
+  4-lemma transfer to an arbitrary extremal host, line-book F-freeness, and
+  B2-quant constants are also still open. Q=27 certificate and `P_Q` counts
+  re-verified intact. Lean `FiniteStructural.lean` compiles with standard
+  axioms. Research merged at `1483ef3571`; worktree removed, branch kept,
+  session archived; lease released `other`.
 
 - [x] **ERDOS713-II-DEEP** - deep attack on `Erdos713.erdos_713.parts.ii`.
   Worktree `worker/erdos713-ii-deep`; lease `6e1226c2-f4ca-4344-a910-a873f189e5c1`;
@@ -875,7 +886,7 @@ boundaries, not by an idle watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE checker**: W-ext frontier; quantitative linear-space hexagon lemma + overlapping interface. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: literal `e≥Cv` hexagon lemma false; high-W full-linear-space density + 6-line pattern + 4-lemma transfer open. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1626,3 +1637,15 @@ not their branches.
   W-ext frontier of `parts.i`, focused on the quantitative linear-space
   hexagon lemma, the 4-lemma overlap, line-book dilution, the Q=27
   certificate, and counterexample searches among dense linear spaces.
+- 2026-12-07 - `ERDOS713-WCHECK` parked: the literal quantitative hexagon
+  lemma (`e≥C v`, line size ≥4 ⇒ F unless near-pencil) is **false** under
+  either reading of `e`; disjoint 4-lines, the split Cayley hexagon `H(q)`, and
+  five disjoint 4-lines are counterexamples, all low-W/harmless. The high-W
+  version is the **full-linear-space density lemma** (`b=o(v²)`, `e=ω(v)`, a
+  line of size ≥4 ⇒ F, unless near-pencil); a partial Cauchy/de Bruijn–Erdős
+  reduction and the finite 6-line pattern sublemma are recorded. W-ext remains
+  open, as do the 4-lemma transfer to an arbitrary host, line-book
+  F-freeness, and the B2-quant constants. Q=27 certificate (24/24) and `P_Q`
+  counts re-verified. `FiniteStructural.lean` compiles with standard axioms.
+  Research merged at `1483ef3571`; lease released `other`; session archived;
+  worktree removed; branch kept.
