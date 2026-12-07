@@ -55,15 +55,26 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; the next queue item is being selected.
-Erdos713 parts.ii is parked with a checked new special case (θ(3,3) has
+**One active proof track: Erdos713 W-ext checker** on `parts.i` (the
+quantitative linear-space hexagon lemma and the 4-lemma overlap). Erdos713
+parts.ii is parked with a checked new special case (θ(3,3) has
 `ex = Θ(n^{4/3})`, and `C6 ⊆ G ⊆ θ33`), Erdos39 at the exact `PrefixDomination`
-frontier, Erdos713 parts.i at **W-ext**, and Erdos564 at `R2.H2`. Erdos713
-parts.ii still needs one of R1.H2/R2.H2/R3.H1/R3.H2 (rationality for connected
-bipartite min-degree-2 cores). Erdos39 delivered a verified compactness
-equivalence; Erdos713 parts.i has the conditional chain otherwise assembled;
-Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT
-certificate, and `R2.H1` at constant `1/16`.
+frontier, and Erdos564 at `R2.H2`. Erdos713 parts.ii still needs one of
+R1.H2/R2.H2/R3.H1/R3.H2 (rationality for connected bipartite min-degree-2
+cores). Erdos39 delivered a verified compactness equivalence; Erdos564 has
+checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT certificate, and
+`R2.H1` at constant `1/16`.
+
+- [ ] **ERDOS713-WCHECK** - checker pass on the W-ext frontier of
+  `Erdos713.erdos_713.parts.i`.
+  Worktree `worker/erdos713-wcheck`; lease `910c4d9b-0628-44f8-9577-dcc07bd22b3b`;
+  checker role, lead @mkahugu.
+  Worker: DeepSeek subagent `ses_daf17d16affeNn9Zp6mAWTQibF`.
+  Independently verifies W-ext and attacks the quantitative linear-space
+  hexagon lemma: every linear space with `v` points, a line of size ≥4, and
+  `e≥C v` contains the F-hexagon S unless it is near-pencil/few-long-lines.
+  Also rechecks the 4-lemma overlap, line-book dilution, Q=27 certificate, and
+  P_Q host. No target claim without a complete proof.
 
 - [x] **ERDOS713-II-DEEP** - deep attack on `Erdos713.erdos_713.parts.ii`.
   Worktree `worker/erdos713-ii-deep`; lease `6e1226c2-f4ca-4344-a910-a873f189e5c1`;
@@ -864,7 +875,7 @@ boundaries, not by an idle watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: W-ext frontier; quantitative linear-space hexagon lemma + overlapping interface. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE checker**: W-ext frontier; quantitative linear-space hexagon lemma + overlapping interface. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1610,3 +1621,8 @@ not their branches.
   remaining gap is R1.H2/R2.H2/R3.H1/R3.H2. Research merged at `3f88d8352c`
   and moved to `scratch/erdos713_ii_deep`; lease released `other`; session
   archived; worktree removed; branch kept.
+- 2026-12-07 - started `ERDOS713-WCHECK` (lease `910c4d9b-…`, checker role,
+  lead @mkahugu, worker `ses_daf17d16affe…`): independent checker pass on the
+  W-ext frontier of `parts.i`, focused on the quantitative linear-space
+  hexagon lemma, the 4-lemma overlap, line-book dilution, the Q=27
+  certificate, and counterexample searches among dense linear spaces.
