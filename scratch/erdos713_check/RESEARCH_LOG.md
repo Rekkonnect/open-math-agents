@@ -1999,3 +1999,9 @@ book/ring/join enumeration is replaced by the weaker high-`W` lemma B2, which
 is exactly what the charging inequality and the block decomposition need.
 No claim of `W = o(n^2)` or of the target is made.
 
+Commit: `3d830165d5` records the research log, the classification scripts,
+`CLASSIFICATION_COUNTEREXAMPLE.md`, and `FinitePieces.lean`; branch
+`worker/erdos713-classify` is pushed to `origin`.  The target stub
+`proofs/Erdos713.erdos_713.parts.i.lean` is left as the unproved `sorry`
+template; no target proof is claimed.
+
