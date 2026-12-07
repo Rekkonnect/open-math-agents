@@ -503,6 +503,27 @@ a codegree-≥4 book creates `F` for large `Q`.  This supports (CF-block) and
 shows that the bridge counterexample is genuinely due to the cut edge, not to
 the mere coexistence of a dense part and a book.
 
+The same test works with the smallest book `K_{2,4}`.  The 2-sum of `P_9`
+with `K_{2,4}` is `F`-free (UNSAT 86 s; `n=31`), but the 2-sum of `P_27` with
+`K_{2,4}` contains `F` (SAT 16 s and 43 s; `n=247`).  The `F` mapping uses the
+2-cut `{a,s}` of `F`: `a,s` are the two glued vertices, the 3-vertex component
+`{t,w50,w51}` sits in the `K_{2,4}`, and the 17-vertex component sits in
+`P_Q`.  Even a four-neighbour book is detected once `P_Q` is large enough.
+This is strong evidence for (CF-block) and identifies the exact mechanism:
+the 2-cut of `F` lets a small book combine with a large `P_Q` block, but the
+`P_Q` zero-sum structure supplies the missing large component only for large
+`Q`, at which point `F` appears.
+
+**Weaker form.**  (CF-block) implies
+
+> **(CF-block')** Every 2-connected `F`-free graph with a codegree-≥4 pair
+> satisfies `e = O(n)` or `W = o(n^2)`.
+
+(CF-block') is enough for the block decomposition: the `K_{9,M}` block has
+`e=O(n)`; a hypothetical block with `e=ω(n)` and `W=Θ(n^2)` is the only
+counterexample, and the 2-sum tests above show that the obvious constructions
+of such a block create `F`.  This is the minimal lemma the lead needs.
+
 ### 3.3.2 `K_9 ∨ I_M` is `F`-free for every `M` (hand proof)
 
 Let the host be a clique `A` of size 9 joined to an independent set `B` of size
@@ -715,6 +736,10 @@ python scratch\erdos713_check\pq_books.py      # Q=9 safe-book test
 python scratch\erdos713_check\k11_split.py     # K_{11,11} split-degree SAT (slow)
 python scratch\erdos713_check\pq_bridge.py     # P_9 + K_{9,12} + bridge: F-free
 python scratch\erdos713_check\F_biconn.py      # F is 2-connected
+python scratch\erdos713_check\pq_2sum.py       # Q=9 K_{9,12} 2-sums: F-free
+python scratch\erdos713_check\pq_2sum27.py     # Q=27 K_{9,12} 2-sums: contain F
+python scratch\erdos713_check\pq_k24.py        # Q=9 K_{2,4} 2-sums: F-free
+python scratch\erdos713_check\pq_k24_27.py     # Q=27 K_{2,4} 2-sums: contain F
 .\.oma\lean.cmd C:/Users/kalfa/source/repos/.worktrees/erdos713-check/scratch/erdos713_check/LeanTest.lean
 ```
 
