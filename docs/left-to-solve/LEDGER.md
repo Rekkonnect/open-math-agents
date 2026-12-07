@@ -56,9 +56,10 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **Interface lemma** after the full Q=27 4-lemma certificate
-and the `Q≥81` hand proof. Spread 4/5 is zero and line books dilute; the
-exact-core `W=o(n²)` proof hinges only on the Interface constant).
+proving the final **cross-outside estimate** `Σ_y r_y d_H(y)=o(n²)` after the
+full Q=27 4-lemma certificate and the Interface reduction. Spread 4/5 is
+zero, line books dilute, cross-core and outside-outside Interface terms are
+proved; this is the last exact-core gap before the target assembly).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -240,6 +241,14 @@ boundaries, not by an idle watcher.
   lemma** `W_noncore ≤ W_H + (1+o(1))mQ² + o(n²)`, with `m=o(Q²)`,
   `W_H=o(m²)`, and core `W=0`. Worker resumed on it; commits
   `7456ddfc97`, `abd7ad75e4`, `6dac6d3003`.
+  Tenth pass: Interface cross-core `(1+o(1))mQ²` and outside-outside `W_H≤m²/2`
+  are proved; the remaining term is **cross-outside**
+  `Σ_{y∈H} r_y d_H(y) ≤ Q·2e(H)`. The trivial `e(H)≤m²/2` covers only
+  `m=o(Q^{3/2})`; the full range `m=o(Q²)` needs the F-free/KST bound
+  `e(H)=O(m^{3/2})` (if F contains a fixed `K_{2,t}`) or a direct spectral/DRC
+  bound. The `P_9`-`P_9` 2-sum is F-free with cross `W=O(1)`, supporting the
+  sparse-interface case. Worker resumed on the final estimate; commit
+  `7cc4c13bed`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1247,3 +1256,9 @@ not their branches.
   exact-core `W=o(n²)` proof now hinges only on the Interface lemma
   `W_noncore ≤ W_H + (1+o(1))mQ² + o(n²)`; worker resumed. Commits
   `7456ddfc97`, `abd7ad75e4`, `6dac6d3003`.
+- 2026-12-07 - `ERDOS713-CHECK` tenth pass: Interface cross-core and
+  outside-outside terms are proved; the last exact-core gap is the
+  cross-outside estimate `Σ_{y∈H} r_y d_H(y)=o(n²)`. Trivial `e(H)≤m²/2`
+  covers only `m=o(Q^{3/2})`; the full `m=o(Q²)` range needs the
+  F-free/KST bound `e(H)=O(m^{3/2})` or a direct spectral/DRC bound. Worker
+  resumed on it; commit `7cc4c13bed`.
