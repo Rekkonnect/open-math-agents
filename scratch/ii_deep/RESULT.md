@@ -30,6 +30,13 @@ size 4. It is therefore **outside** the merged side-`≤3` classification
 (`K_{3,3}`, `C_4`, `C_6`, forests) and outside every degree-side family in the
 R1 tree (which stops at degree 3 / exponent `5/3`).
 
+A family version is also verified: `Theta33.subgraph_theta33_rational` proves
+the same rationality statement for **every** finite graph `G` with
+`C_6 ⊆ G ⊆ θ(3,3)` (for example `θ(3,3)` with any one path edge deleted, which
+is still connected with sides 4 and 4). The proof uses
+`C_6 ⊆ G ⊆ θ(3,3)` and monotonicity of `extremalNumber` to sandwich `ex(n,G)`
+between the Wenger `C_6` lower bound and the `θ(3,3)` upper bound.
+
 The proof gives the sharper two-sided estimate
 
 ```lean
@@ -46,9 +53,9 @@ an equivalent power law is `4/3`.
   (imports `Mathlib` plus two merged `OMAReductions` modules; no local imports).
 - Cold build: `lake build ThetaDev.Theta33Final` against the pinned
   formal-conjectures checkout — **Build completed successfully**.
-- `#print axioms` for `theta33_rational`, `theta33_upper_cubic`,
-  `theta33_lower_cubic`, `main_count`, `theta33_isBigO_rpow`,
-  `theta33_rpow_isBigO`: all report exactly
+- `#print axioms` for `theta33_rational`, `subgraph_theta33_rational`,
+  `theta33_upper_cubic`, `theta33_lower_cubic`, `main_count`,
+  `theta33_isBigO_rpow`, `theta33_rpow_isBigO`: all report exactly
   `[propext, Classical.choice, Quot.sound]`.
 - No `sorry`, `admit`, `native_decide`, `axiom`, `constant`, `opaque` in the
   artifact (grepped).
@@ -153,10 +160,15 @@ The unrestricted target is **not proved**. It would follow from any of:
 - a counterexample: a fixed bipartite `G` with a proved irrational `α` and
   positive equivalent.
 
-The `θ(3,3)` result settles only the single graph `θ(3,3)` (and, by
-monotonicity, any `G` with `C_6 ⊆ G ⊆ θ(3,3)`). Generalizing the counting to
-`θ(3,t)` for all `t ≥ 3` is mechanical but not done here; `K_{4,7}`/ARS is the
-next larger open formalization target.
+The verified family is all `G` with `C_6 ⊆ G ⊆ θ(3,3)`; it is finite up to
+isomorphism (subgraphs of an 8-vertex graph). Generalizing the counting to
+`θ(3,t)` for all `t ≥ 3` (an infinite family) is mechanical — replace the
+hard-coded 3 by a parameter `t` in `bad`, `L2`, the child bounds
+`d-t`, `d-t²`, the path bound `2t(t-1)` and the final
+`d(d-t)(d-t²) ≤ 2t(t-1)n`, and use `Fin t` paths in the copy assembly — but
+is not done here. `K_{4,7}`/ARS (finite-field norm graph) is the next larger
+open formalization target; it would give exponent `7/4` and a family with
+both sides at least 4 and unbounded degree.
 
 ## Files and reproducibility
 
