@@ -1377,6 +1377,60 @@ designs/generalized polygons/blow-ups -> F or K_{2,4}-free
 cross-book K_{k,k}, k>=12 -> K_{10,12}⊃F
 ```
 
+## 3.25 Conditional target assembly with Classification as hypothesis
+
+The final chain is now explicit.
+
+> **(Classification, hypothesis)** Every `F`-free graph with a codegree-≥4
+> pair splits into a linear high-codegree core `B` (`e(B)≤20|B|+O(1)`) and a
+> `K_{2,4}`-free remainder `D` (max codegree ≤3).
+
+Conditional consequences:
+
+1. **Subquadratic piece.** For an `F`-free 2-cut piece `P` with a
+   codegree-≥4 pair,
+   ```
+   e(P) ≤ e(B)+e(D) ≤ 20|B|+O(1)+(√3/2)m_D^{3/2}+O(m_D)
+        ≤ (√3/2)m^{3/2}+O(m).
+   ```
+2. **Cross-outside.** For an `F`-free host with a full `P_Q` core and outside
+   subgraph `H` of size `m=o(Q²)`,
+   ```
+   e(H)=O(m^{3/2}),
+   Σ_y r_y d_H(y) ≤ Q·2e(H) = O(Qm^{3/2}) = o(n²).
+   ```
+3. **Exact-core W.** With the 4-lemma, spread 4/5 zero, line-book dilution,
+   cross-core `(1+o(1))mQ²=o(n²)`, outside `W_H≤m²/2=o(n²)`, and the
+   cross-outside estimate, the exact-core `W=o(n²)` follows.
+4. **Arithmetic stability.** `W=o(n²)` gives bad-pair codegree `o(n²)`
+   (charging inequality), then Wang–Zhao Lemma 3.2/Proposition 5.2 applies
+   with the `K_{2,4}` cap replaced by the bad-pair bound; the conclusion is
+   `n ~ 3^{2j-1}`.
+5. **Target refutation (conditional).** `P_Q` is `F`-free with
+   `e/N^{3/2}=(√3/2)(1-3/Q²)` at `N=Q²/3=3^{2j-1}`.  The even powers cannot
+   approach `√3/2`; hence the single 22-vertex `F` would be a counterexample
+   to Erdos713(i).
+
+This is **conditional on Classification** and on the already-verified
+arithmetic-stability constants.  The exact remaining sublemma is:
+
+> **(Book/ring/join decomposition)** Every `F`-free high-codegree core is a
+> union of books `K_{9,M}`, rings `R_3(M)`, joins `K_9 ∨ I_M`, `K_{11,11}`
+> extensions, the bridge `K_{9,12}`, and bounded PG-type cores, with no other
+> nonlinear component.
+
+All natural incidence candidates have been tested:
+
+- designs (Witt `S(4,5,11)`, 4-fold `PG(2,3)`) contain `F`;
+- generalized polygons are codegree ≤1 (`K_{2,4}`-free);
+- `PG(2,3)[K_t]` contains `F` for `t≥2` (t=5 coefficient 0.877);
+- multiplicity/covers dilute (`~1/√t`), products with books are linear or
+  contain `F`;
+- cross-book `k≥12` gives `K_{10,12}⊃F`;
+- books/rings/joins are linear.
+
+No counterexample to Classification was found.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1587,6 +1641,8 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on the subquadratic piece |
 | KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
 | Exact-core status | `W=o(n²)` reduced to (Decomposition); it implies the subquadratic piece and cross-outside. Lemma A handles `W=o(m)`; high-W nonlinear PG family fits (linear K9join + K_{2,4}-free PG); Lemma B false |
+| Conditional theorem | (Classification) ⇒ Decomposition ⇒ `e(P)≤(√3/2)m^{3/2}+O(m)` ⇒ cross-outside ⇒ exact-core `W=o(n²)` ⇒ arithmetic stability `n~3^{2j-1}` ⇒ single-`F` counterexample |
+| Exact remaining sublemma | Book/ring/join decomposition: every `F`-free high-codegree core is a union of `K_{9,M}`, `R_3(M)`, `K_9∨I_M`, `K_{11,11}`, bridge, bounded PG-type cores; no other nonlinear component |
 | `W = o(n^2)` | **open**; the exact-core route is reduced to the Interface lemma only |
 
 No full proof or refutation of the target is claimed.  The verified pieces
