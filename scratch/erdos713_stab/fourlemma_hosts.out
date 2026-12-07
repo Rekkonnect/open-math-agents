@@ -1,0 +1,33 @@
+PG3SUM(q=3): n=29 e=60 codeg(T pairs)=[3, 3, 2, 3, 2, 2] coeff=0.3842 F=NO (0.02s); ball3 |T|=4 size=29 F_in_ball=NO
+    radius 1: 15 vertices
+    radius 2: 25 vertices
+    radius 3: 29 vertices
+    radius 4: 29 vertices
+    T=[0, 1, 4, 28] x=26 y=27
+    ball3 codeg dist: [0, 1, 2, 3, 4]
+PG3SUM(q=5): n=65 e=194 codeg(T pairs)=[3, 3, 2, 3, 2, 2] coeff=0.3702 F=NO (0.18s); ball3 |T|=4 size=65 F_in_ball=NO
+    radius 1: 21 vertices
+    radius 2: 49 vertices
+    radius 3: 65 vertices
+    radius 4: 65 vertices
+    T=[0, 1, 6, 64] x=62 y=63
+    ball3 codeg dist: [0, 1, 2, 3, 4]
+PG3SUM(q=7): n=117 e=464 codeg(T pairs)=[3, 3, 2, 3, 2, 2] coeff=0.3666 F=NO (1.07s); ball3 |T|=4 size=117 F_in_ball=NO
+    radius 1: 27 vertices
+    radius 2: 81 vertices
+    radius 3: 117 vertices
+    radius 4: 117 vertices
+    T=[0, 1, 8, 116] x=114 y=115
+    ball3 codeg dist: [0, 1, 2, 3, 4]
+P9+K24 2-sum: n=31 e=125 codeg(T pairs)=[2, 2, 2, 2, 2, 2] coeff=0.7242 F=NO (84.10s); ball3 |T|=4 size=31 F_in_ball=NO
+    radius 1: 23 vertices
+    radius 2: 31 vertices
+    radius 3: 31 vertices
+    radius 4: 31 vertices
+P27+K24 2-sum: n=247 e=3275 codeg(T pairs)=[2, 2, 2, 2, 2, 2] coeff=0.8437 F=not re-run (0.00s); ball3 |T|=4 size=247 F_in_ball=n/a
+    radius 1: 59 vertices
+    radius 2: 241 vertices
+    radius 3: 247 vertices
+    radius 4: 247 vertices
+P27 4-set T=[0, 1, 3, 4]: radius-3 ball size=243, certificate core vertices=20, max distance=3
+    certificate radius checked against analyze_4lemma.out
