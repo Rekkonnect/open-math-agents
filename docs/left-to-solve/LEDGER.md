@@ -56,11 +56,12 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **subquadratic piece** lemma
-`e≤(√3/2+o(1))m^{3/2}` for every F-free high-codegree 2-cut piece. Lemma A
-(`W=o(m)`) is proved; Lemma B (high-W linear) is false via the
-`K_9∨I_M`+`PG(2,q)` 3-sum at coefficient 0.354. The 4-lemma is closed,
-spread 4/5 is zero, line books dilute, cross-core/outside-outside are proved).
+proving the final **Decomposition** lemma: every F-free graph with codegree≥4
+splits into a linear high-codegree part and a `K_{2,4}`-free remainder. This
+implies the subquadratic piece, `W=o(n²)`, and the target assembly. Lemma A is
+proved, Lemma B is false via the `K_9∨I_M`+`PG(2,q)` 3-sum, the 4-lemma is
+closed, spread 4/5 is zero, line books dilute, cross-core/outside-outside are
+proved).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -291,6 +292,14 @@ boundaries, not by an idle watcher.
   `e≤(√3/2+o(1))m^{3/2}`. Lemma A covers `W=o(m)`; the high-W nonlinear
   0.354 family is harmless; the dense `P_9` 3-sum at 0.86 creates `F`. Worker
   resumed; commit `3cd88745b9`.
+  Sixteenth pass: the correct final structural lemma is **Decomposition** —
+  every F-free graph with a codegree≥4 pair splits into a linear
+  high-codegree part `B` (`e(B)=O(|B|)`) and a `K_{2,4}`-free remainder `D`
+  (max codegree≤3). Then
+  `e(P) ≤ O(m)+(√3/2)m_D^{3/2}+O(m_D) ≤ (√3/2)m^{3/2}+O(m)`, giving the
+  subquadratic piece and the cross-outside estimate. Known families fit:
+  the high-W nonlinear `K_9∨I_M`+`PG(2,q)` family is a linear book plus a
+  `PG` remainder. Worker resumed on Decomposition; commit `e2a87ea069`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1331,3 +1340,8 @@ not their branches.
   F-free at coefficient 0.354). The correct final lemma is the
   **subquadratic piece** `e≤(√3/2+o(1))m^{3/2}`. Worker resumed; commit
   `3cd88745b9`.
+- 2026-12-07 - `ERDOS713-CHECK` sixteenth pass: Lemma B is false; the correct
+  final structural lemma is **Decomposition** — every F-free graph with a
+  codegree≥4 pair splits into a linear high-codegree part and a
+  `K_{2,4}`-free remainder. This implies the subquadratic piece and the
+  cross-outside estimate. Worker resumed; commit `e2a87ea069`.
