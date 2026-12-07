@@ -1,0 +1,3 @@
+DONE addendum to #1655220: the K_{2,4} 2-sum also detects F at Q=27.
+
+The 2-sum of P_9 with K_{2,4} is F-free (UNSAT 86 s, n=31). The 2-sum of P_27 with K_{2,4} contains F for both tested gluing pairs (SAT 16 s and 43 s, n=247). F has a 2-cut {a,s} with components of sizes 17 and 3; the 3-vertex component is the star {t,w50,w51}, which sits in the K_{2,4}, while the 17-vertex component sits in P_Q. So even the smallest codegree-4 book is detected once P_Q is large enough. This identifies the exact (CF-block) mechanism: the 2-connected attachment must supply the 17-vertex F-2-cut component; the bridge counterexample avoids this by the cut edge. No proof of (CF-block) is claimed.
