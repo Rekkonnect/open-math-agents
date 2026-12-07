@@ -55,18 +55,15 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713 final W-ext lemma** after B2 also fell to
-bridge/parity dilution counterexamples. The corrected chain needs
-**W-ext**: an F-free graph at the extremal coefficient
-`e≥(√3/2−o(1))m^{3/2}` has `W=o(m²)`; equivalently the quantitative
-`W ≤ C(√3/2−e/m^{3/2})²m²+o(m²)`. The overlapping interface is the exact
-structural gap. Erdos564 is parked at `R2.H2`; Erdos713's conditional
-refutation is otherwise assembled. Erdos564 delivered checked LCA no-go
-lemmas, switch avoidance, the `d=7` UNSAT certificate, and the exact gap
-`R2.H2` (linear monochromatic set in every 4-colouring), with `R2.H1` checked
-at constant `1/16`.
+**No proof track is active right now**; Erdos713 is parked at the **W-ext**
+frontier (quantitative linear-space hexagon lemma + overlapping interface),
+and Erdos564 is parked at `R2.H2` (linear monochromatic set in every
+4-colouring). The next queue item is being selected. Erdos713 has the full
+conditional chain otherwise assembled; Erdos564 has checked LCA no-go lemmas,
+switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at constant
+`1/16`.
 
-- [ ] **ERDOS713-CLASSIFY** - fresh checker on the final Classification.
+- [x] **ERDOS713-CLASSIFY** - fresh checker on the final Classification.
   Worktree `worker/erdos713-classify`; lease `3f9e508e-c5e2-4cfc-a60f-30757e363736`;
   lead @mkahugu.
   Worker: DeepSeek subagent `ses_db010e301ffeKnNIsJYjxM0mYU`.
@@ -93,6 +90,12 @@ at constant `1/16`.
   ≥4 common neighbours) creates `F` by the 4-lemma/column confinement; the
   separated bridge/parity families dilute. Worker resumed on W-ext; commits
   `f0548c3cfa`, `fc62e8a5bc`, `6b454c753d`, `7b88e30567`.
+  W-ext result: no extremal counterexample found; W-ext remains open, reduced
+  to the **quantitative linear-space hexagon lemma** + 4-lemma overlap +
+  line-book dilution. B2-quant `C~10` is asymptotic, not uniform (Q9 B-B
+  ratio 13.38; `K_{9,M}` crossing at `M≈77.75`). Research merged at
+  `e8dcc119c1`; worktree removed, branch kept, session archived; lease
+  released `other`.
 
 - [x] **ERDOS564-DEEP** - deep attack on `Erdos564.erdos_564`.
   Worktree `worker/erdos564-deep`; lease `84a695ca-ceaf-434f-9a87-7798a80f8130`;
@@ -822,7 +825,7 @@ boundaries, not by an idle watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: B2 false via bridge/parity; corrected final lemma W-ext (`e≥(√3/2−o(1))m^{3/2} ⇒ W=o(m²)`). |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: W-ext frontier; quantitative linear-space hexagon lemma + overlapping interface. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | Queued. |
@@ -1533,3 +1536,8 @@ not their branches.
   `B2-quant`, `C≈10`). The overlapping interface is the exact structural gap;
   worker resumed on W-ext; commits `f0548c3cfa`, `fc62e8a5bc`,
   `6b454c753d`, `7b88e30567`.
+- 2026-12-07 - `ERDOS713-CLASSIFY` parked at W-ext: no counterexample at the
+  extremal coefficient; W-ext open, reduced to the quantitative linear-space
+  hexagon lemma + 4-lemma overlap + line-book dilution. B2-quant `C~10` is
+  asymptotic, not uniform. Research merged at `e8dcc119c1`; lease released
+  `other`; session archived; worktree removed; branch kept.
