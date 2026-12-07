@@ -55,16 +55,18 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713 high-W extraction** after the FDENSITY pass
-closed the density-lemma gap for incidence-graph cores. W-ext is now open only
-at (A) high-W core extraction/trade-off, (B) the 4-lemma exact-core transfer,
-and (C) the cross-outside/interface. Erdos713 parts.ii is parked with a checked
-θ(3,3) special case (`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination`
-frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness
-equivalence; Erdos564 has checked LCA no-go lemmas, switch avoidance, the
-`d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
+**No proof track is active right now**; the next queue item is being selected.
+The HWEXT pass reduced W-ext to three explicit statements: near-constant-
+codegree-3 stability (max-codegree-3 case), bounded-radius local model
+existence for the 4-lemma exact-core transfer, and the subquadratic piece for
+the cross-outside estimate. The constant-codegree-3 mechanism is classified
+and dead (no infinite family). Erdos713 parts.ii is parked with a checked
+θ(3,3) special case (`ex=Θ(n^{4/3})`), Erdos39 at the exact
+`PrefixDomination` frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a
+verified compactness equivalence; Erdos564 has checked LCA no-go lemmas,
+switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
 
-- [ ] **ERDOS713-HWEXT** - focused attack on high-W extraction and the 4-lemma
+- [x] **ERDOS713-HWEXT** - focused attack on high-W extraction and the 4-lemma
   exact-core transfer.
   Worktree `worker/erdos713-hwext`; lease `0340d0e5-2699-42e5-af15-3bced12b7ba5`;
   checker role, lead @mkahugu.
@@ -74,6 +76,30 @@ equivalence; Erdos564 has checked LCA no-go lemmas, switch avoidance, the
   `scratch/erdos713_check/RESEARCH_LOG.md`. Targets the high-W core
   extraction/trade-off, robust 4-lemma overlap, and the interface; no target
   claim without a complete proof.
+  Result: W-ext remains open; no target claim. New:
+  (1) **constant-codegree-3 classification** (paper-level): every pair has
+  exactly 3 common neighbours ⇒ `K5` or a 12-regular graph on 45 vertices with
+  spectrum `12,3^20,(−3)^24`; no infinite family. Symmetric `(45,12,3)`
+  difference sets in `Z_45` and `Z_3²×Z_5` are computationally excluded.
+  (2) **max-codegree-3 extremal deficit** (paper-level): at
+  `e≥(√3/2−ε)m^{3/2}`, all but `O(εm²)+O(m)` pairs have codegree 3 and
+  `W=3|M_3|`; completion bounds (codegree 2 ⇒ ≤1, codegree 3 ⇒ ≤3) are
+  Lean-checked in `HWEext.lean` with standard axioms, no `sorry`.
+  (3) **4-lemma localization**: in all 24 Q=27 certificates the outside
+  vertices are the witnesses of one F-triple and all 20 core vertices lie at
+  distance ≤3; the exact-core transfer is a bounded-radius local
+  model-existence statement. A general 4-common-neighbour lemma is **false**
+  (`K_{2,4}` 3-sum with `PG(2,q)` is F-free).
+  (4) **cross-outside**: `T=Σ_y r_y d_H(y) ≤ (max r_y)2e(H)=O(Qe(H))`; with
+  the spectral cap this is `o(n²)` exactly when `e(H)=O(m^{3/2})`, so the gap
+  is the subquadratic piece, not a separate term.
+  (5) cycle blow-ups: `C_{2k}[K_t]` coefficient `√t/√(2k)`; `C_6[K_4]` …
+  `C_12[K_4]` contain F, scalable F-free blow-ups dilute; `K_{10,10}` and
+  `K_{11,11}` remain the finite exceptions. B2 constants/rechecks intact.
+  Exact remaining frontier: near-constant-codegree-3 stability, bounded-radius
+  local model existence, and the subquadratic piece. Research merged at
+  `8739df1e2c`; worktree removed, branch kept, session archived; lease
+  released `other`.
 
 - [x] **ERDOS713-FDENSITY** - focused attack on the full-linear-space density
   lemma and the F 6-line pattern.
@@ -923,7 +949,7 @@ boundaries, not by an idle watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: high-W extraction, 4-lemma transfer, interface; dense-coefficient lemma paper-level. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: W-ext open at near-constant-codegree-3 stability, bounded-radius 4-lemma transfer, subquadratic piece. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1711,3 +1737,15 @@ not their branches.
   extraction/trade-off, the 4-lemma exact-core transfer, and the
   cross-outside/interface, continuing from the FDENSITY and WCHECK logs. No
   target claim without a complete proof.
+- 2026-12-07 - `ERDOS713-HWEXT` parked: W-ext remains open. Constant-
+  codegree-3 graphs classified (`K5` or a 45-vertex `(45,12,3)` spectrum; no
+  infinite family; symmetric difference sets in `Z_45`/`Z_3²×Z_5` excluded).
+  Max-codegree-3 extremal deficit: at the extremal coefficient all but
+  `O(εm²)+O(m)` pairs have codegree 3 and `W=3|M_3|`; completion bounds are
+  Lean-checked (`HWEext.lean`, standard axioms). Q=27 4-lemma localized to a
+  bounded-radius local model; a general 4-common-neighbour lemma is false.
+  Cross-outside is exactly the subquadratic piece. Cycle blow-ups computed;
+  `K_{10,10}`/`K_{11,11}` remain finite exceptions; B2 constants intact.
+  Remaining frontier: near-constant-codegree-3 stability, bounded-radius local
+  model existence, subquadratic piece. Research merged at `8739df1e2c`; lease
+  released `other`; session archived; worktree removed; branch kept.
