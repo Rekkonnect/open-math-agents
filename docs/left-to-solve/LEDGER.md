@@ -56,11 +56,11 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **linear high-codegree 2-cut piece** lemma, which gives
-`e(H)=O(m^{3/2})`, the cross-outside estimate, and `W=o(n²)` after the
-Interface reduction. The 4-lemma is closed, spread 4/5 is zero, line books
-dilute, cross-core and outside-outside terms are proved; this is the last
-exact-core gap before the target assembly).
+proving the final **subquadratic high-codegree 2-cut piece** lemma
+(`e=O(m^{3/2})`), which gives the cross-outside estimate and `W=o(n²)` after
+the Interface reduction. The linear form is refuted by the PG(2,q) 3-sum; the
+4-lemma is closed, spread 4/5 is zero, line books dilute, cross-core and
+outside-outside terms are proved).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -259,6 +259,15 @@ boundaries, not by an idle watcher.
   **(Linear high-codegree 2-cut piece)**: every F-free 2-cut piece with a
   codegree≥4 pair has `e=O(n)`. Known examples hold; `P_Q`+book 2-sums create
   `F` at `Q=27`; no counterexample. Worker resumed; commit `32749c3d79`.
+  Twelfth pass: the linear form is **false**. The incidence graph of
+  `PG(2,q)` 3-summed with `K_{2,4}` is F-free (q=3,5,7 SAT UNSAT), 3-connected,
+  has the codegree-4 pair in the same 2-cut piece, and
+  `e ~ q³ = ω(n)` with coefficient `1/(2√2)≈0.354<√3/2`. The correct final
+  lemma is **(Subquadratic high-codegree piece)**: every F-free 2-cut piece
+  with a codegree≥4 pair has `e=O(m^{3/2})` (indeed at most
+  `(√3/2+o(1))m^{3/2}`). The PG family satisfies it; `K_{9,M}`/rings are
+  linear; `P_Q` has no codegree≥4 pair. With it, `e(H)=O(m^{3/2})`, the
+  cross-outside estimate is `o(n²)`. Worker resumed; commit `46462aab40`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1277,3 +1286,9 @@ not their branches.
   conditional on the final **(Linear high-codegree 2-cut piece)** lemma:
   every F-free 2-cut piece with a codegree≥4 pair has `e=O(n)`. Known examples
   hold; no counterexample. Worker resumed; commit `32749c3d79`.
+- 2026-12-07 - `ERDOS713-CHECK` twelfth pass: the linear high-codegree piece
+  lemma is false — the `PG(2,q)` 3-sum with `K_{2,4}` is F-free, 3-connected,
+  has the codegree-4 pair in one 2-cut piece, and `e=ω(n)` with coefficient
+  0.354. The correct final lemma is **subquadratic**: `e=O(m^{3/2})`, which
+  still gives the cross-outside estimate and `W=o(n²)`. Worker resumed;
+  commit `46462aab40`.
