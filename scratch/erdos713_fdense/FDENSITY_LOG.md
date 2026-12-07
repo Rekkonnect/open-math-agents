@@ -526,6 +526,7 @@ python scratch\erdos713_fdense\subset_search.py
 python scratch\erdos713_fdense\pencil_removal_check.py
 python scratch\erdos713_fdense\net11_F_check.py
 python scratch\erdos713_fdense\linebook_check.py
+python scratch\erdos713_fdense\pg23_t2_check.py
 python scratch\erdos713_check\verify_q27_4lemma_sat.py
 python scratch\erdos713_wcheck\certcheck.py
 python scratch\erdos713_check\charging.py
