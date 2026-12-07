@@ -56,10 +56,10 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **Lemma B**: every F-free 2-cut piece with codegree≥4 and
-`W=Ω(m)` is linear. Lemma A (`W=o(m)` ⇒ subquadratic via the charging
-inequality) is proved; the 4-lemma is closed, spread 4/5 is zero, line books
-dilute, cross-core and outside-outside terms are proved).
+proving the final **Lemma B dichotomy**: a high-W high-codegree 2-cut piece
+is either separated and linear, or non-separating and creates `F`. Lemma A
+(`W=o(m)` ⇒ subquadratic) is proved; the 4-lemma is closed, spread 4/5 is
+zero, line books dilute, cross-core and outside-outside terms are proved).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -276,6 +276,12 @@ boundaries, not by an idle watcher.
   `e=O(m)`. Known high-W pieces (`K_{9,M}`, ring `R_3(M)`, `K_9∨I_M`,
   `K_{11,11}`, bridge) are linear; no counterexample. Worker resumed; commit
   `f5bfe42d9c`.
+  Fourteenth pass: all known high-W families are linear; the natural
+  nonlinear attachment `K_9∨I_M` 3-sum `P_9` (non-separating, coefficient
+  0.861/0.860) creates `F` at `M=12/20`. The precise remaining sublemma is
+  that a high-W book attached through a **non-separating** interface creates
+  `F`; separated attachments reduce to the known linear families. Worker
+  resumed on the dichotomy; commit `7411aeb81f`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1305,3 +1311,9 @@ not their branches.
   `e≤(√3/2)m^{3/2}+O(√(mW))`. The final gap is **Lemma B**: high-W
   (`Ω(m)`) high-codegree 2-cut pieces are linear. Known pieces are linear;
   no counterexample. Worker resumed; commit `f5bfe42d9c`.
+- 2026-12-07 - `ERDOS713-CHECK` fourteenth pass: all known high-W families
+  are linear; the `K_9∨I_M` + `P_9` 3-sum (non-separating, coefficient
+  0.861) creates `F` at M=12/20. The final sublemma is that a high-W book
+  attached through a non-separating interface creates `F`; separated
+  attachments are the known linear families. Worker resumed; commit
+  `7411aeb81f`.
