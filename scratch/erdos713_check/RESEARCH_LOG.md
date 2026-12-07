@@ -379,6 +379,22 @@ None of these is an asymptotic family with `e ≥ (sqrt(3)/2) n^(3/2)`:
   `F`; by `t = 5` (coefficient 0.896) also contains `F`.
 * A single twin of a `P_9` vertex contains `F`.
 
+The finite examples are also "maximal" in a strong sense:
+
+* `K_{11,11}` plus any new vertex of degree at least 3 contains `F`.  Indeed,
+  use the new vertex as one witness for a triple inside its neighbourhood; the
+  11 old vertices on the other side are complete to any 10 chosen points, so
+  they supply the other 11 witnesses.  SAT confirms the degree-9 and degree-10
+  cases (`scratch/erdos713_check/k11_ext.py`).
+* `K_{9,M}` with `M ≥ 12` plus a vertex on the 9-side of degree at least 2 to
+  the `M`-side contains `F` for the same reason (the new vertex is one of the
+  10 points; the 9 old points and the `M` witnesses are complete).
+
+Thus the finite `W = Θ(n^2)` examples cannot be extended densely; any extension
+that keeps a positive edge coefficient must add vertices with only O(1) edges,
+which drives the coefficient to 0.  This is consistent with the lead's
+asymptotic `W = o(n^2)` hypothesis, although it is not a proof.
+
 No asymptotic `F`-free family with `W = Θ(n^2)` and
 `e ≥ (sqrt(3)/2 - o(1)) n^(3/2)` was found.
 
