@@ -614,13 +614,17 @@ The block version (CF-block) is also **false**.  Let `R_k(M)` be `k` copies of
 `K_{9,M}` arranged in a cycle, identifying one `A`-side vertex of book `i`
 with one `A`-side vertex of book `i+1` (indices mod `k`).
 
-For `k=3` and `M = 12, 14, 20`:
+For `k=3` and `M = 12, 14, 20, 22`:
 
 * `nx.is_biconnected(R_3(M)) = True`; the graph is 2-connected.
 * `R_3(M)` is `F`-free (SAT UNSAT, 110–180 s; `n = 3M+24`, `e = 27M`).
+* `R_3(22)` is `F`-free (UNSAT 154 s).  Any `F` copy in `R_3(M)` for `M ≥ 22`
+  uses at most 22 `B`-vertices; relabel the used `B`-vertices injectively into
+  the 22 `B`-vertices of each book of `R_3(22)`.  This gives an `F` copy in
+  `R_3(22)`, contradiction.  Hence `R_3(M)` is `F`-free for **all** `M ≥ 22`.
 * The distinct `A`-side vertices number `9k - k = 24 > 22`.  Their degrees are
-  `M` or `2M`; for any fixed `C`, choose `M > C` and all 24 have degree `>C`.
-  Thus no 22-set `X` works: **(CF-block) fails**.
+  `M` or `2M`; for any fixed `C`, choose `M > C` (and `M ≥ 22`); all 24 have
+  degree `>C`.  Thus no 22-set `X` works: **(CF-block) is definitively false**.
 * `e = 9kM = O(n)` and `W = Θ(M^2) = Θ(n^2)`.  The ring therefore satisfies
   the `e = O(n)` branch of (CF-block'); it does **not** refute `W = o(n^2)`.
 
@@ -787,6 +791,8 @@ python scratch\erdos713_check\pq_k24.py        # Q=9 K_{2,4} 2-sums: F-free
 python scratch\erdos713_check\pq_k24_27.py     # Q=27 K_{2,4} 2-sums: contain F
 python scratch\erdos713_check\book_chain.py    # two/three K_{9,12} books 2-summed: contain F
 python scratch\erdos713_check\book_ring.py     # three/four book ring: 2-connected, F-free
+python scratch\erdos713_check\book_ring_m.py   # M=12,14,20 rings: F-free
+python scratch\erdos713_check\book_ring22.py    # M=22 ring: F-free; monotonicity threshold
 .\.oma\lean.cmd C:/Users/kalfa/source/repos/.worktrees/erdos713-check/scratch/erdos713_check/LeanTest.lean
 ```
 
