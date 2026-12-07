@@ -56,13 +56,11 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **book/ring/join classification**: every high-codegree core
-is a union of books/rings/joins, with no other nonlinear F-free component.
-Design cores contain `F`, generalized polygons are `K_{2,4}`-free,
-`PG(2,3)[K_t]` contains `F` for `t≥2`, multiplicity dilutes; the
-Decomposition constants (`e(B)≤20|B|+O(1)`), `K_{10,12}` cap and all prior
-lemmas are in place. Classification is the last gap before `W=o(n²)` and the
-target assembly).
+proving the final **book/ring/join classification**. The conditional target
+assembly is complete: Classification ⇒ Decomposition ⇒ subquadratic ⇒
+cross-outside ⇒ `W=o(n²)` ⇒ arithmetic stability `n~3^{2j-1}` ⇒ single-
+22-vertex-`F` counterexample. All natural incidence candidates are tested; the
+classification is the only remaining formal gap).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -340,6 +338,15 @@ boundaries, not by an idle watcher.
   candidates are now tested; no F-free nonlinear high-codegree core outside
   the book/ring/join families was found. Classification remains the final
   gap. Worker resumed; commit `8579b0dc75`.
+  Twenty-third pass: the **conditional target assembly is complete**:
+  Classification ⇒ Decomposition ⇒ subquadratic ⇒ cross-outside ⇒
+  `W=o(n²)` ⇒ arithmetic stability `n~3^{2j-1}` ⇒ single-22-vertex-`F`
+  counterexample. Constants: `e(B)≤20|B|+O(1)`,
+  `e(P)≤(√3/2)m^{3/2}+O(m)`, cross-outside `O(Qm^{3/2})=o(n²)` for
+  `m=o(Q²)`, and `P_Q` has `e/N^{3/2}=(√3/2)(1−3/Q²)` at `N=3^{2j-1}`.
+  The only remaining formal gap is the book/ring/join classification; all
+  natural incidence candidates are tested. Worker final pass; commit
+  `d28ea7831e`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1415,3 +1422,10 @@ not their branches.
   tested; no F-free nonlinear high-codegree core outside books/rings/joins
   was found. Classification remains the final gap; worker resumed; commit
   `8579b0dc75`.
+- 2026-12-07 - `ERDOS713-CHECK` twenty-third pass: the **conditional target
+  assembly is complete** — Classification ⇒ Decomposition ⇒ subquadratic ⇒
+  cross-outside ⇒ `W=o(n²)` ⇒ arithmetic stability ⇒ single-22-vertex-`F`
+  counterexample. Constants: `e(B)≤20|B|+O(1)`,
+  `e(P)≤(√3/2)m^{3/2}+O(m)`, cross-outside `O(Qm^{3/2})=o(n²)`,
+  `P_Q` coefficient `(√3/2)(1−3/Q²)`. Only the book/ring/join classification
+  remains; worker final pass; commit `d28ea7831e`.
