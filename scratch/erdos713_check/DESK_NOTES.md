@@ -45,3 +45,17 @@ Sec. 10 and `B2_COUNTEREXAMPLES.md`; the first classification counterexample
 is in Sec. 9 and `CLASSIFICATION_COUNTEREXAMPLE.md`.  No `W=o(n^2)` or
 target claim is made.
 
+## W-ext round (2026-12-07, note limit still reached)
+
+B2-quant with `C=10` fails at finite size: the Q9 B-B 2-sum is 2-connected,
+F-free, with `coeff=0.7212`, `W/n^2=0.2807`, ratio `13.38`; `K_{9,M}` crosses
+the `sqrt(3)/2` coefficient at `M~77.75` with gap 0 and `W/m^2~3.57`.  The
+asymptotic ratio is ~6 for `K_{9,M}` and 8/3 for the bridge, so an asymptotic
+B2-quant with `C~10` remains plausible, but a uniform all-`m` constant is
+false.  The Q27 B-B and A-A 2-sums contain F, so the high-W 2-connected
+families terminate.  Truncated PG(2,q), q=3,5,7, contains the hexagon, as do
+PG/AG/Witt/nets; the S-free linear spaces are the near-pencil/two-long-lines
+type with `e=O(n)`.  Exact remaining sublemma: the quantitative linear-space
+hexagon lemma + the 4-lemma overlap + line-book dilution.  No W-ext or target
+claim is made.  Details: research log Sec. 10.5 and `B2_COUNTEREXAMPLES.md`.
+
