@@ -2205,7 +2205,7 @@ neighbours, with a dense `P_Q`-like core contains `F`).
 | 2 | Counterexample search (bridges, unions, 2-sums, generalized polygons, GH) | found bridge scaling (connected) and parity 2-sum (2-connected), both F-free high-W nonlinear |
 | 3 | Quantitative charging | W=Omega(m^2)+e=omega(m) does not force F; the bridge family satisfies both and is F-free.  Charging is an upper bound on e, not a lower gap |
 | 4 | Conditional assembly | B2 cannot be used; replace by W-ext/B2-quant.  Constants, P_Q F-free, deletion robustness, extremal coefficient re-checked |
-| 5 | If B2 fails, explicit family and target check | bridge family: coefficient -> sqrt(3)/2 as alpha->0, W/m^2 ->0; parity family: coefficient ->0.  Target not refuted |
+| 5 | If B2 fails, explicit family and target check | bridge family: coefficient -> sqrt(3)/2 as alpha->0, W/m^2 ->0; GH parity family: coefficient ->0; P_Q-cut parity family: coefficient ~0.5.  Target not refuted |
 | 6 | Keep Q=27, 4-lemma, charging, prior lemmas | `verify_q27_4lemma_sat.py` 24/24; `charging.py` zero failures; `good_triples.py` all zero-sum |
 | 7 | Lean finite/algebraic pieces | `FinitePieces.lean` compiles; no formalization of B2 (it is false) |
 | 8 | Isolate exact sublemma and test numerically | W-ext / B2-quant / overlapping interface; bridge ratio ~8/3, asymptotic C~10; finite K_{9,M} crossing blocks a uniform constant |
