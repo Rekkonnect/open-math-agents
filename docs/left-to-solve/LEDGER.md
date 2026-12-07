@@ -249,9 +249,12 @@ equivalence; Erdos564 has checked LCA no-go lemmas, switch avoidance, the
   removed, branch kept, session archived; lease released `other`.
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
-research is merged and branch preserved. Publishing PR #198083, PR #199099,
-PR #199615 and **PR #200088** are open; they are checked manually at iteration
-boundaries, not by an idle watcher.
+research is merged and branch preserved. Publishing **PR #198083**, **PR
+#199099** and **PR #199615** are open; #199099 and #199615 were trimmed to their
+unique files because earlier open PRs by other authors already contained the
+removed files. **PR #200088 was closed as a duplicate** under first-come,
+first-serve. They are checked manually at iteration boundaries, not by an idle
+watcher.
 
 - [x] **ERDOS28-DEEP** - deep attack on the Erdős–Turán conjecture.
   Worktree `worker/erdos28-deep`, branch kept in sync; spec `ERDOS28-DEEP`.
@@ -1763,3 +1766,16 @@ not their branches.
   near-constant-codegree-3 stability, the finite `(45,12,3)` case, and the
   bounded-radius 4-lemma local model, continuing from the HWEXT, FDENSITY and
   WCHECK logs. No target claim without a complete proof.
+- 2026-12-07 - conflict audit of the open batch PRs against the site's
+  first-come-first-serve `view=earliest` list. **PR #199099** had two files
+  already in earlier open PRs #157946 and #154153; both were removed, leaving
+  three unique files, and the branch was updated to `0c81f3a391`. **PR
+  #199615** had six files already in earlier open PRs (#105150, #104792,
+  #105773, #105898, #164353, #150107); all six were removed, leaving three
+  unique files, and the branch was updated to `3470d6da3f`. **PR #200088** was
+  entirely duplicate (earlier PRs #154105, #160843, #157356, #107102) and was
+  closed with a duplicate note; its branch is kept. **PR #198083** is unchanged
+  (four unique statement files). The active `ERDOS713-STAB` target has no
+  earlier open PR for the exact `parts.i` statement; the desk's other agent is
+  the lead on the same team. The queue is a capacity backlog, not a GitHub
+  outage: see the 2026-12-07 queue note.
