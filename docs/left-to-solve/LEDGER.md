@@ -55,13 +55,22 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; Erdos564 is parked at the checked
-`R2.H2` frontier, Erdos713 is parked at a complete **conditional refutation**
-with the book/ring/join Classification as its only formal gap. The next queue
-item is being selected. Erdos564 delivered checked LCA no-go lemmas, the
-switch-avoidance lemma, the `d=7` UNSAT certificate, and the exact gap:
-`R2.H2` (a linear monochromatic set in every 4-colouring), with `R2.H1`
-checked at constant `1/16`.
+**One active proof track: Erdos713 classification** (fresh checker attack on
+the final book/ring/join lemma). Erdos564 is parked at the checked `R2.H2`
+frontier; Erdos713 has a complete **conditional refutation** with only the
+book/ring/join Classification missing. Erdos564 delivered checked LCA no-go
+lemmas, switch avoidance, the `d=7` UNSAT certificate, and the exact gap
+`R2.H2` (linear monochromatic set in every 4-colouring), with `R2.H1` checked
+at constant `1/16`.
+
+- [ ] **ERDOS713-CLASSIFY** - fresh checker on the final Classification.
+  Worktree `worker/erdos713-classify`; lease `3f9e508e-c5e2-4cfc-a60f-30757e363736`;
+  lead @mkahugu.
+  Worker: DeepSeek subagent `ses_db010e301ffeKnNIsJYjxM0mYU`.
+  Research log `scratch/erdos713_check/RESEARCH_LOG.md` contains the full
+  conditional chain and all natural-candidate tests. Only the book/ring/join
+  Classification remains before `W=o(n²)`, arithmetic stability, and the
+  single-22-vertex-`F` refutation. No unconditional claim.
 
 - [x] **ERDOS564-DEEP** - deep attack on `Erdos564.erdos_564`.
   Worktree `worker/erdos564-deep`; lease `84a695ca-ceaf-434f-9a87-7798a80f8130`;
@@ -791,7 +800,7 @@ boundaries, not by an idle watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED conditional**: full chain to a single-F counterexample; only book/ring/join Classification gap. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: fresh checker on the final book/ring/join Classification; full conditional chain assembled. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | Queued. |
@@ -1484,3 +1493,8 @@ not their branches.
   switch avoidance, and a verified `d=7,k=6` UNSAT certificate; the LCA
   conjecture `mono ≥ d−1` remains open. Research merged at `77226aa4ee`;
   lease released `other`; session archived; worktree removed; branch kept.
+- 2026-12-07 - re-acquired Erdos713 as checker (lease `3f9e508e-…`, lead
+  @mkahugu) and started a fresh `ERDOS713-CLASSIFY` worker on the final
+  book/ring/join Classification. The conditional chain and all natural-
+  candidate tests are preserved in `scratch/erdos713_check`; no unconditional
+  target claim.
