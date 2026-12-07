@@ -56,12 +56,12 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **high-codegree core classification**: every core is a
-union of books/rings/joins of the known types, with no other nonlinear
-F-free component. The Decomposition sketch has explicit constants
-(`e(B)≤20|B|+O(1)`), the `K_{10,12}` cap, design-core tests (Witt,
-4-fold PG) and all prior lemmas; the classification is the last gap before
-`W=o(n²)` and the target assembly).
+proving the final **Classification**: every high-codegree core is a union of
+books/rings/joins, with no other nonlinear F-free component. Design cores
+contain `F`, generalized polygons are `K_{2,4}`-free, multiplicity dilutes;
+the Decomposition constants (`e(B)≤20|B|+O(1)`), `K_{10,12}` cap and all prior
+lemmas are in place. Classification is the last gap before `W=o(n²)` and the
+target assembly).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -327,6 +327,12 @@ boundaries, not by an idle watcher.
   is supported by books, rings, joins, bounded PG cores, blow-up thresholds
   and designs. The formal classification remains the final gap. Worker
   resumed; commit `120412a08b`.
+  Twenty-first pass: generalized polygons have pair codegree ≤1, so they are
+  `K_{2,4}`-free remainder; Witt and 4-fold PG contain `F`; block multiplicity
+  `t` dilutes `e/n^{3/2}~1/√t`. No F-free nonlinear design/incidence core
+  with `e=ω(m)` and coefficient near `√3/2` was found. Classification is the
+  final gap, supported by books/rings/joins/bounded PG/blow-ups/designs.
+  Worker resumed; commit `46bd060682`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1391,3 +1397,8 @@ not their branches.
   4-fold `PG(2,3)` design cores both contain `F`; no counterexample. The
   formal Classification remains the final gap, supported by books/rings/
   joins/bounded PG/blow-ups/designs. Worker resumed; commit `120412a08b`.
+- 2026-12-07 - `ERDOS713-CHECK` twenty-first pass: generalized polygons are
+  codegree≤1 and belong to the `K_{2,4}`-free remainder; Witt/4-fold PG
+  contain `F`; block multiplicity dilutes the coefficient. No F-free
+  nonlinear incidence core near `√3/2` was found. Classification remains the
+  final gap; worker resumed; commit `46bd060682`.
