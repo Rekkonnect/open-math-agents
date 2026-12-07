@@ -1226,6 +1226,40 @@ remainder was found.  Decomposition is the final structural lemma; if it
 holds, the subquadratic piece, cross-outside estimate, and exact-core
 `W=o(n²)` follow as in §3.18.
 
+## 3.20 Ring + cross-vertex family: nonlinear core capped by K_{10,12}
+
+A natural attempt to make the high-codegree core `B` nonlinear: take the ring
+`R_k(12)` of `k` books and add `k` cross-vertices, each adjacent to one
+`B`-vertex in every book.  The cross-vertices and the chosen `B`-vertices
+form a `K_{k,k}` inside `B`.
+
+SAT results:
+
+```
+k=3: n=63,  e=333, F-free (UNSAT 156 s)
+k=4: n=84,  e=448, F-free (UNSAT 274 s)
+k=5: n=105, e=565, F-free (UNSAT 495 s)
+```
+
+For `k ≤ 11` the core is `K_{k,k}` with `k<12`, so it is `F`-free; its edge
+count is `108k+k² = O(k) = O(m)` (since `m=21k`).  For `k ≥ 12`, the
+`K_{k,k}` core contains `K_{10,12}` and hence `F`.  So the nonlinear
+high-codegree core is **capped by the complete bipartite `F`-threshold**;
+in the `F`-free range it is linear.
+
+This is the same mechanism as `K_{2,4}[K_t]`/`K_{2,3}[K_t]` and the
+`K_{a,b}` classification: nonlinear high-codegree cores either contain
+`K_{10,12} ⊃ F` or are bounded, hence `e(B)=O(|B|)`.
+
+No counterexample to Decomposition was found.  The final structural lemma
+remains Decomposition; the supporting classification is now:
+
+- complete bipartite cores: `F`-free ⇒ `min≤9` or `max≤11`, so linear/bounded;
+- ring/K9join/K11/bridge: linear/bounded;
+- PG 3-sum core: bounded;
+- blow-ups and ring+cross cores: nonlinear only up to the bounded `K_{10,12}`
+  threshold, hence linear in the `F`-free range.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1431,7 +1465,7 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Linear piece lemma | **false**: `PG(2,q)` 3-sum with `K_{2,4}` is `F`-free at `q=3,5,7`, codegree 4, `e=ω(n)` (coefficient 0.354) |
 | Lemma A (W=o(m)) | **proved**: charging inequality + Cauchy gives `e≤(√3/2)m^{3/2}+O(√(mW))= (√3/2+o(1))m^{3/2}` |
 | Lemma B (high W) | **false**: `K_9 ∨ I_M` + `PG(2,q)` 3-sum is `F`-free at `M=12,q=3` (UNSAT 1260 s), high-W (`W=Θ(M²)`), `e=ω(m)` for `M~q`, coefficient 0.354 |
-| Decomposition | **open**: every `F`-free graph with codegree≥4 splits into a linear high-codegree part `e=O(|B|)` and a `K_{2,4}`-free remainder. Supported by `K_{a,b}` classification, ring/join/K11/bridge, PG 3-sum core, and `K_{2,4}[K_t]`/`K_{2,3}[K_t]` blow-ups (F-free iff bounded, hence linear) |
+| Decomposition | **open**: every `F`-free graph with codegree≥4 splits into a linear high-codegree part `e=O(|B|)` and a `K_{2,4}`-free remainder. Supported by `K_{a,b}` classification, ring/join/K11/bridge, PG 3-sum core, `K_{2,4}[K_t]`/`K_{2,3}[K_t]` blow-ups, and ring+cross-vertex `K_{k,k}` cores (F-free only k≤11, linear; k≥12 contains K_{10,12}⊃F) |
 | Subquadratic piece | **follows from Decomposition**: `e≤O(m)+(√3/2)m_D^{3/2}+O(m_D)≤(√3/2)m^{3/2}+O(m)` |
 | Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on the subquadratic piece |
 | KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
