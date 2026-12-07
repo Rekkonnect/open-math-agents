@@ -1002,6 +1002,51 @@ If this lemma holds, then `e(H)=O(m^{3/2})`, the cross-outside term is
 `o(n²)`, and the exact-core `W=o(n²)` follows.  The target assembly still
 requires the lead's arithmetic-stability argument and the constant checks.
 
+## 3.14 Counterexample to the linear piece lemma; correct subquadratic form
+
+The literal **(Linear high-codegree 2-cut piece)** is **false**.
+
+Let `PG(2,q)` be the point-line incidence graph (girth 6, `K_{2,4}`-free,
+`F`-free).  Take the 3-sum of `K_{2,4}` with `PG(2,q)`: identify three
+points of `PG(2,q)` with three of the four common neighbours of the
+`K_{2,4}` pair `x,y`.  The result has
+
+```
+n = 2(q^2+q+1) + 3,   e = (q+1)(q^2+q+1) + 8,
+```
+
+a codegree-4 pair `x,y`, and `e ~ q^3 = ω(n)`.  It is `F`-free at
+
+```
+q=3: n=29,  e=60,  SAT UNSAT 0.02 s
+q=5: n=65,  e=194, SAT UNSAT 0.06 s
+q=7: n=117, e=464, SAT UNSAT 0.22 s
+```
+
+and its coefficient is `e/n^(3/2) -> 1/(2√2) ≈ 0.354 < √3/2`.  The 3-sum is
+3-connected, so the high-codegree pair and the dense `PG(2,q)` part lie in
+the **same** 2-cut piece.  Hence the linear lemma fails.
+
+The correct statement is the weaker:
+
+> **(Subquadratic high-codegree piece)** Every `F`-free 2-cut piece
+> containing a codegree-≥4 pair has `e = O(m^{3/2})` (indeed, at most
+> `(√3/2+o(1)) m^{3/2}` for the target upper bound).
+
+The `PG(2,q)` 3-sum family satisfies it with room (`0.354`); the `P_Q` host
+has `0.866` but no codegree-≥4 pair; the `K_{9,M}`/ring/`K_9 ∨ I_M`/
+`K_{11,11}`/bridge pieces are linear (hence `O(m^{3/2})`).
+
+With the subquadratic lemma, `e(H)=O(m^{3/2})`, so the cross-outside term is
+`Σ_y r_y d_H(y) ≤ Q·2e(H) = O(Q m^{3/2}) = o(n²)` for `m=o(Q²)`.  The linear
+lemma was stronger than needed; its failure does not break the cross-outside
+estimate or the target route.
+
+The new exact sublemma is the subquadratic bound for high-codegree 2-cut
+pieces.  The `PG(2,q)` 3-sum family is an explicit `F`-free high-codegree
+2-cut family with `e=ω(n)` and coefficient `0.354`, so it refutes the linear
+form but not the target.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1204,9 +1249,11 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Spread 4/5 estimate | **zero** conditional on the 4-lemma; the 5-case follows from the 4-case |
 | Line books | `W=3C(t,2)` but `t=o(Q²)` at the extremal coefficient; `W=o(n²)` by dilution |
 | Exact-core reduction | conditional: 4-lemma (now certified) + `m=o(Q²)` dilution + Interface lemma |
-| Remaining gap | (Linear high-codegree 2-cut piece): every `F`-free 2-cut piece with a codegree-≥4 pair has `e=O(n)`; then `e(H)=O(m^{3/2})` and `Σ_y r_y d_H(y)≤Q·2e(H)=o(n²)` |
+| Linear piece lemma | **false**: `PG(2,q)` 3-sum with `K_{2,4}` is `F`-free at `q=3,5,7`, has codegree 4, `e=ω(n)` (coefficient 0.354) |
+| Correct remaining lemma | (Subquadratic high-codegree piece): every `F`-free 2-cut piece with a codegree-≥4 pair has `e=O(m^{3/2})` (at most `(√3/2+o(1))m^{3/2}`) |
+| Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on the subquadratic piece lemma |
 | KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
-| Exact-core status | `W=o(n²)` reduced to the linear high-codegree 2-cut piece; all known examples are linear, no counterexample |
+| Exact-core status | `W=o(n²)` reduced to the subquadratic high-codegree piece; PG family refutes the linear form but not the target |
 | `W = o(n^2)` | **open**; the exact-core route is reduced to the Interface lemma only |
 
 No full proof or refutation of the target is claimed.  The verified pieces
