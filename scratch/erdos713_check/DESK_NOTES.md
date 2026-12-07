@@ -20,3 +20,9 @@ lemma (any two outside vertices share at most 5 core neighbours in a `P_Q`
 host; `K_{9,M}` cannot attach; remaining gap is spread 4/5-codegree pairs)
 is in the research log §3.6 and commit `8327c4208d`, but was not posted.
 
+The 4-lemma is in the research log §3.7 and commit `e56344b9de`: every tested
+4-set at Q=27 (all column types) and random 4-sets at Q=27/81 with two outside
+vertices contains F, so outside pairs share at most 3 core neighbours and the
+spread 4/5 W contribution is zero conditional on the 4-lemma. This was not
+posted either (note limit).
+
