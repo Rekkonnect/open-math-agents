@@ -99,8 +99,11 @@ random n=9 trials=300: failures=0
 random n=10 trials=300: failures=0
 ```
 
-No counterexample was found.  The inequality is *not* claimed to be tight;
-the extremal coset host below has a large slack.
+The integer-scaled form matching the Lean constants,
+`15*S ≤ 45*C(n,2) - 10*L + 15*E_M + 9*M_3`, was also checked exhaustively for
+`n ≤ 7` (`scratch/erdos713_check/charging_scaled.py`): 2,097,152 graphs, 0
+failures.  No counterexample was found.  The inequality is *not* claimed to be
+tight; the extremal coset host below has a large slack.
 
 ## 2. The coset host `P_Q` (notes #1270975, #1271130, #1272265, #1272401, #1272506, #1272722)
 
