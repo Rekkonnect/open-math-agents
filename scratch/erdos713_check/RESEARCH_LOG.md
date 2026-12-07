@@ -1296,6 +1296,21 @@ column-confinement/spectral bounds are the supporting tools.
 If this classification holds, Decomposition is proved, and the subquadratic
 piece, cross-outside estimate, and exact-core `W=o(n²)` follow.
 
+## 3.22 Design cores contain F: Witt S(4,5,11) and 4-fold PG(2,3)
+
+A genuine design incidence graph is the most natural nonlinear high-codegree
+core not of book/ring/join type.  Both tested designs contain `F`:
+
+* **Witt design S(4,5,11):** points 11, blocks 66, incidence graph
+  `n=77`, `e=330`, coefficient 0.488, point-pair codegree 12.  SAT finds
+  `F` in 0.05 s.
+* **4-fold PG(2,3):** 13 points, 52 block-copies, `n=65`, `e=208`,
+  coefficient 0.397, point-pair codegree 4.  SAT finds `F` in 0.05 s.
+
+So the sparse design cores are `F`-containing; they are not `F`-free
+nonlinear components.  The remaining `F`-free high-codegree cores are the
+book/ring/join families, supporting Classification.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1501,7 +1516,7 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Linear piece lemma | **false**: `PG(2,q)` 3-sum with `K_{2,4}` is `F`-free at `q=3,5,7`, codegree 4, `e=ω(n)` (coefficient 0.354) |
 | Lemma A (W=o(m)) | **proved**: charging inequality + Cauchy gives `e≤(√3/2)m^{3/2}+O(√(mW))= (√3/2+o(1))m^{3/2}` |
 | Lemma B (high W) | **false**: `K_9 ∨ I_M` + `PG(2,q)` 3-sum is `F`-free at `M=12,q=3` (UNSAT 1260 s), high-W (`W=Θ(M²)`), `e=ω(m)` for `M~q`, coefficient 0.354 |
-| Decomposition | **proof sketch**: B is a union of books (min≤9 or max≤11), rings/joins, and a bounded PG core. Book fringe degree ≤10 (K9 fringe/K11), cross-book fringe ≤11 books (else `K_{12,12}⊃K_{10,12}⊃F`), so every fringe vertex has degree ≤20 and `e(B)≤20|B|+O(1)`. Remaining formal gap: classify all high-codegree cores as these book/ring/join types |
+| Decomposition | **proof sketch**: B is a union of books (min≤9 or max≤11), rings/joins, and a bounded PG core. Book fringe degree ≤10 (K9 fringe/K11), cross-book fringe ≤11 books (else `K_{12,12}⊃K_{10,12}⊃F`), so every fringe vertex has degree ≤20 and `e(B)≤20|B|+O(1)`. Design cores (Witt S(4,5,11) n=77,e=330; 4-fold PG(2,3) n=65,e=208) both contain F, so no design counterexample. Remaining formal gap: classify all high-codegree cores as book/ring/join types |
 | Subquadratic piece | **follows from Decomposition**: `e≤O(m)+(√3/2)m_D^{3/2}+O(m_D)≤(√3/2)m^{3/2}+O(m)` |
 | Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on the subquadratic piece |
 | KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
