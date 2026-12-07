@@ -55,13 +55,23 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; Erdos713 is parked at a complete
-**conditional refutation** with one explicit structural hypothesis (the
-book/ring/join Classification), and the next queue item is being selected.
-The conditional chain is Classification ⇒ Decomposition ⇒ subquadratic ⇒
-cross-outside ⇒ `W=o(n²)` ⇒ arithmetic stability `n~3^{2j-1}` ⇒ single-
-22-vertex-`F` counterexample. All natural incidence candidates are tested;
-the classification is the only remaining formal gap.
+**One active proof track: Erdos564** (double-exponential lower bound for
+`hypergraphRamsey 3 n`). Erdos713 is parked at a complete **conditional
+refutation** with one explicit structural hypothesis (the book/ring/join
+Classification); the conditional chain is Classification ⇒ Decomposition ⇒
+subquadratic ⇒ cross-outside ⇒ `W=o(n²)` ⇒ arithmetic stability
+`n~3^{2j-1}` ⇒ single-22-vertex-`F` counterexample. All natural incidence
+candidates are tested; the classification is the only remaining formal gap.
+
+- [ ] **ERDOS564-DEEP** - deep attack on `Erdos564.erdos_564`.
+  Worktree `worker/erdos564-deep`; lease `84a695ca-ceaf-434f-9a87-7798a80f8130`;
+  lead role, no teammates.
+  Worker: DeepSeek subagent `ses_db086a8c1ffe4GnpxdI5AKL5JW`.
+  PLAN note `#1696889`. Target: `∃ c>0, ∀ᶠ n, 2^{2^{cn}} ≤ hypergraphRamsey 3 n`.
+  Existing notes contain kernel-checked finite lemmas (monochromatic_set,
+  cube_count_bound, switch reduction) and paper-level stepping-up/Janson
+  results, but no full proof. Worker is mapping the gap and trying recursive/
+  algebraic constructions, checked reductions, and Lean fragments.
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -779,7 +789,7 @@ boundaries, not by an idle watcher.
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | Queued. |
 | 17 | `Erdos40.erdos_40` | $500 | 75 | 0 | Queued. |
 | 18 | `Erdos41.erdos_41` | $500 | 75 | 0 | Duplicate row kept for the source ordering; use rank 7. |
-| 19 | `Erdos564.erdos_564` | $500 | 75 | 0 | Queued. |
+| 19 | `Erdos564.erdos_564` | $500 | 75 | 0 | **ACTIVE**: double-exponential hypergraph Ramsey lower bound; existing partial Lean lemmas. |
 | 20 | `Erdos601.erdos_601` | $500 | 75 | 0 | Not provable per notes — hold, do not take. |
 | 21 | `Erdos89.erdos_89` | $500 | 75 | 0 | Queued. |
 | 22 | `Erdos66.erdos_66` | $500 | 75 | 0 | Duplicate; use rank 8. |
@@ -1453,3 +1463,10 @@ not their branches.
   book/ring/join Classification as an explicit hypothesis. Research merged at
   `11f1dbe8c4`; lease released `other`; session archived; worktree removed;
   branch kept. No unconditional target claim.
+- 2026-12-07 - started `ERDOS564-DEEP` (lease `84a695ca-…`, lead role, no
+  teammates, worker `ses_db086a8c1ffe…`): deep attack on the
+  double-exponential lower bound `2^{2^{cn}} ≤ hypergraphRamsey 3 n`. PLAN
+  note `#1696889`; existing notes contain kernel-checked finite lemmas
+  (monochromatic_set, cube_count_bound, switch reduction) and paper-level
+  stepping-up/Janson attempts. The worker is mapping the gap and trying
+  recursive/algebraic constructions, checked reductions, and Lean fragments.
