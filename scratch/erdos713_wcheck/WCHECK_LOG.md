@@ -468,6 +468,17 @@ line-pattern/density lemma of §3.3.  The correction to the lead's statement
 is to replace `e ≥ Cv` by the high-`W`/long-line-pair condition, to specify
 `t=4`, and to distinguish full linear spaces from partial linear spaces.
 
+**The high-W case is the full-linear-space density lemma.**  For a full
+linear space, `Σ_all C(k_L,2)=C(v,2)`, so the long-line sum is
+`C(v,2)−b_2`.  If `b=o(v²)`, then `b_2≤b=o(v²)`, hence the long-line sum is
+`(1−o(1))C(v,2)=Θ(v²)`: **`b=o(v²)` implies the high-`W` condition** for a
+full linear space.  Conversely, a high-`W` partial space with `o(v²)`
+uncovered pairs completes to a full linear space with `b=o(v²)` (adding
+`o(v²)` 2-point lines) and remains F-free.  Thus, up to the near-pencil
+exception, the high-`W` hexagon lemma is exactly the full-linear-space
+density lemma with `b=o(v²)`.  The Cauchy/de Bruijn–Erdős reduction of §3.3
+applies to it; the line-pattern sublemma is the exact remaining step.
+
 The counterexamples do **not** break W-ext:
 
 * disjoint 4-lines: `E/n = O(1)`, coefficient `→ 0`, `W = O(v)`;
@@ -552,6 +563,24 @@ if the core is girth ≥ 10 (or a GQ, girth 8), the Moore bound makes
 `e_H = o(m_H^{3/2})`, so it is dilute.  This isolates the frontier cleanly:
 **linear cores are handled by dilution; dense girth-6 cores are the missing
 case.**
+
+**Dilute high-W cores (including Steiner designs / girth ≥ 10).**  The same
+dilution calculation covers any high-`W` core with coefficient 0: if
+`e_H = o(m_H^{3/2})` and `W_H = Θ(m_H²)`, the core contributes no edge
+coefficient, so the host gap is at least `(3√3/4)β − o(1)` and
+`W/m² = Θ(β²) = O(gap²)`.  A large-girth Steiner `2-(v,4,1)` design (if it
+exists) is exactly such a core: `b = Θ(v²)`, `e = Θ(v²)`, coefficient `→ 0`,
+high-`W` but harmless.  The dangerous high-`W` core must therefore have
+`e_H = Ω(m_H^{3/2})` **and** `b_H = o(m_H²)` (otherwise the average line size
+is too small to support the coefficient); that is exactly the
+full-linear-space density lemma with `b = o(v²)`.  The frontier is now
+precise:
+
+```text
+dangerous high-W core  ⇔  e_H = Ω(m_H^{3/2}) and b_H = o(m_H²)
+                      ⇒  full-linear-space density lemma (line-pattern
+                         sublemma)
+```
 
 **Why the bipartite linear-space lemma is not the whole story.**  A t-fold
 incidence graph of a linear space has coefficient at most
