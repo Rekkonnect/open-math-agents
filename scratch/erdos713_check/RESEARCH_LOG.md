@@ -555,10 +555,29 @@ python scratch\erdos713_check\drc_arithmetic.py # DRC constants
 python scratch\erdos713_check\blowupF.py 2 2    # P_9[K_2] contains F
 python scratch\erdos713_check\cycle_blowup2.py  # cycle blow-ups contain F
 python scratch\erdos713_check\path_blowup_stats.py # K_{9,t} W statistics
+python scratch\erdos713_check\k9m_outside.py   # K_{9,M} outside degree 2 -> F
+python scratch\erdos713_check\k9m_bpaths.py    # K_{9,M} B-path -> F
+python scratch\erdos713_check\k9m_bedges.py    # K_{9,M} B-matching stays F-free
+python scratch\erdos713_check\pq_books.py      # Q=9 safe-book test
+python scratch\erdos713_check\k11_split.py     # K_{11,11} split-degree SAT (slow)
 .\.oma\lean.cmd C:/Users/kalfa/source/repos/.worktrees/erdos713-check/scratch/erdos713_check/LeanTest.lean
 ```
 
-## 7. Conclusion
+## 7. Approach ledger
+
+| # | Approach | Outcome |
+|---|---|---|
+| 1 | Exhaustive finite charging inequality (`n ≤ 7`) and integer-scaled form | verified, 0 failures |
+| 2 | `P_Q` host: zero-sum/F-free proof, unique completions, spectral identity | verified for all `Q=3^j`; `W=0` |
+| 3 | Arithmetic stability conditional theorem; reciprocal-witness step | conditional proof sound; literal step false in general, repaired by bad-pair codegree |
+| 4 | `K_{9,M}`/`K_{11,11}` rigidity and core-fringe classification | `K_{9,M}` fringe is a matching; `K_{11,11}` one-part degree 3 creates F; (CF) stated |
+| 5 | Blow-ups, products, random lifts, expander/high-girth hosts | tested blow-ups contain F; random/lift families either contain F or dilute; no asymptotic counterexample |
+| 6 | SAT/ILP search for larger finite F-free hosts with `W>0` | `K_{9,14}+matching` F-free; `K_{9,14}+path2` F; `K_9 ∨ I_14` and split-degree-3 SAT inconclusive |
+| 7 | Sharpened column confinement and safe books | 3 non-collinear neighbours suffice; collinear books have `W=o(n^2)` at the extremal coefficient |
+| 8 | High-codegree reduction | `W=o(n^2)` follows from (CF); (CF) is the precise missing structural lemma |
+| 9 | Component decomposition and the paper's `K_{2,4}`-free Lemma 3.2 | high-codegree components sparse ⇒ `W=o(n^2)`; low-density components dilute |
+
+## 8. Conclusion
 
 | Item | Status |
 |---|---|
