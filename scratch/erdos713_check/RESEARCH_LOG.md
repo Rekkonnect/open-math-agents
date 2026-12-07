@@ -482,6 +482,19 @@ None of these is an asymptotic family with `e ≥ (sqrt(3)/2) n^(3/2)`:
 `F`-free complete bipartite graph is `K_{11,11}` because
 `K_{a,b}` contains `F` iff `min(a,b) ≥ 10` and `max(a,b) ≥ 12`.
 
+The `K_{9,M}` crossover is exact:
+
+```
+M    n    e     e/n^(3/2)
+77   86   693   0.8689
+78   87   702   0.8651
+79   88   711   0.8613
+```
+
+So `K_{9,M}` is an `F`-free host with `W = Θ(n^2)` at or above `sqrt(3)/2`
+for every `n = M+9 ≤ 86`, but falls below the threshold from `n = 87` on.
+This is the finite window that makes the asymptotic statement nontrivial.
+
 ### 4.3 Blow-up and twin attempts
 
 `scratch/erdos713_check/blowupF.py`, `twinF.py`, `cycle_blowup*.py`,
