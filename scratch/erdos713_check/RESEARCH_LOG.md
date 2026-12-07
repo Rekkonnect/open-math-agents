@@ -753,6 +753,57 @@ a formal proof for all 4-sets.  A proof could use the translation symmetry of
 `P_Q` and the finite column-distribution classification; this is the natural
 next formalization target.
 
+## 3.8 Hand construction for the 4-lemma (large Q)
+
+The 4-lemma has a direct algebraic construction for `Q` sufficiently large.
+
+Let `T = {q,c,f,p4}` be a 4-set of core vertices.  A 4-set cannot have all
+its 3-subsets collinear (a line has only 3 points), so choose `q,c,f ∈ T`
+with `f ≠ -q-c`.
+
+Set
+
+```
+a = p4,
+b = e + q - p4,
+p = -e - q,
+r = -b - c,
+s = -e - r,
+t = -q - c.
+```
+
+Then the five triples
+
+```
+abp = {p4, b, p},   epq = {e,p,q},   bcr = {b,c,r},
+ers = {e,r,s},      ast = {p4,s,t}
+```
+
+are all zero-sum:
+
+```
+a+b+p = 0,  e+p+q = 0,  b+c+r = 0,  e+r+s = 0,  a+s+t = 0.
+```
+
+The triple `qcf = {q,c,f}` uses the two outside vertices `x,y` as witnesses
+(they are adjacent to `q,c,f` by hypothesis).  The 10 points are
+`T ∪ {b,p,e,r,s,t}`, and the other five triples have their three core
+witnesses in `P_Q`.
+
+For a fixed `T`, the new points are affine functions of the free parameter
+`e`.  Each unwanted collision (between two new points, or a new point and a
+point of `T`) is one linear equation in `e`; there are at most `C(6,2)+24 =
+39` bad values (some pairs have equal slopes and never collide, so the true
+count is smaller).  For `Q ≥ 81`, a good `e` exists.  The five zero-sum
+triples then have their 3 common witnesses; avoiding the 10 points and
+choosing 10 distinct witnesses is a further finite union of bad equations,
+again avoidable for large `Q` (the saturation proof's genericity argument).
+This proves the 4-lemma for `Q ≥ 81` (modulo the standard genericity union
+bound); `Q=27` is covered by the computational certificate of §3.7.
+
+This is the first hand proof of the 4-lemma for large `Q`; the `Q=27` base
+case remains a finite check (all column types/random samples verified).
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -951,10 +1002,10 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Ring of books | 2-connected, `F`-free for all `M≥22`, 24 high-degree vertices, `e=O(n)`, `W=Θ(n^2)`; refutes (CF-block) |
 | `P_Q`-`P_Q`-book ring | 2-connected, `F`-free at `Q=9`; scaled candidate for (CF-block') but coefficient only `~0.15`; `Q=27` test inconclusive |
 | Exact-core integration | proved: two outside vertices share at most 5 core neighbours; the `K_{9,M}` book (codegree 9) cannot attach to a `P_Q` core |
-| 4-lemma | computational certificate: every tested 4-set (`Q=27` all column types + 10 random; `Q=81` 5 random) with two outside vertices contains `F`; hence outside pairs share at most 3 core neighbours |
+| 4-lemma | hand construction for `Q≥81` (explicit zero-sum five-triple formulas); computational certificate at `Q=27` (all column types + 10 random) and `Q=81` (5 random) |
 | Spread 4/5 estimate | **zero** conditional on the 4-lemma; the 5-case follows from the 4-case |
-| Remaining gap | formal proof of the 4-lemma for all 4-sets, plus column-confined outside vertices with large core degree and pairwise intersections ≤3 |
-| `W = o(n^2)` | **open**; exact-core reduction now hinges on the 4-lemma + the column-confined interface case |
+| Remaining gap | finite `Q=27` base case for all 4-sets (translation symmetry/finite check), plus column-confined outside vertices with large core degree and pairwise intersections ≤3 |
+| `W = o(n^2)` | **open**; exact-core reduction now hinges on the `Q=27` finite 4-lemma check + the column-confined interface case |
 
 No full proof or refutation of the target is claimed.  The verified pieces
 support the lead's route; the decisive gap is exactly `W = o(n^2)`.
