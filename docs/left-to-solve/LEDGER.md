@@ -56,9 +56,9 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-currently formalizing the **4-lemma** and the column-confined interface — the
-last two gaps after the exact-core lemma, which conditionally zeroes the
-spread 4/5 contribution and implies `W=o(n²)`).
+closing the **Q=27 base case** and the outside-subgraph/interface induction —
+the last two gaps. The 4-lemma is proven for `Q≥81` and SAT-certified at
+`Q=27`; spread 4/5 is zero and line books dilute, so `W=o(n²)` is close).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -210,6 +210,17 @@ boundaries, not by an idle watcher.
   outside vertices are the remaining interface, to be bounded by the
   spectral/DRC estimates. Remaining gaps: a formal 4-lemma for all 4-sets
   and the interface. Worker resumed; log §3.7, commit `e56344b9de`.
+  Seventh pass: a hand construction proves the 4-lemma for **Q≥81** for all
+  4-sets: choose `q,c,f∈T` with `f≠−q−c`; set `a=p4`, `b=e+q−p4`,
+  `p=−e−q`, `r=−b−c`, `s=−e−r`, `t=−q−c`; the five triples are zero-sum,
+  at most 39 bad `e` values, and `Q≥81` gives a good `e`; genericity as in
+  the saturation proof. `Q=27` is SAT-certified for all column types and
+  random samples; the full `Q=27` finite check is open. Line books dilute:
+  `W=3C(t,2)`, `e_extra=3t`, and at the extremal coefficient `t=o(Q²)`, so
+  `W=o(n²)`. General outside vertices have `m=o(Q²)=o(n)` at `√3/2`.
+  The exact-core `W=o(n²)` proof now hinges only on the full `Q=27` 4-lemma
+  and the outside-subgraph/cross-interface induction. Worker resumed; log
+  §3.8–3.9, commits `fca20ebebc`, `23db517e12`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1197,3 +1208,10 @@ not their branches.
   Q=27/81; conditional on it the spread 4/5 `W`-contribution is zero, leaving
   a formal 4-lemma and the column-confined high-degree interface. Worker
   resumed on both. Log §3.7, commit `e56344b9de`.
+- 2026-12-07 - `ERDOS713-CHECK` seventh pass: the 4-lemma is proven for
+  `Q≥81` by an explicit zero-sum construction; `Q=27` is SAT-certified for
+  all column types/random samples, full finite check open. Line books and
+  general outside vertices dilute at the extremal coefficient, so the
+  exact-core `W=o(n²)` proof hinges only on the full `Q=27` 4-lemma and the
+  outside-subgraph/cross-interface induction. Worker resumed. Log §3.8–3.9,
+  commits `fca20ebebc`, `23db517e12`.
