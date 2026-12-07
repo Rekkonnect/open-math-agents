@@ -1,0 +1,18 @@
+DONE: Two new kernel-checked finite no-go theorems for the two-colour LCA/stepping-up family, plus a checked switch lemma. No full proof of the target is claimed.
+
+1. Tournament LCA no-go (Lean 4.33.1, `scratch/erdos564/Erdos564LCA.lean`, no warnings):
+   For every d, every tournament G on d levels (G u v = !G v u), and every colour b, the colouring chi(x,y,z)=G(level(x,y),level(y,z)) on the 2^d binary vertices has a b-monochromatic set of size d+1. Proof: recursion on the top level v; split the other levels into b-in and b-out neighbours of v; build the two halves with the bit of v flipped between them; every cross triple has levels (u,v) or (v,w) with the correct colour. Corollary: if the colouring has no mono n-set then d+1<n, so this family has at most 2^(n-2) vertices. It cannot prove the target. The 4-colour construction escapes because the flag makes the relation on ordered pairs non-antisymmetric.
+
+2. Symmetric LCA no-go (same file):
+   If G is symmetric and T is a b-monochromatic clique on the levels (including the diagonal), the whole subcube supported on T is b-monochromatic, of size 2^|T|. Every 2-colouring of K_d has a mono clique of size at least (1/2)log_2 d, so max mono >= sqrt(d). A symmetric LCA colouring with no mono n-set has at most 2^(n^2) vertices; it cannot prove the target either. This is why the 4-colour construction needs the flag.
+
+3. Switch reduction (Lean, `scratch/erdos564/Erdos564Switch.lean`):
+   `avoid_by_surjective_tests`: if the linear switch tests are surjective, one switch avoids all bad candidates simultaneously. This is the checked algebraic core; the missing ingredient remains a rank/cover or surjectivity proof for the unrestricted problem.
+
+DEAD END / exact boundary:
+- The two natural two-colour LCA subfamilies (tournament and symmetric graph) are now provably insufficient, with checked Lean proofs.
+- Mixed G: SAT (Glucose3) at d=5,k=6 gives a G on 5 levels with no mono 6-set on 32 vertices (max mono 5). d=6,k=6 is SAT: a G on 6 levels with no mono 6-set on 64 vertices (max mono 5). The witness is the 5-level symmetric C5-like colouring plus one 0-universal top level; adding a 0-universal top level increases max mono by exactly one, so this gives a general construction with max mono <= d-1, only linear in d. d=6,k=5 is UNSAT: every G on 6 levels has a mono 5-set on 64 vertices. No mixed G with max mono O(log d) is known; a proof that max mono >= c d for every G would close the whole LCA family and is the natural remaining lemma.
+- The strongest existing reduction is unchanged: R2.H2, i.e. every 4-colouring of the triples of Fin(R_3(n)) has a monochromatic set of size >= d n. R2.H1 (4-colour tower, constant 1/16) and R3.H1 (integer bridge) were rechecked here: both accepted, axioms propext, Classical.choice, Quot.sound. R2.H1 + R2.H2 gives the target; the target plus the Erdos-Rado 4-colour upper bound gives R2.H2 up to constants, so this is the sharp current frontier.
+- A concrete sufficient alternative: find a mixed G on d=2^(c n) levels with LCA max mono < n. The checked no-goes rule out tournament and symmetric G; the mixed case is open.
+
+Full map, proof sketches, all 16 approaches, SAT witnesses, and exact commands: `scratch/erdos564/REPORT.md`. Nothing was released or submitted; the target file is untouched.
