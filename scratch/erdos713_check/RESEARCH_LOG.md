@@ -1088,6 +1088,35 @@ codegree-4 pair, `e=ω(m)`, `W=o(m)`, and coefficient 0.354, consistent with
 the bound.  No `F`-free high-codegree piece with `W=o(m)` and coefficient
 above `√3/2` was found; Lemma A rules it out.
 
+## 3.16 Lemma B evidence: high-W `K_9 ∨ I_M` + `P_Q` 3-sum contains F
+
+The most dangerous high-W nonlinear candidate is the 3-sum of
+`K_9 ∨ I_M` (high W, linear) with `P_9` (dense, `K_{2,4}`-free), identifying
+three clique vertices of `K_9 ∨ I_M` with three non-adjacent vertices of
+`P_9`.  The result is 2-connected, has `W=Θ(M²)`, `e=9M+153`, and for
+`M=12,20`:
+
+```
+M=12: n=45, e=260, coefficient 0.861, SAT F True (2.0 s)
+M=20: n=53, e=332, coefficient 0.860, SAT F True (0.5 s)
+```
+
+So the high-W nonlinear attachment creates `F` even just below the extremal
+coefficient.  The only `F`-free attachments are the 1-cut/2-cut separated
+ones, where the high-W piece is the known linear book (`K_{9,M}`, ring
+`R_3(M)`, `K_9 ∨ I_M`, `K_{11,11}` extension, bridge `K_{9,12}`).
+
+This supports Lemma B:
+
+> A high-W (`W=Ω(m)`) high-codegree 2-cut piece that is `F`-free must be one
+> of the linear book families; any dense `P_Q`-like part attached without a
+> separating 2-cut creates `F`.
+
+The remaining quantitative sublemma is exactly the last sentence: a high-W
+book attached to a dense `K_{2,4}`-free part through a non-separating
+interface creates `F`.  The `K_9 ∨ I_M` 3-sum is a direct test; the `K_{9,M}`
+fringe/column-confinement bounds are the tools for the general proof.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1292,7 +1321,7 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Exact-core reduction | conditional: 4-lemma (now certified) + `m=o(Q²)` dilution + Interface lemma |
 | Linear piece lemma | **false**: `PG(2,q)` 3-sum with `K_{2,4}` is `F`-free at `q=3,5,7`, codegree 4, `e=ω(n)` (coefficient 0.354) |
 | Lemma A (W=o(m)) | **proved**: charging inequality + Cauchy gives `e≤(√3/2)m^{3/2}+O(√(mW))= (√3/2+o(1))m^{3/2}` |
-| Lemma B (high W) | **open**: every `F`-free 2-cut piece with codegree≥4 and `W=Ω(m)` has `e=O(m)`; all known high-W pieces are linear |
+| Lemma B (high W) | **open**: every `F`-free 2-cut piece with codegree≥4 and `W=Ω(m)` has `e=O(m)`; all known high-W pieces are linear. `K_9 ∨ I_M` + `P_9` 3-sum (coeff 0.86, W=Θ(M²)) contains F, supporting the nonlinear-attachment-forces-F sublemma |
 | Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on Lemma B |
 | KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
 | Exact-core status | `W=o(n²)` reduced to Lemma B (high-W linear piece); Lemma A handles all `W=o(m)` pieces incl. PG 0.354 |
