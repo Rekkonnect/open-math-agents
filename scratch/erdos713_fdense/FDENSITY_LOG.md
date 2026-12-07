@@ -371,8 +371,9 @@ Axiom check: `[propext, Classical.choice, Quot.sound]`, no `sorry`, no
   exhaustive subset search also finds a 7-line subset of `PG(2,3)` on 13
   points, all lines of size 4, coefficient `112/(13+28)^{3/2} = 0.4266`,
   F-free at `t=4` (the full `PG(2,3)` has coefficient 0.3969 and contains
-  F).  So the finite threshold is real; the theorem is not effective at
-  small `v`.  The hexagon family `H(q)` has line size `q+1 -> infinity` but
+  F; the subset's F-freeness was also checked directly over all 28 triples,
+  `pg23_subset_direct.py`).  So the finite threshold is real; the theorem is
+  not effective at small `v`.  The hexagon family `H(q)` has line size `q+1 -> infinity` but
   coefficient `~ q^{-3/2} -> 0`, so it does not meet a fixed `c` for large
   `q`.  A net with 2 slopes at `q=11` (all lines of size 11, coefficient
   0.320) contains F in 0.05 s, confirming the big-line case.
@@ -527,6 +528,7 @@ python scratch\erdos713_fdense\pencil_removal_check.py
 python scratch\erdos713_fdense\net11_F_check.py
 python scratch\erdos713_fdense\linebook_check.py
 python scratch\erdos713_fdense\pg23_t2_check.py
+python scratch\erdos713_fdense\pg23_subset_direct.py
 python scratch\erdos713_check\verify_q27_4lemma_sat.py
 python scratch\erdos713_wcheck\certcheck.py
 python scratch\erdos713_check\charging.py
