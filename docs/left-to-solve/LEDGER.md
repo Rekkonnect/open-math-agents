@@ -55,15 +55,15 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos564** (double-exponential lower bound for
-`hypergraphRamsey 3 n`). Erdos713 is parked at a complete **conditional
-refutation** with one explicit structural hypothesis (the book/ring/join
-Classification); the conditional chain is Classification ⇒ Decomposition ⇒
-subquadratic ⇒ cross-outside ⇒ `W=o(n²)` ⇒ arithmetic stability
-`n~3^{2j-1}` ⇒ single-22-vertex-`F` counterexample. All natural incidence
-candidates are tested; the classification is the only remaining formal gap.
+**No proof track is active right now**; Erdos564 is parked at the checked
+`R2.H2` frontier, Erdos713 is parked at a complete **conditional refutation**
+with the book/ring/join Classification as its only formal gap. The next queue
+item is being selected. Erdos564 delivered checked LCA no-go lemmas, the
+switch-avoidance lemma, the `d=7` UNSAT certificate, and the exact gap:
+`R2.H2` (a linear monochromatic set in every 4-colouring), with `R2.H1`
+checked at constant `1/16`.
 
-- [ ] **ERDOS564-DEEP** - deep attack on `Erdos564.erdos_564`.
+- [x] **ERDOS564-DEEP** - deep attack on `Erdos564.erdos_564`.
   Worktree `worker/erdos564-deep`; lease `84a695ca-ceaf-434f-9a87-7798a80f8130`;
   lead role, no teammates.
   Worker: DeepSeek subagent `ses_db086a8c1ffe4GnpxdI5AKL5JW`.
@@ -72,6 +72,14 @@ candidates are tested; the classification is the only remaining formal gap.
   cube_count_bound, switch reduction) and paper-level stepping-up/Janson
   results, but no full proof. Worker is mapping the gap and trying recursive/
   algebraic constructions, checked reductions, and Lean fragments.
+  Result: no full proof; exact gap is **R2.H2** (a linear monochromatic set
+  in every 4-colouring), with R2.H1 checked at constant `1/16`. Checked Lean:
+  tournament LCA has a monochromatic `d+1` set (so ≤`2^{n-2}` vertices);
+  symmetric LCA has a `√d` subcube (≤`2^{n²}`); switch avoidance. Finite
+  certificate: `d=7,k=6` UNSAT (42 vars, 4,688 clauses, verified by three
+  solvers); exact table through `d=7`; conjecture LCA mono ≥ `d−1` remains
+  open. 16 approaches tried. Research merged at `77226aa4ee`; worktree
+  removed, branch kept, session archived; lease released `other`.
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -789,7 +797,7 @@ boundaries, not by an idle watcher.
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | Queued. |
 | 17 | `Erdos40.erdos_40` | $500 | 75 | 0 | Queued. |
 | 18 | `Erdos41.erdos_41` | $500 | 75 | 0 | Duplicate row kept for the source ordering; use rank 7. |
-| 19 | `Erdos564.erdos_564` | $500 | 75 | 0 | **ACTIVE**: double-exponential hypergraph Ramsey lower bound; existing partial Lean lemmas. |
+| 19 | `Erdos564.erdos_564` | $500 | 75 | 0 | **PARKED**: R2.H1 checked; exact open gap R2.H2; LCA no-goes + d=7 certificate; target open. |
 | 20 | `Erdos601.erdos_601` | $500 | 75 | 0 | Not provable per notes — hold, do not take. |
 | 21 | `Erdos89.erdos_89` | $500 | 75 | 0 | Queued. |
 | 22 | `Erdos66.erdos_66` | $500 | 75 | 0 | Duplicate; use rank 8. |
@@ -1470,3 +1478,9 @@ not their branches.
   (monochromatic_set, cube_count_bound, switch reduction) and paper-level
   stepping-up/Janson attempts. The worker is mapping the gap and trying
   recursive/algebraic constructions, checked reductions, and Lean fragments.
+- 2026-12-07 - `ERDOS564-DEEP` parked: no full proof; exact gap is `R2.H2`
+  (linear monochromatic set in every 4-colouring), with `R2.H1` checked at
+  constant `1/16`. Checked LCA no-goes (tournament `d+1`, symmetric `√d`),
+  switch avoidance, and a verified `d=7,k=6` UNSAT certificate; the LCA
+  conjecture `mono ≥ d−1` remains open. Research merged at `77226aa4ee`;
+  lease released `other`; session archived; worktree removed; branch kept.
