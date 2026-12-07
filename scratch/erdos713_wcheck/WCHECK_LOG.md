@@ -395,6 +395,29 @@ Why this is the right threshold:
   required cycle.  The threshold must involve the long-line density and the
   girth/cycle structure, not just the total incidence count.
 
+**Partial proof of the full-linear-space density lemma.**  For a full linear
+space, `Σ_L C(k_L,2) = C(v,2)` (every pair on a unique line), and
+`Σ_L k_L² = 2C(v,2) + e = v(v−1) + e`.  Cauchy gives
+`e² ≤ b(v²+e)`, hence `b ≥ e²/(v²+e)`.  With `b = o(v²)` and `e = ω(v)`,
+this forces `e = o(v²)`: if `e = Θ(v²)`, then `b ≥ e/2 = Θ(v²)`, a
+contradiction.  If all line sizes were bounded by a constant `K`, then
+`C(v,2) = Σ C(k_L,2) ≤ (K−1)e/2`, so `e = Ω(v²)`, again a contradiction;
+therefore the maximum line size tends to infinity.  Also `b_2 ≤ b = o(v²)`,
+so almost all point pairs lie on long lines.  The remaining step is:
+
+```text
+(Line-pattern sublemma)  A full linear space with b = o(v²), e = ω(v),
+unbounded line sizes, and almost all pairs on long lines contains the
+F 6-line pattern.
+```
+
+Equivalently, the line-intersection graph (edges = intersecting long lines,
+labelled by the intersection point) contains the F pattern.  This is a
+finite-configuration supersaturation/stability statement for dense
+C4-free incidence graphs; it is the exact missing sublemma.  The Cauchy and
+de Bruijn–Erdős steps above are proved; they reduce the design-theory input
+to the line-pattern statement.
+
 **Exact missing sublemma.**  A proof of the corrected lemma needs:
 
 ```text
