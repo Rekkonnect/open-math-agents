@@ -142,6 +142,18 @@ boundaries, not by an idle watcher.
   `P_Q` saturation/robustness lemmas, and the arithmetic stability argument.
   Look for a counterexample or a gap; run exact finite/Lean checks. No
   release or submission without the full target.
+  Checker result: the finite charging inequality was verified exhaustively for
+  every simple graph on `n≤7` (2,097,152 graphs) and random `n=7..10`, with the
+  exact `2/3`/`3/5` constants; `P_Q` is `F`-free for `Q=9,27`, every pair has
+  at most one completion, `M=∅`, `W=0`; saturation/deletion-robustness,
+  column confinement, and the `A²` spectral identity were verified. The
+  arithmetic-stability conditional theorem is sound after repairing one
+  written step ("higher codegree makes witness pairs belong to M" is false in
+  general; the bad-pair codegree bound repairs it). The decisive gap remains
+  `W=o(n²)`: finite `F`-free hosts `K_{9,M}`, `K_{11,11}`, `K_{9,18}` have
+  `W=Θ(n²)` but are sub-extremal and rigid; no asymptotic counterexample was
+  found. Worker resumed on the `W=o(n²)` gap with eight mechanisms. Desk notes
+  `#1646296` (DONE), `#1646304` (DEAD END), `#1646682` (erratum).
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1087,3 +1099,11 @@ not their branches.
   removed, branch kept. Started `ERDOS713-CHECK` (lease `901c0c3c-…`,
   checker role, lead @mkahugu, worker `ses_db24f684affe…`) on the 22-vertex
   charging/stability route and the unresolved weighted-completion estimate.
+- 2026-12-07 - `ERDOS713-CHECK` first pass: charging inequality verified
+  exhaustively on all 2,097,152 graphs with n≤7 and random n=7..10; `P_Q`
+  F-free for Q=9,27 with `M=∅`, `W=0`; saturation/robustness, column
+  confinement and the spectral identity checked; arithmetic-stability
+  conditional theorem sound after one repaired step. Decisive gap remains
+  `W=o(n²)`: finite F-free hosts with W=Θ(n²) are sub-extremal and rigid; no
+  asymptotic counterexample found. Worker resumed on the gap with eight
+  mechanisms. Notes `#1646296`, `#1646304`, `#1646682`.
