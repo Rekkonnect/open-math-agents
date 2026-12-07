@@ -1878,11 +1878,14 @@ they all contain `F` for `t = 4`.
 Hence every `F`-free `P` satisfies `e(P) <= (sqrt(3)/2 + o(1)) m^{3/2}`.
 
 **Global `W = o(n^2)`.**  Decompose the host into blocks.  Each block is
-`F`-free.  Apply the three cases above to each block.  A block with
-`e_B = O(n_B)` cannot be the large block at the extremal coefficient; the
-large block has `n_B = (1-o(1))n` and is either `K_{2,4}`-free (paper's
-Lemma 3.2 gives `W_B = o(n_B^2)`) or has `W_B = o(n_B^2)` by the middle case.
-The other blocks have total size `o(n)` and contribute
+`F`-free.  Apply the three cases above to each block.  Block-cut convexity
+gives `sum n_B^{3/2} <= n^{3/2} + O(n)` (the blocks cover the vertices and
+meet pairwise in at most one cut vertex), so the edge lower bound forces one
+block with `n_B = (1-o(1))n`; every other block has total size `o(n)`.  The
+large block is either `K_{2,4}`-free (the paper's Lemma 3.2 gives
+`W_B = o(n_B^2)`) or has `W_B = o(n_B^2)` by the middle case (a high-`W`
+block of size `Theta(n)` would be linear by B2 and could not carry the
+`n^{3/2}` coefficient).  The other blocks contribute
 `sum n_B^2 <= (max n_B) sum n_B = o(n^2)`.  Hence `W = o(n^2)`.
 
 Then the §3 arithmetic-stability argument applies: `W = o(n^2)` gives the
