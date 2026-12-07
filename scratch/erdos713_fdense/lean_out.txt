@@ -1,0 +1,3 @@
+﻿C:/Users/kalfa/source/repos/.worktrees/erdos713-fdensity/scratch/erdos713_fdense/FDense.lean:157:4: warning: Unused tactic linter: `change (insert f (insert t ({ a, b, c, e, p, q, r, s } : Finset ╬▒))).card = 10` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
