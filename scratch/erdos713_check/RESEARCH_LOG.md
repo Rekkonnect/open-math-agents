@@ -1190,6 +1190,42 @@ With (Decomposition), the subquadratic piece is proved with constant
 `√3/2`; then `e(H)=O(m^{3/2})`, the cross-outside estimate is
 `O(Qm^{3/2})=o(n²)`, and the exact-core `W=o(n²)` closes.
 
+## 3.19 Decomposition: classification and supporting examples
+
+Let `B` be the union of all high-codegree pairs (pairs with ≥4 common
+neighbours) and their common neighbourhoods, and let `D=G-B`.
+
+* `D` has max codegree ≤3 by maximality: a pair in `D` with ≥4 common
+  neighbours would be a high-codegree pair not in `B`.
+* `B` is expected to be linear.  The classification supporting this:
+  - A complete bipartite high-codegree core is `K_{a,b}` with `a,b≥2` and
+    `max(a,b)≥4`.  If it is `F`-free, then `min(a,b)≤9` or `max(a,b)≤11`
+    (the complete bipartite classification), so `e≤9n` or `n≤22`: linear
+    or bounded.
+  - The non-complete high-codegree cores are the ring `R_3(M)`
+    (`e=27M=O(m)`), `K_9 ∨ I_M` (`e=36+9M=O(m)`), the `K_{11,11}`
+    extensions (`e≤125`), and the bridge `K_{9,12}` (`e=108`).
+  - The `PG(2,q)` 3-sum's high-codegree core is the bounded `K_{2,4}` plus
+    three `PG` points; the rest of `PG(2,q)` is `K_{2,4}`-free.
+
+Blow-up tests (complete bipartite criterion):
+
+```
+K_{2,4}[K_t] = K_{2t,4t}:  F-free iff 2t<10 or 4t<12, i.e. t<=4;
+                            t=4 gives K_{8,16}, linear/bounded.
+K_{2,3}[K_t] = K_{2t,3t}:  F-free iff 2t<10 or 3t<12, i.e. t<=4;
+                            t=4 gives K_{8,12}, linear/bounded.
+```
+
+For `t≥5` the blow-up contains a `K_{10,12}` (or larger) and hence `F`.  So
+the high-codegree blow-up families are linear/bounded exactly in the
+`F`-free range.  This is strong support for Decomposition.
+
+No counterexample with a nonlinear high-codegree core and `K_{2,4}`-free
+remainder was found.  Decomposition is the final structural lemma; if it
+holds, the subquadratic piece, cross-outside estimate, and exact-core
+`W=o(n²)` follow as in §3.18.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1395,7 +1431,7 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Linear piece lemma | **false**: `PG(2,q)` 3-sum with `K_{2,4}` is `F`-free at `q=3,5,7`, codegree 4, `e=ω(n)` (coefficient 0.354) |
 | Lemma A (W=o(m)) | **proved**: charging inequality + Cauchy gives `e≤(√3/2)m^{3/2}+O(√(mW))= (√3/2+o(1))m^{3/2}` |
 | Lemma B (high W) | **false**: `K_9 ∨ I_M` + `PG(2,q)` 3-sum is `F`-free at `M=12,q=3` (UNSAT 1260 s), high-W (`W=Θ(M²)`), `e=ω(m)` for `M~q`, coefficient 0.354 |
-| Decomposition | **open**: every `F`-free graph with codegree≥4 splits into a linear high-codegree part `e=O(|B|)` and a `K_{2,4}`-free remainder |
+| Decomposition | **open**: every `F`-free graph with codegree≥4 splits into a linear high-codegree part `e=O(|B|)` and a `K_{2,4}`-free remainder. Supported by `K_{a,b}` classification, ring/join/K11/bridge, PG 3-sum core, and `K_{2,4}[K_t]`/`K_{2,3}[K_t]` blow-ups (F-free iff bounded, hence linear) |
 | Subquadratic piece | **follows from Decomposition**: `e≤O(m)+(√3/2)m_D^{3/2}+O(m_D)≤(√3/2)m^{3/2}+O(m)` |
 | Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on the subquadratic piece |
 | KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
