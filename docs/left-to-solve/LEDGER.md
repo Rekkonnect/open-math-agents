@@ -56,10 +56,11 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **Classification**: every high-codegree core is a union of
-books/rings/joins, with no other nonlinear F-free component. Design cores
-contain `F`, generalized polygons are `K_{2,4}`-free, multiplicity dilutes;
-the Decomposition constants (`e(B)≤20|B|+O(1)`), `K_{10,12}` cap and all prior
+proving the final **book/ring/join classification**: every high-codegree core
+is a union of books/rings/joins, with no other nonlinear F-free component.
+Design cores contain `F`, generalized polygons are `K_{2,4}`-free,
+`PG(2,3)[K_t]` contains `F` for `t≥2`, multiplicity dilutes; the
+Decomposition constants (`e(B)≤20|B|+O(1)`), `K_{10,12}` cap and all prior
 lemmas are in place. Classification is the last gap before `W=o(n²)` and the
 target assembly).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
@@ -333,6 +334,12 @@ boundaries, not by an idle watcher.
   with `e=ω(m)` and coefficient near `√3/2` was found. Classification is the
   final gap, supported by books/rings/joins/bounded PG/blow-ups/designs.
   Worker resumed; commit `46bd060682`.
+  Twenty-second pass: `PG(2,3)[K_t]` contains `F` for every `t≥2`
+  (`t=2` coefficient 0.555; `t=5` coefficient 0.877), so the F-free range is
+  `t=1`, the `K_{2,4}`-free `PG(2,3)` remainder. All natural incidence
+  candidates are now tested; no F-free nonlinear high-codegree core outside
+  the book/ring/join families was found. Classification remains the final
+  gap. Worker resumed; commit `8579b0dc75`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1402,3 +1409,9 @@ not their branches.
   contain `F`; block multiplicity dilutes the coefficient. No F-free
   nonlinear incidence core near `√3/2` was found. Classification remains the
   final gap; worker resumed; commit `46bd060682`.
+- 2026-12-07 - `ERDOS713-CHECK` twenty-second pass: `PG(2,3)[K_t]` contains
+  `F` for every `t≥2` (`t=5` coefficient 0.877); the F-free range is `t=1`
+  (the `K_{2,4}`-free remainder). All natural incidence candidates are
+  tested; no F-free nonlinear high-codegree core outside books/rings/joins
+  was found. Classification remains the final gap; worker resumed; commit
+  `8579b0dc75`.
