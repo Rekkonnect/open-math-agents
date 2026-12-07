@@ -55,18 +55,25 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; the next queue item is being selected.
-The FDENSITY pass refuted the literal full-linear-space density lemma and gave
-a paper-level proof of the corrected **dense-coefficient long-line lemma**
-(modulo the standard K_{3,3} supersaturation/removal lemma and a repair of the
-pencil-removal fraction argument), with the finite `K_{3,3}`-to-`F` lifting
-Lean-checked. That closes the density-lemma gap for incidence-graph cores;
-W-ext remains open at the high-W core extraction/trade-off, the 4-lemma
-exact-core transfer, and the cross-outside/interface. Erdos713 parts.ii is
-parked with a checked θ(3,3) special case (`ex=Θ(n^{4/3})`), Erdos39 at the
-exact `PrefixDomination` frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a
-verified compactness equivalence; Erdos564 has checked LCA no-go lemmas,
-switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
+**One active proof track: Erdos713 high-W extraction** after the FDENSITY pass
+closed the density-lemma gap for incidence-graph cores. W-ext is now open only
+at (A) high-W core extraction/trade-off, (B) the 4-lemma exact-core transfer,
+and (C) the cross-outside/interface. Erdos713 parts.ii is parked with a checked
+θ(3,3) special case (`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination`
+frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness
+equivalence; Erdos564 has checked LCA no-go lemmas, switch avoidance, the
+`d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
+
+- [ ] **ERDOS713-HWEXT** - focused attack on high-W extraction and the 4-lemma
+  exact-core transfer.
+  Worktree `worker/erdos713-hwext`; lease `0340d0e5-2699-42e5-af15-3bced12b7ba5`;
+  checker role, lead @mkahugu.
+  Worker: DeepSeek subagent `ses_dae562f86ffe7zGc0uoBeN7rcR`.
+  Continues from `scratch/erdos713_fdense/FDENSITY_LOG.md`,
+  `scratch/erdos713_wcheck/WCHECK_LOG.md`, and
+  `scratch/erdos713_check/RESEARCH_LOG.md`. Targets the high-W core
+  extraction/trade-off, robust 4-lemma overlap, and the interface; no target
+  claim without a complete proof.
 
 - [x] **ERDOS713-FDENSITY** - focused attack on the full-linear-space density
   lemma and the F 6-line pattern.
@@ -916,7 +923,7 @@ boundaries, not by an idle watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: dense-coefficient long-line lemma paper-level; W-ext open at high-W extraction, 4-lemma transfer, interface. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: high-W extraction, 4-lemma transfer, interface; dense-coefficient lemma paper-level. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1699,3 +1706,8 @@ not their branches.
   incidence-graph cores; W-ext remains open at high-W extraction, 4-lemma
   transfer, and the interface. Research merged at `5e3109f63a`; lease released
   `other`; session archived; worktree removed; branch kept.
+- 2026-12-07 - started `ERDOS713-HWEXT` (lease `0340d0e5-…`, checker role,
+  lead @mkahugu, worker `ses_dae562f86ffe…`): focused attack on high-W core
+  extraction/trade-off, the 4-lemma exact-core transfer, and the
+  cross-outside/interface, continuing from the FDENSITY and WCHECK logs. No
+  target claim without a complete proof.
