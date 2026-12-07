@@ -56,11 +56,11 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **Decomposition** lemma via the `K_{10,12}` cap: a
-nonlinear high-codegree core either contains `K_{10,12}⊃F` or is
-linear/bounded. The `B`/`D` split, complete bipartite/ring/join/K11/bridge/PG
-classification, blow-up thresholds and ring+cross `K_{k,k}` cap support it;
-this implies the subquadratic piece, `W=o(n²)`, and the target assembly).
+proving the final **high-codegree core classification**: every core is a
+union of books/rings/joins of the known types. The Decomposition sketch has
+explicit constants (`e(B)≤20|B|+O(1)`), the `K_{10,12}` cap, 4-lemma,
+Lemma A, subquadratic and cross-outside estimates; the classification is the
+last gap before `W=o(n²)` and the target assembly).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -313,6 +313,13 @@ boundaries, not by an idle watcher.
   the PG core are linear/bounded; ring+cross `K_{k,k}` is F-free only for
   `k≤11`, where `e=108k+k²=O(k)`. No counterexample. Worker resumed on the
   rigorous cap proof; commit `3738916890`.
+  Nineteenth pass: Decomposition proof sketch with explicit constants — a
+  book fringe has degree ≤10 (`min≤9`) or ≤6 (`max≤11`); a fringe vertex
+  touches ≤11 books (`K_{k,k}` cap at `k≤11`), so degree ≤20 and
+  `e(B)≤20|B|+O(1)`. The remaining formal gap is the **classification**:
+  every high-codegree core is a union of books/rings/joins of the known
+  types, with no other nonlinear component. Worker resumed; commit
+  `a07e52053f`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1368,3 +1375,8 @@ not their branches.
   linear/bounded; ring+cross `K_{k,k}` is F-free only for `k≤11`. No
   counterexample; worker resumed on the rigorous cap proof; commit
   `3738916890`.
+- 2026-12-07 - `ERDOS713-CHECK` nineteenth pass: Decomposition proof sketch
+  with explicit constants — book fringe degree ≤10/≤6, cross-book ≤11 books,
+  `e(B)≤20|B|+O(1)`. The final formal gap is the classification of every
+  high-codegree core as a union of books/rings/joins of the known types.
+  Worker resumed; commit `a07e52053f`.
