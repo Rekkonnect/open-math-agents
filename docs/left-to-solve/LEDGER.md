@@ -55,15 +55,27 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; the next queue item is being selected.
-The W-ext checker corrected the frontier: the literal `e≥C v` linear-space
-hexagon lemma is false, while the high-W/full-linear-space density lemma
-(`b=o(v²)`, `e=ω(v)`, a line of size ≥4 ⇒ F, unless near-pencil) and the
-6-line pattern sublemma remain open. Erdos713 parts.ii is parked with a checked
-θ(3,3) special case (`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination`
-frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness
-equivalence; Erdos564 has checked LCA no-go lemmas, switch avoidance, the
-`d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
+**One active proof track: Erdos713 full-linear-space density lemma** after the
+W-ext checker corrected the frontier. The literal `e≥C v` linear-space hexagon
+lemma is false; the high-W version is: every full linear space with `b=o(v²)`,
+`e=ω(v)`, and a line of size ≥4 contains the F-hexagon S, unless near-pencil.
+The F 6-line pattern in the line-intersection graph is the remaining finite
+sublemma. Erdos713 parts.ii is parked with a checked θ(3,3) special case
+(`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination` frontier, and
+Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness equivalence;
+Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT
+certificate, and `R2.H1` at constant `1/16`.
+
+- [ ] **ERDOS713-FDENSITY** - focused attack on the full-linear-space density
+  lemma and the F 6-line pattern.
+  Worktree `worker/erdos713-fdensity`; lease `910c4d9b-0628-44f8-9577-dcc07bd22b3b`;
+  checker role, lead @mkahugu.
+  Worker: DeepSeek subagent `ses_daeb5ebb8ffe7oBj1zax0Gg2uF`.
+  Starts from `scratch/erdos713_wcheck/WCHECK_LOG.md` and
+  `scratch/erdos713_check/RESEARCH_LOG.md`. Targets the partial
+  Cauchy/de Bruijn–Erdős reduction, counterexample searches among dense full
+  linear spaces, the F 6-line supersaturation/stability statement, and the
+  4-lemma/line-book gaps. No target claim without a complete proof.
 
 - [x] **ERDOS713-WCHECK** - checker pass on the W-ext frontier of
   `Erdos713.erdos_713.parts.i`.
@@ -886,7 +898,7 @@ boundaries, not by an idle watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: literal `e≥Cv` hexagon lemma false; high-W full-linear-space density + 6-line pattern + 4-lemma transfer open. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: full-linear-space density lemma + F 6-line pattern; literal `e≥Cv` lemma false. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1649,3 +1661,10 @@ not their branches.
   counts re-verified. `FiniteStructural.lean` compiles with standard axioms.
   Research merged at `1483ef3571`; lease released `other`; session archived;
   worktree removed; branch kept.
+- 2026-12-07 - started `ERDOS713-FDENSITY` (lease `910c4d9b-…`, checker role,
+  lead @mkahugu, worker `ses_daeb5ebb8ffe…`): focused attack on the
+  full-linear-space density lemma and the F 6-line pattern, continuing from
+  `scratch/erdos713_wcheck/WCHECK_LOG.md`. Targets the partial Cauchy/de
+  Bruijn–Erdős reduction, dense-linear-space counterexamples, supersaturation/
+  stability, and the 4-lemma/line-book gaps. No target claim without a
+  complete proof.
