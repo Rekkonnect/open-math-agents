@@ -56,11 +56,12 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **book/ring/join classification**. The conditional target
-assembly is complete: Classification ⇒ Decomposition ⇒ subquadratic ⇒
-cross-outside ⇒ `W=o(n²)` ⇒ arithmetic stability `n~3^{2j-1}` ⇒ single-
-22-vertex-`F` counterexample. All natural incidence candidates are tested; the
-classification is the only remaining formal gap).
+final **book/ring/join classification** push via incidence geometry/design
+classification. The conditional target assembly is complete:
+Classification ⇒ Decomposition ⇒ subquadratic ⇒ cross-outside ⇒ `W=o(n²)` ⇒
+arithmetic stability `n~3^{2j-1}` ⇒ single-22-vertex-`F` counterexample. All
+natural incidence candidates are tested; the classification is the only
+remaining formal gap).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -347,6 +348,13 @@ boundaries, not by an idle watcher.
   The only remaining formal gap is the book/ring/join classification; all
   natural incidence candidates are tested. Worker final pass; commit
   `d28ea7831e`.
+  Twenty-fourth pass: mixed design+book (`Witt + K_{2,4}` 3-sum, `n=80`,
+  `e=338`, coefficient 0.472) and join of two `K_{9,12}` books (`n=42`,
+  `e=549`, coefficient 2.017) both contain `F`. The full natural-candidate
+  list is tested; no F-free nonlinear high-codegree core outside
+  books/rings/joins was found. The conditional endpoint is complete; the
+  final classification push uses incidence geometry/design classification.
+  Worker resumed; commit `8abb47e695`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1429,3 +1437,8 @@ not their branches.
   `e(P)≤(√3/2)m^{3/2}+O(m)`, cross-outside `O(Qm^{3/2})=o(n²)`,
   `P_Q` coefficient `(√3/2)(1−3/Q²)`. Only the book/ring/join classification
   remains; worker final pass; commit `d28ea7831e`.
+- 2026-12-07 - `ERDOS713-CHECK` twenty-fourth pass: mixed design+book
+  (`Witt+K_{2,4}`) and join-of-books both contain `F`; no F-free nonlinear
+  high-codegree core outside books/rings/joins was found. The conditional
+  endpoint is complete; the final classification push uses incidence
+  geometry/design classification. Worker resumed; commit `8abb47e695`.
