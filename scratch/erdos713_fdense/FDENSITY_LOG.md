@@ -279,9 +279,10 @@ Color each edge `LM` of `Gamma'` by its intersection point `L ∩ M` (well
 defined and unique, since two lines meet in at most one point).  A copy of
 `K_{3,3}` is **rainbow** if its nine edge colors are distinct.
 
-**Supersaturation.**  For every fixed `rho > 0` there is `c_2 > 0` such that
-every `N`-vertex graph with at least `rho N^2` edges contains at least
-`c_2 N^6` copies of `K_{3,3}`.  This is the standard supersaturation
+**Supersaturation.**  For every fixed `rho > 0` there is `c_2 > 0` such that,
+for all sufficiently large `N`, every `N`-vertex graph with at least
+`rho N^2` edges contains at least `c_2 N^6` copies of `K_{3,3}`.  This is the
+standard supersaturation
 consequence of the removal lemma and the Kovari-Sos-Turan bound
 `ex(N,K_{3,3}) = O(N^{5/3})`: if there were `o(N^6)` copies, the removal
 lemma would delete `o(N^2)` edges and leave a `K_{3,3}`-free graph with
