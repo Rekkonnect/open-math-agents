@@ -455,6 +455,19 @@ alone:
 
 ### 3.4 What this does and does not break
 
+**The high-W reading (important).**  The lead's §10.5 step 1 uses
+`W = Θ(m²)`, which forces `Σ_L C(k_L,2) = Θ(v²)` (a positive fraction of
+point pairs on long lines), not merely `e ≥ Cv`.  The disjoint-4-lines
+family has `Σ C(k_L,2)=6k=O(v)`, and the H(q) partial/closure has
+`Σ C(k_L,2)=v·C(q+1,2)=Θ(q^7)=o(v²)`; both are **low-W** and outside the
+high-`W` regime.  They refute the literal `e ≥ Cv` statement, but they do
+**not** refute a high-`W` version of the lemma.  The high-`W` version —
+a high-`W` linear space of long lines with a line of size ≥ 4 contains `F`
+or is a near-pencil/book — is still open; its exact missing sublemma is the
+line-pattern/density lemma of §3.3.  The correction to the lead's statement
+is to replace `e ≥ Cv` by the high-`W`/long-line-pair condition, to specify
+`t=4`, and to distinguish full linear spaces from partial linear spaces.
+
 The counterexamples do **not** break W-ext:
 
 * disjoint 4-lines: `E/n = O(1)`, coefficient `→ 0`, `W = O(v)`;
