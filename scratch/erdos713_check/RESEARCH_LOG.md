@@ -2162,6 +2162,20 @@ search found a `P_9` cut fraction of 0.66 and a `P_27` fraction of 0.59, so
 the 2-connected high-W coefficient reaches at least ~0.5 but not the
 extremal 0.866; the 0.866 host `P_Q` is non-bipartite.
 
+**B-B gluing.**  Sharing two B-side vertices of the book with a P_Q pair
+`(0,1)` gives another 2-connected F-free graph at `Q=9, M=12`:
+
+```
+n=46 e=225 coeff=0.7212 gap=0.1448 W/n^2=0.2807
+W/(gap^2 n^2)=13.38, SAT F=False in 1280 s.
+```
+
+This is the highest 2-connected high-W F-free coefficient found (~0.72),
+and it exceeds `C=10` for B2-quant.  At `Q=27, M=12` the same gluing has
+`n=262, e=3375, coeff=0.7958` but only `W=594` (`W/n^2=0.0087`); the Q=27
+SAT was still running when this section was written.  The A-A Q=27 2-sums
+contain F, so the B-B family may also terminate.
+
 ## 10.3 The separated/overlapping dichotomy
 
 The two ways of combining a high-W book with a dense `P_Q` core are:
@@ -2180,6 +2194,24 @@ remaining statement is therefore:
 > **(W-ext)** If `G` is `F`-free on `m` vertices with
 > `e >= (sqrt(3)/2 - o(1)) m^{3/2}`, then `W = o(m^2)`.
 
+**Dense linear spaces contain the hexagon.**  A further supporting test:
+the projective plane with one point deleted is a linear space with
+`v=q^2+q`, `b=v+1`, `e=q(q+1)^2`, line sizes `q` and `q+1` (so `e=omega(v)`).
+The 4-fold truncation has coefficient about 0.375, and the hexagon is
+present for `q=3,5,7` (`classify_truncated.py`):
+
+```
+truncated PG(2,3): v=12 b=13 e=48 n=64  coeff=0.3750  hexagon FOUND
+truncated PG(2,5): v=30 b=31 e=180 n=154 coeff=0.3767 hexagon FOUND
+truncated PG(2,7): v=56 b=57 e=448 n=284 coeff=0.3744 hexagon FOUND
+```
+
+Together with the PG/AG/Witt/net tests of §9, this supports the quantitative
+linear-space hexagon lemma: a linear space with a line of size `>=4` and
+`e=omega(v)` contains `S`; the S-free linear spaces are the near-pencil /
+few-long-lines type with `e=O(n)`.  The 4-fold GH is not a linear space
+(most pairs are not collinear), which is why it can be S-free and sparse.
+
 The bridge family shows the quantitative trade-off
 `W/m^2 ~ (8/3) gap^2` for small `alpha`, so the quadratic order in
 
@@ -2189,7 +2221,9 @@ is sharp asymptotically.  The `K_{9,M}` book has asymptotic ratio about 6,
 the bridge at `alpha=1` about 7.9, so an asymptotic constant `C` around 10 is
 plausible.  **A uniform all-`m` constant is false**: `K_{9,M}` crosses the
 `sqrt(3)/2` coefficient at `M ~ 77.754`, where the gap is 0 while
-`W/m^2 ~ 3.568`, so the ratio diverges at that finite size.  The statement
+`W/m^2 ~ 3.568`, so the ratio diverges at that finite size.  The Q9 B-B
+2-sum has ratio 13.38 at `m=46` (coeff 0.7212, `W/n^2=0.2807`), another
+finite exception above `C=10`.  The statement
 must be asymptotic (`m >= m0`) or carry an `o(m^2)` term that absorbs the
 finite crossing.  B2-quant in that form implies W-ext and hence the
 subquadratic piece and the arithmetic-stability chain.  The exact remaining

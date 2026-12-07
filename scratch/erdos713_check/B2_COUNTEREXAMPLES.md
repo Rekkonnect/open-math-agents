@@ -131,6 +131,26 @@ a 2-connected high-W F-free family with coefficient
 `Q=27` in the local-search test, so the coefficient is bounded well below
 `sqrt(3)/2`; the extremal 0.866 host remains the non-bipartite `P_Q` itself.
 
+The B-B gluing (shared pair on the B-side of the book) at `Q=9, M=12` is
+also 2-connected and F-free:
+
+```
+n=46 e=225 coeff=0.7212 gap=0.1448 W/n^2=0.2807
+W/(gap^2 n^2)=13.38, SAT F=False in 1280 s.
+```
+
+This is the highest 2-connected high-W F-free coefficient found (~0.72),
+and it already exceeds the proposed `C=10` for B2-quant.  A Q=27 B-B test is
+running; the A-A Q=27 2-sums contain F, so the B-B family may also terminate.
+
+**B2-quant constant caveat.**  The Q9 B-B ratio 13.38, the Q9 A-A ratio
+13.38, and the finite `K_{9,M}` crossing (gap 0 with `W/m^2=3.57` at
+`M~77.75`) show that a uniform all-`m` constant `C=10` is false.  The
+asymptotic ratio is about 6 for `K_{9,M}` and 8/3 for the bridge; an
+asymptotic B2-quant with `m>=m0` and `C` around 10-15 remains plausible, but
+the finite exceptions must be absorbed by the `o(m^2)` term or an `m>=m0`
+restriction.
+
 ## 3. Why the target is not refuted
 
 The bridge family has `e/m^{3/2} -> (sqrt(3)/2)/(1+alpha)^{3/2}` and
