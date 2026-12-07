@@ -55,7 +55,9 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu).
+**One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
+currently attacking the **Core-Fringe conjecture (CF)**, which implies the
+decisive `W=o(n²)` gap).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -152,8 +154,20 @@ boundaries, not by an idle watcher.
   general; the bad-pair codegree bound repairs it). The decisive gap remains
   `W=o(n²)`: finite `F`-free hosts `K_{9,M}`, `K_{11,11}`, `K_{9,18}` have
   `W=Θ(n²)` but are sub-extremal and rigid; no asymptotic counterexample was
-  found. Worker resumed on the `W=o(n²)` gap with eight mechanisms. Desk notes
-  `#1646296` (DONE), `#1646304` (DEAD END), `#1646682` (erratum).
+  found.
+  Second pass: new proven lemmas — the `K_{9,M}` fringe is a matching (an
+  outside vertex has at most one `B`-neighbour; a path in `B` creates `F`),
+  three non-collinear common core neighbours in one column already create
+  `F` (safe bound 2, or 3 collinear), and `K_{a,b}` is `F`-free iff
+  `min(a,b)≤9` or `max(a,b)≤11`. High-codegree reduction: `W=o(n²)` holds in
+  the `K_{2,4}`-free case; a counterexample must contain a codegree≥4 pair,
+  and the new **Core-Fringe conjecture (CF)** — every connected `F`-free
+  graph with a codegree≥4 pair has at most 22 vertices meeting all
+  unbounded-degree vertices — implies `W=o(n²)`. `K_{9,M}` is `F`-free with
+  `W=Θ(n²)` at/above `√3/2` only for `n≤86`; no asymptotic counterexample.
+  The precise missing lemma is (CF); worker resumed on it with eight
+  mechanisms. Desk notes `#1650498` (DONE), `#1650755` (erratum), plus
+  `#1646296`, `#1646304`, `#1646682`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1107,3 +1121,11 @@ not their branches.
   `W=o(n²)`: finite F-free hosts with W=Θ(n²) are sub-extremal and rigid; no
   asymptotic counterexample found. Worker resumed on the gap with eight
   mechanisms. Notes `#1646296`, `#1646304`, `#1646682`.
+- 2026-12-07 - `ERDOS713-CHECK` second pass: proved the `K_{9,M}` fringe
+  matching, sharpened column confinement (three non-collinear core neighbours
+  create `F`), classified complete bipartite `F`-free graphs, and reduced the
+  decisive gap to the **Core-Fringe conjecture (CF)**: a connected `F`-free
+  graph with a codegree≥4 pair has ≤22 vertices meeting all unbounded-degree
+  vertices; (CF) ⇒ `W=o(n²)`. `K_{9,M}` gives `W=Θ(n²)` at/above `√3/2` only
+  for `n≤86`, so it is not asymptotic. Worker resumed on (CF) with eight
+  mechanisms. Notes `#1650498`, `#1650755`.
