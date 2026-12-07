@@ -297,6 +297,16 @@ space, at the cost of `b = Θ(v²)`.  Thus the literal lemma fails under either
 reading; the `b = o(v²)` hypothesis of the earlier §9.6 test would exclude
 the closure but not the partial-linear-space H(q).
 
+**Steiner-design strengthening (conditional).**  If a Steiner
+`2-(v,4,1)` design with incidence-graph girth ≥ 10 exists for unbounded `v`
+(the design-theory large-girth constructions suggest it; no explicit one is
+constructed here), then it is a full linear space with all lines of size 4,
+`b = Θ(v²)`, `e = Θ(v²)`, not near-pencil, and no F (the F quotient has
+girth 8).  This would show the girth exception is essential even without
+2-point lines.  The unconditional counterexamples above do not depend on
+this existence.
+
+
 **(iii) Few long lines.**  The two-long-lines, triangle, concurrent-lines,
 and one-4-line spaces plus all 2-point lines are also `F`-free (no six
 triples on the long lines in the required pattern) with `I = Θ(v²)`, and
