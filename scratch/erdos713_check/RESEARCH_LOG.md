@@ -1,0 +1,410 @@
+# Erdos 713 (i) — deep checker log
+
+Worktree: `C:\Users\kalfa\source\repos\.worktrees\erdos713-check`
+Branch: `worker/erdos713-check`
+Desk lead: @mkahugu (notes on the desk are by @NSXSHINOBI)
+Date: 2026-12-07
+Role: checker. No release, no submission, no change to the lead's files.
+
+## Target and context
+
+Lean target (`FormalConjectures.ErdosProblems.«713»`):
+
+```lean
+theorem erdos_713.parts.i :
+    ∀ (q : ℕ) (G : SimpleGraph (Fin q)), G.IsBipartite → 2 ≤ G.edgeFinset.card →
+      ∃ α c : ℝ, α ∈ Set.Ico 1 2 ∧ 0 < c ∧
+        Asymptotics.IsEquivalent atTop
+          (fun n : ℕ => (extremalNumber n G : ℝ))
+          (fun n : ℕ => c * (n : ℝ) ^ α)
+```
+
+`#check @Erdos713.erdos_713.parts.i` reproduces exactly this statement
+(`scratch/erdos713_check/LeanTest.lean`).  `SimpleGraph.extremalNumber` is the
+maximum number of edges of an `H`-free graph on `n` vertices
+(`Mathlib/Combinatorics/SimpleGraph/Extremal/Basic.lean:78`).  The target is a
+faithful formalization of the informal statement; no mistranslation was found.
+
+The single 22-vertex graph `F` is the one of Wang–Zhao,
+<https://hexagonmath.org/pdf/2612.00389v1>: ten points
+`a,b,c,e,p,q,r,s,f,t`, six triples
+
+```
+abp, epq, qcf, bcr, ers, ast,
+```
+
+and two private witnesses on each triple; 10 + 12 = 22 vertices, 36 edges.
+The Wang–Zhao paper proves nonconvergence for the *family*
+`D = {K_{2,4}, F}`, and says explicitly (p. 2):
+
+> Whether a single forbidden bipartite graph containing a cycle can give such
+> nonconvergence remains open.
+
+The lead's route is a new attack on that open single-graph case: prove that the
+single `F` also forces the upper limit `sqrt(3)/2` and the order restriction
+`n ~ 3^(2j-1)`, so that the even powers of three cannot approach the limit.
+The decisive missing step identified by the lead is the weighted
+multiple-completion estimate `W = o(n^2)`.
+
+## 1. Finite charging inequality (note #1270133, Lean #1271351/#1272265)
+
+For a finite simple graph on `n` vertices and a pair `p` of distinct vertices:
+
+* `c(p)` = number of common neighbours of `p`;
+* a **completion** of `p` is a third vertex `z ∉ p` with at least two common
+  neighbours with `p` (equivalently `|N(z) ∩ N(p)| ≥ 2`);
+* `M` = pairs with at least two completions;
+* `L` = pairs with `c(p) ≤ 2`;
+* `W = Σ_{p ∈ M} c(p)`.
+
+The claimed inequality is
+
+```
+S := Σ_p c(p)
+   ≤ 3 C(n,2) - (2/3)|L| + Σ_{p∈M} (c(p)-3)_+ + (3/5)|{p∈M : c(p)=3}|.   (A)
+```
+
+and the Cauchy corollary
+
+```
+(2e)^2 ≤ n (6 C(n,2) + 2e + 2W).                                        (B)
+```
+
+### Constant check
+
+* The `t ≤ 3` case of the proof charges `binom(r,2)-binom(t,2) ≥ 3(r-3)`
+  codegree-2 witness pairs to a high pair of codegree `r ≥ 4`; each low pair
+  has deficit at least 1 and the coefficient `2/3` leaves a factor-2 slack.
+* The `t ≥ 4` case uses `r-3 ≤ binom(r,2)/5` for `r ≥ 4`; a codegree-3 pair in
+  `M` is charged by at most 3 inputs, giving the `3/5` coefficient.
+* Multiplying (A) by 15 gives integer coefficients `45, -10, +15, +9`, which is
+  consistent with the "scaled by 15" formalization in note #1271351.
+* (B) follows from (A) because `S = (1/2)Σ_v d(v)^2 - e`, `(A) ≤ 3C(n,2)+W`,
+  and Cauchy `(2e)^2 ≤ n Σ_v d(v)^2`.
+
+### Computational certificate
+
+`scratch/erdos713_check/charging.py` enumerates every simple graph on `n ≤ 7`
+vertices and checks both (A) and (B), then random graphs for `n = 7..10`.
+
+```
+exhaustive n=3: 8 graphs, failures=0
+exhaustive n=4: 64 graphs, failures=0
+exhaustive n=5: 1024 graphs, failures=0
+exhaustive n=6: 32768 graphs, failures=0
+exhaustive n=7: 2097152 graphs, failures=0
+random n=7 trials=300: failures=0
+random n=8 trials=300: failures=0
+random n=9 trials=300: failures=0
+random n=10 trials=300: failures=0
+```
+
+No counterexample was found.  The inequality is *not* claimed to be tight;
+the extremal coset host below has a large slack.
+
+## 2. The coset host `P_Q` (notes #1270975, #1271130, #1272265, #1272401, #1272506, #1272722)
+
+Let `Q = 3^j`, `G = F_Q × (F_Q/F_3)` (additive labels), and let `P_Q` be the
+simple graph on the `N = Q^2/3` labels `(X,[Y])` with
+
+```
+(X,[Y]) ~ (A,[B])  iff  [Y+B] = [A X],
+```
+
+loops deleted.  This is the Wang–Zhao ordinary host.  The edge count is
+
+```
+e = Q(Q^2-3)/6,   e/N^(3/2) = (sqrt(3)/2)(1 - 3/Q^2).
+```
+
+### 2.1 Codegrees and completions
+
+For `Q = 9` and `Q = 27` the exact simple-graph codegree distributions are
+
+```
+Q=9 : n=27  e=117  codegrees {0:27,1:18,2:36,3:270}  S=972   L=81   M=0 W=0
+Q=27: n=243 e=3267 codegrees {0:972,1:27,2:648,3:27756}
+                                                   S=84591 L=1647 M=0 W=0
+```
+
+Thus `P_Q` has `W = 0` and `M = 0`: every pair has at most one completion.
+This is not an accident of small `Q`; see 2.2.
+
+### 2.2 Every good triple is zero-sum; `P_Q` is `F`-free for every `Q = 3^j`
+
+Call a triple of points **good** if it has at least two common witnesses.
+
+*Claim.* In `P_Q`, every good triple `p1,p2,p3` satisfies
+`p1 + p2 + p3 = 0` in `G`.
+
+*Proof.* Let `z1 ≠ z2` be two common witnesses.  The pair `z1,z2` has at least
+the three common neighbours `p1,p2,p3`.  In `P_Q` every pair has at most three
+common neighbours (a pair in one column has 0; a pair in different columns has
+the three solutions of one coset equation).  Hence the common-neighbour set of
+`z1,z2` is exactly `{p1,p2,p3}`.  For a pair `z1,z2` with a common neighbour,
+the three solutions have labels `(Z_k,[W_k])`, `k ∈ F_3`, with
+`Z_k = Z_0 + k δ` and `W_k = Z_k X - Y`; their sum is
+`(3 Z_0, [3Z_0 X - 3Y]) = (0,0)` in characteristic 3.  Therefore
+`p1+p2+p3 = 0`.  ∎
+
+Enumeration for `Q = 9, 27` (`scratch/erdos713_check/good_triples.py`):
+
+```
+Q=9 : good triples=102  (zero_sum,has_loop)=(True,True):72, (True,False):30
+Q=27: good triples=9468 (zero_sum,has_loop)=(True,True):2808, (True,False):6660
+```
+
+Every good triple is zero-sum, including triples containing a looped point.
+
+Now suppose `F` embeds in `P_Q`.  Its six triples are good, hence zero-sum:
+
+```
+a+b+p=0,  e+p+q=0,  q+c+f=0,  b+c+r=0,  e+r+s=0,  a+s+t=0.
+```
+
+Solving gives
+
+```
+p=-a-b, e=a+b-q, f=-q-c, r=-b-c, s=-a+q+c, t=-q-c = f.
+```
+
+So `f = t`, contradicting the distinctness of the ten points of `F`.
+Therefore `P_Q` is `F`-free for every `Q = 3^j`, not only for `Q > 186`.
+This is a self-contained proof, stronger than the cited Wang–Zhao statement
+for the ordinary host.
+
+### 2.3 Unique completion and `W = 0`
+
+A completion `z` of a pair `{x,y}` makes `{x,y,z}` a good triple, hence
+`x+y+z = 0`, so `z = -x-y` is unique.  Therefore `M = ∅` and `W = 0` in
+`P_Q` for every `Q`.  This is consistent with, and does not contradict, the
+lead's `W = o(n^2)` hypothesis.
+
+### 2.4 Saturation
+
+`scratch/erdos713_check/sat_extra.py` adds a missing edge to `P_9` and asks a
+SAT solver for an `F` subgraph.  Samples:
+
+```
+edge 0-1 (same column):  F found in 0.03 s
+edge 0-4 (cross column): F found in 0.03 s
+```
+
+This supports the saturation claim #1270975 for these edges.  The general
+proof in the note is algebraic (choose a common neighbour `v` of `f` not
+adjacent to `w`, then complete the five zero-sum triples); we did not formalize
+it.
+
+### 2.5 Column confinement
+
+`scratch/erdos713_check/column_conf.py` and `column_construct2.py`:
+
+* six core neighbours in six distinct columns -> `F` (SAT, 0.03 s);
+* one outside vertex joined to an entire column of `P_9` (3 vertices) ->
+  `F`-free (SAT UNSAT, 90 s), consistent with "one outside vertex per column";
+* a twin of a `P_9` vertex (9 core neighbours in 9 columns) -> `F` (0.03 s);
+* two outside vertices sharing four core neighbours in one column of `P_27`
+  -> explicit `F` construction found in the first trial
+  (`scratch/erdos713_check/column_construct2.py`).
+
+The threshold `4` in the note is correct: in a column of size `Q/3`, three
+points may all satisfy `f = -q-c` (when they form the three `F_3`-cosets), but
+four points always contain a triple with `f ≠ -q-c`.
+
+### 2.6 Spectral identity
+
+With the full adjacency `A` of `P_Q` including loops, direct computation for
+`Q = 9, 27` gives
+
+```
+A^2 diagonal = Q,  same-column off-diagonal = 0,  cross-column = 3.
+```
+
+Therefore, for `S` a set of core vertices with column counts `r_x` and
+`r = |S|`, `d = A 1_S`, `μ = Qr/N`:
+
+```
+||d - μ 1||^2 = Q r - 3 Σ_x r_x^2.
+```
+
+Random subsets of `P_9` and `P_27` satisfy
+`r^2 + 2Σ_x r_x^2 ≤ Q r + o(Q^2)` with excess `46` (Q=9) and `98` (Q=27),
+both `o(Q^2)`.  The algebra of note #1272506 is correct.
+
+### 2.7 Arithmetic-stability constants
+
+For `P_Q`, `|K| = N = Q^2/3 = 3^(2j-1)`, a typical neighbourhood is a coset
+of a subgroup `J` of order `Q = 3^j`, and
+
+```
+|J|^2 / |K| = Q^2 / (Q^2/3) = 3.
+```
+
+Thus `|K| = 3^k`, `|J| = 3^j`, `3^(2j-k) -> 3`, so `2j-k = 1` eventually,
+i.e. `|K| = 3^(2j-1)`.  This matches the paper's Proposition 5.2 and the
+lead's conclusion `n ~ 3^(2j-1)`.
+
+## 3. Arithmetic stability with the charging inequality (note #1269778, #1270133)
+
+The paper's Proposition 5.2 uses `K_{2,4}`-freeness in exactly one place:
+"each distinct bad pair occurs in at most three neighbourhoods" (codegree ≤ 3).
+The lead replaces this by the following consequence of (A) and `W = o(n^2)`:
+
+Let `B = {p : c(p) ≠ 3} ∪ M`.  Then
+
+```
+Σ_{p ∈ B} c(p) = o(n^2).                                                (C)
+```
+
+*Proof.*  `S ≥ 3C(n,2) - o(n^2)` by Cauchy.  From (A):
+`|L| = o(n^2)` and `Σ_{c>3}(c-3) = o(n^2)` (the high-not-`M` excess is paid by
+the `-2/3|L|` term, and the high-in-`M` excess is in `W`).  Hence the total
+codegree of pairs with `c<3` is at most `2|L| = o(n^2)`, and the total codegree
+of pairs with `c>3` is `o(n^2)`.  The `c=3` pairs in `M` contribute
+`3|M_3| ≤ W = o(n^2)`.  ∎
+
+With (C), the paper's proof of Proposition 5.2 goes through verbatim:
+the sum over centres of bad ordered pairs in `N(w)^2` is `Σ_{p∈B} c(p) = o(m^2)`,
+the degree second moment gives the exceptional-centre estimate, Lemma 5.1
+gives the cosets `C_w`, and the final "four points cannot all be distinct" step
+is supplied by the partial Steiner health (any two witnesses of a triple have
+exactly the three triple points as common neighbours), not by `K_{2,4}`.
+Thus the conditional theorem is:
+
+> **Theorem (conditional on `W = o(n^2)`).**  If `G` is `F`-free on `n`
+> vertices and `e(G) ≥ (sqrt(3)/2 - o(1)) n^(3/2)`, then
+> `n ~ 3^(2j-1)` for some integers `j`.
+
+The only missing hypothesis is `W = o(n^2)`.
+
+### 3.1 A gap in the written reciprocal-witness step (repairable)
+
+Note #1270133 says: "Then `xz` and `yz` also have `c=3` (a higher codegree
+makes the witness pairs belong to `M`)."  This parenthetical is false for
+arbitrary graphs.  `scratch/erdos713_check/reciprocal.py` finds, for example,
+a random graph on 7 vertices with a healthy pair `(3,4)`, unique completion
+`5`, witness set `{0,2,6}`, and `c(3,5) = 4`.  In that graph the fourth common
+neighbour of `3,5` is adjacent to at most one of `0,2,6`, so no witness pair
+lies in `M`.
+
+The repair uses (C): for a healthy pair `p = {x,y}` with completion `z`, if the
+completion pair `{x,z}` is bad (`c ≠ 3` or in `M`), then `p` is spoiled.  A bad
+pair `q` can be the completion pair of at most `c(q)` pairs `p`, so the number
+of spoiled `p` is at most `Σ_{q∈B} c(q) = o(n^2)`.  Discarding these `p`, both
+completion pairs `{x,z}`, `{y,z}` are good, and the partial Steiner triple
+`{x,y,z}` has the reciprocal property.  So the partial Steiner operation on
+almost all pairs survives; the note's proof needs this one extra counting
+sentence.
+
+## 4. The decisive gap: `W = o(n^2)`
+
+This is the only unproven step.  We tried to prove it, disprove it, and find an
+asymptotic `F`-free family with positive-density multiple completions.
+
+### 4.1 What is true
+
+* `P_Q` has `W = 0` for every `Q` (2.3).
+* Subgraphs of `P_Q` also have `W = 0`: deleting edges cannot create a new
+  completion (the condition `|N(z) ∩ N(p)| ≥ 2` is monotone decreasing under
+  edge deletion).
+* The column-confined extension of `P_Q` (one outside vertex per column,
+  joined to that column) also has `W = 0`: an outside vertex sees at most one
+  of the three witnesses of a core pair, and two outside vertices in one
+  column with four common core neighbours create `F` (2.5).
+* A twin of a core vertex creates `F` (2.5), so the saturation/robustness
+  results are consistent with `W = 0` near `P_Q`.
+
+### 4.2 Finite `F`-free hosts with `W = Θ(n^2)` do exist
+
+These show that `W = o(n^2)` is **not** a consequence of `F`-freeness plus the
+edge lower bound alone; the asymptotic extremal condition is essential.
+
+* `K_{9,M}` is `F`-free for every `M` (its smaller bipartition class has 9 < 10
+  vertices, while `F` needs a 10-vertex class).  It has
+  `e = 9M`, `n = M+9`, `e/n^(3/2) -> 0`, and
+  `W = 9 C(M,2) + O(M)`, so `W/n^2 -> 9/2`.  `W = Θ(n^2)` but the edge
+  coefficient tends to 0.
+* `K_{11,11}` is `F`-free (both classes 11 < 12 on the large side needed by
+  `F`), `n = 22`, `e = 121`, `e/n^(3/2) = 1.173`, `W = 1210`,
+  `W/n^2 = 2.5`.
+* `K_{9,18}` is `F`-free, `n = 27`, `e = 162`, `e/n^(3/2) = 1.1547`,
+  `W = 2025`, `W/n^2 = 2.7778`.
+
+None of these is an asymptotic family with `e ≥ (sqrt(3)/2) n^(3/2)`:
+`K_{9,M}` has coefficient `-> 0`; `K_{11,11}` is a single size; the largest
+`F`-free complete bipartite graph is `K_{11,11}` because
+`K_{a,b}` contains `F` iff `min(a,b) ≥ 10` and `max(a,b) ≥ 12`.
+
+### 4.3 Blow-up and twin attempts
+
+`scratch/erdos713_check/blowupF.py`, `twinF.py`, `cycle_blowup*.py`,
+`heawood.py`:
+
+* `P_9[K_2]` (lexicographic blow-up, `n = 54`, coefficient 1.179) contains
+  `F` (SAT, 0.03 s).
+* The blow-ups of `C_6, C_8, C_10, C_12` by `t = 5` all contain `F`
+  (SAT, 0.01–0.04 s).  At `t = 5` the coefficients are
+  `0.913, 0.791, 0.707, 0.646`; only the `C_6` case is above `sqrt(3)/2`, and
+  it already contains `F`.
+* The Heawood graph blow-up by `t = 4` (`n = 56`, coefficient 0.802) contains
+  `F`; by `t = 5` (coefficient 0.896) also contains `F`.
+* A single twin of a `P_9` vertex contains `F`.
+
+No asymptotic `F`-free family with `W = Θ(n^2)` and
+`e ≥ (sqrt(3)/2 - o(1)) n^(3/2)` was found.
+
+### 4.4 Status
+
+`W = o(n^2)` is open.  The paper itself leaves the single-graph case open.
+The lead's route is sound conditional on it, but the finite examples in 4.2
+show that a proof must use the `n -> ∞` extremal structure in an essential way;
+`F`-freeness and the edge bound at a single `n` are not enough.
+
+## 5. Lean formalization status
+
+* The target statement is correctly formalized: `#check @Erdos713.erdos_713.parts.i`
+  prints exactly the informal statement (see `LeanTest.lean`).
+* The lead's `CompletionCharging.lean` is **not present in this worktree**
+  (searched the worktree, the main checkout, and the temporary directories).
+  Its claimed axiom check `[propext, Classical.choice, Quot.sound]` could not
+  be independently reproduced here.
+* The *statement* of the finite inequality is supported by the exhaustive
+  computational certificate in §1.  If the lead's Lean file becomes available,
+  the checker should compare its definitions of `M`, `L`, completion and the
+  scaled constants with §1.
+
+## 6. Reproduction
+
+From the worktree root:
+
+```powershell
+python scratch\erdos713_check\charging.py       # exhaustive n<=6 + random
+python scratch\erdos713_check\exh7.py           # exhaustive n=7
+python scratch\erdos713_check\pq27.py           # P_27 statistics
+python scratch\erdos713_check\good_triples.py   # good triples Q=9,27
+python scratch\erdos713_check\spectral.py       # A^2 identity
+python scratch\erdos713_check\sat_extra.py      # saturation samples
+python scratch\erdos713_check\column_conf.py    # column confinement
+python scratch\erdos713_check\column_construct2.py # 4-neighbour construction
+python scratch\erdos713_check\blowupF.py 2 2    # P_9[K_2] contains F
+python scratch\erdos713_check\cycle_blowup2.py  # cycle blow-ups contain F
+python scratch\erdos713_check\path_blowup_stats.py # K_{9,t} W statistics
+.\.oma\lean.cmd C:/Users/kalfa/source/repos/.worktrees/erdos713-check/scratch/erdos713_check/LeanTest.lean
+```
+
+## 7. Conclusion
+
+| Item | Status |
+|---|---|
+| Target formalization | correct, no mistranslation |
+| Finite charging inequality (A), (B) | verified exhaustively `n ≤ 7` (2,097,152 graphs), random `n ≤ 10` |
+| `P_Q` codegrees/completions | exact, `W = 0` for `Q = 9, 27` |
+| `P_Q` `F`-free | proved for every `Q = 3^j` via the zero-sum lemma |
+| Saturation / column confinement | verified on `Q = 9` samples and a `Q = 27` construction |
+| Spectral identity | verified exactly for `Q = 9, 27` |
+| Arithmetic stability | conditional theorem proved; only `W = o(n^2)` missing |
+| Reciprocal-witness step | literal parenthetical false in general; repaired by (C) |
+| `W = o(n^2)` | **open**; finite `F`-free examples with `W = Θ(n^2)` exist but fail the asymptotic density |
+
+No full proof or refutation of the target is claimed.  The verified pieces
+support the lead's route; the decisive gap is exactly `W = o(n^2)`.
