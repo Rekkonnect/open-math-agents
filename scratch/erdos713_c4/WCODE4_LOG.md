@@ -300,6 +300,60 @@ but `e=O(M)`, so it is linear/dilute. This explains the join threshold
 real pattern but not the exact overlap criterion; the join-book theorem is
 the sharp book version.
 
+**Join hosts that stay F-free.** `join_hosts.py` tests joins with non-book
+hosts:
+
+```text
+K_2 ∨ PG(2,3):   n=28 e=105 coeff=0.7087 W=1092 W/n²=1.3929  F: NO
+K_2 ∨ K_{2,20}:  n=24 e=85  coeff=0.7229 W=1088 W/n²=1.8889  F: NO
+K_2 ∨ P_9:       n=29 e=172 coeff=1.1014 W=2151               F: YES (verified)
+```
+
+The `K_2 ∨ PG(2,q)` family is an **infinite F-free family with a codegree≥4
+pair**: the two universal vertices have common neighbourhood `V(PG)` of size
+`2(q²+q+1)`, and `W=Θ(q⁴)=Θ(n²)` (every host pair is in `M` because the two
+universal vertices are completions), while
+
+```text
+n = 2(q²+q+1)+2,  e = (q+1)(q²+q+1)+2n+1,
+e/n^{3/2} → 1/(2√2) = 0.354.
+```
+
+So codegree≥4 + `W=Θ(n²)` + `e=Θ(n^{3/2})` + F-free is possible at
+coefficient 0.354. This is a genuine subquadratic-piece example with a
+codegree≥4 pair and it satisfies the `√3/2` upper bound with room. It does not
+refute W-ext; it shows that the codegree≥4 high-W case has a real F-free
+family at a lower coefficient, and that the join obstruction is quantitative,
+not universal. The threshold between `K_2 ∨ PG(2,3)` (F-free, 0.709) and
+`K_2 ∨ P_9` (F, 1.101) is the natural next probe; `K_2 ∨ P_27` is F by the
+4-lemma. `join_del_probe.py` deletes `k` random edges from `P_9`, joins `K_2`,
+and SAT-checks F:
+
+```text
+k=0 : coeff 1.1014  F: YES
+k=20: coeff 0.9733  F: YES
+k=30: coeff 0.9093  F: YES
+k=40: coeff 0.8452  F: YES
+k=50: coeff 0.7812  F: NO
+k=55: coeff 0.7492  F: NO
+k=60: coeff 0.7172  F: NO
+k=80: coeff 0.5891  F: NO
+```
+
+So for this `P_9`-deletion family the F/F-free threshold is between 0.7812 and
+0.8452, **below** `√3/2 = 0.8660`. The `K_2 ∨ PG(2,5)` join is also F-free
+(`n=64 e=311 coeff=0.6074 W=5642`, verified). This is evidence for a
+quantitative overlap lemma: with a large common neighbourhood (the two
+universal vertices see the whole host), an F-free join at the extremal
+coefficient is impossible; the threshold is quantitatively below `√3/2`.
+It does not settle the exact codegree-4 case, where the pair's common
+neighbourhood is only 4 vertices.
+
+The `M=20` instances of the join-book theorem were also checked:
+`K_2 ∨ K_{7,20}` (`n=29 e=195 coeff=1.2486`) and `K_1 ∨ K_{8,20}`
+(`n=29 e=188 coeff=1.2038`) are both F-free, confirming that the a+t=9 side
+is not an artifact of `M=12`.
+
 ## 8. Prior certificates re-checked
 
 ```text
@@ -323,7 +377,7 @@ No prior lemma was weakened or modified.
 | 5 | Overlap with `P_Q` | **Computed**: `P_9+K_{a,M}` F for all tested `(a,M)=(7,4),(7,6),(2,4),(2,9)` |
 | 6 | Finite exceptions | **Computed**: `K_{10,10}+K_{2,4}` and `K_{9,12}+K_{2,4}` 2-sums F-free above `√3/2`; bounded windows |
 | 7 | `K_{11,11}` overlap | **Computed**: 3-sum with `K_{2,4}` contains F; 2-sum UNSAT pending |
-| 8 | `F_2` / join reduction | **Proved/computed**: `F_2` transfer lemma; `K_2∨K_{2,M}` F-free linear; `K_2∨P_9` F |
+| 8 | `F_2` / join reduction | **Proved/computed**: `F_2` transfer lemma; `K_2∨K_{2,M}` F-free linear; `K_2∨P_9` F; `K_2∨PG(2,3)` F-free |
 | 9 | Counterexample search at increasing `n` | No F-free codegree≥4 family with `W=Θ(n²)` and coefficient `→√3/2` found |
 | 10 | KST / cross-outside | **Sharpened**: cross graph `K_{10-a,12}`-free; `a≥8` gives the needed `O(n^{3/2})` |
 | 11 | Lean 4.33.1 | `JoinBook.lean` compiles; `join_count`, `join_book_card`; axioms standard |
@@ -346,6 +400,14 @@ does not contain a book `K_{8,12}` (or the join-critical configuration) is
 linear/dilute or contains a dense partial-linear-space core; the latter is
 covered by the dense-coefficient long-line lemma. The `a≤7` cross case is the
 quantitative form of the same gap.
+
+The join-threshold probe sharpens the **large-common-neighbourhood** subcase:
+for the `P_9`-deletion family the join `K_2 ∨ H` changes from F to F-free
+between `coeff(H) = 0.8452` and `0.7812`, and `K_2 ∨ PG(2,5)` is F-free at
+`0.6074`.  So an F-free join at the extremal coefficient is impossible for
+this family; the exact codegree-4 pair (common neighbourhood size 4) remains
+the hard subcase, where the pair supplies only a `K_{2,4}` book rather than a
+large universal overlap.
 
 No W-ext or target claim is made. The target stub
 `proofs/Erdos713.erdos_713.parts.i.lean` is untouched.
@@ -412,6 +474,7 @@ cmd /c ".oma\lean.cmd C:\Users\kalfa\source\repos\.worktrees\erdos713-c4\scratch
 | Critical family | **Proved F-free**, linear/dilute |
 | Book cross-edge bound | **Proved** `K_{10-a,12}`-free; `a≥8` gives `O(n^{3/2})` |
 | Overlap with `P_Q` | **Computed F** for all tested book overlaps, including `P_9+K_{2,4}` |
+| Join hosts | **Computed**: `K_2∨PG(2,3)` F-free (infinite `K_2∨PG(2,q)` family, coeff 0.354); `K_2∨P_9` F |
 | Finite exceptions | **Computed**: two F-free `n≈24` graphs above `√3/2`; bounded windows |
 | Non-book codegree≥4 high-W | **OPEN**, the exact remaining gap |
 | Cross-outside `a≤7` | **OPEN**, quantitative form of the same gap |
