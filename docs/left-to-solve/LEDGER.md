@@ -55,13 +55,13 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-final **book/ring/join classification** push via incidence geometry/design
-classification. The conditional target assembly is complete:
-Classification ⇒ Decomposition ⇒ subquadratic ⇒ cross-outside ⇒ `W=o(n²)` ⇒
-arithmetic stability `n~3^{2j-1}` ⇒ single-22-vertex-`F` counterexample. All
-natural incidence candidates are tested; the classification is the only
-remaining formal gap).
+**No proof track is active right now**; Erdos713 is parked at a complete
+**conditional refutation** with one explicit structural hypothesis (the
+book/ring/join Classification), and the next queue item is being selected.
+The conditional chain is Classification ⇒ Decomposition ⇒ subquadratic ⇒
+cross-outside ⇒ `W=o(n²)` ⇒ arithmetic stability `n~3^{2j-1}` ⇒ single-
+22-vertex-`F` counterexample. All natural incidence candidates are tested;
+the classification is the only remaining formal gap.
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -139,7 +139,7 @@ boundaries, not by an idle watcher.
   sixth-moment normalization. Research merged at `bce5ff940e`; worktree
   removed, branch kept, session archived; lease released `other`.
 
-- [ ] **ERDOS713-CHECK** - checker on `Erdos713.erdos_713.parts.i`.
+- [x] **ERDOS713-CHECK** - checker on `Erdos713.erdos_713.parts.i`.
   Worktree `worker/erdos713-check`; lease `901c0c3c-2077-4dc7-83c4-3cea8f8e0346`;
   desk role checker, lead @mkahugu.
   Worker: DeepSeek subagent `ses_db24f684affeYLQEQiHh32F6S7`.
@@ -355,6 +355,12 @@ boundaries, not by an idle watcher.
   books/rings/joins was found. The conditional endpoint is complete; the
   final classification push uses incidence geometry/design classification.
   Worker resumed; commit `8abb47e695`.
+  Final: the conditional endpoint is complete — Classification ⇒
+  Decomposition ⇒ subquadratic ⇒ cross-outside ⇒ `W=o(n²)` ⇒ arithmetic
+  stability ⇒ single-22-vertex-`F` counterexample. The only remaining formal
+  gap is the book/ring/join classification; all natural incidence candidates
+  are tested. Research merged at `11f1dbe8c4`; worktree removed, branch kept,
+  session archived; lease released `other`. No unconditional target claim.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -767,7 +773,7 @@ boundaries, not by an idle watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE checker**: 22-vertex charging/stability route; weighted-completion gap. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED conditional**: full chain to a single-F counterexample; only book/ring/join Classification gap. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | Queued. |
@@ -1442,3 +1448,8 @@ not their branches.
   high-codegree core outside books/rings/joins was found. The conditional
   endpoint is complete; the final classification push uses incidence
   geometry/design classification. Worker resumed; commit `8abb47e695`.
+- 2026-12-07 - `ERDOS713-CHECK` parked at the conditional endpoint: the full
+  chain to a single-22-vertex-`F` counterexample is assembled, with only the
+  book/ring/join Classification as an explicit hypothesis. Research merged at
+  `11f1dbe8c4`; lease released `other`; session archived; worktree removed;
+  branch kept. No unconditional target claim.
