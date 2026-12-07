@@ -55,13 +55,14 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713 classification** (fresh checker attack on
-the final book/ring/join lemma). Erdos564 is parked at the checked `R2.H2`
-frontier; Erdos713 has a complete **conditional refutation** with only the
-book/ring/join Classification missing. Erdos564 delivered checked LCA no-go
-lemmas, switch avoidance, the `d=7` UNSAT certificate, and the exact gap
-`R2.H2` (linear monochromatic set in every 4-colouring), with `R2.H1` checked
-at constant `1/16`.
+**One active proof track: Erdos713 final B2 lemma** after the fresh checker
+refuted the old book/ring/join Classification with the t-fold split Cayley
+hexagon. The corrected chain only needs **B2**: every F-free graph with a
+codegree≥4 pair and `W=Ω(m²)` has `e=O(m)`. Erdos564 is parked at `R2.H2`;
+Erdos713's conditional refutation is otherwise assembled. Erdos564 delivered
+checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT certificate, and
+the exact gap `R2.H2` (linear monochromatic set in every 4-colouring), with
+`R2.H1` checked at constant `1/16`.
 
 - [ ] **ERDOS713-CLASSIFY** - fresh checker on the final Classification.
   Worktree `worker/erdos713-classify`; lease `3f9e508e-c5e2-4cfc-a60f-30757e363736`;
@@ -71,6 +72,16 @@ at constant `1/16`.
   conditional chain and all natural-candidate tests. Only the book/ring/join
   Classification remains before `W=o(n²)`, arithmetic stability, and the
   single-22-vertex-`F` refutation. No unconditional claim.
+  Result: **Classification/Decomposition is false** — the t-fold split Cayley
+  hexagon `G_t(q)` (4≤t≤9) is F-free, its high-codegree core is the whole
+  graph, and `e(B)/|B|→∞`; it is harmless for the target
+  (`E/n^{3/2}→0`, `W/n²→0`). The corrected final lemma is **B2**: every
+  F-free graph with a codegree≥4 pair and `W=Ω(m²)` has `e=O(m)`. The
+  charging inequality + Cauchy handles `W=o(m²)`; B2 handles `W=Ω(m²)`;
+  no codegree≥4 is Wang–Zhao; block-cut convexity then gives `W=o(n²)`.
+  All known families satisfy B2; the old `W=Ω(m)` lemma is false
+  (`K_9∨I_M`+`PG` 3-sum has `W=Θ(m)`). Worker resumed on B2; commits
+  `b34c15c49f`, `35f1f01a22`, `4ba4c45759`, `58b681b7f5`, `3d830165d5`.
 
 - [x] **ERDOS564-DEEP** - deep attack on `Erdos564.erdos_564`.
   Worktree `worker/erdos564-deep`; lease `84a695ca-ceaf-434f-9a87-7798a80f8130`;
@@ -800,7 +811,7 @@ boundaries, not by an idle watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: fresh checker on the final book/ring/join Classification; full conditional chain assembled. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: Classification false via split Cayley hexagon; corrected final lemma B2 (`W=Ω(m²) ⇒ e=O(m)`). |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | Queued. |
@@ -1498,3 +1509,9 @@ not their branches.
   book/ring/join Classification. The conditional chain and all natural-
   candidate tests are preserved in `scratch/erdos713_check`; no unconditional
   target claim.
+- 2026-12-07 - `ERDOS713-CLASSIFY` found the Classification/Decomposition
+  false via the t-fold split Cayley hexagon (4≤t≤9): F-free, high-codegree
+  core = whole graph, `e(B)/|B|→∞`, but harmless (`E/n^{3/2}→0`,
+  `W/n²→0`). The corrected final lemma is **B2**: F-free + codegree≥4 +
+  `W=Ω(m²)` ⇒ `e=O(m)`. The old `W=Ω(m)` form is false. Worker resumed on
+  B2; commits `b34c15c49f` … `3d830165d5`.
