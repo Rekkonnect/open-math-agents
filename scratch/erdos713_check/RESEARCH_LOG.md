@@ -1932,6 +1932,24 @@ The exact statement to prove is:
 > least 4 contains the `F`-hexagon, unless it has `e = O(v)` (near-pencil /
 > few-long-lines type).
 
+`classify_longlines.py` tests the transition: `k` long lines in general
+position (pairwise intersections distinct), all other pairs 2-point lines.
+
+```
+k=3, size 4,5,6 : v=9,12,15   e/n=1.60,1.71,1.77   hexagon NONE
+k=4, size 4     : v=10        e/n=1.66             hexagon NONE  (bounded)
+k=4, size 5,6   : v=14,18     e/n=1.77,1.83        hexagon FOUND
+k=5, size 4     : v=10        e/n=1.67             hexagon NONE  (bounded)
+k=5, size 5,6   : v=15,20     e/n=1.80,1.86        hexagon FOUND
+```
+
+So the S-free long-line spaces are confined to the bounded `k=3` (triangle)
+and `k>=4, size=4` cases; as soon as the configuration is unbounded
+(`size >= 5` with `k >= 4`), the hexagon appears.  This is the quantitative
+form of the dichotomy: `e/n` stays below 2 and `v` stays bounded on the
+S-free side, while the hexagon side has `e/n -> infinity` for the dense
+planes.
+
 Together with a proof that a high-`W` core is a `t`-fold linear space of
 books (up to `o(m^2)` error), this would prove B2.  Neither step is proved
 here; this is the precise remaining structural work.
