@@ -83,12 +83,13 @@ in machine-checked form.
    exponent `c`; a repeated sum forces the two block indices `k₂ ≤ k₁` to
    satisfy
    `(1−c)k₁² < k₂² < (c/(1−c))k₁²`.
-   The base is Sidon iff `c ≤ (3−√5)/2 ≈ 0.381966`.  Deleting the largest
-   element of every repeat keeps a positive fraction iff
-   `c ≤ √2−1 ≈ 0.414214` (the deletion threshold is
-   `c−1+2c²/(1−c) ≤ 0`).  Beyond `√2−1` the bad set is asymptotically larger
-   than the block, so deletion cannot work.  This is the record and the exact
-   barrier of the method.
+   The base is guaranteed Sidon for `c ≤ (3−√5)/2 ≈ 0.381966`; above that,
+   repeats are possible and deletion is needed.  Deleting the largest element
+   of every repeat keeps a positive fraction exactly when the bad-fraction
+   exponent `c−1+2c²/(1−c)` is `≤ 0`, i.e. `c ≤ √2−1 ≈ 0.414214`.  At
+   equality the bad fraction is a constant below 1; beyond `√2−1` the bad set
+   is asymptotically larger than the block, so deletion cannot work.  This is
+   the record and the exact barrier of the method.
 
 5. **Probabilistic alteration / Erdős–Rényi.**  A random subset of `[1,N]`
    of density `N^{−1/2+ε}` has `~N^{1+4ε}` additive quadruples, more than its
