@@ -305,6 +305,27 @@ K_{11,11} n=22  e=121  coeff=1.1726  W=1210   W/n^2=2.500
 K_{9,18}  n=27  e=162  coeff=1.1547  W=2025   W/n^2=2.778
 ```
 
+For a complete bipartite `K_{a,b}` with `a,b >= 2`, the exact value is
+
+```text
+W = a C(b,2) + b C(a,2):                                             (4.2)
+```
+
+pairs in the `b`-side have codegree `a` and `b-2` completions; pairs in the
+`a`-side have codegree `b` and `a-2` completions.  For `a <= 9`, this is
+`a C(b,2) + O(b)`, so `W/n^2 -> a/2` while the coefficient
+`e/n^{3/2} = ab/(a+b)^{3/2} -> 0` for fixed `a` and `b -> infinity`.  This is
+the exact book dilution.
+
+**Dead end: multipartite extension.**  A naive extension of the complete
+bipartite criterion to complete multipartite graphs is false.  In a complete
+multipartite graph an F-embedding need not put the ten F-points and the twelve
+F-witnesses into disjoint unions of parts (only the F-edges must cross parts),
+so the part-sum criterion is invalid.  SAT confirms that `K_{9,9,9}` and
+`K_{9,9,2,2}` both contain `F` (`probe_multipartite.py`), although their part
+sums admit no split with both sides at least 10 and 12.  Only the complete
+bipartite criterion `min(a,b) <= 9 or max(a,b) <= 11` is valid.
+
 `K_{10,10}` and `K_{11,11}` are `F`-free (the complete bipartite criterion), so
 `W-ext` is false for *fixed* `m`; the asymptotic quantifier is essential.
 The `K_{9,M}` crossover at `M ~ 77.75` is the known finite window.
@@ -495,7 +516,8 @@ argument (`A^2 = 3J + (k-3)I`, trace zero), which is not attempted here.
 | 7 | General 4-common-neighbour lemma | **False** (PG 3-sum, F-free, codegree 4); no core-free transfer |
 | 8 | Cross-outside constant | **Proved** `T=O(Q e(H))`; the gap is exactly the subquadratic piece |
 | 9 | Single-vertex column confinement | **Spot-checked**; `max r_y=O(Q)` suffices for the interface (no need for `Q/3`) |
-| 10 | Prior certificates / dense-coefficient lemma | **Intact**: P_Q stats, 4-lemma 24/24, orbit hash; no claim of W-ext or target |
+| 10 | Complete multipartite finite window | **Dead end**: `K_{9,9,9}` and `K_{9,9,2,2}` contain `F`; only the complete bipartite criterion holds |
+| 11 | Prior certificates / dense-coefficient lemma | **Intact**: P_Q stats, 4-lemma 24/24, orbit hash; no claim of W-ext or target |
 
 ## 11. Reproduction
 
@@ -541,3 +563,27 @@ proved; the constant-codegree and max-codegree-3 structure is now classified
 and Lean-checked at the finite level; the remaining gaps are the
 near-constant-codegree-3 stability, the bounded-radius local model existence
 for the 4-lemma, and the subquadratic piece for the cross-outside estimate.
+
+## 13. Commits and limitations
+
+Commits on `worker/erdos713-hwext` (pushed to `origin`):
+
+```text
+9dca321cd6  Erdos713 H-ext: checker setup, Lean completion bounds, first high-W probes
+bb1bfeb259  Erdos713 H-ext: constant-codegree classification, 4-lemma localization, B2 and interface constants
+```
+
+Limitations of this pass, recorded explicitly:
+
+* The `(45,12,3)` graph is not ruled out; only its symmetric difference-set
+  realizations in the two abelian groups of order 45 are.  It is a single
+  finite case and cannot be an asymptotic counterexample.
+* The `Q=27` single-full-column SAT test did not finish in the window; the
+  column-confinement input is used only in the weak form `r_y = O(Q)`, which
+  does not need the full `Q/3` cap.
+* No counterexample to (A) was found.  The constant-codegree mechanism is
+  dead; the remaining near-constant and codegree>=4 mechanisms are precisely
+  the open stability/interface problems.
+* The near-constant-codegree-3 stability and the bounded-radius local model
+  existence are not proved; they are reductions, not closures.
+* No W-ext or target claim is made anywhere in this worktree.
