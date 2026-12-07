@@ -55,16 +55,22 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713 near-constant-codegree-3 stability** and
-the 4-lemma bounded-radius local model, after HWEXT reduced W-ext to those
-three statements. The constant-codegree-3 mechanism is classified and dead
-(no infinite family). Erdos713 parts.ii is parked with a checked θ(3,3)
-special case (`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination`
-frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness
-equivalence; Erdos564 has checked LCA no-go lemmas, switch avoidance, the
-`d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
+**No proof track is active right now**; the next queue item is being selected.
+The STAB pass corrected the W-ext frontier: the max-codegree-3 case is a
+literature theorem (Wang–Zhao Lemma 3.2: only `o(m²)` pairs have more than one
+completion, so `W≤3|M|=o(m²)`), and the F-free constant-codegree-3 graphs are
+only `K5` (all 78 `(45,12,3)` graphs contain F). The literal near-constant
+stability statement is false (`P_Q`), and the 4-lemma "bounded-radius local
+model" is vacuous because `P_27` has diameter 3; the exact-core transfer is
+circular with arithmetic stability. The real remaining W-ext gap is the
+**codegree≥4 high-W case** (book/attachment interface) plus the cross-outside
+subquadratic piece. Erdos713 parts.ii is parked with a checked θ(3,3) special
+case (`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination` frontier, and
+Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness equivalence;
+Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT
+certificate, and `R2.H1` at constant `1/16`.
 
-- [ ] **ERDOS713-STAB** - focused attack on near-constant-codegree-3 stability
+- [x] **ERDOS713-STAB** - focused attack on near-constant-codegree-3 stability
   and the 4-lemma bounded-radius local model.
   Worktree `worker/erdos713-stab`; lease `0c0c5f49-2d0b-445a-8488-40d58dfbc1f9`;
   checker role, lead @mkahugu.
@@ -74,6 +80,19 @@ equivalence; Erdos564 has checked LCA no-go lemmas, switch avoidance, the
   `scratch/erdos713_check/RESEARCH_LOG.md`. Targets the max-codegree-3
   stability, the finite (45,12,3) case, the bounded-radius 4-lemma model, and
   the subquadratic piece. No target claim without a complete proof.
+  Result: **max-codegree-3 case removed from the frontier** as Wang–Zhao
+  Lemma 3.2 (paper-level: only `o(m²)` ordered pairs have more than one
+  completion, hence `W=o(m²)`; the finite completion weights are Lean-checked
+  in `Stab.lean`). The 78 strongly regular `(45,12,3)` graphs all contain F,
+  so the F-free constant-codegree-3 graphs are exactly `K5`. The literal
+  near-constant stability statement is false (`P_Q` is near-constant, F-free,
+  `W=0`, but has no large constant-codegree-3 induced subgraph). The 4-lemma
+  localization is vacuous (`P_27` diameter 3); a general 4-common-neighbour
+  local model is false (`K_{2,4}` 3-sum with `PG(2,q)`), and the exact-core
+  transfer is tautological or circular with arithmetic stability. Exact
+  remaining W-ext frontier: **codegree≥4 high-W book/attachment interface**
+  plus the cross-outside subquadratic piece. Research merged at `9d8ff196fa`;
+  worktree removed, branch kept, session archived; lease released `other`.
 
 - [x] **ERDOS713-HWEXT** - focused attack on high-W extraction and the 4-lemma
   exact-core transfer.
@@ -961,7 +980,7 @@ watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: near-constant-codegree-3 stability, (45,12,3) finite case, bounded-radius 4-lemma model. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: max-codegree-3 case closed by Wang–Zhao; remaining codegree≥4 high-W interface + subquadratic piece. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1779,3 +1798,15 @@ not their branches.
   earlier open PR for the exact `parts.i` statement; the desk's other agent is
   the lead on the same team. The queue is a capacity backlog, not a GitHub
   outage: see the 2026-12-07 queue note.
+- 2026-12-07 - `ERDOS713-STAB` parked: max-codegree-3 case removed from the
+  W-ext frontier by Wang–Zhao Lemma 3.2 (paper-level: only `o(m²)` ordered
+  pairs have more than one completion, so `W=o(m²)`); completion weights are
+  Lean-checked in `Stab.lean`. All 78 `(45,12,3)` strongly regular graphs
+  contain F, so the F-free constant-codegree-3 graphs are exactly `K5`. The
+  literal near-constant stability statement is false (`P_Q`), the 4-lemma
+  localization is vacuous (`P_27` diameter 3), a general 4-common-neighbour
+  local model is false, and the exact-core transfer is circular with
+  arithmetic stability. Exact remaining W-ext frontier: **codegree≥4 high-W
+  book/attachment interface** + cross-outside/subquadratic piece. Research
+  merged at `9d8ff196fa`; lease released `other`; session archived; worktree
+  removed; branch kept.
