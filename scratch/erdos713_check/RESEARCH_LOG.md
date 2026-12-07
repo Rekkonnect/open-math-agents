@@ -1698,8 +1698,9 @@ support the lead's route; the decisive gap is exactly `W = o(n^2)`.
 Date: 2026-12-07.  Worktree: `erdos713-classify`, branch
 `worker/erdos713-classify`.  Fresh checker attack on the book/ring/join
 Classification.  **Headline: the Classification and Decomposition are false.**
-The correct remaining lemma is the high-`W` alternative (B2) below.  The
-target is not refuted by the counterexample; it remains conditional on B2.
+The high-`W` alternative (B2) is itself false (§10).  The correct remaining
+lemma is the extremal-`W` bound (W-ext) below; the target remains conditional
+on W-ext.
 
 ## 9.1 The counterexample in one paragraph
 
@@ -1878,6 +1879,13 @@ they all contain `F` for `t = 4`.
 
 ## 9.5 The corrected chain: replace Classification by B2
 
+**Correction (second B2 round, §10): B2 is false.**  The bridge scaling of
+§10.1 and the parity 2-sum of §10.2 are explicit counterexamples.  The
+correct statements are the extremal-`W` bound (W-ext) and the quantitative
+trade-off B2-quant; the high-`W` part is harmless only because it is diluted
+at the extremal coefficient.  The rest of this section is the conditional
+assembly with B2 as the hypothesis; read it with B2 replaced by W-ext.
+
 > **(B2)** Every `F`-free graph on `m` vertices containing a pair of codegree
 > at least 4 and satisfying `W = Omega(m^2)` has `e = O(m)`.
 
@@ -2020,18 +2028,19 @@ asymptotic chain is not attempted here.
 |---|---|
 | Book/ring/join Classification | **FALSE**: t-fold generalized hexagon `H(q)`, `4<=t<=9` |
 | Decomposition `e(B)=O(|B|)` | **FALSE** on the same family (`e(B)/|B| -> infinity`) |
-| Subquadratic piece | **conditional on B2**; B2 + charging + Wang–Zhao |
+| Subquadratic piece | **conditional on W-ext**; W-ext + charging + Wang-Zhao; B2 is false (§10) |
 | Lemma B (literal, `W=Omega(m)`) | **false** (`K_9 v I_M` + `PG` 3-sum, `W=Theta(m)`) |
-| B2 (`W=Omega(m^2)` => `e=O(m)`) | **open**, the exact remaining sublemma; no counterexample found |
-| Linear-space hexagon lemma | **open**, supporting route to B2; computational evidence |
-| `W = o(n^2)` | **conditional on B2** (via block decomposition) |
+| B2 (`W=Omega(m^2)` => `e=O(m)`) | **FALSE**: bridge scaling and parity 2-sum, §10 |
+| Linear-space hexagon lemma | **open**, supporting route to B2/W-ext; computational evidence |
+| `W = o(n^2)` | **conditional on W-ext** (§10), not B2 |
 | Arithmetic stability / `n~3^{2j-1}` | conditional theorem intact, constants unchanged |
 | Q=27 4-lemma certificate | 24/24 verified, unchanged |
-| Target | **not claimed**; conditional on B2 |
+| Target | **not claimed**; conditional on W-ext/interface |
 
 The final classification push therefore ends with a **negative** answer to the
 Classification as stated, and a **positive** repair of the chain: the false
-book/ring/join enumeration is replaced by the weaker high-`W` lemma B2, which
+book/ring/join enumeration is replaced by the weaker extremal-`W` lemma
+W-ext (B2 is false; §10), which
 is exactly what the charging inequality and the block decomposition need.
 No claim of `W = o(n^2)` or of the target is made.
 
@@ -2041,3 +2050,172 @@ Commit: `3d830165d5` records the research log, the classification scripts,
 `proofs/Erdos713.erdos_713.parts.i.lean` is left as the unproved `sorry`
 template; no target proof is claimed.
 
+
+---
+
+# 10. Second B2 round: B2 is false; the separated/overlapping dichotomy
+
+Date: 2026-12-07.  Fresh attack on B2.  **Headline: B2 is false**, both for
+general F-free graphs (bridge scaling) and for 2-connected graphs (parity
+2-sum).  The counterexamples are harmless for the target because the high-W
+part is *separated* from the dense part and dilutes the coefficient.  The
+correct remaining lemma is the extremal-W bound (W-ext) / the
+separated-overlapping interface dichotomy, not B2.
+
+## 10.1 Bridge scaling: a connected F-free high-W counterexample
+
+Let `P_Q` be the coset host (`N = Q^2/3`, `e_PQ = Q(Q^2-3)/6`), `K_{9,M}` the
+book, and join one vertex of each by a single bridge:
+
+```
+G(Q, alpha) = P_Q  --bridge--  K_{9,M},   M = alpha N.
+```
+
+`F` is 2-connected and the bridge is a cut edge, so every `F`-copy lies in a
+2-connected block, hence entirely in `P_Q` or in `K_{9,M}`.  Both are
+`F`-free, so `G` is `F`-free.  It is connected, has a codegree-9 pair (two
+B-side vertices of the book), and
+
+```
+m = (1+alpha) N + 9,
+e = e_PQ + 9M + 1,
+W >= 9 C(M,2) ~ (9/2) alpha^2 N^2.
+```
+
+For every fixed `alpha > 0`:
+
+```
+e/m^{3/2} -> (sqrt(3)/2)/(1+alpha)^{3/2},
+W/m^2     -> (9/2) alpha^2/(1+alpha)^2 > 0.
+```
+
+So `W = Theta(m^2)` and `e = omega(m)`, but `e != O(m)`.  **B2 fails.**
+The table (`b2_bridge_scaling.py`):
+
+```
+    Q          N   alpha          M           m              e    coeff      gap   W/m^2
+   27        243    1.00        243         495           5455   0.4953   0.3707  1.0800
+   27        243    0.20         48         300           3700   0.7121   0.1540  0.1128
+   81       2187    0.10        218         2414          90496   0.7630   0.1030  0.0365
+  243      19683    0.01        196        19888        2393128   0.8533   0.0128  0.0004
+```
+
+As `alpha -> 0`, the coefficient approaches `sqrt(3)/2` and `W/m^2 -> 0`.
+At the extremal coefficient the gap forces `alpha = o(1)`, hence
+`W = o(m^2)`: the family is harmless for the target but fatal for B2.
+
+## 10.2 Parity 2-sum: a 2-connected counterexample to block-local B2
+
+`F` has exactly four 2-cuts (`F_2cuts.py`):
+
+```
+{a,s}      : 17 + 3   (both points)
+{c,q}      : 17 + 3   (both points)
+{w20,w21}  : 1 + 19   (both witnesses)
+{w50,w51}  : 1 + 19   (both witnesses)
+```
+
+Every 2-cut pair lies in one bipartition class of `F`.  If `G1,G2` are
+bipartite `F`-free graphs and we form a 2-sum along an edge (shared pair in
+opposite parts), the result is bipartite and `F`-free: an `F`-copy crossing
+the shared pair would need a 2-cut pair of `F` in one part, impossible.
+
+Take `G1 = K_{9,M}` and `G2 =` the 4-fold split Cayley hexagon `H(q)`
+(`F`-free, bipartite, 2-connected, nonlinear).  The 2-sum along an edge is
+2-connected, bipartite, `F`-free, and with `M = c q^5`:
+
+```
+n ~ (5+c) q^5,
+e ~ 4 q^6 + 9 c q^5 = omega(n),
+W ~ (9/2) c^2 q^{10} = Theta(n^2),
+e/n^{3/2} ~ 4/(5+c)^{3/2} q^{-3/2} -> 0.
+```
+
+So even "2-connected high-W => e=O(m)" is false.  The coefficient is 0, so
+the family is harmless for the target.
+
+Explicit small check (`b2_parity_2sum.py`): the 4-fold doily `GQ(2,2)` with
+`K_{9,12}`, 2-summed along an edge, is
+
+```
+n=94, e=287, biconnected=True, bipartite=True, coefficient=0.3149,
+SAT F=False in 59.6 s.
+```
+
+The 4-fold Tutte 12-cage/H(2) is also verified `n=315, e=756,
+biconnected=True, bipartite=True`.
+
+## 10.3 The separated/overlapping dichotomy
+
+The two ways of combining a high-W book with a dense `P_Q` core are:
+
+| combination | F-free? | coefficient | W |
+|---|---|---|---|
+| separated (bridge / disjoint / 2-sum) | yes | diluted by the extra vertices | `Theta(M^2)`, `M` a fraction of `n` |
+| overlapping (book shares `>=4` core neighbours) | **no** — the 4-lemma gives `F` | — | — |
+| separated with `M=o(N)` (extremal) | yes | `sqrt(3)/2-o(1)` | `o(n^2)` |
+| overlapping with `M=Theta(N)` | **F** (4-lemma) | — | — |
+
+B2 ignored the dilution.  The overlapping case is exactly what the 4-lemma
+(Q=27 certificate 24/24, hand construction Q>=81) rules out.  The correct
+remaining statement is therefore:
+
+> **(W-ext)** If `G` is `F`-free on `m` vertices with
+> `e >= (sqrt(3)/2 - o(1)) m^{3/2}`, then `W = o(m^2)`.
+
+The bridge family shows the quantitative trade-off
+`W/m^2 ~ (8/3) gap^2` for small `alpha`, so the quadratic order in
+
+> **(B2-quant)** `W <= C (sqrt(3)/2 - e/m^{3/2})^2 m^2 + o(m^2)`
+
+is sharp.  `K_{9,M}` has ratio about 6, the bridge at `alpha=1` about 7.9,
+so `C=10` is plausible.  B2-quant implies W-ext and hence the subquadratic
+piece and the arithmetic-stability chain.  The exact remaining structural
+work is the **overlapping interface** of §3.12/§3.16 (a high-W structure
+sharing >=4 common neighbours, or three non-collinear common neighbours, with
+a dense `P_Q`-like core contains `F`).
+
+## 10.4 Ten mechanisms for this round
+
+| # | Mechanism | Outcome |
+|---|---|---|
+| 1 | High-W classification (K_{9,M}, rings, K_9 v I_M, near-pencil, PG/nets, GH) | all known high-W families are linear, coefficient-0, or contain F; but bridge scaling shows high-W can sit near the extremal coefficient with dilution |
+| 2 | Counterexample search (bridges, unions, 2-sums, generalized polygons, GH) | found bridge scaling (connected) and parity 2-sum (2-connected), both F-free high-W nonlinear |
+| 3 | Quantitative charging | W=Omega(m^2)+e=omega(m) does not force F; the bridge family satisfies both and is F-free.  Charging is an upper bound on e, not a lower gap |
+| 4 | Conditional assembly | B2 cannot be used; replace by W-ext/B2-quant.  Constants, P_Q F-free, deletion robustness, extremal coefficient re-checked |
+| 5 | If B2 fails, explicit family and target check | bridge family: coefficient -> sqrt(3)/2 as alpha->0, W/m^2 ->0; parity family: coefficient ->0.  Target not refuted |
+| 6 | Keep Q=27, 4-lemma, charging, prior lemmas | `verify_q27_4lemma_sat.py` 24/24; `charging.py` zero failures; `good_triples.py` all zero-sum |
+| 7 | Lean finite/algebraic pieces | `FinitePieces.lean` compiles; no formalization of B2 (it is false) |
+| 8 | Isolate exact sublemma and test numerically | W-ext / B2-quant / overlapping interface; bridge table gives ratio ~8/3, C=10 plausible |
+| 9 | F 2-cut structure | all four 2-cuts are same-part; parity obstruction for bipartite 2-sums |
+| 10 | Do not claim W=o(n^2) or target | complied; target remains conditional on W-ext |
+
+## 10.5 Status
+
+| Item | Status |
+|---|---|
+| B2 (`W=Omega(m^2)` => `e=O(m)`) | **FALSE**: bridge scaling §10.1; parity 2-sum §10.2 |
+| Block-local B2 (2-connected) | **FALSE**: parity 2-sum with the 4-fold GH |
+| W-ext (extremal W bound) | **open**, the correct remaining lemma |
+| B2-quant (quadratic stability) | **open**, sufficient for W-ext; bridge ratio 8/3, C=10 plausible |
+| Overlapping interface / 4-lemma | Q=27 24/24 certificate; hand proof Q>=81; the correct structural tool |
+| Subquadratic piece | conditional on W-ext (or B2-quant); B2 is false |
+| `W=o(n^2)` | **conditional on W-ext**; no claim |
+| Target | **not claimed**; conditional on W-ext/overlapping interface |
+
+The second B2 round therefore ends with a **negative** answer to B2 and a
+**positive** identification of the correct remaining lemma: the extremal-W
+bound / separated-overlapping interface.  The high-W book is harmless when
+separated (dilution) and fatal when overlapping (4-lemma); B2 was the wrong
+quantifier.
+
+Standalone record: `B2_COUNTEREXAMPLES.md`.  Reproduction:
+
+```
+python scratch\erdos713_check\F_2cuts.py
+python scratch\erdos713_check\b2_bridge_scaling.py
+python scratch\erdos713_check\b2_parity_2sum.py small
+python scratch\erdos713_check\b2_stress.py global
+```
+
+No `W=o(n^2)` or target claim is made.

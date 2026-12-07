@@ -129,27 +129,34 @@ W/n^2 ~ (t/(2(1+t)^2)) q^{-3}  ->  0.
 So the family satisfies `W = o(n^2)` and is far below `sqrt(3)/2`; it does not
 threaten the upper limit, the cross-outside estimate, or the target.
 
-## The correct remaining lemma
+## The high-W lemma: B2 is false; W-ext is the correct target
 
 The false statement was `e(B) = O(|B|)` for every F-free high-codegree core.
-The chain only needs the high-`W` alternative:
+The chain only needs a high-`W` alternative, first stated as:
 
 > **(B2)** Every `F`-free graph on `m` vertices with a pair of codegree at
 > least 4 and `W = Omega(m^2)` satisfies `e = O(m)`.
 
-Why this suffices: the charging inequality (A) plus Cauchy gives
+If B2 held, the charging inequality (A) plus Cauchy would give
 
 ```
 e <= (sqrt(3)/2) m^{3/2} + O(sqrt(mW)).
 ```
 
-If `W = o(m^2)`, the error is `o(m^{3/2})` and the `sqrt(3)/2` constant is
-preserved.  If `W = Omega(m^2)`, B2 gives `e = O(m)`, which is stronger.  If
-there is no codegree-`>=4` pair, the graph is `K_{2,4}`-free and the
-Wang--Zhao Lemma 3.1 gives the same bound.  Hence B2 implies the subquadratic
-piece for every `F`-free graph.
+`W = o(m^2)` gives `o(m^{3/2})`; `W = Omega(m^2)` would give `e = O(m)`,
+stronger; and the no-codegree-`>=4` case is Wang--Zhao.  **But B2 is false.**
+See `B2_COUNTEREXAMPLES.md` for the details; the two counterexamples are:
 
-All known F-free families satisfy B2:
+* **Bridge scaling.**  `P_Q` plus a single bridge to `K_{9,M}` with
+  `M = alpha N` is connected, F-free (F is 2-connected and the bridge is a
+  cut edge), has `W = Theta(M^2)`, `e = omega(m)`, and coefficient
+  `(sqrt(3)/2)/(1+alpha)^{3/2}`.
+* **Parity 2-sum.**  F's four 2-cuts are all inside one bipartition class;
+  a bipartite 2-sum along an edge therefore blocks every F-crossing.  The
+  2-sum of `K_{9,M}` with the 4-fold generalized hexagon is 2-connected,
+  bipartite, F-free, high-`W`, nonlinear, with coefficient `-> 0`.
+
+All known F-free families, including the counterexamples:
 
 | family | W | e |
 |---|---|---|
@@ -160,15 +167,28 @@ All known F-free families satisfy B2:
 | `K_9 v I_M` + `PG(2,q)` 3-sum | `Theta(m)` | `omega(m)` |
 | 4-fold generalized hexagon | `o(m^2)` | `omega(m)`, `o(m^{3/2})` |
 | 4-fold `PG(2,q)` | `Theta(m^2)` | `omega(m)` — but contains `F` |
+| `P_Q` + bridge + `K_{9,M}` | `Theta(m^2)` | `omega(m)` — B2 counterexample |
+| 2-sum `K_{9,M}` + 4-fold GH | `Theta(m^2)` | `omega(m)` — 2-connected B2 counterexample |
 
-The last row is the extremal high-W nonlinear design; it contains `F`
-(verified for `q=3,5,7`, and the general hexagon construction works for every
-projective plane of order `q >= 3`).  Nets (affine partial linear spaces with
-several slopes) also contain the hexagon for every tested `q=5,7,11` and every
-number of slopes `>= 2`.
+The last two are harmless for the target: the first has a constant
+coefficient gap unless `alpha = o(1)`, and then `W = o(m^2)`; the second has
+coefficient `-> 0`.  The structural reason is the **separated/overlapping
+dichotomy**:
 
-The remaining structural task is exactly B2.  A plausible route is the
-**linear-space dichotomy**: a high-W core is (close to) a linear space of
-books, and every linear space with a line of size `>= 4` either contains the
-`F`-hexagon or has `e = O(n)` (near-pencil / few-long-lines type).  The
-computational tests support this dichotomy; it is not proved here.
+* separated (bridge, disjoint union, 2-sum): F-free, but the high-`W` part
+  adds vertices and dilutes the coefficient; at the extremal coefficient it
+  has `o(n)` vertices, hence `W = o(n^2)`;
+* overlapping (the book shares `>=4` core neighbours with a `P_Q`-like core):
+  the 4-lemma (Q=27 certificate 24/24; hand proof Q>=81) gives `F`.
+
+The correct remaining statement is therefore the extremal-`W` bound:
+
+> **(W-ext)** If `G` is `F`-free on `m` vertices with
+> `e >= (sqrt(3)/2 - o(1)) m^{3/2}`, then `W = o(m^2)`.
+
+The bridge family suggests the quantitative form
+`W <= C (sqrt(3)/2 - e/m^{3/2})^2 m^2 + o(m^2)` with `C = 10` plausible
+(the small-`alpha` ratio is `8/3`; the bridge at `alpha=1` gives about 7.9).
+B2-quant implies W-ext and hence the subquadratic piece and the
+arithmetic-stability chain.  The exact remaining structural work is the
+overlapping interface of the research log §3.12/§3.16, not B2.

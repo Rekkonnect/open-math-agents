@@ -32,11 +32,16 @@ The book/ring/join **Classification is false**.  The t-fold split Cayley
 hexagon `H(q)` for `4 <= t <= 9` is `F`-free, has codegree `t >= 4`, and its
 high-codegree core is the whole graph, with `e(B)/|B| = t(q+1)/(1+t) -> infinity`.
 It refutes `Decomposition` (`e(B)=O(|B|)`).  It is harmless for the target:
-coefficient `~ q^{-3/2} -> 0` and `W/n^2 ~ q^{-3} -> 0`.  The correct remaining
-sublemma is **B2**: every `F`-free graph with a codegree-`>=4` pair and
-`W = Omega(m^2)` has `e = O(m)`.  B2 + the charging inequality + Wang–Zhao
-gives the subquadratic piece; block decomposition then gives `W = o(n^2)` and
-the arithmetic-stability chain.  Details, the 203-partition certificate, the
-design/net tests, and the repaired chain are in the research log §9 and
-`CLASSIFICATION_COUNTEREXAMPLE.md`.  No `W=o(n^2)` or target claim is made.
+coefficient `~ q^{-3/2} -> 0` and `W/n^2 ~ q^{-3} -> 0`.  The proposed B2 is
+**false**: a `P_Q` core bridge-joined to `K_{9,M}` with `M=alpha N` is
+F-free, connected, high-W and nonlinear, and a parity 2-sum with the 4-fold
+hexagon is a 2-connected counterexample.  The correct remaining target is
+the extremal-W bound **W-ext**: if `e >= (sqrt(3)/2-o(1))m^{3/2}` then
+`W=o(m^2)`; equivalently, the separated/overlapping interface dichotomy
+(separated high-W dilutes the coefficient; overlapping high-W triggers the
+4-lemma).  The quantitative form `W <= C (gap)^2 m^2 + o(m^2)` is the
+plausible route.  Details and counterexample tables are in the research log
+Sec. 10 and `B2_COUNTEREXAMPLES.md`; the first classification counterexample
+is in Sec. 9 and `CLASSIFICATION_COUNTEREXAMPLE.md`.  No `W=o(n^2)` or
+target claim is made.
 
