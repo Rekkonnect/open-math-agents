@@ -954,6 +954,54 @@ general dense-`H` interface remains the gap.
 The cross-core term `(1+o(1))mQ²` is proved; the outside-outside part is
 `O(m²)=o(n²)`; the cross-outside term is the precise remaining estimate.
 
+## 3.13 Cross-outside: the K_{2,t} route is a dead end; correct reduction
+
+The suggested KST route has a logical error.
+
+* `F` contains `K_{2,3}` (the two witnesses of any triple and its three
+  points), and is `K_{2,4}`-free.  But **`F`-free does not imply
+  `K_{2,t}`-free**: `K_{2,3}` itself is `F`-free (6 vertices < 22), so an
+  `F`-free `H` may contain `K_{2,3}`.
+* The implication is `K_{2,t}`-free ⇒ `F`-free`, not the reverse.  The KST
+  bound cannot be applied to `F`-free `H`.
+
+The correct reduction is a **2-cut decomposition** of `H`:
+
+* A piece containing a codegree-≥4 pair is a high-codegree piece.  All known
+  `F`-free high-codegree pieces are **linear**:
+  `K_{9,M}` (`e=9M`), the ring `R_3(M)` (`e=27M`), `K_9 ∨ I_M`
+  (`e=36+9M`), the `K_{11,11}` extensions (`e≤125`), and the bridge
+  component `K_{9,12}` (`e=108`).  The `P_Q`+book 2-sums contain `F` at
+  `Q=27`, so the dense 2-connected attachment is not `F`-free.
+* A piece without a codegree-≥4 pair is `K_{2,4}`-free, and Wang–Zhao
+  Lemma 3.1 gives `e≤(√3/2)n_i^{3/2}+O(n_i)`.
+* Summing over the 2-cut pieces gives `e(H)=O(m^{3/2})` (the linear pieces
+  are dominated by the `m^{3/2}` bound).
+
+Then the cross-outside term is
+
+```
+Σ_y r_y d_H(y) ≤ Q · 2e(H) = O(Q m^{3/2}).
+```
+
+With `m=o(Q²)`, write `m=Q^{2-ε}`; then
+`Q m^{3/2}=Q^{4-1.5ε}=o(Q^4)=o(n²)`.  The full range `m=o(Q²)` is covered
+(with room), including `m` close to `Q²` for any fixed `ε>0`.
+
+The precise missing lemma is therefore:
+
+> **(Linear high-codegree 2-cut piece)** Every `F`-free 2-cut piece
+> containing a pair of codegree at least 4 has `e=O(n)`.
+
+This is weaker than the false 22-set (CF-block) and stronger than the
+weighted (CF-block-rel); it is exactly what the cross-outside estimate needs.
+All known examples satisfy it; the `P_Q`+book 2-sums fail it only by
+containing `F` at `Q=27`.  No counterexample was found.
+
+If this lemma holds, then `e(H)=O(m^{3/2})`, the cross-outside term is
+`o(n²)`, and the exact-core `W=o(n²)` follows.  The target assembly still
+requires the lead's arithmetic-stability argument and the constant checks.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1156,8 +1204,9 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Spread 4/5 estimate | **zero** conditional on the 4-lemma; the 5-case follows from the 4-case |
 | Line books | `W=3C(t,2)` but `t=o(Q²)` at the extremal coefficient; `W=o(n²)` by dilution |
 | Exact-core reduction | conditional: 4-lemma (now certified) + `m=o(Q²)` dilution + Interface lemma |
-| Remaining gap | (Cross-outside): `Σ_{y∈H} r_y d_H(y)=o(n²)` for the outside subgraph; cross-core `(1+o(1))mQ²` and outside-outside `O(m²)` are proved |
-| Exact-core status | `W=o(n²)` reduced to (Cross-outside); `P_9`-`P_9` 2-sum and all prior families support it, no counterexample |
+| Remaining gap | (Linear high-codegree 2-cut piece): every `F`-free 2-cut piece with a codegree-≥4 pair has `e=O(n)`; then `e(H)=O(m^{3/2})` and `Σ_y r_y d_H(y)≤Q·2e(H)=o(n²)` |
+| KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
+| Exact-core status | `W=o(n²)` reduced to the linear high-codegree 2-cut piece; all known examples are linear, no counterexample |
 | `W = o(n^2)` | **open**; the exact-core route is reduced to the Interface lemma only |
 
 No full proof or refutation of the target is claimed.  The verified pieces
