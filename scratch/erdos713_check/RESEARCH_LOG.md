@@ -503,7 +503,56 @@ a codegree-≥4 book creates `F` for large `Q`.  This supports (CF-block) and
 shows that the bridge counterexample is genuinely due to the cut edge, not to
 the mere coexistence of a dense part and a book.
 
-### 3.3.2 Block-decomposition reduction
+### 3.3.2 `K_9 ∨ I_M` is `F`-free for every `M` (hand proof)
+
+Let the host be a clique `A` of size 9 joined to an independent set `B` of size
+`M`.  Suppose `F` embeds.  Let `p_B` be the number of `B`-vertices used as
+points and `w_B` the number used as witnesses.  Since `A` has only 9 vertices,
+
+```
+p_A + w_A ≤ 9,  p_A = 10 - p_B,  w_A = 12 - w_B
+⇒ p_B + w_B ≥ 13.
+```
+
+There are no `B`-`B` edges, so every `F`-edge at a `B`-point goes to an
+`A`-witness, and every `F`-edge at a `B`-witness goes to an `A`-point.
+`F`-points have degree 2 or 4; `F`-witnesses have degree 3.  Hence
+
+```
+2 p_B ≤ 3 w_A = 3(12 - w_B),         (B-point demand ≤ A-witness capacity)
+3 w_B ≤ 4 p_A = 4(10 - p_B).         (B-witness demand ≤ A-point capacity)
+```
+
+The system `2p+3w ≤ 36`, `4p+3w ≤ 40`, `p+w ≥ 13` is infeasible for every
+integer `p ∈ [0,10]` (check `p=0..10`).  Therefore `K_9 ∨ I_M` is `F`-free for
+every `M`.
+
+It has a codegree-`(M+7)` pair (two clique vertices), `W = Θ(M^2)`, but
+`e = 36 + 9M = O(n)`.  It satisfies (CF) with `X=A` (size 9) and outside
+degree 9.  It is another small-cover/linear family, not an asymptotic
+counterexample.
+
+### 3.3.3 `K_{11,11}` extension dichotomy (hand proof)
+
+Let the host be `K_{11,11}` with parts `A,B` (`|A|=|B|=11`) plus one vertex `z`.
+
+* If `z` is unused, `F` would embed in `K_{11,11}`, impossible: `F` has a
+  12-vertex side and both host parts have 11.
+* If `z` is a point of `F`, the remaining `F` has 9 points and 12 witnesses.
+  Since the host has no `A`-`A` or `B`-`B` edges, the remaining bipartition
+  must align with `A/B`; the 12-witness side would need a host part of size 12,
+  impossible.
+* If `z` is a witness of `F`, the remaining `F` has 10 points and 11 witnesses,
+  which can align with `A/B`; `z` then needs all three of its point-neighbours
+  in the part assigned to points.
+
+Therefore `K_{11,11}` plus `z` contains `F` **iff** `z` has at least three
+neighbours in one part.  In particular the degree-2 and split-degree-3 (`2+1`)
+extensions are `F`-free.  This resolves the two candidates left open in the
+earlier notes.  The `F`-free extensions have all new vertices of bounded degree
+(≤3), so (CF) holds with `X` the 22 `K_{11,11}` vertices and `C=3`.
+
+### 3.3.4 Block-decomposition reduction
 
 Let `B` run over the blocks (maximal 2-connected subgraphs and bridges) of an
 `F`-free host.  Since `F` is 2-connected, every block is `F`-free.  A pair with
@@ -684,6 +733,8 @@ python scratch\erdos713_check\F_biconn.py      # F is 2-connected
 | 9 | Component decomposition and the paper's `K_{2,4}`-free Lemma 3.2 | high-codegree components sparse ⇒ `W=o(n^2)`; low-density components dilute |
 | 10 | Bridge counterexample `P_Q ⊔ K_{9,12}` + bridge | **(CF) as stated is false**; `F` is 2-connected, so the host is `F`-free; W is still `o(n^2)` |
 | 11 | Block decomposition and (CF-block) | `(CF-block) ⇒ W=o(n^2)`; the correct 2-connected form survives the bridge counterexample |
+| 12 | Hand proof for `K_9 ∨ I_M` | `F`-free for every `M`; codegree-`(M+7)` pair; `W=Θ(M^2)` but `e=O(n)`; (CF) holds with `X` the 9-clique |
+| 13 | Hand proof for `K_{11,11}` extensions | `F` iff the new vertex has 3 neighbours in one part; degree-2 and split-degree-3 extensions are `F`-free |
 
 ## 8. Conclusion
 
@@ -701,6 +752,8 @@ python scratch\erdos713_check\F_biconn.py      # F is 2-connected
 | Sharpened column confinement | three non-collinear common core neighbours suffice; lead's "3" bound not sharp |
 | High-codegree reduction | `(CF)` is **false** (bridge counterexample); the correct form is `(CF-block)` for 2-connected blocks |
 | Block reduction | `(CF-block) ⇒ W = o(n^2)` via block-cut decomposition and the paper's `K_{2,4}`-free Lemma 3.2 |
+| `K_9 ∨ I_M` | proved `F`-free for every `M`; small-cover/linear model satisfying (CF) |
+| `K_{11,11}` extensions | proved: `F` iff 3 neighbours in one part; degree-2/split-degree-3 are `F`-free |
 | `W = o(n^2)` | **open**; the precise missing lemma is `(CF-block)`, i.e. no 2-connected `F`-free graph has a dense `P_Q`-like part attached to a codegree-≥4 book |
 
 No full proof or refutation of the target is claimed.  The verified pieces
