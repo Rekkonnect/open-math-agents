@@ -56,11 +56,10 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **subquadratic high-codegree 2-cut piece** lemma
-(`e=O(m^{3/2})`), which gives the cross-outside estimate and `W=o(n²)` after
-the Interface reduction. The linear form is refuted by the PG(2,q) 3-sum; the
-4-lemma is closed, spread 4/5 is zero, line books dilute, cross-core and
-outside-outside terms are proved).
+proving the final **Lemma B**: every F-free 2-cut piece with codegree≥4 and
+`W=Ω(m)` is linear. Lemma A (`W=o(m)` ⇒ subquadratic via the charging
+inequality) is proved; the 4-lemma is closed, spread 4/5 is zero, line books
+dilute, cross-core and outside-outside terms are proved).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -268,6 +267,15 @@ boundaries, not by an idle watcher.
   `(√3/2+o(1))m^{3/2}`). The PG family satisfies it; `K_{9,M}`/rings are
   linear; `P_Q` has no codegree≥4 pair. With it, `e(H)=O(m^{3/2})`, the
   cross-outside estimate is `o(n²)`. Worker resumed; commit `46462aab40`.
+  Thirteenth pass: **Lemma A is proved**: if `W=o(m)`, Cauchy plus the finite
+  charging inequality gives
+  `e ≤ (√3/2)m^{3/2} + O(√(mW)) = (√3/2+o(1))m^{3/2}`. This covers the
+  PG 3-sum family (`W=O(q)`, coefficient 0.354), the `P_Q`+book 2-sum, and
+  all high-codegree pieces with `W=o(m)`. The final remaining case is
+  **Lemma B**: every F-free 2-cut piece with codegree≥4 and `W=Ω(m)` has
+  `e=O(m)`. Known high-W pieces (`K_{9,M}`, ring `R_3(M)`, `K_9∨I_M`,
+  `K_{11,11}`, bridge) are linear; no counterexample. Worker resumed; commit
+  `f5bfe42d9c`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1292,3 +1300,8 @@ not their branches.
   0.354. The correct final lemma is **subquadratic**: `e=O(m^{3/2})`, which
   still gives the cross-outside estimate and `W=o(n²)`. Worker resumed;
   commit `46462aab40`.
+- 2026-12-07 - `ERDOS713-CHECK` thirteenth pass: **Lemma A proved** —
+  `W=o(m)` plus Cauchy and the charging inequality gives
+  `e≤(√3/2)m^{3/2}+O(√(mW))`. The final gap is **Lemma B**: high-W
+  (`Ω(m)`) high-codegree 2-cut pieces are linear. Known pieces are linear;
+  no counterexample. Worker resumed; commit `f5bfe42d9c`.
