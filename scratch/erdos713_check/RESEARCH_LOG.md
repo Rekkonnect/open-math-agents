@@ -225,9 +225,33 @@ deletion regime.
   -> explicit `F` construction found in the first trial
   (`scratch/erdos713_check/column_construct2.py`).
 
-The threshold `4` in the note is correct: in a column of size `Q/3`, three
-points may all satisfy `f = -q-c` (when they form the three `F_3`-cosets), but
-four points always contain a triple with `f ≠ -q-c`.
+The threshold `4` in the note is **sufficient but not sharp**.  For `Q = 27`,
+choose `q,c,f` in one column with `q+c+f ≠ 0` (three non-collinear points).
+Two outside vertices both adjacent to `q,c,f` are the two witnesses of `qcf`.
+Choose `e,b` generically and set
+
+```
+p = -e-q,  r = -b-c,  s = -e+b+c,  a = e+q-b,  t = -q-c.
+```
+
+The five core triples `abp, epq, bcr, ers, ast` are zero-sum and have private
+core witnesses (`column_construct2.py` found them in the first trial).  With
+the two outside vertices for `qcf` this is an `F` copy.  So **three non-collinear
+common core neighbours already force `F`**; the safe bound is at most 2, or 3
+collinear.  For `Q = 9` every column has 3 points and every triple is collinear
+(sum zero), so the `Q = 9` book tests below are consistent.
+
+This also suggests a sharp safe-book family.  Attach outside vertices to a
+*collinear* triple (a line of 3 points) in a column.  Two such vertices share
+3 core neighbours, but `t = -q-c = f`, so the construction above degenerates;
+the `Q=9` book test is exactly this case and is `F`-free for `M ≤ 3`.  A column
+of size `Q/3` has `O(Q^2)` lines.  If `M` outside vertices are attached to each
+line and the resulting host is `F`-free, then `n = Q^2/3 + O(Q^2 M)` and the
+line-pairs contribute `W = O(Q^2 M^2)`.  At the extremal coefficient `n ~ Q^2`,
+so `M = O(1)` and `W = O(Q^2) = O(n)`; if `M` grows, the extra vertices dilute
+the coefficient.  Thus the safe-book extension would have `W = o(n^2)` at the
+extremal coefficient.  This is conditional on the collinear-line book being
+`F`-free for large `Q`; it is not yet a proof for arbitrary hosts.
 
 ### 2.6 Spectral identity
 
@@ -336,6 +360,88 @@ completion pairs `{x,z}`, `{y,z}` are good, and the partial Steiner triple
 `{x,y,z}` has the reciprocal property.  So the partial Steiner operation on
 almost all pairs survives; the note's proof needs this one extra counting
 sentence.
+
+## 3.2 New rigidity lemmas and the high-codegree reduction
+
+The paper's Lemma 3.2 already proves `W = o(n^2)` in the `K_{2,4}`-free case
+(max codegree ≤ 3), using the cap in the sampling weights and collision bounds.
+Therefore a counterexample to `W = o(n^2)` must contain a pair of codegree at
+least 4.  The following rigidity lemmas constrain such pairs.
+
+### 3.2.1 `K_{9,M}` fringe is a matching
+
+Let `G` contain a complete bipartite `K_{9,M}` with parts `A` (`|A|=9`) and
+`B` (`|B|=M`).
+
+**(a) Outside vertex with two `B`-neighbours.**  Let `z ∉ A ∪ B` be adjacent to
+`b1,b2 ∈ B`.  Take the 9 vertices of `A` plus `z` as the 10 points of `F`;
+label the triple containing `z` as `qcf` with `q,c ∈ A`, and use `b1,b2` as
+its witnesses.  The other five triples use the 9 points of `A` and any 10
+distinct vertices of `B \ {b1,b2}`; all `B` vertices are adjacent to all of
+`A`.  For `M ≥ 12` this is an `F` copy.  Hence every outside vertex has at
+most one neighbour in `B`.
+
+**(b) Path of length two inside `B`.**  Let `b1-b0-b2` be a path in `B`.
+Use the 9 vertices of `A` plus `b0` as the 10 points, label the triple
+containing `b0` as `qcf` with `q,c ∈ A`, and use `b1,b2` as its witnesses.
+The other five triples use the 9 points of `A` and 10 distinct vertices of
+`B \ {b0,b1,b2}`.  For `M ≥ 13` this is an `F` copy.  Hence the graph induced
+by `B` has maximum degree at most 1 (a matching).
+
+SAT checks: `K_{9,14}` plus a path of length 2 in `B` contains `F` in 0.02 s;
+`K_{9,14}` plus a matching of four `B`-edges is `F`-free (UNSAT, 13 s).
+This is a sharp provable fringe bound for the `K_{9,M}` core.
+
+For `K_{11,11}` with parts `A,B` (`|A|=|B|=11`), a new vertex with three
+neighbours in `A` creates `F`: use the new vertex as a witness for the triple
+of its three neighbours, the other 11 vertices of `B` as the other witnesses
+(they are complete to `A`), and any 10 vertices of `A` as points.  The
+degree-2 and split degree-3 (`2+1`) cases are not settled by this counting;
+the SAT run for the split case was still running when the session ended, so
+they are left open rather than claimed.
+
+### 3.2.2 Sharpened column confinement
+
+For `Q=27`, three non-collinear common core neighbours in one column already
+give `F`: choose `q,c,f` in the column with `q+c+f ≠ 0`, use two outside
+vertices adjacent to `q,c,f` as the witnesses of `qcf`, and set
+`p=-e-q`, `r=-b-c`, `s=-e+b+c`, `a=e+q-b`, `t=-q-c`.  The five core triples
+`abp, epq, bcr, ers, ast` are zero-sum and have private core witnesses
+(`column_construct2.py` found them in one trial).  So the lead's "at most 3
+common core neighbours" is not sharp; the safe bound is at most 2, or 3
+collinear.  This is the `Q=27` analogue of the `K_{9,M}` fringe lemma.
+
+### 3.2.3 High-codegree reduction
+
+Assume the following core-fringe conjecture:
+
+> **(CF)** There is an absolute constant `C` such that every connected
+> `F`-free graph containing a pair of codegree at least 4 has a set `X` of at
+> most 22 vertices with every vertex outside `X` of degree at most `C`.
+
+Then `W = o(n^2)` for every `F`-free host with
+`e ≥ (sqrt(3)/2 - o(1)) n^(3/2)`:
+
+* Decompose the host into connected components.  `F` is connected, so each
+  component is `F`-free.
+* A component satisfying (CF) has `e_i ≤ (22+C) n_i = O(n_i)`.
+* A component not satisfying (CF) has max codegree ≤ 3, hence is
+  `K_{2,4}`-free.  By the paper's Lemma 3.1,
+  `e_i ≤ (sqrt(3)/2) n_i^(3/2) + O(n_i)`.
+* Since `Σ n_i^(3/2) ≤ n^(3/2)`, the total edge lower bound forces almost all
+  vertices to lie in one `K_{2,4}`-free component at the extremal coefficient;
+  the other components have total size `o(n)`.
+* The big `K_{2,4}`-free component has `W = o(n^2)` by the paper's Lemma 3.2.
+  The other components contribute at most `Σ n_i^2 ≤ (max n_i) Σ n_i = o(n^2)`
+  (using `W_i ≤ Σ_p c(p) ≤ n_i^2`).
+* Hence `W = o(n^2)`.
+
+The missing input is exactly (CF).  The `K_{9,M}` family has `X=A` (size 9)
+and outside degree at most 9 plus a matching in `B`; the `K_{11,11}` core has
+size 22; `K_9 ∨ I_M` has `X` the 9-clique and outside degree 9.  These are the
+extremal models.  The hard case for (CF) is a dense outside graph attached to
+the small 9-core; this is the lead's cross-interface problem
+(#1272401/#1272722), not a new obstruction.
 
 ## 4. The decisive gap: `W = o(n^2)`
 
@@ -464,6 +570,9 @@ python scratch\erdos713_check\path_blowup_stats.py # K_{9,t} W statistics
 | Spectral identity | verified exactly for `Q = 9, 27` |
 | Arithmetic stability | conditional theorem proved; only `W = o(n^2)` missing |
 | Reciprocal-witness step | literal parenthetical false in general; repaired by (C) |
+| `K_{9,M}` fringe | proved: outside degree to `B` ≤1; `B`-induced graph is a matching (`M` large) |
+| Sharpened column confinement | three non-collinear common core neighbours suffice; lead's "3" bound not sharp |
+| High-codegree reduction | `W = o(n^2)` follows from the core-fringe conjecture (CF); (CF) is the remaining structural input |
 | `W = o(n^2)` | **open**; finite `F`-free examples with `W = Θ(n^2)` exist but fail the asymptotic density |
 
 No full proof or refutation of the target is claimed.  The verified pieces
