@@ -914,16 +914,23 @@ The only remaining exact-core gap is the following.
 > spectral inequality (#1272506) for every outside vertex and the DRC
 > bad-seed bounds (#1272401/#1272722).  Then the total `W` of pairs not both
 > in `P_Q` is
-> `o(n^2) + O(W_H) + O(m Q)`.
+> `W_noncore ≤ W_H + (1+o(1)) m Q^2 + o(n^2)`.
 
-Since `H` is `F`-free, an induction on `n` gives `W_H=o(m²)`.  At the extremal
-coefficient, `m=o(n)` (dilution), so `W_H=o(n²)`.  The cross term `O(mQ)` is
-`o(n²)` when `m=o(Q)`, and is exactly the column-confined interface regime;
-the spectral/DRC bounds are designed to handle it.
+The cross-core term is exact: for an outside vertex `x` with core
+neighbourhood `S_x`, the number of common core neighbours with a core vertex
+`u` summed over `u` is `Σ_{w∈S_x} d_{P_Q}(w) = Q |S_x| ≤ (1+o(1)) Q²`.
+Summing over `x` gives `(1+o(1)) m Q²`.  The spectral inequality supplies the
+`|S_x| ≤ (1+o(1))Q` cap; the DRC bounds control the common-outside-neighbour
+part and are absorbed into the `o(n²)` term.
+
+At the extremal coefficient, `m=o(Q²)` by dilution, so
+`m Q² = o(Q^4) = o(n²)`.  Since `H` is `F`-free, an induction on `n` gives
+`W_H=o(m²)=o(Q^4)=o(n²)`.  Core pairs have `W=0`.  Hence `W=o(n²)`.
 
 This is the exact quantitative lemma still needed.  It is not yet a full
-proof; the constants in the `O(mQ)` term and the induction hypothesis must be
-checked against the lead's #1272401/#1272722 estimates.
+proof: the common-outside-neighbour part of the cross term and the
+uniformity of the induction on `H` must be checked against the constants in
+#1272401/#1272722.  The cross-core term `(1+o(1))mQ²` is now explicit.
 
 ## 4. The decisive gap: `W = o(n^2)`
 
