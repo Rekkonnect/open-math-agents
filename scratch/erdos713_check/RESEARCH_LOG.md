@@ -680,6 +680,39 @@ The ring of books (no `P_Q`) has `e=O(n)`, so it is harmless.  The
 the only threat.  The block decomposition should use the `e=O(n_B)` branch
 for the high-codegree block, not the whole ring's `e`.
 
+## 3.6 Exact-core integration lemma: six common core neighbours force F
+
+Let `G` be an `F`-free host containing a full `P_Q` core, `Q ≥ 27`, and let
+`x,y` be two outside vertices with common core neighbourhood
+`S = N(x) ∩ N(y) ∩ V(P_Q)`.
+
+*Claim.* `|S| ≤ 5`.
+
+*Proof.* Suppose `|S| ≥ 6`.  Each of `x,y` has more than 5 core neighbours,
+so by the column-confinement lemma (#1272265, verified for six distinct
+columns by the `Q=9` SAT test), each is confined to a single `x`-coordinate
+column.  Since `S ⊆ N(x) ∩ V(P_Q)`, all of `S` lies in that column.  A column
+of `P_Q` has size `Q/3 ≥ 9`; any 4 points in a 2-dimensional `F_3`-space
+contain a non-collinear triple (a line has only 3 points), and the sharpened
+column-confinement construction (three non-collinear common core neighbours,
+verified for `Q=27`) gives an `F` copy.  Contradiction.  ∎
+
+Consequences for (CF-block-rel):
+
+* A high-codegree book whose common neighbourhood lies in the `P_Q` core can
+  have codegree at most 5.  The `K_{9,M}` book (codegree 9) cannot be
+  integrated into the core at all; it must be outside, so dilution applies.
+* The remaining `W=Θ(n^2)` case is **4/5-codegree pairs whose common core
+  neighbours are spread across at least two columns**.  If the 4/5 neighbours
+  lie in one column, the sharpened construction already gives `F`.  The
+  `K_{2,4}` 2-sum tests show that even a 4-neighbour spread book creates `F`
+  at `Q=27` via the 2-cut, but the exact-core column lemma does not cover the
+  spread case.
+
+This is the exact quantitative gap in the exact-core version of
+(CF-block-rel): **spread 4/5-codegree pairs**.  The lead's spectral/DRC
+bounds (#1272401/#1272722) are the natural tools for this case.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -872,7 +905,9 @@ python scratch\erdos713_check\pq_pq_book_ring27.py # Q=27 ring: inconclusive (lo
 | `K_{11,11}` extensions | proved: `F` iff 3 neighbours in one part; degree-2/split-degree-3 are `F`-free |
 | Ring of books | 2-connected, `F`-free for all `M≥22`, 24 high-degree vertices, `e=O(n)`, `W=Θ(n^2)`; refutes (CF-block) |
 | `P_Q`-`P_Q`-book ring | 2-connected, `F`-free at `Q=9`; scaled candidate for (CF-block') but coefficient only `~0.15`; `Q=27` test inconclusive |
-| `W = o(n^2)` | **open**; the precise missing lemma is `(CF-block-rel)`, not the literal (CF-block') |
+| Exact-core integration | proved: two outside vertices share at most 5 core neighbours; the `K_{9,M}` book (codegree 9) cannot attach to a `P_Q` core |
+| Remaining gap | 4/5-codegree pairs with common core neighbours **spread across columns**; one-column 4/5 already gives `F` |
+| `W = o(n^2)` | **open**; the missing estimate is the spread 4/5-codegree case, within (CF-block-rel) |
 
 No full proof or refutation of the target is claimed.  The verified pieces
 support the lead's route; the decisive gap is exactly `W = o(n^2)`.
