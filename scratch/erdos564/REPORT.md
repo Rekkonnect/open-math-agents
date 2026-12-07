@@ -295,8 +295,9 @@ seed-2 run saved the full certificate:
 
 * `cegis_unsat_d7_k6_seed2.cnf`: 42 variables and 4730 clauses (42
   tautologies plus 4688 blocking clauses).
-* `cegis_sets_d7_k6_seed2.txt`: 4688 explicit 6-sets of vertices and their
-  colours.
+* `cegis_sets_d7_k6_seed2.txt`: 4688 explicit witness sets and their
+  colours (the inner solver asks for "at least 6"; the first six vertices,
+  which are exactly the ones used in the clause, are the audited 6-set).
 
 `verify_certificate.py` audits every blocking clause against its set: the
 clause must be exactly the disjunction "this 6-set is not monochromatic of
