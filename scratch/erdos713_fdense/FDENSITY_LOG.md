@@ -397,6 +397,20 @@ not even needed: the coefficient condition forces `b_H = O(v)`.  The
 line-intersection graph is dense, the rainbow `K_{3,3}` is forced by
 supersaturation, and the lifting is formalized.
 
+**A high pair-sum alone is not enough.**  The prior checker's high-W
+condition `sum_L C(k_L,2) = Theta(v^2)` (WCHECK_LOG note #1759988) is also
+satisfied by NP4: the huge line contributes `C(v-c,2) ~ v^2/2` and the
+disjoint 4-lines contribute `6k = O(v)`, so the pair sum is `Theta(v^2)`,
+yet the space is F-free.  The reason is that the number of long lines is
+only `b_L = O(sqrt(v))`; the t-fold graph has `n ~ v`, `E = O(v)`, and
+coefficient `-> 0`.  The W is concentrated on one line, not spread over
+`Theta(v)` lines.  The condition that actually forces the F pattern is the
+**t-fold edge coefficient** `E >= c n^{3/2}` (equivalently `b_L = Theta(v)`
+and `e_L = Theta(v^{3/2})`), which makes the line-intersection graph dense.
+This sharpens the remaining extraction gap: the high-W core extraction must
+produce a core with `b_L = Theta(v)` and `e_L = Theta(v^{3/2})`, not merely
+`W = Theta(m^2)`.
+
 **Still open: the high-W core extraction/trade-off.**  A graph with
 `W = Theta(m^2)` need not contain a `t`-fold linear-space incidence core in
 the required sense.  The known high-W F-free structures are:
