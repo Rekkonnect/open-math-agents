@@ -1458,6 +1458,22 @@ lifts/covers/multiplicity -> linear or dilute
 The book/ring/join classification remains the exact final sublemma; the
 conditional target assembly of §3.25 is the current endpoint.
 
+## 3.27 GQ(2,4) point graph and Schläfli graph contain F
+
+The point graph of a generalized quadrangle is a natural nonlinear
+high-codegree core beyond incidence graphs.
+
+* **GQ(2,4) point graph** (complement of the Schläfli graph, strongly
+  regular `(27,10,1,5)`): `n=27`, `e=135`, coefficient 0.962, nonadjacent
+  pairs have 5 common neighbours.  SAT finds `F` in 0.01 s.
+* **Schläfli graph** `(27,16,10,8)`: `n=27`, `e=216`, coefficient 1.540.
+  SAT finds `F` in 0.01 s.
+
+The GQ(2,4) point graph is the densest natural nonlinear high-codegree
+candidate near `√3/2` (0.962) and it already contains `F`; the even denser
+Schläfli graph also contains `F`.  This closes the generalized-quadrangle
+point-graph candidate.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1663,7 +1679,7 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Linear piece lemma | **false**: `PG(2,q)` 3-sum with `K_{2,4}` is `F`-free at `q=3,5,7`, codegree 4, `e=ω(n)` (coefficient 0.354) |
 | Lemma A (W=o(m)) | **proved**: charging inequality + Cauchy gives `e≤(√3/2)m^{3/2}+O(√(mW))= (√3/2+o(1))m^{3/2}` |
 | Lemma B (high W) | **false**: `K_9 ∨ I_M` + `PG(2,q)` 3-sum is `F`-free at `M=12,q=3` (UNSAT 1260 s), high-W (`W=Θ(M²)`), `e=ω(m)` for `M~q`, coefficient 0.354 |
-| Decomposition | **proof sketch**: B is a union of books (min≤9 or max≤11), rings/joins, and a bounded PG core. Book fringe degree ≤10 (K9 fringe/K11), cross-book fringe ≤11 books (else `K_{12,12}⊃K_{10,12}⊃F`), so every fringe vertex has degree ≤20 and `e(B)≤20|B|+O(1)`. Design cores (Witt S(4,5,11); 4-fold PG(2,3)) contain F; generalized polygons codegree≤1; `PG(2,3)[K_t]` contains F for t≥2 (t=5 coeff 0.877); mixed design+book and joins of books contain F; multiplicity dilutes. Remaining formal gap: book/ring/join classification |
+| Decomposition | **proof sketch**: B is a union of books (min≤9 or max≤11), rings/joins, and a bounded PG core. Book fringe degree ≤10 (K9 fringe/K11), cross-book fringe ≤11 books (else `K_{12,12}⊃K_{10,12}⊃F`), so every fringe vertex has degree ≤20 and `e(B)≤20|B|+O(1)`. Design cores (Witt S(4,5,11); 4-fold PG(2,3)) contain F; generalized polygons codegree≤1; GQ(2,4) point graph (27,10,1,5; coeff 0.962) and Schläfli graph (coeff 1.54) contain F; `PG(2,3)[K_t]` F for t≥2; mixed design+book/joins F; multiplicity dilutes. Remaining formal gap: book/ring/join classification |
 | Subquadratic piece | **follows from Decomposition**: `e≤O(m)+(√3/2)m_D^{3/2}+O(m_D)≤(√3/2)m^{3/2}+O(m)` |
 | Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on the subquadratic piece |
 | KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
