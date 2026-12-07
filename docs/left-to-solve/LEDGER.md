@@ -56,10 +56,11 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **Lemma B dichotomy**: a high-W high-codegree 2-cut piece
-is either separated and linear, or non-separating and creates `F`. Lemma A
-(`W=o(m)` ⇒ subquadratic) is proved; the 4-lemma is closed, spread 4/5 is
-zero, line books dilute, cross-core and outside-outside terms are proved).
+proving the final **subquadratic piece** lemma
+`e≤(√3/2+o(1))m^{3/2}` for every F-free high-codegree 2-cut piece. Lemma A
+(`W=o(m)`) is proved; Lemma B (high-W linear) is false via the
+`K_9∨I_M`+`PG(2,q)` 3-sum at coefficient 0.354. The 4-lemma is closed,
+spread 4/5 is zero, line books dilute, cross-core/outside-outside are proved).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -282,6 +283,14 @@ boundaries, not by an idle watcher.
   that a high-W book attached through a **non-separating** interface creates
   `F`; separated attachments reduce to the known linear families. Worker
   resumed on the dichotomy; commit `7411aeb81f`.
+  Fifteenth pass: **Lemma B is false** — `K_9∨I_M` 3-sum `PG(2,q)` is
+  3-connected, has a codegree-`(M+7)` pair, `W=Θ(M²)`, and is F-free at
+  `M=12,q=3` (`n=44`, `e=196`, coefficient 0.6715, SAT UNSAT 1260 s); with
+  `M~q→∞`, `e~q³=ω(m)`, `W=Ω(m)`, coefficient 0.354. The correct final lemma
+  is the **subquadratic piece**: every F-free high-codegree 2-cut piece has
+  `e≤(√3/2+o(1))m^{3/2}`. Lemma A covers `W=o(m)`; the high-W nonlinear
+  0.354 family is harmless; the dense `P_9` 3-sum at 0.86 creates `F`. Worker
+  resumed; commit `3cd88745b9`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1317,3 +1326,8 @@ not their branches.
   attached through a non-separating interface creates `F`; separated
   attachments are the known linear families. Worker resumed; commit
   `7411aeb81f`.
+- 2026-12-07 - `ERDOS713-CHECK` fifteenth pass: Lemma B is false via the
+  `K_9∨I_M` + `PG(2,q)` 3-sum (3-connected, codegree-(M+7), `W=Θ(M²)`,
+  F-free at coefficient 0.354). The correct final lemma is the
+  **subquadratic piece** `e≤(√3/2+o(1))m^{3/2}`. Worker resumed; commit
+  `3cd88745b9`.
