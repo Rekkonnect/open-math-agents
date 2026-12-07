@@ -524,6 +524,16 @@ the 2-cut of `F` lets a small book combine with a large `P_Q` block, but the
 counterexample, and the 2-sum tests above show that the obvious constructions
 of such a block create `F`.  This is the minimal lemma the lead needs.
 
+The 2-sum mapping identifies the exact mechanism.  `F` has a 2-cut `{a,s}`
+whose removal leaves components of sizes **17** and **3**; the 3-vertex
+component is the star `{t,w50,w51}` (a `K_{1,2}`), which any codegree-4 book
+can supply, and the 17-vertex component must sit in the dense `P_Q`-like part.
+Thus (CF-block') is equivalent to: a 2-connected `F`-free dense part cannot
+supply the 17-vertex `F`-2-cut component when it is attached to a
+codegree-≥4 book.  The column-confinement/spectral bounds are the natural
+tools: they must rule out the 2-connected attachment of the book, not just
+the bridge/cut-vertex attachment that produced the (CF) counterexample.
+
 ### 3.3.2 `K_9 ∨ I_M` is `F`-free for every `M` (hand proof)
 
 Let the host be a clique `A` of size 9 joined to an independent set `B` of size
