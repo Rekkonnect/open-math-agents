@@ -125,10 +125,16 @@ e = Q(Q^2-3)/6,   e/N^(3/2) = (sqrt(3)/2)(1 - 3/Q^2).
 For `Q = 9` and `Q = 27` the exact simple-graph codegree distributions are
 
 ```
-Q=9 : n=27  e=117  codegrees {0:27,1:18,2:36,3:270}  S=972   L=81   M=0 W=0
+Q=9 : n=27  e=117  codegrees {0:27,1:18,2:36,3:270}  S=900   L=81   M=0 W=0
 Q=27: n=243 e=3267 codegrees {0:972,1:27,2:648,3:27756}
                                                    S=84591 L=1647 M=0 W=0
 ```
+
+The `S` column is the simple-graph sum `Σ_p c(p)`, with loops deleted.  For
+`Q=9` the full adjacency including the 9 loops has `S=972`; the simple graph
+has `S=900`, which is the sum relevant to the charging inequality.  The
+inequality gives `900 ≤ 1053 - 54 = 999` for `Q=9`, and
+`84591 ≤ 88209 - 1098 = 87111` for `Q=27`.
 
 Thus `P_Q` has `W = 0` and `M = 0`: every pair has at most one completion.
 This is not an accident of small `Q`; see 2.2.
