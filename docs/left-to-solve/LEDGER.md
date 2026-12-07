@@ -56,11 +56,11 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **Decomposition** lemma rigorously: every F-free graph with
-codegree≥4 splits into a linear high-codegree part and a `K_{2,4}`-free
-remainder. The `B`/`D` definition, complete bipartite/ring/join/K11/bridge/PG
-classification and blow-up thresholds support it; this implies the
-subquadratic piece, `W=o(n²)`, and the target assembly).
+proving the final **Decomposition** lemma via the `K_{10,12}` cap: a
+nonlinear high-codegree core either contains `K_{10,12}⊃F` or is
+linear/bounded. The `B`/`D` split, complete bipartite/ring/join/K11/bridge/PG
+classification, blow-up thresholds and ring+cross `K_{k,k}` cap support it;
+this implies the subquadratic piece, `W=o(n²)`, and the target assembly).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -307,6 +307,12 @@ boundaries, not by an idle watcher.
   bounded/linear range. No counterexample with a nonlinear high-codegree core
   plus a `K_{2,4}`-free remainder was found. Worker resumed on the rigorous
   proof; commit `be3a219ea7`.
+  Eighteenth pass: the **`K_{10,12}` cap** — a nonlinear high-codegree core
+  either contains `K_{10,12}⊃F` or is bounded/linear. Complete bipartite
+  cores have `min≤9` or `max≤11`; ring, `K_9∨I_M`, `K_{11,11}`, bridge and
+  the PG core are linear/bounded; ring+cross `K_{k,k}` is F-free only for
+  `k≤11`, where `e=108k+k²=O(k)`. No counterexample. Worker resumed on the
+  rigorous cap proof; commit `3738916890`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1357,3 +1363,8 @@ not their branches.
   (complete bipartite classification, ring, `K_9∨I_M`, `K_{11,11}`, bridge,
   PG core, blow-up thresholds). The rigorous proof of Decomposition remains;
   worker resumed; commit `be3a219ea7`.
+- 2026-12-07 - `ERDOS713-CHECK` eighteenth pass: the **K_{10,12} cap** shows
+  a nonlinear high-codegree core either contains `K_{10,12}⊃F` or is
+  linear/bounded; ring+cross `K_{k,k}` is F-free only for `k≤11`. No
+  counterexample; worker resumed on the rigorous cap proof; commit
+  `3738916890`.
