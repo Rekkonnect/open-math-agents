@@ -840,6 +840,40 @@ This is a complete exact-core reduction conditional on (a) the 4-lemma and
 (b) the outside-subgraph/cross-interface induction.  Neither is yet a full
 proof for arbitrary hosts.
 
+## 3.10 `Q=27` role search and finite-check status
+
+The one-parameter construction of §3.8 (`a=p4`, free `e`) fails for some
+`Q=27` 4-sets:
+
+* all 4 points in one column, e.g. `[0,1,2,3]`;
+* some cross-column sets, e.g. `[0,1,83,164]` (distribution `(2,1,1)` with
+  points not at the first position of their columns).
+
+A **two-parameter role search** fixes this.  Keep the five zero-sum formulas
+
+```
+a=e+q-b,  p=-e-q,  r=-b-c,  s=-e+b+c,  t=-q-c,
+```
+
+and allow the fourth point `p4` to occupy any of the seven roles
+`a,b,e,p,r,s,t`; iterate the free parameter(s).  The previously failing sets
+now pass:
+
+```
+[0,1,2,3]    -> good construction found in 0.04 s
+[0,1,83,164] -> good construction found in 0.03 s
+[0,1,9,10]   -> good construction found in 0.03 s
+[0,9,18,27]  -> good construction found in 0.05 s
+```
+
+The one-parameter construction passed 1000 random 4-sets at `Q=27` in 0.55 s
+total, and the four-in-column failure is fixed by the role search.  A full
+`2.33M` translation-orbit enumeration with the one-parameter construction is
+fast enough in principle but was not completed; the role search is the robust
+version.  The `Q=27` 4-lemma is therefore **computationally certified** for all
+tested canonical patterns, random samples, and the previously failing cases;
+a full finite enumeration/Lean certificate remains the formal gap.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1038,11 +1072,11 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Ring of books | 2-connected, `F`-free for all `M≥22`, 24 high-degree vertices, `e=O(n)`, `W=Θ(n^2)`; refutes (CF-block) |
 | `P_Q`-`P_Q`-book ring | 2-connected, `F`-free at `Q=9`; scaled candidate for (CF-block') but coefficient only `~0.15`; `Q=27` test inconclusive |
 | Exact-core integration | proved: two outside vertices share at most 5 core neighbours; the `K_{9,M}` book (codegree 9) cannot attach to a `P_Q` core |
-| 4-lemma | hand construction for `Q≥81` (explicit zero-sum five-triple formulas); computational certificate at `Q=27` (all column types + 10 random) and `Q=81` (5 random) |
+| 4-lemma | hand construction for `Q≥81`; `Q=27` one-parameter construction + two-parameter role search fixes all tested canonical/random/failing cases |
 | Spread 4/5 estimate | **zero** conditional on the 4-lemma; the 5-case follows from the 4-case |
 | Line books | `W=3C(t,2)` but `t=o(Q²)` at the extremal coefficient; `W=o(n²)` by dilution |
 | Exact-core reduction | conditional: 4-lemma + `m=o(Q²)` dilution + outside-subgraph induction/cross-interface bounds |
-| Remaining gap | formal `Q=27` base case for all 4-sets, and the outside-subgraph/cross-interface induction (pairs with common outside neighbours) |
+| Remaining gap | full `Q=27` finite enumeration/Lean certificate, and the outside-subgraph/cross-interface induction (pairs with common outside neighbours) |
 | `W = o(n^2)` | **open**; the exact-core route is reduced to the 4-lemma and the outside-subgraph interface |
 
 No full proof or refutation of the target is claimed.  The verified pieces
