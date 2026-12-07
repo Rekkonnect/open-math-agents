@@ -1826,6 +1826,21 @@ The t-fold hexagon evades every step:
   large sides and their small sides are disjoint.
 * `e(B) = omega(|B|)`, so no choice of the constant 20 works.
 
+Tool-by-tool:
+
+| tool | why it does not bite on `G_t(q)` |
+|---|---|
+| F 2-cut `{a,s}` (17+3) | `G_t(q)` is 2-connected (the 1-fold `H(q)` is 3-connected); there is no separating cut to host the 3-vertex star |
+| K9 fringe matching | books have small side `t <= 9`, not 9; a point on a line has all `t` copies as neighbours, and no outside vertex has two large-side neighbours |
+| complete bipartite classification | `G_t(q)` is not complete bipartite; it is a union of `K_{t,q+1}` books |
+| cross-book `K_{10,12}` cap | shared vertices are on the large sides; the small sides (copies) are disjoint, so no `K_{k,k}` cross core is formed |
+| column confinement / spectral | `G_t(q)` has no `P_Q` coset structure; the spectral identity is specific to the coset host |
+
+Bruck–Ryser and Feit–Higman constrain the existence of designs and
+generalized polygons, but they do not help here: `H(q)` exists for every
+prime power `q`, and its `F`-freeness is a girth/copy-count phenomenon, not
+a design-existence obstruction.
+
 The missing family is exactly: **unions of books `K_{a,M}` with `a <= 9`
 whose large sides are glued in a linear (or partial linear) space**.  When the
 underlying space is a projective plane, affine plane, Witt design, or a net

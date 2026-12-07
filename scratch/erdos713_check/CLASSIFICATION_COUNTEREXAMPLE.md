@@ -97,7 +97,19 @@ book/ring/join list: it is a union of books `K_{t, q+1}` whose **large** sides
 (the point sets of lines) are glued in a linear space; the small sides (the
 `t` copies) are disjoint.  The K9-fringe lemma and the `K_{10,12}` cross-book
 cap do not apply, because the small side is `t <= 9`, not 9, and the shared
-vertices are on the large side.
+vertices are on the large side.  The F 2-cut does not split it (the graph is
+2-connected), and the column-confinement/spectral identities are specific to
+the `P_Q` coset host.
+
+Tool-by-tool:
+
+| tool | why it does not bite |
+|---|---|
+| F 2-cut `{a,s}` (17+3) | `G_t(q)` is 2-connected; no separating cut |
+| K9 fringe matching | small side `t <= 9`, not 9 |
+| complete bipartite classification | not complete bipartite |
+| cross-book `K_{10,12}` cap | shared vertices are on the large sides; small sides disjoint |
+| column confinement / spectral | no `P_Q` coset structure |
 
 ## Why the target is not refuted
 
