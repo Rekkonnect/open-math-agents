@@ -56,12 +56,11 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **Decomposition** lemma: every F-free graph with codegree≥4
-splits into a linear high-codegree part and a `K_{2,4}`-free remainder. This
-implies the subquadratic piece, `W=o(n²)`, and the target assembly. Lemma A is
-proved, Lemma B is false via the `K_9∨I_M`+`PG(2,q)` 3-sum, the 4-lemma is
-closed, spread 4/5 is zero, line books dilute, cross-core/outside-outside are
-proved).
+proving the final **Decomposition** lemma rigorously: every F-free graph with
+codegree≥4 splits into a linear high-codegree part and a `K_{2,4}`-free
+remainder. The `B`/`D` definition, complete bipartite/ring/join/K11/bridge/PG
+classification and blow-up thresholds support it; this implies the
+subquadratic piece, `W=o(n²)`, and the target assembly).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -300,6 +299,14 @@ boundaries, not by an idle watcher.
   subquadratic piece and the cross-outside estimate. Known families fit:
   the high-W nonlinear `K_9∨I_M`+`PG(2,q)` family is a linear book plus a
   `PG` remainder. Worker resumed on Decomposition; commit `e2a87ea069`.
+  Seventeenth pass: with `B` the union of high-codegree pairs and their common
+  neighbourhoods, `D=G−B` has max codegree≤3 by maximality, hence is
+  `K_{2,4}`-free. `B` is linear on all known families: complete bipartite
+  classification (`min≤9` or `max≤11`), ring, `K_9∨I_M`, `K_{11,11}`, bridge,
+  PG core; blow-ups `K_{2,4}[K_t]`/`K_{2,3}[K_t]` are F-free only in the
+  bounded/linear range. No counterexample with a nonlinear high-codegree core
+  plus a `K_{2,4}`-free remainder was found. Worker resumed on the rigorous
+  proof; commit `be3a219ea7`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1345,3 +1352,8 @@ not their branches.
   codegree≥4 pair splits into a linear high-codegree part and a
   `K_{2,4}`-free remainder. This implies the subquadratic piece and the
   cross-outside estimate. Worker resumed; commit `e2a87ea069`.
+- 2026-12-07 - `ERDOS713-CHECK` seventeenth pass: the `B`/`D` decomposition
+  gives `D` max codegree≤3 by maximality; `B` is linear on all known families
+  (complete bipartite classification, ring, `K_9∨I_M`, `K_{11,11}`, bridge,
+  PG core, blow-up thresholds). The rigorous proof of Decomposition remains;
+  worker resumed; commit `be3a219ea7`.
