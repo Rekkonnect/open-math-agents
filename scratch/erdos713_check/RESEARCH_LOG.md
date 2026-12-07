@@ -1341,6 +1341,42 @@ The remaining formal gap is the structural classification itself.  If it
 holds, Decomposition, the subquadratic piece, cross-outside, and exact-core
 `W=o(n²)` follow.
 
+## 3.24 Blow-up PG(2,3)[K_t] contains F for t>=2
+
+The natural nonlinear incidence blow-up that could exceed the threshold is
+`PG(2,3)[K_t]` (each point/line replaced by `t` twins, complete bipartite
+between incident fibers).
+
+```
+t=2: n=52,  e=208,  coeff 0.555, F True 0.03 s
+t=3: n=78,  e=468,  coeff 0.679, F True 0.07 s
+t=4: n=104, e=832,  coeff 0.785, F True 0.09 s
+t=5: n=130, e=1300, coeff 0.877, F True 0.14 s
+```
+
+The `t=5` blow-up already exceeds `√3/2` (0.877) and contains `F`; the
+F-free range is `t=1`, which is the `K_{2,4}`-free `PG(2,3)` remainder.
+So incidence blow-ups do not produce new `F`-free nonlinear high-codegree
+cores: they are `F`-containing as soon as the multiplicity is at least 2.
+
+This completes the nonlinear incidence tests:
+
+- designs (Witt `S(4,5,11)`, 4-fold `PG(2,3)`) contain `F`;
+- generalized polygons are codegree ≤1 (`K_{2,4}`-free remainder);
+- blow-ups `PG(2,3)[K_t]` contain `F` for `t≥2`;
+- multiplicity dilution `~1/√t` for covers.
+
+No `F`-free nonlinear high-codegree core outside the book/ring/join families
+was found. Classification remains the final formal gap; the evidence is
+now:
+
+```
+books (K_{9,M}, K_9∨I_M, K_{11,11}, bridge) -> linear
+rings/joins -> linear
+designs/generalized polygons/blow-ups -> F or K_{2,4}-free
+cross-book K_{k,k}, k>=12 -> K_{10,12}⊃F
+```
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1546,7 +1582,7 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Linear piece lemma | **false**: `PG(2,q)` 3-sum with `K_{2,4}` is `F`-free at `q=3,5,7`, codegree 4, `e=ω(n)` (coefficient 0.354) |
 | Lemma A (W=o(m)) | **proved**: charging inequality + Cauchy gives `e≤(√3/2)m^{3/2}+O(√(mW))= (√3/2+o(1))m^{3/2}` |
 | Lemma B (high W) | **false**: `K_9 ∨ I_M` + `PG(2,q)` 3-sum is `F`-free at `M=12,q=3` (UNSAT 1260 s), high-W (`W=Θ(M²)`), `e=ω(m)` for `M~q`, coefficient 0.354 |
-| Decomposition | **proof sketch**: B is a union of books (min≤9 or max≤11), rings/joins, and a bounded PG core. Book fringe degree ≤10 (K9 fringe/K11), cross-book fringe ≤11 books (else `K_{12,12}⊃K_{10,12}⊃F`), so every fringe vertex has degree ≤20 and `e(B)≤20|B|+O(1)`. Design cores (Witt S(4,5,11) n=77,e=330; 4-fold PG(2,3) n=65,e=208) contain F; generalized polygons have codegree ≤1 (K_{2,4}-free remainder); multiplicity dilutes. Remaining formal gap: the book/ring/join classification |
+| Decomposition | **proof sketch**: B is a union of books (min≤9 or max≤11), rings/joins, and a bounded PG core. Book fringe degree ≤10 (K9 fringe/K11), cross-book fringe ≤11 books (else `K_{12,12}⊃K_{10,12}⊃F`), so every fringe vertex has degree ≤20 and `e(B)≤20|B|+O(1)`. Design cores (Witt S(4,5,11); 4-fold PG(2,3)) contain F; generalized polygons codegree≤1; `PG(2,3)[K_t]` contains F for t≥2 (t=5 coeff 0.877); multiplicity dilutes. Remaining formal gap: book/ring/join classification |
 | Subquadratic piece | **follows from Decomposition**: `e≤O(m)+(√3/2)m_D^{3/2}+O(m_D)≤(√3/2)m^{3/2}+O(m)` |
 | Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on the subquadratic piece |
 | KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
