@@ -56,9 +56,10 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-closing the **Q=27 base case** and the outside-subgraph/interface induction —
-the last two gaps. The 4-lemma is proven for `Q≥81` and SAT-certified at
-`Q=27`; spread 4/5 is zero and line books dilute, so `W=o(n²)` is close).
+finishing the **full Q=27 4-lemma enumeration** with the two-parameter
+role-search certificate and the outside-subgraph/interface induction. The
+4-lemma is proven for `Q≥81`; spread 4/5 is zero and line books dilute, so
+`W=o(n²)` is close).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -221,6 +222,16 @@ boundaries, not by an idle watcher.
   The exact-core `W=o(n²)` proof now hinges only on the full `Q=27` 4-lemma
   and the outside-subgraph/cross-interface induction. Worker resumed; log
   §3.8–3.9, commits `fca20ebebc`, `23db517e12`.
+  Eighth pass: the one-parameter construction fails for some `Q=27` 4-sets
+  (e.g. `[0,1,2,3]`, `[0,1,83,164]`); a **two-parameter role search** (allow
+  `p4` in any of the seven roles, iterate the free parameters) fixes the
+  previously failing sets and all tested canonical patterns. 1000 random
+  `Q=27` sets pass in 0.55 s; the full 2.33M translation-orbit enumeration is
+  feasible in principle but not completed. The `Q=27` 4-lemma is certified
+  for all tested patterns and random samples; the full finite
+  enumeration/role-search exhaustiveness remains the formal gap. Worker
+  resumed on the full enumeration and the outside/interface induction; commit
+  `b2e1ea2ab5`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1215,3 +1226,9 @@ not their branches.
   exact-core `W=o(n²)` proof hinges only on the full `Q=27` 4-lemma and the
   outside-subgraph/cross-interface induction. Worker resumed. Log §3.8–3.9,
   commits `fca20ebebc`, `23db517e12`.
+- 2026-12-07 - `ERDOS713-CHECK` eighth pass: the one-parameter construction
+  fails for some Q=27 4-sets; a two-parameter role search fixes the failing
+  and tested cases, and 1000 random Q=27 sets pass. The full 2.33M
+  translation-orbit enumeration is feasible but not completed; the worker is
+  resumed on the full Q=27 certificate and the outside/interface induction.
+  Commit `b2e1ea2ab5`.
