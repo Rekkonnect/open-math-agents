@@ -56,9 +56,9 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-currently attacking **(CF-block-rel)**, the weighted dilution lemma that
-survives the refutations of (CF) and (CF-block) and implies the decisive
-`W=o(n²)` gap).
+currently attacking the **spread 4/5-codegree estimate**, the final
+quantitative gap after the exact-core integration lemma, which implies the
+decisive `W=o(n²)` gap).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -190,6 +190,16 @@ boundaries, not by an idle watcher.
   structures is `o(n²)`; equivalently a high-codegree structure with
   `W=Θ(n_B²)` has `o(n)` vertices or coefficient `o(1)` (dilution). Worker
   resumed on it. Notes `#1657526`, `#1658366`, `#1666298`, `#1666338`.
+  Fifth pass: **exact-core integration lemma** — if `G` is F-free with a full
+  `P_Q` core (`Q≥27`) and outside `x,y` have ≥6 common core neighbours, then
+  `F`; proof via column confinement (≥6 forces both into one column; four
+  points contain a non-collinear triple; sharpened construction). Hence
+  `K_{9,M}` cannot attach to a `P_Q` core. Remaining gap: **spread
+  4/5-codegree pairs** whose common core neighbourhood has size 4 or 5 and is
+  spread across ≥2 columns; their total `W` must be `o(n²)` at the extremal
+  coefficient. Worker resumed on it; the desk note limit is reached, so the
+  lemma is in `scratch/erdos713_check/RESEARCH_LOG.md` §3.6 and commit
+  `8327c4208d`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1166,3 +1176,9 @@ not their branches.
   **(CF-block-rel)**: at the extremal coefficient, total `W` of 2-connected
   high-codegree structures is `o(n²)` (dilution of high-`W` blocks). Worker
   resumed on it. Notes `#1657526`, `#1658366`, `#1666298`, `#1666338`.
+- 2026-12-07 - `ERDOS713-CHECK` fifth pass: exact-core integration lemma —
+  ≥6 common core neighbours force `F` for a full `P_Q` core (`Q≥27`), so
+  `K_{9,M}` cannot attach; remaining gap is the **spread 4/5-codegree**
+  estimate (common core neighbourhood size 4/5 across ≥2 columns). Worker
+  resumed on it; note limit reached, lemma in research log §3.6 /
+  `8327c4208d`.
