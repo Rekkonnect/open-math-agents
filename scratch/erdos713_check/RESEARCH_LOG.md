@@ -2168,12 +2168,17 @@ The bridge family shows the quantitative trade-off
 
 > **(B2-quant)** `W <= C (sqrt(3)/2 - e/m^{3/2})^2 m^2 + o(m^2)`
 
-is sharp.  `K_{9,M}` has ratio about 6, the bridge at `alpha=1` about 7.9,
-so `C=10` is plausible.  B2-quant implies W-ext and hence the subquadratic
-piece and the arithmetic-stability chain.  The exact remaining structural
-work is the **overlapping interface** of §3.12/§3.16 (a high-W structure
-sharing >=4 common neighbours, or three non-collinear common neighbours, with
-a dense `P_Q`-like core contains `F`).
+is sharp asymptotically.  The `K_{9,M}` book has asymptotic ratio about 6,
+the bridge at `alpha=1` about 7.9, so an asymptotic constant `C` around 10 is
+plausible.  **A uniform all-`m` constant is false**: `K_{9,M}` crosses the
+`sqrt(3)/2` coefficient at `M ~ 77.754`, where the gap is 0 while
+`W/m^2 ~ 3.568`, so the ratio diverges at that finite size.  The statement
+must be asymptotic (`m >= m0`) or carry an `o(m^2)` term that absorbs the
+finite crossing.  B2-quant in that form implies W-ext and hence the
+subquadratic piece and the arithmetic-stability chain.  The exact remaining
+structural work is the **overlapping interface** of §3.12/§3.16 (a high-W
+structure sharing >=4 common neighbours, or three non-collinear common
+neighbours, with a dense `P_Q`-like core contains `F`).
 
 ## 10.4 Ten mechanisms for this round
 
@@ -2186,7 +2191,7 @@ a dense `P_Q`-like core contains `F`).
 | 5 | If B2 fails, explicit family and target check | bridge family: coefficient -> sqrt(3)/2 as alpha->0, W/m^2 ->0; parity family: coefficient ->0.  Target not refuted |
 | 6 | Keep Q=27, 4-lemma, charging, prior lemmas | `verify_q27_4lemma_sat.py` 24/24; `charging.py` zero failures; `good_triples.py` all zero-sum |
 | 7 | Lean finite/algebraic pieces | `FinitePieces.lean` compiles; no formalization of B2 (it is false) |
-| 8 | Isolate exact sublemma and test numerically | W-ext / B2-quant / overlapping interface; bridge table gives ratio ~8/3, C=10 plausible |
+| 8 | Isolate exact sublemma and test numerically | W-ext / B2-quant / overlapping interface; bridge ratio ~8/3, asymptotic C~10; finite K_{9,M} crossing blocks a uniform constant |
 | 9 | F 2-cut structure | all four 2-cuts are same-part; parity obstruction for bipartite 2-sums |
 | 10 | Do not claim W=o(n^2) or target | complied; target remains conditional on W-ext |
 
@@ -2197,7 +2202,7 @@ a dense `P_Q`-like core contains `F`).
 | B2 (`W=Omega(m^2)` => `e=O(m)`) | **FALSE**: bridge scaling §10.1; parity 2-sum §10.2 |
 | Block-local B2 (2-connected) | **FALSE**: parity 2-sum with the 4-fold GH |
 | W-ext (extremal W bound) | **open**, the correct remaining lemma |
-| B2-quant (quadratic stability) | **open**, sufficient for W-ext; bridge ratio 8/3, C=10 plausible |
+| B2-quant (quadratic stability) | **open**, sufficient for W-ext; bridge ratio 8/3; asymptotic C~10, but a uniform all-m constant is false (K_{9,M} crossing) |
 | Overlapping interface / 4-lemma | Q=27 24/24 certificate; hand proof Q>=81; the correct structural tool |
 | Subquadratic piece | conditional on W-ext (or B2-quant); B2 is false |
 | `W=o(n^2)` | **conditional on W-ext**; no claim |

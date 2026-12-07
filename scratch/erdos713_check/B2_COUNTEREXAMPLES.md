@@ -150,10 +150,14 @@ A quantitative version, consistent with all known examples:
 > `W <= C (sqrt(3)/2 - e/m^{3/2})^2 m^2 + o(m^2)`.
 
 The bridge family has ratio `W/(gap^2 m^2) -> 8/3` as `alpha -> 0`; the
-`K_{9,M}` book has ratio about `6`, and the bridge at `alpha=1` about `7.9`,
-so `C = 10` is a plausible constant.  B2-quant would imply W-ext, and hence
-the subquadratic piece and the arithmetic-stability chain, without the false
-B2.
+`K_{9,M}` book has asymptotic ratio about `6`, and the bridge at `alpha=1`
+about `7.9`, so an asymptotic constant `C` around 10 is plausible.  **A
+uniform all-`m` constant is false:** `K_{9,M}` crosses the `sqrt(3)/2`
+coefficient at `M ~ 77.754`, where the gap is 0 while `W/m^2 ~ 3.568`, so the
+ratio diverges at that finite size.  The quantitative statement must be
+asymptotic (`m >= m0`) or include an `o(m^2)` term that absorbs the finite
+crossing.  B2-quant in that asymptotic form would imply W-ext, and hence the
+subquadratic piece and the arithmetic-stability chain, without the false B2.
 
 The exact remaining structural work is the **overlapping interface**: a
 high-`W` structure sharing `>=4` common neighbours (or three non-collinear
