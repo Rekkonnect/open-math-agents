@@ -57,10 +57,11 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
 proving the final **high-codegree core classification**: every core is a
-union of books/rings/joins of the known types. The Decomposition sketch has
-explicit constants (`e(B)≤20|B|+O(1)`), the `K_{10,12}` cap, 4-lemma,
-Lemma A, subquadratic and cross-outside estimates; the classification is the
-last gap before `W=o(n²)` and the target assembly).
+union of books/rings/joins of the known types, with no other nonlinear
+F-free component. The Decomposition sketch has explicit constants
+(`e(B)≤20|B|+O(1)`), the `K_{10,12}` cap, design-core tests (Witt,
+4-fold PG) and all prior lemmas; the classification is the last gap before
+`W=o(n²)` and the target assembly).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -320,6 +321,12 @@ boundaries, not by an idle watcher.
   every high-codegree core is a union of books/rings/joins of the known
   types, with no other nonlinear component. Worker resumed; commit
   `a07e52053f`.
+  Twentieth pass: design cores tested — the Witt `S(4,5,11)` (`n=77`,
+  `e=330`, codegree 12) and the 4-fold `PG(2,3)` (`n=65`, `e=208`,
+  codegree 4) both contain `F` (SAT 0.05 s). No counterexample; Classification
+  is supported by books, rings, joins, bounded PG cores, blow-up thresholds
+  and designs. The formal classification remains the final gap. Worker
+  resumed; commit `120412a08b`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1380,3 +1387,7 @@ not their branches.
   `e(B)≤20|B|+O(1)`. The final formal gap is the classification of every
   high-codegree core as a union of books/rings/joins of the known types.
   Worker resumed; commit `a07e52053f`.
+- 2026-12-07 - `ERDOS713-CHECK` twentieth pass: the Witt `S(4,5,11)` and
+  4-fold `PG(2,3)` design cores both contain `F`; no counterexample. The
+  formal Classification remains the final gap, supported by books/rings/
+  joins/bounded PG/blow-ups/designs. Worker resumed; commit `120412a08b`.
