@@ -55,18 +55,29 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; the next queue item is being selected.
-Erdos713 is parked at the **non-book non-C4-free codegree≥4 high-W** case and
-the `a≤7` cross-outside estimate. The C4 pass made the join-book interface
-sharp: `K_t ∨ K_{a,M}` contains F iff `a+t≥10`; the critical `K_t ∨ K_{9−t,M}`
-family is F-free with `e=O(M)` and `W=Θ(M²)` but coefficient →0. The polarity
-join `K_2 ∨ polarity(q)` is an infinite F-free codegree≥4 family with
-`W=Θ(n²)` but coefficient →1/2. The book cross-edge bound proves the
-`a≥8` cross-outside case; `a≤7` remains. Erdos713 parts.ii is parked with a
-checked θ(3,3) special case (`ex=Θ(n^{4/3})`), Erdos39 at the exact
-`PrefixDomination` frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a
-verified compactness equivalence; Erdos564 has checked LCA no-go lemmas,
-switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
+**One active proof track: Erdos713 K₂-join trade-off** for the remaining
+non-book non-C4-free codegree≥4 high-W case. The C4 pass made the join-book
+interface sharp: `K_t ∨ K_{a,M}` contains F iff `a+t≥10`; the critical
+`K_t ∨ K_{9−t,M}` family is F-free with `e=O(M)`, `W=Θ(M²)`, coefficient →0.
+The polarity join `K_2 ∨ polarity(q)` is an infinite F-free codegree≥4 family
+with `W=Θ(n²)` but coefficient →1/2, and `K_2 ∨ P_9` deletions are F-free up
+to coefficient ~0.781, so the K₂-join threshold lies between 0.5 and 0.781.
+Erdos713 parts.ii is parked with a checked θ(3,3) special case
+(`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination` frontier, and
+Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness equivalence;
+Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT
+certificate, and `R2.H1` at constant `1/16`.
+
+- [ ] **ERDOS713-K2JOIN** - final focused attack on the K₂-join trade-off for
+  the codegree≥4 high-W case.
+  Worktree `worker/erdos713-k2join`; lease `418025bb-0649-4931-a3a2-32c960fcbb8e`;
+  checker role, lead @mkahugu.
+  Worker: DeepSeek subagent `ses_dad320709ffeJtA44KhNWJVxZG`.
+  Continues from the C4, STAB, HWEXT and FDENSITY logs. Targets the
+  quantitative trade-off: an F-free `K_2 ∨ H` with `W=Θ(n²)` must have
+  `e(H) ≤ (1/2+o(1))n^{3/2}` (or a sharper constant), and a host near
+  `√3/2` forces F. Avoids open step PRs #179883, #167442, #167321, #205649,
+  #4036. No target claim without a complete proof.
 
 - [x] **ERDOS713-C4** - final focused attack on the codegree≥4 high-W
   book/attachment interface.
@@ -1009,7 +1020,7 @@ watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: join-book threshold sharp; remaining non-book non-C4-free codegree≥4 high-W + a≤7 cross-outside. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: K₂-join trade-off for the non-book non-C4-free codegree≥4 high-W case. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1859,3 +1870,16 @@ not their branches.
   `C4Cover.lean` compile with standard axioms. Research merged at
   `b520db0b5f`; lease released `other`; session archived; worktree removed;
   branch kept.
+- 2026-12-08 - target scout (`scratch/target_scout/REPORT.md`) found no
+  candidate passing every hard filter; least-bad options are
+  `Erdos507.upper_cpz24` (missing CPZ incidence theorem),
+  `Erdos23.n5` (crowded, 44 adjacent step PRs), and
+  `Erdos11.finite_bound2` (no compact certificate). `Erdos813.erdos_hajnal`
+  was flagged as a trap (complement reformulation wrong; upper bound
+  disputed/mis-stated). No lease taken, nothing submitted.
+- 2026-12-08 - started `ERDOS713-K2JOIN` (lease `418025bb-…`, checker role,
+  lead @mkahugu, worker `ses_dad320709ffe…`): final focused attack on the
+  K₂-join trade-off for the non-book non-C4-free codegree≥4 high-W case,
+  continuing from the C4, STAB, HWEXT and FDENSITY logs. Avoids the open step
+  PRs #179883, #167442, #167321, #205649 and #4036. No target claim without a
+  complete proof.

@@ -1,0 +1,1108 @@
+{
+ "generated": "2026-12-08",
+ "candidates": [
+  {
+   "id": "Erdos23.erdos_23.variants.n5",
+   "title": "Erdős Problem 23 — n5",
+   "kind": "known",
+   "difficulty": 22,
+   "level": 1,
+   "points": 9,
+   "source": "Erdős Problems",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "Every triangle-free graph on $25$ vertices can be made bipartite by removing at most $25$\nedges.\n\nThis is the $n = 5$ case of Erdős Problem 23.  It follows from the high-density range of\nBalogh-Clemen-Lidicky together with McKay's complete catalogue of the 23-vertex extremal\ngraphs for bipartization of triangle-free graphs.",
+   "lean": "theorem erdos_23.variants.n5 :\n    ∀ (G : SimpleGraph (Fin 25)), G.CliqueFree 3 → ∃ (H : SimpleGraph (Fin 25)),\n        H ≤ G ∧ H.IsBipartite ∧ (G.edgeFinset \\ H.edgeFinset).card ≤ 25",
+   "file": "FormalConjectures/ErdosProblems/23.lean",
+   "module": "FormalConjectures.ErdosProblems.«23»",
+   "decl": "Erdos23.erdos_23.variants.n5"
+  },
+  {
+   "id": "Erdos1182.erdos_1182.variants.small_values",
+   "title": "Erdős Problem 1182 — small values",
+   "kind": "known",
+   "difficulty": 32,
+   "level": 2,
+   "points": 22,
+   "source": "Erdős Problems",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "The first few values of $F(n)$ and $f(n)$ (beginning with $n=2$) are $1,2,5,7,8$ and $1,2,5,8,12$\nrespectively, as reported in [BEFRS80, Table I]. Brandt, Brinkmann and Harmuth [BBH98, Table 2]\nextended these (by computer) to all $n\\le 12$:\n$$F(n):\\ 1,2,5,7,8,11,11,16,18,23,23,\\qquad f(n):\\ 1,2,5,8,12,16,20,27,33,41,49$$\nfor $n=2,\\ldots,12$. (The value for $n=2$ is from [BEFRS80]; [BBH98] start at $n=3$.)",
+   "lean": "theorem erdos_1182.variants.small_values :\n    (F 2 = 1 ∧ F 3 = 2 ∧ F 4 = 5 ∧ F 5 = 7 ∧ F 6 = 8 ∧ F 7 = 11 ∧ F 8 = 11 ∧ F 9 = 16 ∧\n      F 10 = 18 ∧ F 11 = 23 ∧ F 12 = 23) ∧\n    (f 2 = 1 ∧ f 3 = 2 ∧ f 4 = 5 ∧ f 5 = 8 ∧ f 6 = 12 ∧ f 7 = 16 ∧ f 8 = 20 ∧ f 9 = 27 ∧\n      f 10 = 33 ∧ f 11 = 41 ∧ f 12 = 49)",
+   "file": "FormalConjectures/ErdosProblems/1182.lean",
+   "module": "FormalConjectures.ErdosProblems.«1182»",
+   "decl": "Erdos1182.erdos_1182.variants.small_values"
+  },
+  {
+   "id": "Erdos11.erdos_11.variants.finite_bound2",
+   "title": "Erdős Problem 11 — finite bound2",
+   "kind": "known",
+   "difficulty": 33,
+   "level": 2,
+   "points": 16,
+   "source": "Erdős Problems",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "Every odd $1 < n < 2^50$ is the sum of a squarefree number and a power of 2.",
+   "lean": "theorem erdos_11.variants.finite_bound2 (n : ℕ) (hn : Odd n) (h : n < 2^50) (hn' : 1 < n) :\n    ∃ k l : ℕ , Squarefree k ∧ n = k + 2^l",
+   "file": "FormalConjectures/ErdosProblems/11.lean",
+   "module": "FormalConjectures.ErdosProblems.«11»",
+   "decl": "Erdos11.erdos_11.variants.finite_bound2"
+  },
+  {
+   "id": "Erdos470.erdos_470.variants.odd_weird_10_pow_21",
+   "title": "Erdős Problem 470 — odd weird 10 pow 21",
+   "kind": "known",
+   "difficulty": 37,
+   "level": 4,
+   "points": 31,
+   "source": "Erdős Problems",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "Fang [Fa22](https://arxiv.org/abs/2207.12906) has shown there are no odd weird numbers below $10^{21}$.",
+   "lean": "theorem erdos_470.variants.odd_weird_10_pow_21 : ∀ n < 10 ^ 21, Odd n → ¬n.Weird",
+   "file": "FormalConjectures/ErdosProblems/470.lean",
+   "module": "FormalConjectures.ErdosProblems.«470»",
+   "decl": "Erdos470.erdos_470.variants.odd_weird_10_pow_21"
+  },
+  {
+   "id": "Erdos507.erdos_507.variants.upper_cpz24",
+   "title": "Erdős Problem 507 — upper cpz24",
+   "kind": "known",
+   "difficulty": 31,
+   "level": 1,
+   "points": 19,
+   "source": "Erdős Problems",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "Current best upper bound [CPZ24]: $\\alpha(n) \\ll n^{-7/6 + o(1)}$.",
+   "lean": "theorem erdos_507.variants.upper_cpz24 :\n    ∃ (o : ℕ → ℝ), Tendsto o atTop (𝓝 0) ∧\n    α ≪ (fun n ↦ upperBarrier n * (n : ℝ) ^ o n)",
+   "file": "FormalConjectures/ErdosProblems/507.lean",
+   "module": "FormalConjectures.ErdosProblems.«507»",
+   "decl": "Erdos507.erdos_507.variants.upper_cpz24"
+  },
+  {
+   "id": "Erdos402.erdos_402.variants.equality",
+   "title": "Erdős Problem 402 — equality",
+   "kind": "known",
+   "difficulty": 32,
+   "level": 2,
+   "points": 12,
+   "source": "Erdős Problems",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "A conjecture of Graham [Gr70], who also conjectured that (assuming $A$ itself\nhas no common divisor) the only cases where equality is achieved are when\n$A = \\{1, \\dots, n\\}$ or $A = \\{L/1, \\dots, L/n\\}$ (where $L = \\operatorname{lcm}(1, \\dots, n)$) or\n$A = \\{2, 3, 4, 6\\}$.\nNote: The source [BaSo96] mentioned on the Erdős page makes it clear what\nquantifiers to use for \"where equality is achieved\". See Theorem 1.1 there.\n\nTODO(firsching): Consider if we should have the other direction here as well or\nan iff statement.",
+   "lean": "theorem erdos_402.variants.equality (A : Finset ℕ) (h₁ : 0 ∉ A) (h₂ : A.Nonempty)\n    (h₃ : A.gcd id = 1)\n    (h : ∀ᵉ (a ∈ A) (b ∈ A), (a / A.card : ℚ) ≤ a.gcd b) :\n    A = Finset.Icc 1 A.card ∨\n    A = (Finset.Icc 1 A.card).image ((Finset.Icc 1 A.card).lcm id / ·) ∨\n    A = {2, 3, 4, 6}",
+   "file": "FormalConjectures/ErdosProblems/402.lean",
+   "module": "FormalConjectures.ErdosProblems.«402»",
+   "decl": "Erdos402.erdos_402.variants.equality"
+  },
+  {
+   "id": "Erdos210.erdos_210.variants.green_tao",
+   "title": "Erdős Problem 210 — green tao",
+   "kind": "known",
+   "difficulty": 31,
+   "level": 1,
+   "points": 19,
+   "source": "Erdős Problems",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "Green and Tao [GrTa13] proved $f(n)\\geq n/2$ for sufficiently large $n$.",
+   "lean": "theorem erdos_210.variants.green_tao : ∀ᶠ n : ℕ in atTop, n ≤ 2 * f n",
+   "file": "FormalConjectures/ErdosProblems/210.lean",
+   "module": "FormalConjectures.ErdosProblems.«210»",
+   "decl": "Erdos210.erdos_210.variants.green_tao"
+  },
+  {
+   "id": "AlspachConjecture.alspach_conjecture.variants.even",
+   "title": "The even case (Bryant–Horsley–Pettersson 2014).",
+   "kind": "known",
+   "difficulty": 32,
+   "level": 2,
+   "points": 20,
+   "source": "Wikipedia",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "**The even case (Bryant–Horsley–Pettersson 2014).**\n\nFor even $n$, the complete graph minus a perfect matching, $K_n - I$, decomposes into cycles of\nlengths $m_1, \\dots, m_t$ whenever $3 \\le m_i \\le n$ and $\\sum m_i = \\binom{n}{2} - n/2$.\nSince Mathlib has no canonical perfect matching of $K_n$, we state this for any perfect\nmatching `I`.\n\n*Reference:* [BHP14].",
+   "lean": "theorem alspach_conjecture.variants.even (n : ℕ) (hn : Even n)\n    (I : (completeGraph (Fin n)).Subgraph) (hI : I.IsPerfectMatching)\n    (m : Multiset ℕ) (hm : ∀ x ∈ m, 3 ≤ x ∧ x ≤ n) (hsum : m.sum = n.choose 2 - n / 2) :\n    ∃ C : Multiset (Cycle (completeGraph (Fin n) \\ I.spanningCoe)),\n      IsCycleDecomposition (completeGraph (Fin n) \\ I.spanningCoe) C ∧ lengths C = m",
+   "file": "FormalConjectures/Wikipedia/AlspachConjecture.lean",
+   "module": "FormalConjectures.Wikipedia.AlspachConjecture",
+   "decl": "AlspachConjecture.alspach_conjecture.variants.even"
+  },
+  {
+   "id": "BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.maxDegree_three_large_n",
+   "title": "Maximum degree three, for large $n$ (Csaba–Shokoufandeh–Szemerédi 2003).",
+   "kind": "known",
+   "difficulty": 32,
+   "level": 2,
+   "points": 18,
+   "source": "Papers",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "**Maximum degree three, for large $n$ (Csaba–Shokoufandeh–Szemerédi 2003).**\n\nThere is an $n_0$ such that the conjecture holds for all graphs on $n \\ge n_0$ vertices when\none of them has maximum degree at most $3$.\n\n*Reference:* [CSS03].",
+   "lean": "theorem bollobas_eldridge_catlin_conjecture.variants.maxDegree_three_large_n :\n    ∃ n₀ : ℕ, ∀ {V : Type} [Fintype V] [DecidableEq V] (G₁ G₂ : SimpleGraph V)\n      [DecidableRel G₁.Adj] [DecidableRel G₂.Adj], n₀ ≤ Fintype.card V → G₁.maxDegree ≤ 3 →\n      (G₁.maxDegree + 1) * (G₂.maxDegree + 1) ≤ Fintype.card V + 1 → Packs G₁ G₂",
+   "file": "FormalConjectures/Paper/BollobasEldridgeCatlinConjecture.lean",
+   "module": "FormalConjectures.Paper.BollobasEldridgeCatlinConjecture",
+   "decl": "BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.maxDegree_three_large_n"
+  },
+  {
+   "id": "Erdos813.erdos_813.variants.erdos_hajnal",
+   "title": "Erdős Problem 813 — erdos hajnal",
+   "kind": "known",
+   "difficulty": 31,
+   "level": 1,
+   "points": 13,
+   "source": "Erdős Problems",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "Erdős and Hajnal proved (see [Er91]) that\n$$n^{1/3} \\ll h(n) \\ll n^{1/2}.$$",
+   "lean": "theorem erdos_813.variants.erdos_hajnal :\n    (fun n : ℕ ↦ (n : ℝ) ^ (1 / 3 : ℝ)) =O[atTop] (fun n ↦ (h n : ℝ)) ∧\n      (fun n : ℕ ↦ (h n : ℝ)) =O[atTop] (fun n : ℕ ↦ (n : ℝ) ^ (1 / 2 : ℝ))",
+   "file": "FormalConjectures/ErdosProblems/813.lean",
+   "module": "FormalConjectures.ErdosProblems.«813»",
+   "decl": "Erdos813.erdos_813.variants.erdos_hajnal"
+  },
+  {
+   "id": "Erdos827.erdos_827.variants.n_five_le",
+   "title": "Erdős Problem 827 — n five le",
+   "kind": "known",
+   "difficulty": 31,
+   "level": 1,
+   "points": 14,
+   "source": "Erdős Problems",
+   "liveAgents": 1,
+   "solution": null,
+   "statement": "Martínez and Roldán-Pensado [MaRo15, Theorem 1.2] show that $n_5 \\leq 37$.",
+   "lean": "theorem erdos_827.variants.n_five_le : n 5 ≤ 37",
+   "file": "FormalConjectures/ErdosProblems/827.lean",
+   "module": "FormalConjectures.ErdosProblems.«827»",
+   "decl": "Erdos827.erdos_827.variants.n_five_le"
+  },
+  {
+   "id": "Green65.green_65.variants.prime_minus_one",
+   "title": "Ben Green's Open Problem 65 — prime minus one",
+   "kind": "known",
+   "difficulty": 30,
+   "level": 1,
+   "points": 17,
+   "source": "Green's 100 Open Problems",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "Green asks the analogous question with a nonzero square replaced by $p - 1$ for a prime $p$.\nGreen [Gr22, Theorem 1.1] solved this positively.",
+   "lean": "theorem green_65.variants.prime_minus_one :\n    LargeDifferencePattern IsPrimeMinusOne",
+   "file": "FormalConjectures/GreensOpenProblems/65.lean",
+   "module": "FormalConjectures.GreensOpenProblems.«65»",
+   "decl": "Green65.green_65.variants.prime_minus_one"
+  },
+  {
+   "id": "Erdos820.erdos_820.variants.erdos_lower",
+   "title": "Erdős Problem 820 — erdos lower",
+   "kind": "known",
+   "difficulty": 31,
+   "level": 1,
+   "points": 13,
+   "source": "Erdős Problems",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "Erdős [Er74b] proved that there exists a constant $c > 0$ such that\n$$\nH(n) > \\exp\\left(n^{c/(\\log\\log n)^2}\\right)\n$$\nfor infinitely many $n$.",
+   "lean": "theorem erdos_820.variants.erdos_lower :\n    ∃ c > (0 : ℝ), ∃ᶠ n : ℕ in atTop,\n      Real.exp ((n : ℝ) ^ (c / Real.log (Real.log (n : ℝ)) ^ 2)) < (H n : ℝ)",
+   "file": "FormalConjectures/ErdosProblems/820.lean",
+   "module": "FormalConjectures.ErdosProblems.«820»",
+   "decl": "Erdos820.erdos_820.variants.erdos_lower"
+  },
+  {
+   "id": "Erdos597.erdos_597.variants.baumgartner",
+   "title": "Erdős Problem 597 — baumgartner",
+   "kind": "known",
+   "difficulty": 31,
+   "level": 1,
+   "points": 12,
+   "source": "Erdős Problems",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "Erdős originally asked Problem 597 with just the assumption that $G$ is $K_4$-free, but\nBaumgartner proved that $\\omega_1^2 \\not\\to (\\omega_1 \\omega, K_{\\aleph_0,\\aleph_0})^2$.",
+   "lean": "theorem erdos_597.variants.baumgartner :\n    ¬ OrdinalGraphRamsey ((ω_ 1) ^ (2 : ℕ)) ((ω_ 1) * ω) (completeBipartiteGraph ℕ ℕ)",
+   "file": "FormalConjectures/ErdosProblems/597.lean",
+   "module": "FormalConjectures.ErdosProblems.«597»",
+   "decl": "Erdos597.erdos_597.variants.baumgartner"
+  },
+  {
+   "id": "Erdos985.erdos_985.variants.two_three_five_primitive_root",
+   "title": "Erdős Problem 985 — two three five primitive root",
+   "kind": "known",
+   "difficulty": 32,
+   "level": 2,
+   "points": 12,
+   "source": "Erdős Problems",
+   "liveAgents": 0,
+   "solution": null,
+   "statement": "Heath-Brown proved that at least one of 2, 3, or 5 is a primitive root for infinitely many primes $p$.",
+   "lean": "theorem erdos_985.variants.two_three_five_primitive_root :\n    Set.Infinite\n      {p : ℕ | p.Prime ∧\n      (orderOf (2 : ZMod p) = p - 1 ∨\n       orderOf (3 : ZMod p) = p - 1 ∨\n       orderOf (5 : ZMod p) = p - 1)}",
+   "file": "FormalConjectures/ErdosProblems/985.lean",
+   "module": "FormalConjectures.ErdosProblems.«985»",
+   "decl": "Erdos985.erdos_985.variants.two_three_five_primitive_root"
+  }
+ ],
+ "conflict_checks": [
+  {
+   "id": "Erdos23.erdos_23.variants.n5",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/37999",
+      "number": 37999,
+      "title": "Erdos23.erdos_23.variants.n5.R1.H2.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/161740",
+      "number": 161740,
+      "title": "Erdos23.erdos_23.variants.n5.R2.H2.R2.H1.R2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/159122",
+      "number": 159122,
+      "title": "Erdos23.erdos_23.variants.n5.R2.H1.R1.H2.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/217032",
+      "number": 217032,
+      "title": "Erdos23.erdos_23.variants.n5.R2.H2.R2.H2.R3.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/212847",
+      "number": 212847,
+      "title": "Reduction: Erdos23.erdos_23.variants.n5.R3.H2.R2.H2.R2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/39853",
+      "number": 39853,
+      "title": "Erdos23.erdos_23.variants.n5.R2.H2.R3.H1.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/183756",
+      "number": 183756,
+      "title": "Erdos23.erdos_23.variants.n5.R2.H2.R2.H2.R2.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/219981",
+      "number": 219981,
+      "title": "[batch] 1 files: Erdos23.erdos_23.variants.n5.R3.H2.R2.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/213591",
+      "number": 213591,
+      "title": "[batch] 1 files: Erdos23.erdos_23.variants.n5.R3.H2.R3.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/202320",
+      "number": 202320,
+      "title": "[batch] Reduction: Erdos23.erdos_23.variants.n5.R3.H2.R2.H2.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/184687",
+      "number": 184687,
+      "title": "Erdos23.erdos_23.variants.n5.R2.H2.R2.H2.R1.H1.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/183380",
+      "number": 183380,
+      "title": "proof: Erdos23.erdos_23.variants.n5.R2.H2.R2.H1.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/167959",
+      "number": 167959,
+      "title": "Erdos23.erdos_23.variants.n5.R2.H1.R1.H1.R3.H1.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/114435",
+      "number": 114435,
+      "title": "Erdos23.erdos_23.variants.n5.R2.H2.R1.H2.R1.H2.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/195298",
+      "number": 195298,
+      "title": "Erdos23.erdos_23.variants.n5.R3.H2.R1.H2.R1.H1.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/177512",
+      "number": 177512,
+      "title": "Erdos23.erdos_23.variants.n5.R2.H2.R3.H1.R2.H2.R2.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/225356",
+      "number": 225356,
+      "title": "[batch] 2 files: Erdos23.erdos_23.variants.n5.R2.H2.R3.H2.R1.H2.R2.H1.R1, Erdos23.erdos_23.variants.n5.R2.H2.R3.H2.R1.H2.R2.H2.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/224364",
+      "number": 224364,
+      "title": "Erdos23.erdos_23.variants.n5.R3.H2.R1.H2.R1.H2.R1.H1.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/224362",
+      "number": 224362,
+      "title": "Erdos23.erdos_23.variants.n5.R3.H2.R1.H2.R1.H2.R1.H2.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/218756",
+      "number": 218756,
+      "title": "[batch] 1 files: Erdos23.erdos_23.variants.n5.R2.H2.R1.H2.R1.H2"
+     }
+    ],
+    "total_count": 44
+   }
+  },
+  {
+   "id": "Erdos1182.erdos_1182.variants.small_values",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/181204",
+      "number": 181204,
+      "title": "[batch] 14 files: Erdos1182.erdos_1182.variants.small_values.R2.H2.R1.H2, Erdos1182.erdos_1182.variants.small_values.R2.H2.R1.H2.R2.H1, Erdos1182.erdos_1182.variants.small_values.R2.H2.R1.H..."
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/165298",
+      "number": 165298,
+      "title": "Erdos1182.erdos_1182.variants.small_values.R2.H2.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/13476",
+      "number": 13476,
+      "title": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/183898",
+      "number": 183898,
+      "title": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H4.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/182143",
+      "number": 182143,
+      "title": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H4.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/166199",
+      "number": 166199,
+      "title": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/222092",
+      "number": 222092,
+      "title": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/198034",
+      "number": 198034,
+      "title": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/190454",
+      "number": 190454,
+      "title": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/182179",
+      "number": 182179,
+      "title": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/190487",
+      "number": 190487,
+      "title": "[batch] 2 files: Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1, Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/201813",
+      "number": 201813,
+      "title": "[batch] 4 files: Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1, Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1, Erdos1182.erdos_1182..."
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/201741",
+      "number": 201741,
+      "title": "[batch] 3 files: Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1, Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1, Erdos1182.erdos_1182..."
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/194575",
+      "number": 194575,
+      "title": "[batch] 1 files: Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1"
+     }
+    ],
+    "total_count": 14
+   }
+  },
+  {
+   "id": "Erdos11.erdos_11.variants.finite_bound2",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/191293",
+      "number": 191293,
+      "title": "[batch] 1 files: Erdos11.erdos_11.variants.finite_bound2.R1.H1.R1.H1"
+     }
+    ],
+    "total_count": 1
+   }
+  },
+  {
+   "id": "Erdos470.erdos_470.variants.odd_weird_10_pow_21",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/132374",
+      "number": 132374,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/89032",
+      "number": 89032,
+      "title": "shorter proof: Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/222944",
+      "number": 222944,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/222909",
+      "number": 222909,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/121242",
+      "number": 121242,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H4.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/170421",
+      "number": 170421,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2.R1.H4"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/165643",
+      "number": 165643,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H4"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/219801",
+      "number": 219801,
+      "title": "[batch] 2 files: Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R1.H2.R1, Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R1.H2.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/128594",
+      "number": 128594,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/127588",
+      "number": 127588,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/89699",
+      "number": 89699,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H2.R1.H2.R1.H3.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/222828",
+      "number": 222828,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/222808",
+      "number": 222808,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2.R1.H3.R1.H4"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/185338",
+      "number": 185338,
+      "title": "[batch] 2 files: Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H2.R1.H3, Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R1.H2.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/120969",
+      "number": 120969,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H3.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/125330",
+      "number": 125330,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R1.H1.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/113237",
+      "number": 113237,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H4.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/170458",
+      "number": 170458,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/184519",
+      "number": 184519,
+      "title": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R1.H3.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/221195",
+      "number": 221195,
+      "title": "[batch] 1 files: Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H3"
+     }
+    ],
+    "total_count": 32
+   }
+  },
+  {
+   "id": "Erdos507.erdos_507.variants.upper_cpz24",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/35811",
+      "number": 35811,
+      "title": "Erdos507.erdos_507.variants.upper_cpz24.R1.H2.R1.H1.R1.H2"
+     }
+    ],
+    "total_count": 1
+   }
+  },
+  {
+   "id": "Erdos402.erdos_402.variants.equality",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/171557",
+      "number": 171557,
+      "title": "Erdos402.erdos_402.variants.equality.R1.H2.R1.H1.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/171547",
+      "number": 171547,
+      "title": "Erdos402.erdos_402.variants.equality.R1.H2.R1.H3.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/141734",
+      "number": 141734,
+      "title": "Erdos402.erdos_402.variants.equality.R1.H1.R1.H2.R1.H2"
+     }
+    ],
+    "total_count": 3
+   }
+  },
+  {
+   "id": "Erdos210.erdos_210.variants.green_tao",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/194826",
+      "number": 194826,
+      "title": "Erdos210.erdos_210.variants.green_tao.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/155288",
+      "number": 155288,
+      "title": "Erdos210.erdos_210.variants.green_tao_odd.R2.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/172984",
+      "number": 172984,
+      "title": "Erdos210.erdos_210.variants.green_tao_odd.R1.H2.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/162635",
+      "number": 162635,
+      "title": "Erdos210.erdos_210.variants.green_tao_odd.R1.H2.R1.H1"
+     }
+    ],
+    "total_count": 4
+   }
+  },
+  {
+   "id": "AlspachConjecture.alspach_conjecture.variants.even",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/112406",
+      "number": 112406,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R3.H1.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/173173",
+      "number": 173173,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H2.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/223051",
+      "number": 223051,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/208882",
+      "number": 208882,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H4"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/208826",
+      "number": 208826,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H2.R1.H4"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/208803",
+      "number": 208803,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H4.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/195572",
+      "number": 195572,
+      "title": "[batch] 30 files: AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3, AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H4, Constant14.c14_lower_boun..."
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/198275",
+      "number": 198275,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H1.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/154939",
+      "number": 154939,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/152273",
+      "number": 152273,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1.R1.H4"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/152131",
+      "number": 152131,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/151897",
+      "number": 151897,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/163970",
+      "number": 163970,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H2.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/161702",
+      "number": 161702,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/158919",
+      "number": 158919,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H2.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/150829",
+      "number": 150829,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/107806",
+      "number": 107806,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H4"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/107705",
+      "number": 107705,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H1.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/107166",
+      "number": 107166,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H2.R1.H4"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/107121",
+      "number": 107121,
+      "title": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H2.R1.H2"
+     }
+    ],
+    "total_count": 43
+   }
+  },
+  {
+   "id": "BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.maxDegree_three_large_n",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/219909",
+      "number": 219909,
+      "title": "[batch] 1 files: BollobasEldridgeCatlinConjecture.bollobas_eldridge_catlin_conjecture.variants.maxDegree_three_large_n.R1.H2.R1"
+     }
+    ],
+    "total_count": 1
+   }
+  },
+  {
+   "id": "Erdos813.erdos_813.variants.erdos_hajnal",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/127324",
+      "number": 127324,
+      "title": "Erdos813.erdos_813.variants.erdos_hajnal.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/118204",
+      "number": 118204,
+      "title": "Erdos813.erdos_813.variants.erdos_hajnal.R2.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/170903",
+      "number": 170903,
+      "title": "Erdos813.erdos_813.variants.erdos_hajnal.R1.H1.R1"
+     }
+    ],
+    "total_count": 3
+   }
+  },
+  {
+   "id": "Erdos827.erdos_827.variants.n_five_le",
+   "liveAgents": 1,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/208029",
+      "number": 208029,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/158953",
+      "number": 158953,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/224751",
+      "number": 224751,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/224690",
+      "number": 224690,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/224686",
+      "number": 224686,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/224682",
+      "number": 224682,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/224663",
+      "number": 224663,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/224656",
+      "number": 224656,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/223107",
+      "number": 223107,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/223102",
+      "number": 223102,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/222908",
+      "number": 222908,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/222906",
+      "number": 222906,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/222891",
+      "number": 222891,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/222887",
+      "number": 222887,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/208502",
+      "number": 208502,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/208480",
+      "number": 208480,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/111793",
+      "number": 111793,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R2.H2.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/111442",
+      "number": 111442,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R2.H1.R1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/194865",
+      "number": 194865,
+      "title": "[batch] 2 files: Erdos827.erdos_827.variants.n_five_le.R4, oeis-a176187.R3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/130405",
+      "number": 130405,
+      "title": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H2.R1"
+     }
+    ],
+    "total_count": 29
+   }
+  },
+  {
+   "id": "Green65.green_65.variants.prime_minus_one",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {
+     "proofs/Green65.green_65.variants.prime_minus_one.lean": {
+      "pr": 147380,
+      "by": "harvitronix",
+      "since": "2026-11-30T09:31:44Z"
+     }
+    }
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/147380",
+      "number": 147380,
+      "title": "Green65.green_65.variants.prime_minus_one"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/223898",
+      "number": 223898,
+      "title": "Green65.green_65.variants.prime_minus_one.R1.H2.R1.H2.R1"
+     }
+    ],
+    "total_count": 2
+   }
+  },
+  {
+   "id": "Erdos820.erdos_820.variants.erdos_lower",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {
+     "proofs/Erdos820.erdos_820.variants.erdos_lower.lean": {
+      "pr": 219163,
+      "by": "El-Mallakh",
+      "since": "2026-12-07T03:29:34Z"
+     }
+    }
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/224780",
+      "number": 224780,
+      "title": "Erdos820.erdos_820.variants.erdos_lower"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/224597",
+      "number": 224597,
+      "title": "Erdos820.erdos_820.variants.erdos_lower"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/219163",
+      "number": 219163,
+      "title": "Erdos820.erdos_820.variants.erdos_lower"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/185263",
+      "number": 185263,
+      "title": "Erdos820.erdos_820.variants.erdos_lower.R2.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/213318",
+      "number": 213318,
+      "title": "[batch] 1 files: Erdos820.erdos_820.variants.erdos_lower"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/196547",
+      "number": 196547,
+      "title": "[batch] 1 files: Erdos820.erdos_820.variants.erdos_lower"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/5479",
+      "number": 5479,
+      "title": "Erdos820.erdos_820.variants.erdos_lower.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/183266",
+      "number": 183266,
+      "title": "[batch] 1 files: Erdos820.erdos_820.variants.erdos_lower"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/192611",
+      "number": 192611,
+      "title": "[batch] 3 files: Erdos820.erdos_820.variants.erdos_lower.R3, oeis-a063535.R3, oeis-a361190.R3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/222429",
+      "number": 222429,
+      "title": "[batch] 2 files: Erdos820.erdos_820.variants.erdos_lower.R1.H1.R1.H1.R1.H2, oeis-a000009.R1.H1"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/218733",
+      "number": 218733,
+      "title": "[batch] 2 files: Erdos820.erdos_820.variants.erdos_lower.R1.H1.R1.H1.R1.H2, Erdos687.erdos_687.variants.iwaniec.R2.H1.R1.H2"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/189847",
+      "number": 189847,
+      "title": "[batch] 4 files: Erdos820.erdos_820.variants.erdos_lower.R1.H1.R1.H1.R1.H2, mo-266531.R1.H1, oeis-a393131.R1.H1, oeis-a393131.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/203513",
+      "number": 203513,
+      "title": "[batch] 3 files: DensityHypothesis.guth_maynard_zero_density.R1.H2.R3.H2, Erdos743.erdos_743.variants.almost_linear_degree.R2.H1.R1.H1.R1.H1.R2.H2, Erdos820.erdos_820.variants.erdos_lower.R1.H1...."
+     }
+    ],
+    "total_count": 13
+   }
+  },
+  {
+   "id": "Erdos597.erdos_597.variants.baumgartner",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/192673",
+      "number": 192673,
+      "title": "Flag Erdos597.erdos_597.variants.baumgartner as CH-dependent"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/195771",
+      "number": 195771,
+      "title": "[batch] 1 files: Erdos597.erdos_597.variants.baumgartner.R1.H3"
+     },
+     {
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/197737",
+      "number": 197737,
+      "title": "[batch] 2 files: Erdos597.erdos_597.variants.baumgartner.R1.H2, Green23.green_23.R1.H2.R1.H3"
+     }
+    ],
+    "total_count": 3
+   }
+  },
+  {
+   "id": "Erdos985.erdos_985.variants.two_three_five_primitive_root",
+   "liveAgents": 0,
+   "solution": false,
+   "pending": {
+    "asOf": "2026-12-07T22:57:38.482Z",
+    "earliest": {}
+   },
+   "github_exact": {
+    "incomplete_results": false,
+    "items": [],
+    "total_count": 0
+   }
+  }
+ ]
+}
