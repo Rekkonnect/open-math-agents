@@ -1260,6 +1260,42 @@ remains Decomposition; the supporting classification is now:
 - blow-ups and ring+cross cores: nonlinear only up to the bounded `K_{10,12}`
   threshold, hence linear in the `F`-free range.
 
+## 3.21 Decomposition proof sketch: K9 fringe + K_{10,12} cross cap
+
+The high-codegree part `B` is a union of books (complete bipartite
+high-codegree cores), rings/joins of books, and a bounded PG-type core.
+
+1. **Book fringe bound.**  A complete bipartite `F`-free book `K_{a,b}` has
+   `min(a,b)≤9` or `max(a,b)≤11`.  In the `min≤9` case the K9 fringe matching
+   says a vertex outside the 9-side with two neighbours in the large side
+   creates `F`; hence it has at most one large-side neighbour and at most
+   9 small-side neighbours, degree ≤10.  In the `max≤11` case the K11
+   threshold gives degree ≤3 per part, hence ≤6.  So every fringe vertex of a
+   book has degree ≤10.
+2. **Cross-book cap.**  A fringe vertex touching `k` books with one
+   large-side neighbour each, together with those `k` neighbours, forms a
+   `K_{k,k}`-type cross core.  For `k≥12` this contains `K_{10,12}⊃F`; hence
+   in an `F`-free core a fringe vertex touches at most 11 books.  Its total
+   degree is at most `9 + 11 = 20` (or the K11 analogue ≤17).
+3. **Linearity.**  The high-degree cover is the union of the book small
+   sides (size ≤9 per book) and the bounded PG core.  Every other vertex has
+   degree ≤20.  Therefore
+   `e(B) ≤ 20|B| + O(1) = O(|B|)`.
+
+The `ring+cross` family is the sharp test: `K_{k,k}` cross cores are
+`F`-free for `k≤11` (linear, `e=108k+k²=O(k)`) and contain `K_{10,12}⊃F`
+for `k≥12`.  The `K_{2,4}[K_t]`/`K_{2,3}[K_t]` blow-ups are the same
+threshold.
+
+The remaining formal gap is the structural classification: every
+high-codegree core is a union of books/rings/joins of the above types, with
+no other nonlinear component.  The K9 fringe matching, the complete
+bipartite classification, the ring/K9join/K11/bridge classification, and the
+column-confinement/spectral bounds are the supporting tools.
+
+If this classification holds, Decomposition is proved, and the subquadratic
+piece, cross-outside estimate, and exact-core `W=o(n²)` follow.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1465,7 +1501,7 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Linear piece lemma | **false**: `PG(2,q)` 3-sum with `K_{2,4}` is `F`-free at `q=3,5,7`, codegree 4, `e=ω(n)` (coefficient 0.354) |
 | Lemma A (W=o(m)) | **proved**: charging inequality + Cauchy gives `e≤(√3/2)m^{3/2}+O(√(mW))= (√3/2+o(1))m^{3/2}` |
 | Lemma B (high W) | **false**: `K_9 ∨ I_M` + `PG(2,q)` 3-sum is `F`-free at `M=12,q=3` (UNSAT 1260 s), high-W (`W=Θ(M²)`), `e=ω(m)` for `M~q`, coefficient 0.354 |
-| Decomposition | **open**: every `F`-free graph with codegree≥4 splits into a linear high-codegree part `e=O(|B|)` and a `K_{2,4}`-free remainder. Supported by `K_{a,b}` classification, ring/join/K11/bridge, PG 3-sum core, `K_{2,4}[K_t]`/`K_{2,3}[K_t]` blow-ups, and ring+cross-vertex `K_{k,k}` cores (F-free only k≤11, linear; k≥12 contains K_{10,12}⊃F) |
+| Decomposition | **proof sketch**: B is a union of books (min≤9 or max≤11), rings/joins, and a bounded PG core. Book fringe degree ≤10 (K9 fringe/K11), cross-book fringe ≤11 books (else `K_{12,12}⊃K_{10,12}⊃F`), so every fringe vertex has degree ≤20 and `e(B)≤20|B|+O(1)`. Remaining formal gap: classify all high-codegree cores as these book/ring/join types |
 | Subquadratic piece | **follows from Decomposition**: `e≤O(m)+(√3/2)m_D^{3/2}+O(m_D)≤(√3/2)m^{3/2}+O(m)` |
 | Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on the subquadratic piece |
 | KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
