@@ -44,6 +44,10 @@ monochromatic `k`-set.
 `tournament_lca.py` contains the basic LCA colouring and SAT helpers;
 `explicit_tournament.py` checks the explicit `d+1` tournament construction;
 `symmetric_lca.py` and `sym_exhaustive5.py` test the symmetric subfamily.
+`cegis_lca.py d k limit seed` is a lazy-constraint search for a mixed `G`
+(found a `d=6, k=6` witness in 466 iterations with seed 0 and 80 with seed 1).
+`cyclic_search.py d k` exhausts the cyclic subfamily `G(u,v)=f((v-u) mod d)`;
+it has no good member at `d=7, k=6`.
 
 ## Report
 

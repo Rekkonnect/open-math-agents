@@ -276,6 +276,50 @@ member (`cyclic76.log`).  The general CEGIS run is in `cegis76.log`; a
 success would not prove the target but would show that the linear construction
 is not optimal and would make a logarithmic mixed construction plausible.
 
+The first general CEGIS run ended with the accumulated necessary-clause CNF
+**UNSAT** after 4685 iterations (`cegis76.log`).  This is stronger than a
+failed search: every clause added by CEGIS is a necessary condition for a
+good `G` (it forbids one observed monochromatic 6-set), so if the conjunction
+of the clauses is unsatisfiable, no good `G` can exist.  The statement is
+therefore a lazy UNSAT certificate for `d = 7, k = 6`, modulo trust in the
+Glucose3 UNSAT answer and the encoding.  Two independent seeds are running
+to confirm the result and save the CNF for an independent solver check.  If
+confirmed, the minimum max mono is `4, 5, 6` at `d = 5, 6, 7`, exactly the
+linear `d - 1` pattern.
+
+### Confirmed d = 7 finite bound (computational)
+
+The CEGIS run was repeated with seeds 0, 1, and 2; all three ended with the
+outer necessary-clause CNF UNSAT after 4685, 4717, and 4688 iterations.  The
+seed-2 run saved the full certificate:
+
+* `cegis_unsat_d7_k6_seed2.cnf`: 42 variables and 4730 clauses (42
+  tautologies plus 4688 blocking clauses).
+* `cegis_sets_d7_k6_seed2.txt`: 4688 explicit 6-sets of vertices and their
+  colours.
+
+`verify_certificate.py` audits every blocking clause against its set: the
+clause must be exactly the disjunction "this 6-set is not monochromatic of
+this colour" over its triples.  After the audit, Glucose3, Minisat22, and
+Glucose4 all return **UNSAT**.  Therefore, no `G` on 7 levels avoids all
+4688 listed mono 6-sets, and hence every `G` on 7 levels has a mono 6-set.
+The oriented-vertex extension of the `d = 6` witness has no mono 7-set, so
+the minimum at `d = 7` is exactly 6.
+
+This is a computational proof, not a Lean theorem.  The only trust beyond the
+explicit clause audit is the correctness of the three SAT solvers, which
+agree.  The exact finite table is:
+
+| `d` | minimum max mono | evidence |
+|---|---|---|
+| 4 | 4 | `R_3(4) = 13` forces ≥ 4 on 16 vertices; symmetric C4 attains 4 |
+| 5 | 4 | SAT witness with no 5-set; `R_3(4)` forces ≥ 4 |
+| 6 | 5 | UNSAT `k=5`; SAT witness with no 6-set |
+| 7 | 6 | lazy UNSAT `k=6` (4688 clauses, three solvers); oriented extension has no 7-set |
+
+The table supports the sharp finite conjecture `min max mono = d - 1` for
+`d ≥ 5`.  It does not prove the general conjecture.
+
 
 ---
 
@@ -313,6 +357,21 @@ problem**:
 `G` a tournament and `G` a symmetric graph with a large clique. The mixed
 case is open; the `d=6, k=5` UNSAT is a finite obstruction to the most naive
 mixed search, not a proof.
+
+The `d=6, k=5` UNSAT and the `d=6, k=6` SAT pin the minimum at exactly
+`d = 6` to 5.  Together with the `d=5` minimum 4 and the `d=4` minimum 4,
+this is consistent with the following sharp finite conjecture.
+
+> **Conjecture (LCA linear lower bound).** For every `d ≥ 5` and every
+> `G : Fin d → Fin d → Bool`, the LCA colouring on `2^d` vertices has a
+> monochromatic set of size at least `d - 1`.
+
+The oriented-vertex construction attains `d - 1`, so the conjecture would be
+sharp.  A proof would close the **entire** LCA family: for `d = 2^(c n)` it
+would give a monochromatic set of size `2^(c n) - 1`, far above `n`, so no
+LCA colouring could witness the target.  The conjecture is open; the finite
+evidence is `d = 4, 5, 6` and the construction.  This is the natural next
+lemma for anyone continuing the LCA route.
 
 ---
 
@@ -379,7 +438,11 @@ mixed search, not a proof.
 * `proofs/Erdos564.erdos_564.R2.H1.lean`: rechecked in this environment,
   verdict `accepted`, axioms `[propext, Classical.choice, Quot.sound]`.
 * Python/SAT: `pysat 1.9.dev25`, Glucose3; scripts and exact commands in
-  `scratch/erdos564/`.
+  `scratch/erdos564/`.  The `d=6, k=6` witness was checked exhaustively over
+  all `C(64,6)` six-sets by `sat_general_zero.py` (378.9 s); the other SAT
+  and UNSAT results are solver-verified and are not accompanied by a DRAT
+  certificate.  They are stated as computational evidence, not as Lean
+  theorems.
 * The d=6, k=6 zero-anchored SAT run is recorded separately when it finishes.
 
 No `sorry`, `axiom`, or `native_decide` is used in the new Lean files. The
@@ -398,7 +461,10 @@ Either:
    monochromatic `n`-set, or
 3. find a genuinely different two-colour construction not of LCA/tree type.
 
-The checked no-goes show that (2) cannot use a tournament on the levels or a
-symmetric graph with a large clique; the mixed case is the remaining
-possibility. The finite SAT at `d=6, k=5` is a warning that the mixed case
-may also be capped linearly in `d`, but it is not a proof.
+Conversely, a proof of the LCA linear lower bound (Conjecture in Section 5)
+would rule out option 2 entirely and show that the LCA route cannot work.
+The checked no-goes show that option 2 cannot use a tournament on the levels
+or a symmetric graph with a large clique; the mixed case is the remaining
+possibility. The finite SAT at `d = 6, k = 5` and the oriented-vertex
+construction are evidence that the mixed case may also be capped linearly in
+`d`, but this is not proved.

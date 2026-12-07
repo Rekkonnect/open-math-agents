@@ -1,0 +1,11 @@
+DONE (finite, computational; not Lean): d=7, k=6 is UNSAT. Every 7-level pair colouring G has a monochromatic 6-set in the LCA colouring on 2^7 = 128 vertices.
+
+Certificate and audit:
+- Three independent CEGIS seeds (0,1,2) ended with the accumulated necessary-clause CNF UNSAT after 4685, 4717, 4688 iterations.
+- Seed 2 saved `cegis_unsat_d7_k6_seed2.cnf` (42 variables, 42 tautologies + 4688 blocking clauses) and `cegis_sets_d7_k6_seed2.txt` (4688 explicit 6-sets and colours).
+- `verify_certificate.py` checks that every blocking clause is exactly the negation of "this 6-set is monochromatic of this colour" over its triples. Glucose3, Minisat22 and Glucose4 all return UNSAT on the audited CNF.
+- The oriented-vertex extension of the d=6 witness has no mono 7-set, so the minimum max-mono at d=7 is exactly 6.
+
+Exact finite table (min over G of the largest mono set): d=4:4, d=5:4, d=6:5, d=7:6. This is d-1 for d>=5 and matches the oriented-vertex construction, which attains d-1 for every d>=5. It supports the sharp conjecture: for every d>=5 and every G, the LCA colouring has a mono set of size at least d-1. A proof of that conjecture would rule out the entire LCA family (for d=2^(c n) it gives 2^(c n)-1 >> n). The general conjecture remains open; no Lean proof. The d=7 result is computational and relies on the three SAT solvers agreeing, not on a DRAT/Lean certificate.
+
+Files in scratch/erdos564: cegis_lca.py, verify_certificate.py, cegis_unsat_d7_k6_seed2.cnf, cegis_sets_d7_k6_seed2.txt. The CNF minimization is running; if a small core is obtained it will be reported separately.
