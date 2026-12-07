@@ -56,8 +56,9 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-currently attacking **(CF-block)**, the 2-connected replacement for the
-refuted Core-Fringe conjecture, which implies the decisive `W=o(n²)` gap).
+currently attacking **(CF-block-rel)**, the weighted dilution lemma that
+survives the refutations of (CF) and (CF-block) and implies the decisive
+`W=o(n²)` gap).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -179,6 +180,16 @@ boundaries, not by an idle watcher.
   part. Exact missing lemma: (CF-block) or the weaker (CF-block')
   (`e=O(n)` or `W=o(n²)`). Worker resumed on it. Notes `#1651662`,
   `#1655220`, `#1656053`.
+  Fourth pass: **(CF-block) is false** via the ring `R_3(M)` of three books
+  `K_{9,M}` in a cycle. `R_3(22)` is F-free (SAT UNSAT), hence all `M≥22`
+  are; it is 2-connected, has 24 `A`-vertices of degree `M` or `2M`, and
+  `e=O(n)`, `W=Θ(M²)` — it does not refute `W=o(n²)`. The literal
+  (CF-block') is too coarse. The precise missing lemma is
+  **(CF-block-rel)**: in an F-free host with
+  `e≥(√3/2−o(1))n^{3/2}`, the total `W` of 2-connected high-codegree
+  structures is `o(n²)`; equivalently a high-codegree structure with
+  `W=Θ(n_B²)` has `o(n)` vertices or coefficient `o(1)` (dilution). Worker
+  resumed on it. Notes `#1657526`, `#1658366`, `#1666298`, `#1666338`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1148,3 +1159,10 @@ not their branches.
   `K_9∨I_M` is F-free for all M; `K_{11,11}+z` is F-free iff z has ≤2
   neighbours in one part. Worker resumed on (CF-block). Notes `#1651662`,
   `#1655220`, `#1656053`.
+- 2026-12-07 - `ERDOS713-CHECK` fourth pass: (CF-block) is false via the ring
+  `R_3(M)` of three `K_{9,M}` books (F-free for all `M≥22`, 2-connected,
+  24 high-degree `A`-vertices, `e=O(n)`, `W=Θ(M²)`; does not refute
+  `W=o(n²)`). (CF-block') is too coarse; the precise missing lemma is
+  **(CF-block-rel)**: at the extremal coefficient, total `W` of 2-connected
+  high-codegree structures is `o(n²)` (dilution of high-`W` blocks). Worker
+  resumed on it. Notes `#1657526`, `#1658366`, `#1666298`, `#1666338`.
