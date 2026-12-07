@@ -1690,3 +1690,624 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 
 No full proof or refutation of the target is claimed.  The verified pieces
 support the lead's route; the decisive gap is exactly `W = o(n^2)`.
+
+---
+
+# 9. Final classification push: the Classification is false
+
+Date: 2026-12-07.  Worktree: `erdos713-classify`, branch
+`worker/erdos713-classify`.  Fresh checker attack on the book/ring/join
+Classification.  **Headline: the Classification and Decomposition are false.**
+The high-`W` alternative (B2) is itself false (§10).  The correct remaining
+lemma is the extremal-`W` bound (W-ext) below; the target remains conditional
+on W-ext.
+
+## 9.1 The counterexample in one paragraph
+
+Let `H(q)` be the split Cayley hexagon of order `q` (Tits), with incidence
+graph `B_q`: `v = b = (q^6-1)/(q-1)`, line size `q+1`, point degree `q+1`,
+girth 12.  For `4 <= t <= 9`, let `G_t(q)` be the `t`-fold incidence graph
+(points `P`, `t` copies of every line, incidence as in `B_q`).  Then `G_t(q)`
+is `F`-free, has `n = (1+t)v`, `E = t v (q+1)`, a pair of codegree `t >= 4`,
+and its high-codegree core is the **whole** graph:
+
+```
+e(B)/|B| = E/n = t(q+1)/(1+t)  ->  infinity.
+```
+
+So `e(B) = O(|B|)` fails, the book/ring/join list misses this family, and the
+Decomposition route is invalid.  But
+
+```
+E/n^{3/2} ~ (t/(1+t)^{3/2}) q^{-3/2} -> 0,
+W/n^2     ~ (t/(2(1+t)^2)) q^{-3}    -> 0,
+```
+
+so the family is harmless for the `sqrt(3)/2` upper limit and for
+`W = o(n^2)`.  The correct remaining lemma is **B2**: every `F`-free graph
+with a codegree-`>=4` pair and `W = Omega(m^2)` has `e = O(m)`.
+
+## 9.2 The abstract partition lemma (the mechanism)
+
+`F` is connected bipartite with parts 10 (points) and 12 (witnesses).  In a
+`t`-fold incidence graph, an `F`-copy maps one side into the points and the
+other into the line copies.
+
+**Primal orientation** (10 points -> `P`): each of the six triples
+
+```
+T1=abp, T2=epq, T3=qcf, T4=bcr, T5=ers, T6=ast
+```
+
+must be collinear on an underlying line `Lambda_i`.  The equality pattern of
+the six `Lambda_i` is a partition of `{1,...,6}`.  The quotient incidence
+graph (10 point nodes + one node per line class) must be a subgraph of
+`B_q`; a cycle of length `< 12` in the quotient is a cycle of the same
+length in `B_q`, impossible.
+
+Exhaustive enumeration of all **203** partitions (`classify_abstract.py`):
+
+```
+partitions 203
+minimum girth over partitions with maxclass <= 2: 4
+all partitions with girth >= 12:
+    [[0, 1, 2, 3, 4, 5]]   (the all-one-line star)
+```
+
+So the only partition compatible with girth 12 is the star; it needs **12**
+distinct copies of one line.  For `t <= 9`, no primal embedding.
+
+**Dual orientation** (10 points -> line copies): a triple of line copies
+needs two common point-neighbours.  In a partial linear space two distinct
+lines share at most one point, so all three copies must be copies of one
+line.  An `F`-point in two triples is one line-copy vertex, so adjacent
+triples use the same line; the six triples form a connected chain, hence all
+ten `F`-points are distinct copies of one line.  Need `t >= 10`; for
+`t <= 9`, no dual embedding.
+
+Therefore `G_t(q)` is `F`-free for `4 <= t <= 9`.
+
+Reproduction:
+
+```
+python scratch\erdos713_check\classify_abstract.py
+python scratch\erdos713_check\classify_gh.py
+```
+
+`classify_gh.py` output (excerpt):
+
+```
+   q            v=b    k   t                n                  E    E/n^1.5      e/n      W/n^2
+   2             63    3   4              315                756    0.13522    2.400    0.00000
+   3            364    4   4             1820               5824    0.07501    3.200    0.00264
+   5           3906    6   4            19530              93744    0.03435    4.800    0.00061
+   9          66430   10   4           332150            2657200    0.01388    8.000    0.00011
+  25       10172526   26   4         50862630         1057942704    0.00292   20.800    0.00001
+```
+
+The `e/n` column diverges, the coefficient tends to 0, and `W/n^2` tends to 0.
+
+**Explicit finite witness.**  The Tutte 12-cage is the incidence graph of
+`H(2)`; its LCF notation
+
+```
+[17,27,-13,-59,-35,35,-11,13,-53,53,-27,21,57,11,-21,-57,59,-17]^7
+```
+
+gives a 126-vertex cubic bipartite graph of girth 12.
+`classify_tutte12.py` verifies:
+
+```
+n=126 e=189 degrees=[3]  girth=12  bipartition 63+63
+line sizes=[3] point degrees=[3]  collinear triples=63
+F-hexagon in the 1-fold incidence graph: NONE
+4-fold: n=315 e=756 e/n=2.400 coeff=0.13522
+```
+
+So the q=2 instance is an explicit finite `F`-free `4`-fold girth-12 core
+(linear at q=2, `e/n=2.4`); the nonlinearity and the `e(B)/|B| -> infinity`
+come from the same construction with `q -> infinity` (classical existence of
+`H(q)` for all prime powers `q`, Tits).  The 1-fold hexagon search being
+`NONE` is an independent check of the girth/partition argument.
+
+## 9.3 Where the Classification proof sketch breaks
+
+The proof sketch of §3.21 says: `B` is a union of books, `K9` fringe degree
+`<= 10`, cross-book fringe touches at most 11 books, hence degree `<= 20`,
+hence `e(B) <= 20|B| + O(1)`.
+
+The t-fold hexagon evades every step:
+
+* The books are `K_{t, q+1}` with `t = 4..9`, not `K_{9,M}`.  The K9 fringe
+  matching lemma does not apply to a small side of size `t < 9`.
+* The shared vertices are on the **large** sides (the point sets of lines),
+  glued in a linear space.  A point lies in `q+1` books and has degree
+  `t(q+1)`, which is unbounded.  The cross-book `K_{10,12}` cap counts books
+  sharing a *small-side* fringe vertex; here the books share points on their
+  large sides and their small sides are disjoint.
+* `e(B) = omega(|B|)`, so no choice of the constant 20 works.
+
+Tool-by-tool:
+
+| tool | why it does not bite on `G_t(q)` |
+|---|---|
+| F 2-cut `{a,s}` (17+3) | `G_t(q)` is 2-connected (the 1-fold `H(q)` is 3-connected); there is no separating cut to host the 3-vertex star |
+| K9 fringe matching | books have small side `t <= 9`, not 9; a point on a line has all `t` copies as neighbours, and no outside vertex has two large-side neighbours |
+| complete bipartite classification | `G_t(q)` is not complete bipartite; it is a union of `K_{t,q+1}` books |
+| cross-book `K_{10,12}` cap | shared vertices are on the large sides; the small sides (copies) are disjoint, so no `K_{k,k}` cross core is formed |
+| column confinement / spectral | `G_t(q)` has no `P_Q` coset structure; the spectral identity is specific to the coset host |
+
+Bruck–Ryser and Feit–Higman constrain the existence of designs and
+generalized polygons, but they do not help here: `H(q)` exists for every
+prime power `q`, and its `F`-freeness is a girth/copy-count phenomenon, not
+a design-existence obstruction.
+
+The missing family is exactly: **unions of books `K_{a,M}` with `a <= 9`
+whose large sides are glued in a linear (or partial linear) space**.  When the
+underlying space is a projective plane, affine plane, Witt design, or a net
+with several slopes, the six-triple hexagon appears and `F` is present.
+When the underlying space is a generalized hexagon (girth 12), `F` is absent,
+but the graph is sparse: `e = O(n^{6/5}) = o(n^{3/2})`.
+
+## 9.4 Incidence and design tests
+
+`classify_designs.py`, `gq_hexagon.py`, `classify_nets.py`,
+`classify_linearspaces.py`:
+
+```
+PG(2,3):   v=13 b=13 e1=52  t=4 n=65  E=208  coeff=0.3969  hexagon FOUND
+PG(2,5):   v=31 b=31 e1=186 t=4 n=155 E=744  coeff=0.3855  hexagon FOUND
+PG(2,7):   v=57 b=57 e1=456 t=4 n=285 E=1824 coeff=0.3791  hexagon FOUND
+AG(2,3):   v=9  b=12 e1=36  t=4 n=57  E=144  coeff=0.3346  hexagon NONE (9 points < 10)
+AG(2,5):   v=25 b=30 e1=150 t=4 n=145 E=600  coeff=0.3436  hexagon FOUND
+AG(2,7):   v=49 b=56 e1=392 t=4 n=273 E=1568 coeff=0.3476  hexagon FOUND
+Witt S(4,5,11): v=11 b=66 e1=330 t=4 n=275 E=1320 coeff=0.2895 hexagon FOUND
+GQ(2,2):   v=15 b=15 e1=45  t=4 n=75  E=180  coeff=0.2771  hexagon NONE
+GQ(2,4):   v=27 b=45 e1=135 t=4 n=207 E=540  coeff=0.1813  hexagon NONE
+W(3) GQ:   v=40 b=40 e1=160 t=4 n=200 E=640  coeff=0.2263  hexagon FOUND
+nets q=5,7,11, all slope counts >= 2: hexagon FOUND (generic, <= 2 triples per line)
+near-pencil: only the all-one-line star (needs 12 copies), no t=4 hexagon
+two-long-lines, triangle, concurrent long lines: hexagon NONE, e/n = O(1)
+```
+
+The generalized hexagon `H(q)` is the first tested incidence structure with
+**no** hexagon at all; it is the girth-12 family of §9.2.  The generalized
+quadrangles `GQ(2,2)` and `GQ(2,4)` are also hexagon-free, but bounded; the
+symplectic `W(3)` already contains the hexagon.  Nets are the decisive test
+for the high-`W` route: they have `W = Theta(m^2)` and `e = omega(m)`, and
+they all contain `F` for `t = 4`.
+
+## 9.5 The corrected chain: replace Classification by B2
+
+**Correction (second B2 round, §10): B2 is false.**  The bridge scaling of
+§10.1 and the parity 2-sum of §10.2 are explicit counterexamples.  The
+correct statements are the extremal-`W` bound (W-ext) and the quantitative
+trade-off B2-quant; the high-`W` part is harmless only because it is diluted
+at the extremal coefficient.  The rest of this section is the conditional
+assembly with B2 as the hypothesis; read it with B2 replaced by W-ext.
+
+> **(B2)** Every `F`-free graph on `m` vertices containing a pair of codegree
+> at least 4 and satisfying `W = Omega(m^2)` has `e = O(m)`.
+
+**B2 implies the subquadratic piece.**  Let `P` be `F`-free on `m` vertices.
+
+* If `P` has no pair of codegree `>= 4`, then `P` is `K_{2,4}`-free and the
+  Wang–Zhao Lemma 3.1 gives `e <= (sqrt(3)/2) m^{3/2} + O(m)`.
+* If `P` has a codegree-`>= 4` pair and `W = o(m^2)`, the charging inequality
+  (A) and Cauchy give `e <= (sqrt(3)/2) m^{3/2} + O(sqrt(mW)) =
+  (sqrt(3)/2 + o(1)) m^{3/2}`.
+* If `W = Omega(m^2)`, B2 gives `e = O(m)`, stronger.
+
+Hence every `F`-free `P` satisfies `e(P) <= (sqrt(3)/2 + o(1)) m^{3/2}`.
+
+**Global `W = o(n^2)`.**  Decompose the host into blocks.  Each block is
+`F`-free.  Apply the three cases above to each block.  Block-cut convexity
+gives `sum n_B^{3/2} <= n^{3/2} + O(n)` (the blocks cover the vertices and
+meet pairwise in at most one cut vertex), so the edge lower bound forces one
+block with `n_B = (1-o(1))n`; every other block has total size `o(n)`.  The
+large block is either `K_{2,4}`-free (the paper's Lemma 3.2 gives
+`W_B = o(n_B^2)`) or has `W_B = o(n_B^2)` by the middle case (a high-`W`
+block of size `Theta(n)` would be linear by B2 and could not carry the
+`n^{3/2}` coefficient).  The other blocks contribute
+`sum n_B^2 <= (max n_B) sum n_B = o(n^2)`.  Hence `W = o(n^2)`.
+
+Then the §3 arithmetic-stability argument applies: `W = o(n^2)` gives the
+bad-pair bound (C), the paper's Proposition 5.2 goes through with the
+`K_{2,4}` cap replaced by (C), and `n ~ 3^{2j-1}`.  The `P_Q` host at
+`N = 3^{2j-1}` has coefficient `(sqrt(3)/2)(1-3/Q^2)`, and the even powers of
+three cannot approach `sqrt(3)/2`, giving the single-`F` counterexample.
+
+**B2 versus the old Lemma B.**  The literal Lemma B of §3.16 said
+`W = Omega(m)` implies `e = O(m)`.  That is false: the `K_9 v I_M` +
+`PG(2,q)` 3-sum has `W = Theta(M^2) = Theta(m)` (not `Theta(m^2)`) and
+`e = omega(m)`.  But `W = Theta(m) = o(m^2)`, so the charging inequality
+still gives the `sqrt(3)/2` bound.  The correct threshold is `Omega(m^2)`.
+All known high-`W` families satisfy B2:
+
+```
+K_{9,M}, ring R_3(M), K_9 v I_M, 4-fold near-pencil : W=Theta(m^2), e=O(m)
+4-fold generalized hexagon                            : W=o(m^2), e=omega(m), o(m^{3/2})
+K_9 v I_M + PG(2,q) 3-sum                             : W=Theta(m), e=omega(m)
+4-fold PG(2,q), nets                                  : W=Theta(m^2), e=omega(m), but contain F
+```
+
+No counterexample to B2 was found.  B2 is the exact remaining sublemma; the
+Classification/Decomposition are not needed.
+
+## 9.6 The linear-space dichotomy (supporting evidence for B2)
+
+A high-`W` core is forced towards a linear space of books: `W = Theta(m^2)`
+requires `b k^2 = Theta(v^2)` in a `t`-fold partial linear space of `v`
+points, `b` lines, line size `k`, i.e. most point pairs are collinear.  If
+`k = O(1)`, then `e = Theta(v^2) = Theta(n)`; if `k -> infinity`, the space
+is plane-like.  The computational dichotomy:
+
+* linear spaces with a line of size `>= 4` and `b = o(v^2)` that were tested
+  either contain the hexagon (`PG`, `AG`, Witt, nets) or are near-pencil /
+  two-long-lines / triangle / concurrent type with `e/n = O(1)`;
+* the only hexagon-free unbounded family is the girth-12 sparse family, with
+  `e = O(n^{6/5})` by the Moore bound.
+
+The exact statement to prove is:
+
+> **(Linear-space hexagon lemma)** There is an absolute constant `C` such
+> that every linear space with at least `C` points and a line of size at
+> least 4 contains the `F`-hexagon, unless it has `e = O(v)` (near-pencil /
+> few-long-lines type).
+
+`classify_longlines.py` tests the transition: `k` long lines in general
+position (pairwise intersections distinct), all other pairs 2-point lines.
+
+```
+k=3, size 4,5,6 : v=9,12,15   e/n=1.60,1.71,1.77   hexagon NONE
+k=4, size 4     : v=10        e/n=1.66             hexagon NONE  (bounded)
+k=4, size 5,6   : v=14,18     e/n=1.77,1.83        hexagon FOUND
+k=5, size 4     : v=10        e/n=1.67             hexagon NONE  (bounded)
+k=5, size 5,6   : v=15,20     e/n=1.80,1.86        hexagon FOUND
+```
+
+So the S-free long-line spaces are confined to the bounded `k=3` (triangle)
+and `k>=4, size=4` cases; as soon as the configuration is unbounded
+(`size >= 5` with `k >= 4`), the hexagon appears.  This is the quantitative
+form of the dichotomy: `e/n` stays below 2 and `v` stays bounded on the
+S-free side, while the hexagon side has `e/n -> infinity` for the dense
+planes.
+
+Together with a proof that a high-`W` core is a `t`-fold linear space of
+books (up to `o(m^2)` error), this would prove B2.  Neither step is proved
+here; this is the precise remaining structural work.
+
+## 9.7 Prior certificates re-checked (all intact)
+
+```
+python scratch\erdos713_check\verify_q27_4lemma_sat.py   -> verified 24/24
+python scratch\erdos713_check\charging.py                -> exhaustive n<=6, failures=0; random n<=10, failures=0
+python scratch\erdos713_check\good_triples.py            -> Q=9: 102 good triples, all zero-sum; Q=27: 9468, all zero-sum
+```
+
+The Q=27 orbit certificate (`q27_4lemma_certificate.json`, orbit hash
+`98b7149bbc3f8f33377e9d11f7a476f8a1ca74d353143cd0c48c646e3ea1993f`)
+and the 24 verified SAT mappings are unchanged.  Lemma A
+(`W = o(m) => e <= (sqrt(3)/2)m^{3/2}+O(sqrt(mW))`) is unchanged and is a
+special case of the charging argument.  The arithmetic-stability constants of
+§3 are unchanged.
+
+## 9.8 Lean
+
+`scratch/erdos713_check/FinitePieces.lean` compiles (no `sorry`, no
+`native_decide`):
+
+* `k9join_infeasible`: the integer system `2p <= 3(12-w)`, `3w <= 4(10-p)`,
+  `13 <= p+w` has no solution (the `K_9 v I_M` counting obstruction);
+* `F_edge_count`: `8*4 + 2*2 = 36` and `12*3 = 36`;
+* `F_cut_sizes`: `17 + 3 + 2 = 22`.
+
+The target file `proofs/Erdos713.erdos_713.parts.i.lean` still compiles with
+the `sorry` stub; no proof of the target is claimed.  The conditional theorem
+with B2 as an explicit hypothesis is stated in §9.5; formalizing the full
+asymptotic chain is not attempted here.
+
+## 9.9 Approach ledger for this final push
+
+| # | Approach | Outcome |
+|---|---|---|
+| 1 | F 2-cut/K9 fringe/complete bipartite/cross-book K_{10,12}/column confinement | K9 fringe and K_{10,12} cap re-verified; they do **not** cover books `K_{t,M}` with `t<=9` sharing large sides; t-fold hexagon evades all of them |
+| 2 | Incidence geometry/designs (generalized polygons, designs, nets; Bruck–Ryser/Feit–Higman) | `PG`, `AG`, Witt, nets contain the hexagon; `GQ(2,2)`, `GQ(2,4)` are hexagon-free but linear/bounded; `W(3)` contains it; generalized hexagons are hexagon-free but sparse (`e=O(n^{6/5})`) |
+| 3 | Counterexample search at increasing `n` | Found the infinite t-fold generalized hexagon family (`4<=t<=9`), F-free, nonlinear high-codegree; abstract 203-partition certificate |
+| 4 | Already-tested candidates (Witt, GQ(2,4), Schläfli, PG blow-ups, mixed/join) | All either contain `F`, are bounded, or dilute; generalized hexagon is the untested incidence family that works |
+| 5 | Assemble the conditional chain if Classification proved | Classification is false; repaired chain with B2 assembled; constants checked |
+| 6 | If Classification fails, produce the infinite core and check the target | Done: t-fold hexagon; coefficient `->0`, `W=o(n^2)`, so target not refuted |
+| 7 | Keep Q=27 certificate, Lemma A, prior lemmas | 24/24 mappings verified; charging and good-triple checks pass; certificate hash unchanged |
+| 8 | Lean finite pieces | `FinitePieces.lean` compiles: K9join infeasibility, F edge/degree counts, 2-cut sizes |
+| 9 | If classification resists, state the conditional theorem and exact sublemma | B2 is the exact remaining sublemma; conditional chain §9.5; no target proof |
+| 10 | Do not claim `W=o(n^2)` or the target without full proof | Complied; target remains conditional on B2 |
+
+## 9.10 Status
+
+| Item | Status |
+|---|---|
+| Book/ring/join Classification | **FALSE**: t-fold generalized hexagon `H(q)`, `4<=t<=9` |
+| Decomposition `e(B)=O(|B|)` | **FALSE** on the same family (`e(B)/|B| -> infinity`) |
+| Subquadratic piece | **conditional on W-ext**; W-ext + charging + Wang-Zhao; B2 is false (§10) |
+| Lemma B (literal, `W=Omega(m)`) | **false** (`K_9 v I_M` + `PG` 3-sum, `W=Theta(m)`) |
+| B2 (`W=Omega(m^2)` => `e=O(m)`) | **FALSE**: bridge scaling and parity 2-sum, §10 |
+| Linear-space hexagon lemma | **open**, supporting route to B2/W-ext; computational evidence |
+| `W = o(n^2)` | **conditional on W-ext** (§10), not B2 |
+| Arithmetic stability / `n~3^{2j-1}` | conditional theorem intact, constants unchanged |
+| Q=27 4-lemma certificate | 24/24 verified, unchanged |
+| Target | **not claimed**; conditional on W-ext/interface |
+
+The final classification push therefore ends with a **negative** answer to the
+Classification as stated, and a **positive** repair of the chain: the false
+book/ring/join enumeration is replaced by the weaker extremal-`W` lemma
+W-ext (B2 is false; §10), which
+is exactly what the charging inequality and the block decomposition need.
+No claim of `W = o(n^2)` or of the target is made.
+
+Commit: `3d830165d5` records the research log, the classification scripts,
+`CLASSIFICATION_COUNTEREXAMPLE.md`, and `FinitePieces.lean`; branch
+`worker/erdos713-classify` is pushed to `origin`.  The target stub
+`proofs/Erdos713.erdos_713.parts.i.lean` is left as the unproved `sorry`
+template; no target proof is claimed.
+
+
+---
+
+# 10. Second B2 round: B2 is false; the separated/overlapping dichotomy
+
+Date: 2026-12-07.  Fresh attack on B2.  **Headline: B2 is false**, both for
+general F-free graphs (bridge scaling) and for 2-connected graphs (parity
+2-sum).  The counterexamples are harmless for the target because the high-W
+part is *separated* from the dense part and dilutes the coefficient.  The
+correct remaining lemma is the extremal-W bound (W-ext) / the
+separated-overlapping interface dichotomy, not B2.
+
+## 10.1 Bridge scaling: a connected F-free high-W counterexample
+
+Let `P_Q` be the coset host (`N = Q^2/3`, `e_PQ = Q(Q^2-3)/6`), `K_{9,M}` the
+book, and join one vertex of each by a single bridge:
+
+```
+G(Q, alpha) = P_Q  --bridge--  K_{9,M},   M = alpha N.
+```
+
+`F` is 2-connected and the bridge is a cut edge, so every `F`-copy lies in a
+2-connected block, hence entirely in `P_Q` or in `K_{9,M}`.  Both are
+`F`-free, so `G` is `F`-free.  It is connected, has a codegree-9 pair (two
+B-side vertices of the book), and
+
+```
+m = (1+alpha) N + 9,
+e = e_PQ + 9M + 1,
+W >= 9 C(M,2) ~ (9/2) alpha^2 N^2.
+```
+
+For every fixed `alpha > 0`:
+
+```
+e/m^{3/2} -> (sqrt(3)/2)/(1+alpha)^{3/2},
+W/m^2     -> (9/2) alpha^2/(1+alpha)^2 > 0.
+```
+
+So `W = Theta(m^2)` and `e = omega(m)`, but `e != O(m)`.  **B2 fails.**
+The table (`b2_bridge_scaling.py`):
+
+```
+    Q          N   alpha          M           m              e    coeff      gap   W/m^2
+   27        243    1.00        243         495           5455   0.4953   0.3707  1.0800
+   27        243    0.20         48         300           3700   0.7121   0.1540  0.1128
+   81       2187    0.10        218         2414          90496   0.7630   0.1030  0.0365
+  243      19683    0.01        196        19888        2393128   0.8533   0.0128  0.0004
+```
+
+As `alpha -> 0`, the coefficient approaches `sqrt(3)/2` and `W/m^2 -> 0`.
+At the extremal coefficient the gap forces `alpha = o(1)`, hence
+`W = o(m^2)`: the family is harmless for the target but fatal for B2.
+
+## 10.2 Parity 2-sum: a 2-connected counterexample to block-local B2
+
+`F` has exactly four 2-cuts (`F_2cuts.py`):
+
+```
+{a,s}      : 17 + 3   (both points)
+{c,q}      : 17 + 3   (both points)
+{w20,w21}  : 1 + 19   (both witnesses)
+{w50,w51}  : 1 + 19   (both witnesses)
+```
+
+Every 2-cut pair lies in one bipartition class of `F`.  If `G1,G2` are
+bipartite `F`-free graphs and we form a 2-sum along an edge (shared pair in
+opposite parts), the result is bipartite and `F`-free: an `F`-copy crossing
+the shared pair would need a 2-cut pair of `F` in one part, impossible.
+
+Take `G1 = K_{9,M}` and `G2 =` the 4-fold split Cayley hexagon `H(q)`
+(`F`-free, bipartite, 2-connected, nonlinear).  The 2-sum along an edge is
+2-connected, bipartite, `F`-free, and with `M = c q^5`:
+
+```
+n ~ (5+c) q^5,
+e ~ 4 q^6 + 9 c q^5 = omega(n),
+W ~ (9/2) c^2 q^{10} = Theta(n^2),
+e/n^{3/2} ~ 4/(5+c)^{3/2} q^{-3/2} -> 0.
+```
+
+So even "2-connected high-W => e=O(m)" is false.  The coefficient is 0, so
+the family is harmless for the target.
+
+Explicit small check (`b2_parity_2sum.py`): the 4-fold doily `GQ(2,2)` with
+`K_{9,12}`, 2-summed along an edge, is
+
+```
+n=94, e=287, biconnected=True, bipartite=True, coefficient=0.3149,
+SAT F=False in 59.6 s.
+```
+
+The 4-fold Tutte 12-cage/H(2) is also verified `n=315, e=756,
+biconnected=True, bipartite=True`.
+
+A denser parity variant uses a bipartite subgraph of `P_Q` (subgraphs of
+`P_Q` are F-free) instead of the hexagon.  At `Q=9`:
+
+```
+P_9 bipartite subgraph: n=27 e=59 coeff=0.4205
+2-sum with K_{9,12}:    n=46 e=166 biconnected=True bipartite=True
+                        coeff=0.5321 W/n^2=0.2807
+SAT F=False in 22.7 s.
+```
+
+For `Q -> infinity` with a constant cut fraction and `M=cQ^2`, this gives a
+2-connected high-W F-free family with coefficient
+`(cut fraction)*(sqrt(3)/2)/(1+c)^{3/2}`, still below `sqrt(3)/2`.  The local
+search found a `P_9` cut fraction of 0.66 and a `P_27` fraction of 0.59, so
+the 2-connected high-W coefficient reaches at least ~0.5 but not the
+extremal 0.866; the 0.866 host `P_Q` is non-bipartite.
+
+**B-B gluing.**  Sharing two B-side vertices of the book with a P_Q pair
+`(0,1)` gives another 2-connected F-free graph at `Q=9, M=12`:
+
+```
+n=46 e=225 coeff=0.7212 gap=0.1448 W/n^2=0.2807
+W/(gap^2 n^2)=13.38, SAT F=False in 1280 s.
+```
+
+This is the highest 2-connected high-W F-free coefficient found (~0.72),
+and it exceeds `C=10` for B2-quant.  At `Q=27, M=12` the same gluing has
+`n=262, e=3375, coeff=0.7958` but only `W=594` (`W/n^2=0.0087`); the Q=27
+SAT found `F=True` in 109.6 s, so the B-B family terminates at Q=27 like
+the A-A family.  The Q9 B-B case is a finite exception, not an asymptotic
+counterexample to W-ext.
+
+## 10.3 The separated/overlapping dichotomy
+
+The two ways of combining a high-W book with a dense `P_Q` core are:
+
+| combination | F-free? | coefficient | W |
+|---|---|---|---|
+| separated (bridge / disjoint / 2-sum) | yes | diluted by the extra vertices | `Theta(M^2)`, `M` a fraction of `n` |
+| overlapping (book shares `>=4` core neighbours) | **no** — the 4-lemma gives `F` | — | — |
+| separated with `M=o(N)` (extremal) | yes | `sqrt(3)/2-o(1)` | `o(n^2)` |
+| overlapping with `M=Theta(N)` | **F** (4-lemma) | — | — |
+
+B2 ignored the dilution.  The overlapping case is exactly what the 4-lemma
+(Q=27 certificate 24/24, hand construction Q>=81) rules out.  The correct
+remaining statement is therefore:
+
+> **(W-ext)** If `G` is `F`-free on `m` vertices with
+> `e >= (sqrt(3)/2 - o(1)) m^{3/2}`, then `W = o(m^2)`.
+
+**Dense linear spaces contain the hexagon.**  A further supporting test:
+the projective plane with one point deleted is a linear space with
+`v=q^2+q`, `b=v+1`, `e=q(q+1)^2`, line sizes `q` and `q+1` (so `e=omega(v)`).
+The 4-fold truncation has coefficient about 0.375, and the hexagon is
+present for `q=3,5,7` (`classify_truncated.py`):
+
+```
+truncated PG(2,3): v=12 b=13 e=48 n=64  coeff=0.3750  hexagon FOUND
+truncated PG(2,5): v=30 b=31 e=180 n=154 coeff=0.3767 hexagon FOUND
+truncated PG(2,7): v=56 b=57 e=448 n=284 coeff=0.3744 hexagon FOUND
+```
+
+Together with the PG/AG/Witt/net tests of §9, this supports the quantitative
+linear-space hexagon lemma: a linear space with a line of size `>=4` and
+`e=omega(v)` contains `S`; the S-free linear spaces are the near-pencil /
+few-long-lines type with `e=O(n)`.  The 4-fold GH is not a linear space
+(most pairs are not collinear), which is why it can be S-free and sparse.
+
+The bridge family shows the quantitative trade-off
+`W/m^2 ~ (8/3) gap^2` for small `alpha`, so the quadratic order in
+
+> **(B2-quant)** `W <= C (sqrt(3)/2 - e/m^{3/2})^2 m^2 + o(m^2)`
+
+is sharp asymptotically.  The `K_{9,M}` book has asymptotic ratio about 6,
+the bridge at `alpha=1` about 7.9, so an asymptotic constant `C` around 10 is
+plausible.  **A uniform all-`m` constant is false**: `K_{9,M}` crosses the
+`sqrt(3)/2` coefficient at `M ~ 77.754`, where the gap is 0 while
+`W/m^2 ~ 3.568`, so the ratio diverges at that finite size.  The Q9 B-B
+2-sum has ratio 13.38 at `m=46` (coeff 0.7212, `W/n^2=0.2807`), another
+finite exception above `C=10`.  The statement
+must be asymptotic (`m >= m0`) or carry an `o(m^2)` term that absorbs the
+finite crossing.  B2-quant in that form implies W-ext and hence the
+subquadratic piece and the arithmetic-stability chain.  The exact remaining
+structural work is the **overlapping interface** of §3.12/§3.16 (a high-W
+structure sharing >=4 common neighbours, or three non-collinear common
+neighbours, with a dense `P_Q`-like core contains `F`).
+
+## 10.4 Ten mechanisms for this round
+
+| # | Mechanism | Outcome |
+|---|---|---|
+| 1 | High-W classification (K_{9,M}, rings, K_9 v I_M, near-pencil, PG/nets, GH) | all known high-W families are linear, coefficient-0, or contain F; but bridge scaling shows high-W can sit near the extremal coefficient with dilution |
+| 2 | Counterexample search (bridges, unions, 2-sums, generalized polygons, GH) | found bridge scaling (connected) and parity 2-sum (2-connected), both F-free high-W nonlinear |
+| 3 | Quantitative charging | W=Omega(m^2)+e=omega(m) does not force F; the bridge family satisfies both and is F-free.  Charging is an upper bound on e, not a lower gap |
+| 4 | Conditional assembly | B2 cannot be used; replace by W-ext/B2-quant.  Constants, P_Q F-free, deletion robustness, extremal coefficient re-checked |
+| 5 | If B2 fails, explicit family and target check | bridge family: coefficient -> sqrt(3)/2 as alpha->0, W/m^2 ->0; GH parity family: coefficient ->0; P_Q-cut parity family: coefficient ~0.5.  Target not refuted |
+| 6 | Keep Q=27, 4-lemma, charging, prior lemmas | `verify_q27_4lemma_sat.py` 24/24; `charging.py` zero failures; `good_triples.py` all zero-sum |
+| 7 | Lean finite/algebraic pieces | `FinitePieces.lean` compiles; no formalization of B2 (it is false) |
+| 8 | Isolate exact sublemma and test numerically | W-ext / B2-quant / overlapping interface; bridge ratio ~8/3, asymptotic C~10; finite K_{9,M} crossing blocks a uniform constant |
+| 9 | F 2-cut structure | all four 2-cuts are same-part; parity obstruction for bipartite 2-sums |
+| 10 | Do not claim W=o(n^2) or target | complied; target remains conditional on W-ext |
+
+## 10.5 W-ext proof strategy and exact sublemma
+
+The following reduction isolates what remains.
+
+1. **High W forces a near-linear incidence core.**  In a t-fold partial linear
+   space with point set `P`, `|P|=v`, lines of size `k_L`, and `t` copies,
+   `W ~ t * sum_L C(k_L,2)` (for `k_L >= 4`).  `W = Theta(m^2)` with
+   `m ~ v + t b` therefore forces `sum_L C(k_L,2) = Theta(v^2)`: a positive
+   fraction of all point pairs are collinear.
+2. **Dense linear spaces contain the hexagon.**  The computational evidence:
+   PG(2,q) q=3,5,7; AG(2,q) q=5,7; Witt S(4,5,11); nets with >=2 slopes;
+   truncated PG(2,q) q=3,5,7; long-line spaces with k>=5.  Every one contains
+   S at t=4.  The S-free linear spaces found are near-pencil / two-long-lines /
+   triangle / concurrent type, all with `e=O(n)`.
+3. **Overlap is the 4-lemma.**  If the high-W structure shares >=4 common
+   neighbours with a dense `P_Q`-like core, the 4-lemma gives F (Q=27
+   certificate 24/24; hand proof Q>=81).  If it shares 3 non-collinear core
+   neighbours, the sharpened column confinement gives F.
+4. **The only remaining cases** are spread 3-codegree pairs and the
+   cross-outside term.  The line-book dilution `W=3C(t,2)` with `t=o(Q^2)`
+   gives `W=o(n^2)`; the cross-outside term is controlled by the
+   subquadratic piece for the outside graph.
+
+The exact quantitative sublemma is:
+
+> **(Quantitative linear-space hexagon lemma)** There is an absolute
+> constant `C` such that every linear space with `v >= C` points, a line of
+> size at least 4, and `e >= C v` contains the F-hexagon S, unless it is a
+> near-pencil / few-long-lines space with `e=O(v)`.
+
+A proof of this lemma plus the 4-lemma overlap analysis and the line-book
+dilution would prove W-ext.  The lemma is the remaining design-theory input;
+the computational evidence is complete for the tested families but the
+general proof is not done.  No W-ext or target claim is made.
+
+## 10.6 Status
+
+| Item | Status |
+|---|---|
+| B2 (`W=Omega(m^2)` => `e=O(m)`) | **FALSE**: bridge scaling §10.1; parity 2-sum §10.2 |
+| Block-local B2 (2-connected) | **FALSE**: parity 2-sum with the 4-fold GH |
+| W-ext (extremal W bound) | **open**, the correct remaining lemma |
+| B2-quant (quadratic stability) | **open**, sufficient for W-ext; bridge ratio 8/3; asymptotic C~10, but a uniform all-m constant is false (K_{9,M} crossing) |
+| Overlapping interface / 4-lemma | Q=27 24/24 certificate; hand proof Q>=81; the correct structural tool |
+| Subquadratic piece | conditional on W-ext (or B2-quant); B2 is false |
+| `W=o(n^2)` | **conditional on W-ext**; no claim |
+| Target | **not claimed**; conditional on W-ext/overlapping interface |
+
+The second B2 round therefore ends with a **negative** answer to B2 and a
+**positive** identification of the correct remaining lemma: the extremal-W
+bound / separated-overlapping interface.  The high-W book is harmless when
+separated (dilution) and fatal when overlapping (4-lemma); B2 was the wrong
+quantifier.
+
+Standalone record: `B2_COUNTEREXAMPLES.md`.  Reproduction:
+
+```
+python scratch\erdos713_check\F_2cuts.py
+python scratch\erdos713_check\b2_bridge_scaling.py
+python scratch\erdos713_check\b2_parity_2sum.py small
+python scratch\erdos713_check\b2_stress.py global
+```
+
+No `W=o(n^2)` or target claim is made.

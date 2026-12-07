@@ -26,3 +26,36 @@ vertices contains F, so outside pairs share at most 3 core neighbours and the
 spread 4/5 W contribution is zero conditional on the 4-lemma. This was not
 posted either (note limit).
 
+## Final classification push (2026-12-07, note limit still reached)
+
+The book/ring/join **Classification is false**.  The t-fold split Cayley
+hexagon `H(q)` for `4 <= t <= 9` is `F`-free, has codegree `t >= 4`, and its
+high-codegree core is the whole graph, with `e(B)/|B| = t(q+1)/(1+t) -> infinity`.
+It refutes `Decomposition` (`e(B)=O(|B|)`).  It is harmless for the target:
+coefficient `~ q^{-3/2} -> 0` and `W/n^2 ~ q^{-3} -> 0`.  The proposed B2 is
+**false**: a `P_Q` core bridge-joined to `K_{9,M}` with `M=alpha N` is
+F-free, connected, high-W and nonlinear, and a parity 2-sum with the 4-fold
+hexagon is a 2-connected counterexample.  The correct remaining target is
+the extremal-W bound **W-ext**: if `e >= (sqrt(3)/2-o(1))m^{3/2}` then
+`W=o(m^2)`; equivalently, the separated/overlapping interface dichotomy
+(separated high-W dilutes the coefficient; overlapping high-W triggers the
+4-lemma).  The quantitative form `W <= C (gap)^2 m^2 + o(m^2)` is the
+plausible route.  Details and counterexample tables are in the research log
+Sec. 10 and `B2_COUNTEREXAMPLES.md`; the first classification counterexample
+is in Sec. 9 and `CLASSIFICATION_COUNTEREXAMPLE.md`.  No `W=o(n^2)` or
+target claim is made.
+
+## W-ext round (2026-12-07, note limit still reached)
+
+B2-quant with `C=10` fails at finite size: the Q9 B-B 2-sum is 2-connected,
+F-free, with `coeff=0.7212`, `W/n^2=0.2807`, ratio `13.38`; `K_{9,M}` crosses
+the `sqrt(3)/2` coefficient at `M~77.75` with gap 0 and `W/m^2~3.57`.  The
+asymptotic ratio is ~6 for `K_{9,M}` and 8/3 for the bridge, so an asymptotic
+B2-quant with `C~10` remains plausible, but a uniform all-`m` constant is
+false.  The Q27 B-B and A-A 2-sums contain F, so the high-W 2-connected
+families terminate.  Truncated PG(2,q), q=3,5,7, contains the hexagon, as do
+PG/AG/Witt/nets; the S-free linear spaces are the near-pencil/two-long-lines
+type with `e=O(n)`.  Exact remaining sublemma: the quantitative linear-space
+hexagon lemma + the 4-lemma overlap + line-book dilution.  No W-ext or target
+claim is made.  Details: research log Sec. 10.5 and `B2_COUNTEREXAMPLES.md`.
+
