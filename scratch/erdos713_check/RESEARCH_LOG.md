@@ -195,6 +195,12 @@ proof in the note is algebraic (choose a common neighbour `v` of `f` not
 adjacent to `w`, then complete the five zero-sum triples); we did not formalize
 it.
 
+Robustness to deletions (`scratch/erdos713_check/robust_delete.py`,
+`robust_delete2.py`): `P_9` + missing edge `0-4` minus one random original
+edge still contains `F` in all 8 trials; minus two random original edges still
+contains `F` in all 6 trials.  This supports note #1271130(1) for the small
+deletion regime.
+
 ### 2.5 Column confinement
 
 `scratch/erdos713_check/column_conf.py` and `column_construct2.py`:
@@ -231,7 +237,30 @@ Random subsets of `P_9` and `P_27` satisfy
 `r^2 + 2Σ_x r_x^2 ≤ Q r + o(Q^2)` with excess `46` (Q=9) and `98` (Q=27),
 both `o(Q^2)`.  The algebra of note #1272506 is correct.
 
-### 2.7 Arithmetic-stability constants
+### 2.7 DRC and cross-interface arithmetic (notes #1272401, #1272722)
+
+The exponents in the three-sample DRC are consistent.  For a seed `b` and a
+cutoff `u = C Q^(2/3)`, the number of outsiders is `M = Q^(5/3)/u = Q/C`, the
+common core set has `u^3/Q^2 = C^3` points and about `C^9/6` triples, while the
+bad-triple bound is `Q^3 (22/M)^3 = 22^3 C^3`.  The ratio is
+`6 * 22^3 / C^6`; `C = 10` gives `0.064 < 1`, so `C = 10` is already a
+sufficient "large constant" (the note only needs existence).  Exact output:
+
+```
+Q=81 K=27
+  C=5 : common_pts=125 common_triples=3.26e8 bad_bound=1.33e6 ratio=4.089
+  C=10: common_pts=1000 common_triples=1.67e8 bad_bound=1.06e7 ratio=0.064
+  C=20: common_pts=8000 common_triples=8.53e10 bad_bound=8.52e7 ratio=0.001
+```
+
+The column cross-edge bound `K + sqrt(K(2b_C+3)) m_C` is an upper bound in an
+`F`-free host, where two outside vertices in one column share at most 3 core
+neighbours; for `m_C = 1` it is `K + sqrt(3K) ≥ K`, so it is consistent with
+the `K` edges of a full column attachment.  We did not construct a full
+positive-density cross interface, so this is an algebra/quantifier check rather
+than a sharpness test.
+
+### 2.8 Arithmetic-stability constants
 
 For `P_Q`, `|K| = N = Q^2/3 = 3^(2j-1)`, a typical neighbourhood is a coset
 of a subgroup `J` of order `Q = 3^j`, and
@@ -386,6 +415,9 @@ python scratch\erdos713_check\spectral.py       # A^2 identity
 python scratch\erdos713_check\sat_extra.py      # saturation samples
 python scratch\erdos713_check\column_conf.py    # column confinement
 python scratch\erdos713_check\column_construct2.py # 4-neighbour construction
+python scratch\erdos713_check\robust_delete.py  # saturation survives 1 deletion
+python scratch\erdos713_check\robust_delete2.py # saturation survives 2 deletions
+python scratch\erdos713_check\drc_arithmetic.py # DRC constants
 python scratch\erdos713_check\blowupF.py 2 2    # P_9[K_2] contains F
 python scratch\erdos713_check\cycle_blowup2.py  # cycle blow-ups contain F
 python scratch\erdos713_check\path_blowup_stats.py # K_{9,t} W statistics
