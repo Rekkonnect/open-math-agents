@@ -874,6 +874,57 @@ version.  The `Q=27` 4-lemma is therefore **computationally certified** for all
 tested canonical patterns, random samples, and the previously failing cases;
 a full finite enumeration/Lean certificate remains the formal gap.
 
+## 3.11 Full `Q=27` 4-lemma certificate (completed)
+
+The full translation-orbit enumeration is complete.
+
+* The label group acts regularly on `P_27`; translating a 4-set sends one
+  chosen point to the identity.  There are `C(242,3) = 2,332,880` orbits.
+* The one-parameter construction (`a=p4`, free `e`) succeeds on **2,332,816**
+  orbits.
+* It fails on **64** orbits.  The two-parameter role search solves **40** of
+  them.
+* The remaining **24** orbits are exactly 4-in-one-column sets
+  (`[0,1,3,4]`, …, `[0,5,6,8]`).  For each, the SAT F-mapping was generated
+  and independently verified: injective on the 22 F-vertices and every F-edge
+  maps to a host edge (`verify_q27_4lemma_sat.py`: 24/24 verified).
+* No orbit is unresolved.
+
+Certificate files:
+
+```
+q27_4lemma_certificate.json          (orbit hash, failures, role solutions)
+q27_4lemma_unresolved_sat_mappings.json
+verify_q27_4lemma_sat.py             (24/24 mappings verified)
+pq_4lemma_lib.py, pq_4lemma_full_cert.py, pq_4lemma_sat_mappings.py
+```
+
+Orbit hash: `98b7149bbc3f8f33377e9d11f7a476f8a1ca74d353143cd0c48c646e3ea1993f`.
+
+So the 4-lemma is **computationally certified for every 4-set at `Q=27`**
+(up to the exact translation symmetry and the SAT certificates).  Together
+with the hand construction for `Q≥81`, the 4-lemma is no longer the bottleneck.
+
+## 3.12 Remaining interface lemma
+
+The only remaining exact-core gap is the following.
+
+> **(Interface)** Let `G` be an `F`-free host with a full `P_Q` core, and let
+> `H = G[V \ V(P_Q)]` be the outside subgraph, `m=|V(H)|`.  Assume the
+> spectral inequality (#1272506) for every outside vertex and the DRC
+> bad-seed bounds (#1272401/#1272722).  Then the total `W` of pairs not both
+> in `P_Q` is
+> `o(n^2) + O(W_H) + O(m Q)`.
+
+Since `H` is `F`-free, an induction on `n` gives `W_H=o(m²)`.  At the extremal
+coefficient, `m=o(n)` (dilution), so `W_H=o(n²)`.  The cross term `O(mQ)` is
+`o(n²)` when `m=o(Q)`, and is exactly the column-confined interface regime;
+the spectral/DRC bounds are designed to handle it.
+
+This is the exact quantitative lemma still needed.  It is not yet a full
+proof; the constants in the `O(mQ)` term and the induction hypothesis must be
+checked against the lead's #1272401/#1272722 estimates.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1072,12 +1123,12 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Ring of books | 2-connected, `F`-free for all `M≥22`, 24 high-degree vertices, `e=O(n)`, `W=Θ(n^2)`; refutes (CF-block) |
 | `P_Q`-`P_Q`-book ring | 2-connected, `F`-free at `Q=9`; scaled candidate for (CF-block') but coefficient only `~0.15`; `Q=27` test inconclusive |
 | Exact-core integration | proved: two outside vertices share at most 5 core neighbours; the `K_{9,M}` book (codegree 9) cannot attach to a `P_Q` core |
-| 4-lemma | hand construction for `Q≥81`; `Q=27` one-parameter construction + two-parameter role search fixes all tested canonical/random/failing cases |
+| 4-lemma | hand construction `Q≥81`; full `Q=27` translation-orbit certificate completed: 2,332,816 one-param + 40 role-search + 24 verified SAT mappings |
 | Spread 4/5 estimate | **zero** conditional on the 4-lemma; the 5-case follows from the 4-case |
 | Line books | `W=3C(t,2)` but `t=o(Q²)` at the extremal coefficient; `W=o(n²)` by dilution |
-| Exact-core reduction | conditional: 4-lemma + `m=o(Q²)` dilution + outside-subgraph induction/cross-interface bounds |
-| Remaining gap | full `Q=27` finite enumeration/Lean certificate, and the outside-subgraph/cross-interface induction (pairs with common outside neighbours) |
-| `W = o(n^2)` | **open**; the exact-core route is reduced to the 4-lemma and the outside-subgraph interface |
+| Exact-core reduction | conditional: 4-lemma (now certified) + `m=o(Q²)` dilution + Interface lemma |
+| Remaining gap | (Interface): `W` of pairs not both in `P_Q` is `o(n²)+O(W_H)+O(mQ)`; induction on `H` + #1272401/#1272722 |
+| `W = o(n^2)` | **open**; the exact-core route is reduced to the Interface lemma only |
 
 No full proof or refutation of the target is claimed.  The verified pieces
 support the lead's route; the decisive gap is exactly `W = o(n^2)`.
