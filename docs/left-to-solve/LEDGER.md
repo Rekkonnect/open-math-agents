@@ -56,8 +56,8 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-currently attacking the **Core-Fringe conjecture (CF)**, which implies the
-decisive `W=o(n²)` gap).
+currently attacking **(CF-block)**, the 2-connected replacement for the
+refuted Core-Fringe conjecture, which implies the decisive `W=o(n²)` gap).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -168,6 +168,17 @@ boundaries, not by an idle watcher.
   The precise missing lemma is (CF); worker resumed on it with eight
   mechanisms. Desk notes `#1650498` (DONE), `#1650755` (erratum), plus
   `#1646296`, `#1646304`, `#1646682`.
+  Third pass: **(CF) is false** via the bridge `P_Q ⊔ K_{9,12} + one edge`
+  (F is 2-connected, so the bridge cannot be used; W=O(1)). The correct
+  replacement is **(CF-block)**: every 2-connected F-free graph with a
+  codegree≥4 pair has ≤22 vertices meeting all unbounded-degree vertices;
+  (CF-block) still implies `W=o(n²)` via block decomposition. The 2-sums of
+  `P_Q` with `K_{9,12}` or `K_{2,4}` are F-free at Q=9 but contain F at Q=27,
+  supporting (CF-block); the F 2-cut `{a,s}` has components 17+3. `K_9∨I_M` is
+  F-free for every M; `K_{11,11}+z` is F-free iff z has ≤2 neighbours in one
+  part. Exact missing lemma: (CF-block) or the weaker (CF-block')
+  (`e=O(n)` or `W=o(n²)`). Worker resumed on it. Notes `#1651662`,
+  `#1655220`, `#1656053`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1129,3 +1140,11 @@ not their branches.
   vertices; (CF) ⇒ `W=o(n²)`. `K_{9,M}` gives `W=Θ(n²)` at/above `√3/2` only
   for `n≤86`, so it is not asymptotic. Worker resumed on (CF) with eight
   mechanisms. Notes `#1650498`, `#1650755`.
+- 2026-12-07 - `ERDOS713-CHECK` third pass: (CF) is false via the bridge
+  `P_Q ⊔ K_{9,12}+edge`; the correct replacement is (CF-block) for 2-connected
+  F-free graphs with a codegree≥4 pair, which still implies `W=o(n²)`.
+  2-sums of `P_Q` with `K_{9,12}` or `K_{2,4}` are F-free at Q=9 but contain F
+  at Q=27, supporting (CF-block); the F 2-cut `{a,s}` has components 17+3.
+  `K_9∨I_M` is F-free for all M; `K_{11,11}+z` is F-free iff z has ≤2
+  neighbours in one part. Worker resumed on (CF-block). Notes `#1651662`,
+  `#1655220`, `#1656053`.
