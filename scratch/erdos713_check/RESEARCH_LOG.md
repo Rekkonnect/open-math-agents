@@ -482,6 +482,12 @@ None of these is an asymptotic family with `e ≥ (sqrt(3)/2) n^(3/2)`:
 `F`-free complete bipartite graph is `K_{11,11}` because
 `K_{a,b}` contains `F` iff `min(a,b) ≥ 10` and `max(a,b) ≥ 12`.
 
+The F-free complete bipartite graphs are exactly `K_{a,b}` with
+`min(a,b) ≤ 9` or `max(a,b) ≤ 11`.  The first class is scalable but has
+`e ≤ 9n`; the second is bounded by `n ≤ 22`.  Thus no complete bipartite
+`F`-free family has `e = ω(n)`.  This is the cleanest illustration of the
+small-side/fringe dichotomy behind (CF).
+
 The `K_{9,M}` crossover is exact:
 
 ```
