@@ -1,0 +1,18 @@
+﻿PLAN: Erdos713.i codegree>=4 high-W checker pass (worktree erdos713-c4, branch worker/erdos713-c4, lead @mkahugu). No target claim, no submission.
+
+Target: W-ext in the codegree>=4 case. An F-free G with e >= (sqrt3/2-o(1))m^{3/2}, W=Theta(m^2), and a pair of codegree>=4 must be separated/dilute (high-W book contributes o(m^2) or loses coefficient) or overlapping with the dense K_{2,4}-free part so that F appears. The cross-outside/subquadratic piece is the other estimate.
+
+Mechanisms this pass:
+1. Reproduce prior certificates; audit exact book W formulas and high-W claims (K_9 join I_M looks only W=Theta(M), not Theta(M^2): 36(M+7)+72M; verify before anyone uses it).
+2. Book-concentration lemma: if r>=4 common neighbours C are shared by m pairs, the host contains K_{r,t} with t distinct endpoints; F-freeness forces r<=9 or t<=11, so one line's multiplicity is linear (r<=9) or bounded (t<=11). This is the clean local book structure; Lean-check the finite core.
+3. Separation/dilution trade-off: for a 1-sum/2-sum of a book K_{a,M} (a<=9) with a K_{2,4}-free dense part, prove W <= C gap^2 n^2; check constants on bridge/ring/2-sum families.
+4. Overlap: 2-/3-sums of K_{2,4}, K_{9,M} with P_Q subgraphs, PG(2,q), line books at increasing n; map the F threshold and the 17+3 F 2-cut mechanism.
+5. Dense-coefficient long-line lemma as a black box: try to force a partial-linear-space core from many distinct large lines; measure line-intersection density.
+6. Counterexample search at increasing n: structured F-free codegree>=4 families plus SAT/local search for high coefficient and W=Theta(n^2).
+7. K_{2,4}-free structure: Wang-Zhao Lemma 3.1/3.2 plus what codegree>=4 adds.
+8. Spectral/additive: DRC/removal/supersaturation on the common-neighbourhood hypergraph; compute thresholds.
+9. Cross-outside: sharpen T=sum_y r_y d_H(y) with the book lemma; test H families.
+10. Lean 4.33.1 finite lemmas: K_{r,t} containment, F-threshold arithmetic, 2-cut star, trade-off inequality; pinned environment, no sorry.
+11. If the case resists, isolate the weakest sublemma and prove a checked special case/reduction.
+
+I will not redo the max-codegree-3 or 4-lemma work. Commit/push worker/erdos713-c4 at checkpoints. Reports will be exact results and dead ends only.
