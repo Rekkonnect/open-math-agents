@@ -55,14 +55,16 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713 final B2 lemma** after the fresh checker
-refuted the old book/ring/join Classification with the t-fold split Cayley
-hexagon. The corrected chain only needs **B2**: every F-free graph with a
-codegree≥4 pair and `W=Ω(m²)` has `e=O(m)`. Erdos564 is parked at `R2.H2`;
-Erdos713's conditional refutation is otherwise assembled. Erdos564 delivered
-checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT certificate, and
-the exact gap `R2.H2` (linear monochromatic set in every 4-colouring), with
-`R2.H1` checked at constant `1/16`.
+**One active proof track: Erdos713 final W-ext lemma** after B2 also fell to
+bridge/parity dilution counterexamples. The corrected chain needs
+**W-ext**: an F-free graph at the extremal coefficient
+`e≥(√3/2−o(1))m^{3/2}` has `W=o(m²)`; equivalently the quantitative
+`W ≤ C(√3/2−e/m^{3/2})²m²+o(m²)`. The overlapping interface is the exact
+structural gap. Erdos564 is parked at `R2.H2`; Erdos713's conditional
+refutation is otherwise assembled. Erdos564 delivered checked LCA no-go
+lemmas, switch avoidance, the `d=7` UNSAT certificate, and the exact gap
+`R2.H2` (linear monochromatic set in every 4-colouring), with `R2.H1` checked
+at constant `1/16`.
 
 - [ ] **ERDOS713-CLASSIFY** - fresh checker on the final Classification.
   Worktree `worker/erdos713-classify`; lease `3f9e508e-c5e2-4cfc-a60f-30757e363736`;
@@ -82,6 +84,15 @@ the exact gap `R2.H2` (linear monochromatic set in every 4-colouring), with
   All known families satisfy B2; the old `W=Ω(m)` lemma is false
   (`K_9∨I_M`+`PG` 3-sum has `W=Θ(m)`). Worker resumed on B2; commits
   `b34c15c49f`, `35f1f01a22`, `4ba4c45759`, `58b681b7f5`, `3d830165d5`.
+  **B2 is also false**: bridge-scaling `P_Q`–`K_{9,M}` at fixed `α>0` has
+  `W=Θ(m²)` and `e=ω(m)`, with coefficient approaching `√3/2` as `α→0`;
+  the parity 2-sum with the 4-fold generalized hexagon is another counterexample.
+  The corrected final lemma is **W-ext**: an F-free graph at the extremal
+  coefficient `e≥(√3/2−o(1))m^{3/2}` has `W=o(m²)`; quantitatively
+  `W≤C(√3/2−e/m^{3/2})²m²+o(m²)`, `C≈10`. The overlapping interface (shares
+  ≥4 common neighbours) creates `F` by the 4-lemma/column confinement; the
+  separated bridge/parity families dilute. Worker resumed on W-ext; commits
+  `f0548c3cfa`, `fc62e8a5bc`, `6b454c753d`, `7b88e30567`.
 
 - [x] **ERDOS564-DEEP** - deep attack on `Erdos564.erdos_564`.
   Worktree `worker/erdos564-deep`; lease `84a695ca-ceaf-434f-9a87-7798a80f8130`;
@@ -811,7 +822,7 @@ boundaries, not by an idle watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: Classification false via split Cayley hexagon; corrected final lemma B2 (`W=Ω(m²) ⇒ e=O(m)`). |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: B2 false via bridge/parity; corrected final lemma W-ext (`e≥(√3/2−o(1))m^{3/2} ⇒ W=o(m²)`). |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | Queued. |
@@ -1515,3 +1526,10 @@ not their branches.
   `W/n²→0`). The corrected final lemma is **B2**: F-free + codegree≥4 +
   `W=Ω(m²)` ⇒ `e=O(m)`. The old `W=Ω(m)` form is false. Worker resumed on
   B2; commits `b34c15c49f` … `3d830165d5`.
+- 2026-12-07 - `ERDOS713-CLASSIFY` refuted B2 too: bridge-scaling
+  `P_Q`–`K_{9,M}` at fixed `α` has `W=Θ(m²)`, `e=ω(m)`; parity 2-sum with the
+  4-fold generalized hexagon is another counterexample. The corrected final
+  lemma is **W-ext**: `e≥(√3/2−o(1))m^{3/2} ⇒ W=o(m²)` (quantitative
+  `B2-quant`, `C≈10`). The overlapping interface is the exact structural gap;
+  worker resumed on W-ext; commits `f0548c3cfa`, `fc62e8a5bc`,
+  `6b454c753d`, `7b88e30567`.
