@@ -647,6 +647,39 @@ need a 2-connected `F`-free block with `e = ω(n)` and `W = Θ(n^2)`.  The
 `P_Q`+book 2-sums (with `K_{9,12}` or `K_{2,4}`) create `F` at `Q=27`, so the
 natural construction of such a block fails; this is the remaining open case.
 
+## 3.5 P_Q-P_Q-book ring and the relative block lemma
+
+A scaled candidate counterexample to the literal (CF-block') is a ring of
+three blocks: two `P_Q` blocks and one `K_{9,M}` block, with consecutive
+blocks sharing one vertex (the block-cut graph is a triangle).
+
+* For `Q=9`, `M=12`, the ring is 2-connected and `F`-free (SAT UNSAT,
+  880–1100 s for three gluing choices; `n=72`, `e=342`, `W=1026`).
+* At `Q=9` this is not a counterexample to (CF-block'): `e=O(n)` with a
+  constant (`e/n≈4.75`) and `W=O(1)`.
+* For `Q→∞` and `M~Q^2`, however, the ring has `e~Q^3/3=ω(n)`,
+  `W~Θ(M^2)=Θ(n^2)`, but its normalized coefficient is only about `0.15`,
+  far below `√3/2`.  The `Q=27` SAT test was inconclusive (solver did not
+  finish), so the large-`Q` ring is a **candidate**, not a verified
+  counterexample.
+
+This shows why the literal (CF-block') is the wrong level for the W
+reduction: a 2-connected graph can have a high-codegree block and superlinear
+`e` from other `K_{2,4}`-free blocks, while its coefficient is far below the
+extremal one.  The correct block statement is **relative to the extremal
+coefficient**:
+
+> **(CF-block-rel)** In an `F`-free host with
+> `e ≥ (sqrt(3)/2 - o(1)) n^(3/2)`, the total `W` of all 2-connected
+> subgraphs with a codegree-≥4 pair is `o(n^2)`; equivalently, a
+> 2-connected high-codegree structure with `W=Θ(n_B^2)` has `o(n)` vertices
+> or contributes coefficient `o(1)` (dilution).
+
+The ring of books (no `P_Q`) has `e=O(n)`, so it is harmless.  The
+`P_Q`+book 2-sums create `F` at `Q=27`, so the dense high-codegree case is
+the only threat.  The block decomposition should use the `e=O(n_B)` branch
+for the high-codegree block, not the whole ring's `e`.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -793,6 +826,8 @@ python scratch\erdos713_check\book_chain.py    # two/three K_{9,12} books 2-summ
 python scratch\erdos713_check\book_ring.py     # three/four book ring: 2-connected, F-free
 python scratch\erdos713_check\book_ring_m.py   # M=12,14,20 rings: F-free
 python scratch\erdos713_check\book_ring22.py    # M=22 ring: F-free; monotonicity threshold
+python scratch\erdos713_check\pq_pq_book_ring.py # Q=9 P_Q-P_Q-book ring: F-free
+python scratch\erdos713_check\pq_pq_book_ring27.py # Q=27 ring: inconclusive (long)
 .\.oma\lean.cmd C:/Users/kalfa/source/repos/.worktrees/erdos713-check/scratch/erdos713_check/LeanTest.lean
 ```
 
@@ -831,12 +866,13 @@ python scratch\erdos713_check\book_ring22.py    # M=22 ring: F-free; monotonicit
 | `K_{9,M}` fringe | proved: outside degree to `B` ≤1; `B`-induced graph is a matching (`M` large) |
 | Sharpened column confinement | three non-collinear common core neighbours suffice; lead's "3" bound not sharp |
 | High-codegree reduction | `(CF)` is **false** (bridge counterexample); `(CF-block)` is **also false** (ring of books) |
-| Correct minimal lemma | `(CF-block')`: a 2-connected `F`-free graph with a codegree-≥4 pair has `e=O(n)` or `W=o(n^2)` |
-| Block reduction | `(CF-block') ⇒ W = o(n^2)` via block-cut decomposition and the paper's `K_{2,4}`-free Lemma 3.2 |
+| Correct minimal lemma | `(CF-block-rel)`: in an extremal host, the total `W` of 2-connected high-codegree structures is `o(n^2)`; a high-codegree structure with `W=Θ(n_B^2)` is `o(n)` or dilutes |
+| Block reduction | `(CF-block-rel) ⇒ W = o(n^2)` via block-cut decomposition, the paper's `K_{2,4}`-free Lemma 3.2, and dilution |
 | `K_9 ∨ I_M` | proved `F`-free for every `M`; small-cover/linear model satisfying (CF) |
 | `K_{11,11}` extensions | proved: `F` iff 3 neighbours in one part; degree-2/split-degree-3 are `F`-free |
-| Ring of books | 2-connected, `F`-free, 24 high-degree vertices, `e=O(n)`, `W=Θ(n^2)`; refutes (CF-block), satisfies (CF-block') |
-| `W = o(n^2)` | **open**; the precise missing lemma is `(CF-block')`, i.e. no 2-connected dense `F`-free block has both `e=ω(n)` and `W=Θ(n^2)` |
+| Ring of books | 2-connected, `F`-free for all `M≥22`, 24 high-degree vertices, `e=O(n)`, `W=Θ(n^2)`; refutes (CF-block) |
+| `P_Q`-`P_Q`-book ring | 2-connected, `F`-free at `Q=9`; scaled candidate for (CF-block') but coefficient only `~0.15`; `Q=27` test inconclusive |
+| `W = o(n^2)` | **open**; the precise missing lemma is `(CF-block-rel)`, not the literal (CF-block') |
 
 No full proof or refutation of the target is claimed.  The verified pieces
 support the lead's route; the decisive gap is exactly `W = o(n^2)`.
