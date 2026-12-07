@@ -1,0 +1,16 @@
+Q=9 (j=2): n=27 e=121 columns=9 column_size=3 loops=9
+  pairs: same-column=27 cross-column=324 total=351
+  codegree distribution: {0: 27, 3: 324}
+  violations of (same-column -> 0, cross-column -> 3): 0
+  completion distribution: {0: 27, 1: 324}
+  |M|=0 W=0  (P_Q has unique completions: expect 0,0)
+  same-column defect fraction = 0.07692308;  1/Q = 0.11111111;  Q/n = 0.33333333
+  upper bound on a constant-codegree-3 induced subgraph: 9 vertices = o(n)
+Q=27 (j=3): n=243 e=3280 columns=27 column_size=9 loops=27
+  pairs: same-column=972 cross-column=28431 total=29403
+  codegree distribution: {0: 972, 3: 28431}
+  violations of (same-column -> 0, cross-column -> 3): 0
+  completion distribution: {0: 972, 1: 28431}
+  |M|=0 W=0  (P_Q has unique completions: expect 0,0)
+  same-column defect fraction = 0.03305785;  1/Q = 0.03703704;  Q/n = 0.11111111
+  upper bound on a constant-codegree-3 induced subgraph: 27 vertices = o(n)
