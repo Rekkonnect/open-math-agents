@@ -2173,8 +2173,9 @@ W/(gap^2 n^2)=13.38, SAT F=False in 1280 s.
 This is the highest 2-connected high-W F-free coefficient found (~0.72),
 and it exceeds `C=10` for B2-quant.  At `Q=27, M=12` the same gluing has
 `n=262, e=3375, coeff=0.7958` but only `W=594` (`W/n^2=0.0087`); the Q=27
-SAT was still running when this section was written.  The A-A Q=27 2-sums
-contain F, so the B-B family may also terminate.
+SAT found `F=True` in 109.6 s, so the B-B family terminates at Q=27 like
+the A-A family.  The Q9 B-B case is a finite exception, not an asymptotic
+counterexample to W-ext.
 
 ## 10.3 The separated/overlapping dichotomy
 
@@ -2246,7 +2247,42 @@ neighbours, with a dense `P_Q`-like core contains `F`).
 | 9 | F 2-cut structure | all four 2-cuts are same-part; parity obstruction for bipartite 2-sums |
 | 10 | Do not claim W=o(n^2) or target | complied; target remains conditional on W-ext |
 
-## 10.5 Status
+## 10.5 W-ext proof strategy and exact sublemma
+
+The following reduction isolates what remains.
+
+1. **High W forces a near-linear incidence core.**  In a t-fold partial linear
+   space with point set `P`, `|P|=v`, lines of size `k_L`, and `t` copies,
+   `W ~ t * sum_L C(k_L,2)` (for `k_L >= 4`).  `W = Theta(m^2)` with
+   `m ~ v + t b` therefore forces `sum_L C(k_L,2) = Theta(v^2)`: a positive
+   fraction of all point pairs are collinear.
+2. **Dense linear spaces contain the hexagon.**  The computational evidence:
+   PG(2,q) q=3,5,7; AG(2,q) q=5,7; Witt S(4,5,11); nets with >=2 slopes;
+   truncated PG(2,q) q=3,5,7; long-line spaces with k>=5.  Every one contains
+   S at t=4.  The S-free linear spaces found are near-pencil / two-long-lines /
+   triangle / concurrent type, all with `e=O(n)`.
+3. **Overlap is the 4-lemma.**  If the high-W structure shares >=4 common
+   neighbours with a dense `P_Q`-like core, the 4-lemma gives F (Q=27
+   certificate 24/24; hand proof Q>=81).  If it shares 3 non-collinear core
+   neighbours, the sharpened column confinement gives F.
+4. **The only remaining cases** are spread 3-codegree pairs and the
+   cross-outside term.  The line-book dilution `W=3C(t,2)` with `t=o(Q^2)`
+   gives `W=o(n^2)`; the cross-outside term is controlled by the
+   subquadratic piece for the outside graph.
+
+The exact quantitative sublemma is:
+
+> **(Quantitative linear-space hexagon lemma)** There is an absolute
+> constant `C` such that every linear space with `v >= C` points, a line of
+> size at least 4, and `e >= C v` contains the F-hexagon S, unless it is a
+> near-pencil / few-long-lines space with `e=O(v)`.
+
+A proof of this lemma plus the 4-lemma overlap analysis and the line-book
+dilution would prove W-ext.  The lemma is the remaining design-theory input;
+the computational evidence is complete for the tested families but the
+general proof is not done.  No W-ext or target claim is made.
+
+## 10.6 Status
 
 | Item | Status |
 |---|---|

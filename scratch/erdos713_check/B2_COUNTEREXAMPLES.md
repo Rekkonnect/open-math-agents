@@ -140,8 +140,9 @@ W/(gap^2 n^2)=13.38, SAT F=False in 1280 s.
 ```
 
 This is the highest 2-connected high-W F-free coefficient found (~0.72),
-and it already exceeds the proposed `C=10` for B2-quant.  A Q=27 B-B test is
-running; the A-A Q=27 2-sums contain F, so the B-B family may also terminate.
+and it already exceeds the proposed `C=10` for B2-quant.  A Q=27 B-B test
+found `F=True` in 109.6 s, so the B-B family terminates at Q=27 like A-A;
+the Q9 case is a finite exception, not an asymptotic W-ext counterexample.
 
 **B2-quant constant caveat.**  The Q9 B-B ratio 13.38, the Q9 A-A ratio
 13.38, and the finite `K_{9,M}` crossing (gap 0 with `W/m^2=3.57` at
