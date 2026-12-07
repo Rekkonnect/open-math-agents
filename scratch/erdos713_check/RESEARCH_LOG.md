@@ -927,10 +927,32 @@ At the extremal coefficient, `m=o(Q²)` by dilution, so
 `m Q² = o(Q^4) = o(n²)`.  Since `H` is `F`-free, an induction on `n` gives
 `W_H=o(m²)=o(Q^4)=o(n²)`.  Core pairs have `W=0`.  Hence `W=o(n²)`.
 
-This is the exact quantitative lemma still needed.  It is not yet a full
-proof: the common-outside-neighbour part of the cross term and the
-uniformity of the induction on `H` must be checked against the constants in
-#1272401/#1272722.  The cross-core term `(1+o(1))mQ²` is now explicit.
+**Outside-outside part.**  No induction is needed for `W_H`:
+`W_H ≤ Σ_p c(p) = Σ_v C(d_H(v),2) ≤ m²/2` (the maximum is a star).  Since
+`m=o(Q²)=o(n)`, `W_H=o(n²)`.
+
+**Cross-outside part (the remaining term).**  A common outside neighbour of a
+core vertex `u` and an outside vertex `x` is a vertex `y∈H` with `u∈S_y` and
+`xy∈E(H)`.  Summing over `u,x`,
+`Σ_{u,x} |N(u)∩N(x)∩H| ≤ Σ_{y∈H} r_y d_H(y) ≤ Q · 2e(H)`.
+The trivial bound `e(H)≤m²/2` gives `Q m²`, which is `o(n²)=o(Q^4)` only when
+`m=o(Q^{3/2})`.  To get the full range `m=o(Q²)` one needs the smaller host
+`H` to satisfy the `F`-free upper bound `e(H)=O(m^{3/2})` (the lead's target
+upper limit), or a direct spectral/DRC bound on `Σ_y r_y d_H(y)`.
+
+This is the exact remaining estimate:
+
+> **(Cross-outside)** For the outside subgraph `H` in an `F`-free exact-`P_Q`
+> host, `Σ_{y∈H} r_y d_H(y) = o(n²)`; it suffices that `e(H)=O(m^{3/2})` or
+> that the DRC/spectral bounds control the `r_y d_H(y)` incidences.
+
+The `P_9`-`P_9` 2-sum (2-connected, `F`-free, `n=52`, `e=234`, coefficient
+0.624, SAT UNSAT 811 s) has cross `W=O(1)` because `P_Q` has codegree 3; it
+supports the cross-outside term being small for sparse interfaces.  The
+general dense-`H` interface remains the gap.
+
+The cross-core term `(1+o(1))mQ²` is proved; the outside-outside part is
+`O(m²)=o(n²)`; the cross-outside term is the precise remaining estimate.
 
 ## 4. The decisive gap: `W = o(n^2)`
 
@@ -1134,7 +1156,8 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Spread 4/5 estimate | **zero** conditional on the 4-lemma; the 5-case follows from the 4-case |
 | Line books | `W=3C(t,2)` but `t=o(Q²)` at the extremal coefficient; `W=o(n²)` by dilution |
 | Exact-core reduction | conditional: 4-lemma (now certified) + `m=o(Q²)` dilution + Interface lemma |
-| Remaining gap | (Interface): `W_noncore ≤ W_H + (1+o(1))mQ² + o(n²)`; `m=o(Q²)`, `W_H=o(m²)`; common-outside-neighbour part + uniform induction to verify |
+| Remaining gap | (Cross-outside): `Σ_{y∈H} r_y d_H(y)=o(n²)` for the outside subgraph; cross-core `(1+o(1))mQ²` and outside-outside `O(m²)` are proved |
+| Exact-core status | `W=o(n²)` reduced to (Cross-outside); `P_9`-`P_9` 2-sum and all prior families support it, no counterexample |
 | `W = o(n^2)` | **open**; the exact-core route is reduced to the Interface lemma only |
 
 No full proof or refutation of the target is claimed.  The verified pieces
