@@ -608,6 +608,41 @@ So (CF-block) ⇒ `W = o(n^2)`.  The remaining open case is a **2-connected**
 The bridge trick cannot separate them; the column-confinement/spectral bounds
 are exactly the tools needed to rule this out.
 
+## 3.4 (CF-block) is false: the ring of books
+
+The block version (CF-block) is also **false**.  Let `R_k(M)` be `k` copies of
+`K_{9,M}` arranged in a cycle, identifying one `A`-side vertex of book `i`
+with one `A`-side vertex of book `i+1` (indices mod `k`).
+
+For `k=3` and `M = 12, 14, 20`:
+
+* `nx.is_biconnected(R_3(M)) = True`; the graph is 2-connected.
+* `R_3(M)` is `F`-free (SAT UNSAT, 110–180 s; `n = 3M+24`, `e = 27M`).
+* The distinct `A`-side vertices number `9k - k = 24 > 22`.  Their degrees are
+  `M` or `2M`; for any fixed `C`, choose `M > C` and all 24 have degree `>C`.
+  Thus no 22-set `X` works: **(CF-block) fails**.
+* `e = 9kM = O(n)` and `W = Θ(M^2) = Θ(n^2)`.  The ring therefore satisfies
+  the `e = O(n)` branch of (CF-block'); it does **not** refute `W = o(n^2)`.
+
+Why is the ring `F`-free while the 2-sum chain is not?  The 2-sum of two books
+along **two** vertices contains `F` (SAT 0.03 s, `n=40`, `e=216`).  The ring
+shares only **one** vertex between consecutive books.  `F` has a 2-cut
+`{a,s}` with components 17+3; splitting an `F`-copy across two books requires
+two shared vertices to play the two cut vertices.  With only one shared vertex,
+the 2-cut cannot be realized, and the books are too small to contain `F`
+alone.  This is the exact structural reason the ring is a counterexample to
+(CF-block) but not to (CF-block').
+
+The correct minimal target is therefore:
+
+> **(CF-block')** Every 2-connected `F`-free graph with a codegree-≥4 pair
+> satisfies `e = O(n)` or `W = o(n^2)`.
+
+The ring falls in the first branch.  A counterexample to (CF-block') would
+need a 2-connected `F`-free block with `e = ω(n)` and `W = Θ(n^2)`.  The
+`P_Q`+book 2-sums (with `K_{9,12}` or `K_{2,4}`) create `F` at `Q=27`, so the
+natural construction of such a block fails; this is the remaining open case.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -750,6 +785,8 @@ python scratch\erdos713_check\pq_2sum.py       # Q=9 K_{9,12} 2-sums: F-free
 python scratch\erdos713_check\pq_2sum27.py     # Q=27 K_{9,12} 2-sums: contain F
 python scratch\erdos713_check\pq_k24.py        # Q=9 K_{2,4} 2-sums: F-free
 python scratch\erdos713_check\pq_k24_27.py     # Q=27 K_{2,4} 2-sums: contain F
+python scratch\erdos713_check\book_chain.py    # two/three K_{9,12} books 2-summed: contain F
+python scratch\erdos713_check\book_ring.py     # three/four book ring: 2-connected, F-free
 .\.oma\lean.cmd C:/Users/kalfa/source/repos/.worktrees/erdos713-check/scratch/erdos713_check/LeanTest.lean
 ```
 
@@ -770,6 +807,8 @@ python scratch\erdos713_check\pq_k24_27.py     # Q=27 K_{2,4} 2-sums: contain F
 | 11 | Block decomposition and (CF-block) | `(CF-block) ⇒ W=o(n^2)`; the correct 2-connected form survives the bridge counterexample |
 | 12 | Hand proof for `K_9 ∨ I_M` | `F`-free for every `M`; codegree-`(M+7)` pair; `W=Θ(M^2)` but `e=O(n)`; (CF) holds with `X` the 9-clique |
 | 13 | Hand proof for `K_{11,11}` extensions | `F` iff the new vertex has 3 neighbours in one part; degree-2 and split-degree-3 extensions are `F`-free |
+| 14 | Ring of three `K_{9,M}` books | **(CF-block) is false**: 2-connected, `F`-free, 24 high-degree `A`-vertices, `e=O(n)`, `W=Θ(n^2)` |
+| 15 | Two-book 2-sum / ring comparison | two shared vertices give `F`; one shared vertex (ring) is `F`-free; the `F` 2-cut `{a,s}` explains the threshold |
 
 ## 8. Conclusion
 
@@ -785,11 +824,13 @@ python scratch\erdos713_check\pq_k24_27.py     # Q=27 K_{2,4} 2-sums: contain F
 | Reciprocal-witness step | literal parenthetical false in general; repaired by (C) |
 | `K_{9,M}` fringe | proved: outside degree to `B` ≤1; `B`-induced graph is a matching (`M` large) |
 | Sharpened column confinement | three non-collinear common core neighbours suffice; lead's "3" bound not sharp |
-| High-codegree reduction | `(CF)` is **false** (bridge counterexample); the correct form is `(CF-block)` for 2-connected blocks |
-| Block reduction | `(CF-block) ⇒ W = o(n^2)` via block-cut decomposition and the paper's `K_{2,4}`-free Lemma 3.2 |
+| High-codegree reduction | `(CF)` is **false** (bridge counterexample); `(CF-block)` is **also false** (ring of books) |
+| Correct minimal lemma | `(CF-block')`: a 2-connected `F`-free graph with a codegree-≥4 pair has `e=O(n)` or `W=o(n^2)` |
+| Block reduction | `(CF-block') ⇒ W = o(n^2)` via block-cut decomposition and the paper's `K_{2,4}`-free Lemma 3.2 |
 | `K_9 ∨ I_M` | proved `F`-free for every `M`; small-cover/linear model satisfying (CF) |
 | `K_{11,11}` extensions | proved: `F` iff 3 neighbours in one part; degree-2/split-degree-3 are `F`-free |
-| `W = o(n^2)` | **open**; the precise missing lemma is `(CF-block)`, i.e. no 2-connected `F`-free graph has a dense `P_Q`-like part attached to a codegree-≥4 book |
+| Ring of books | 2-connected, `F`-free, 24 high-degree vertices, `e=O(n)`, `W=Θ(n^2)`; refutes (CF-block), satisfies (CF-block') |
+| `W = o(n^2)` | **open**; the precise missing lemma is `(CF-block')`, i.e. no 2-connected dense `F`-free block has both `e=ω(n)` and `W=Θ(n^2)` |
 
 No full proof or refutation of the target is claimed.  The verified pieces
 support the lead's route; the decisive gap is exactly `W = o(n^2)`.
