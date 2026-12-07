@@ -139,9 +139,12 @@ Call a triple of points **good** if it has at least two common witnesses.
 
 *Proof.* Let `z1 ≠ z2` be two common witnesses.  The pair `z1,z2` has at least
 the three common neighbours `p1,p2,p3`.  In `P_Q` every pair has at most three
-common neighbours (a pair in one column has 0; a pair in different columns has
-the three solutions of one coset equation).  Hence the common-neighbour set of
-`z1,z2` is exactly `{p1,p2,p3}`.  For a pair `z1,z2` with a common neighbour,
+common neighbours: a pair in one column has 0; a pair in different columns has
+the three solutions of one coset equation, except that a loop at one of the two
+points removes that point from the simple common-neighbour set, so the simple
+codegree is 3, 2 or 1.  Hence the common-neighbour set of `z1,z2` is exactly
+`{p1,p2,p3}` (in particular `z1,z2` have simple codegree 3, so neither carries
+a loop).  For a pair `z1,z2` with a common neighbour,
 the three solutions have labels `(Z_k,[W_k])`, `k ∈ F_3`, with
 `Z_k = Z_0 + k δ` and `W_k = Z_k X - Y`; their sum is
 `(3 Z_0, [3Z_0 X - 3Y]) = (0,0)` in characteristic 3.  Therefore
