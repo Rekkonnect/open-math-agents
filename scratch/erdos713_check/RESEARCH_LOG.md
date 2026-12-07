@@ -804,6 +804,42 @@ bound); `Q=27` is covered by the computational certificate of §3.7.
 This is the first hand proof of the 4-lemma for large `Q`; the `Q=27` base
 case remains a finite check (all column types/random samples verified).
 
+## 3.9 Line books dilute; conditional exact-core reduction
+
+The 4-lemma leaves the 3-codegree case.  The extreme safe configuration is a
+**line book**: one collinear triple `L` of 3 core points, plus `t` outside
+vertices all adjacent to `L` (and no other edges).
+
+* `W = 3 C(t,2)`, `e_extra = 3t`, `n = N + t` with `N = Q^2/3`.
+* If `t = α Q^2`, the normalized coefficient becomes
+  `(1/6 + 3α/Q) / (1/3 + α)^{3/2} -> (1/6)/(1/3+α)^{3/2} < √3/2`
+  for `α > 0`.  At the extremal coefficient, `t = o(Q^2)`, hence
+  `W = 3 C(t,2) = o(Q^4) = o(n^2)`.
+* So the line book is safe but **diluted**: it cannot produce `W=Θ(n^2)` at
+  the extremal coefficient.
+
+The same dilution applies to any outside vertices: if there are
+`m = α Q^2` of them, the coefficient falls below `√3/2` for `α>0`
+(their extra edges are at most `(Q/3)m = α Q^3/3`; the ratio
+`(1/6+α/3)/(1/3+α)^{3/2}` is decreasing from `√3/2` at `α=0`).  Hence
+`m = o(Q^2) = o(n)` at the extremal coefficient.
+
+Conditional exact-core reduction:
+
+1. 4-lemma ⇒ any two outside vertices share at most 3 core neighbours.
+2. At the extremal coefficient, the number of outside vertices is `o(n)`.
+3. Pure outside-core `W` is at most `3 C(m,2) = o(n^2)`.
+4. Core pairs have `W=0` (`P_Q` unique completions).
+5. The remaining `W` comes from pairs involving outside vertices with common
+   **outside** neighbours and from column-confined high-degree vertices.
+   The outside subgraph is itself `F`-free; an induction on `n` plus the
+   spectral/DRC cross-interface bounds (#1272401/#1272722) is the natural
+   way to handle it.
+
+This is a complete exact-core reduction conditional on (a) the 4-lemma and
+(b) the outside-subgraph/cross-interface induction.  Neither is yet a full
+proof for arbitrary hosts.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1004,8 +1040,10 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Exact-core integration | proved: two outside vertices share at most 5 core neighbours; the `K_{9,M}` book (codegree 9) cannot attach to a `P_Q` core |
 | 4-lemma | hand construction for `Q≥81` (explicit zero-sum five-triple formulas); computational certificate at `Q=27` (all column types + 10 random) and `Q=81` (5 random) |
 | Spread 4/5 estimate | **zero** conditional on the 4-lemma; the 5-case follows from the 4-case |
-| Remaining gap | finite `Q=27` base case for all 4-sets (translation symmetry/finite check), plus column-confined outside vertices with large core degree and pairwise intersections ≤3 |
-| `W = o(n^2)` | **open**; exact-core reduction now hinges on the `Q=27` finite 4-lemma check + the column-confined interface case |
+| Line books | `W=3C(t,2)` but `t=o(Q²)` at the extremal coefficient; `W=o(n²)` by dilution |
+| Exact-core reduction | conditional: 4-lemma + `m=o(Q²)` dilution + outside-subgraph induction/cross-interface bounds |
+| Remaining gap | formal `Q=27` base case for all 4-sets, and the outside-subgraph/cross-interface induction (pairs with common outside neighbours) |
+| `W = o(n^2)` | **open**; the exact-core route is reduced to the 4-lemma and the outside-subgraph interface |
 
 No full proof or refutation of the target is claimed.  The verified pieces
 support the lead's route; the decisive gap is exactly `W = o(n^2)`.
