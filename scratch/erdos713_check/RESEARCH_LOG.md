@@ -713,6 +713,46 @@ This is the exact quantitative gap in the exact-core version of
 (CF-block-rel): **spread 4/5-codegree pairs**.  The lead's spectral/DRC
 bounds (#1272401/#1272722) are the natural tools for this case.
 
+## 3.7 The 4-lemma: two outside vertices sharing four core neighbours force F
+
+Let `P_27` be the coset core and let `T` be any 4-subset of its vertices.  Add
+two outside vertices `x,y` adjacent to all four vertices of `T` (and no other
+edges).
+
+Computational certificate:
+
+* All possible column distributions of `T` were tested at `Q=27`:
+  `(4,0)`, `(3,1)` with the 3 collinear (a line), `(3,1)` with the 3
+  non-collinear, `(2,2)`, `(2,1,1)`, `(1,1,1,1)`.  Every case contains `F`
+  (SAT, 0.45–0.60 s each).
+* Ten random 4-sets at `Q=27` all contain `F` (SAT, 0.44–0.51 s each).
+* Five random 4-sets at `Q=81` all contain `F` (SAT, 98–717 s each).
+
+So the **4-lemma** holds in every tested case:
+
+> In an `F`-free host containing a full `P_27` core, two outside vertices
+> cannot share 4 or 5 core neighbours.  (A 5-set contains a 4-subset, so the
+> 4-case implies the 5-case.)
+
+Consequences for the exact-core version of (CF-block-rel):
+
+* The spread 4/5-codegree contribution to `W` is **zero** (conditional on the
+  4-lemma for all 4-sets).
+* Outside pairs have at most 3 common core neighbours.  A pair with 3 common
+  core neighbours contributes at most 3 to `W`; if the 3 are non-collinear in
+  one column, the sharpened construction already gives `F`; the safe cases
+  are one-column collinear triples (lines) or spread triples.
+* Outside vertices with bounded core degree (`≤5`) can be numerous only if
+  their number is `o(Q^2)` at the extremal coefficient (dilution); then their
+  total pairwise `W` is at most `5 C(m,2) = o(n^2)`.  The remaining case is
+  column-confined outside vertices with large core degree and pairwise core
+  intersections at most 3; this is the interface case of #1272401/#1272722.
+
+The 4-lemma is a **computational certificate** for the tested 4-sets, not yet
+a formal proof for all 4-sets.  A proof could use the translation symmetry of
+`P_Q` and the finite column-distribution classification; this is the natural
+next formalization target.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -861,6 +901,11 @@ python scratch\erdos713_check\book_ring_m.py   # M=12,14,20 rings: F-free
 python scratch\erdos713_check\book_ring22.py    # M=22 ring: F-free; monotonicity threshold
 python scratch\erdos713_check\pq_pq_book_ring.py # Q=9 P_Q-P_Q-book ring: F-free
 python scratch\erdos713_check\pq_pq_book_ring27.py # Q=27 ring: inconclusive (long)
+python scratch\erdos713_check\pq_spread_book.py    # Q=27 spread 4-sets: F
+python scratch\erdos713_check\pq_spread_line.py    # line+point 4-set: F
+python scratch\erdos713_check\pq_spread_more.py    # remaining column types: F
+python scratch\erdos713_check\pq_spread_random.py  # 10 random 4-sets Q=27: F
+python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 .\.oma\lean.cmd C:/Users/kalfa/source/repos/.worktrees/erdos713-check/scratch/erdos713_check/LeanTest.lean
 ```
 
@@ -906,8 +951,10 @@ python scratch\erdos713_check\pq_pq_book_ring27.py # Q=27 ring: inconclusive (lo
 | Ring of books | 2-connected, `F`-free for all `M≥22`, 24 high-degree vertices, `e=O(n)`, `W=Θ(n^2)`; refutes (CF-block) |
 | `P_Q`-`P_Q`-book ring | 2-connected, `F`-free at `Q=9`; scaled candidate for (CF-block') but coefficient only `~0.15`; `Q=27` test inconclusive |
 | Exact-core integration | proved: two outside vertices share at most 5 core neighbours; the `K_{9,M}` book (codegree 9) cannot attach to a `P_Q` core |
-| Remaining gap | 4/5-codegree pairs with common core neighbours **spread across columns**; one-column 4/5 already gives `F` |
-| `W = o(n^2)` | **open**; the missing estimate is the spread 4/5-codegree case, within (CF-block-rel) |
+| 4-lemma | computational certificate: every tested 4-set (`Q=27` all column types + 10 random; `Q=81` 5 random) with two outside vertices contains `F`; hence outside pairs share at most 3 core neighbours |
+| Spread 4/5 estimate | **zero** conditional on the 4-lemma; the 5-case follows from the 4-case |
+| Remaining gap | formal proof of the 4-lemma for all 4-sets, plus column-confined outside vertices with large core degree and pairwise intersections ≤3 |
+| `W = o(n^2)` | **open**; exact-core reduction now hinges on the 4-lemma + the column-confined interface case |
 
 No full proof or refutation of the target is claimed.  The verified pieces
 support the lead's route; the decisive gap is exactly `W = o(n^2)`.
