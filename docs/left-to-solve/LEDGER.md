@@ -56,10 +56,9 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-finishing the **full Q=27 4-lemma enumeration** with the two-parameter
-role-search certificate and the outside-subgraph/interface induction. The
-4-lemma is proven for `Q≥81`; spread 4/5 is zero and line books dilute, so
-`W=o(n²)` is close).
+proving the final **Interface lemma** after the full Q=27 4-lemma certificate
+and the `Q≥81` hand proof. Spread 4/5 is zero and line books dilute; the
+exact-core `W=o(n²)` proof hinges only on the Interface constant).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -232,6 +231,15 @@ boundaries, not by an idle watcher.
   enumeration/role-search exhaustiveness remains the formal gap. Worker
   resumed on the full enumeration and the outside/interface induction; commit
   `b2e1ea2ab5`.
+  Ninth pass: the **full Q=27 translation-orbit enumeration is complete** —
+  2,332,880 orbits (`C(242,3)`), 2,332,816 by the one-parameter construction,
+  40 by the two-parameter role search, and 24 in-one-column orbits with
+  independently verified SAT `F`-mappings; no unresolved orbit. Certificate
+  hash `98b7149b…`. Together with the `Q≥81` hand proof, the 4-lemma is
+  closed. The exact-core `W=o(n²)` proof now hinges only on the **Interface
+  lemma** `W_noncore ≤ W_H + (1+o(1))mQ² + o(n²)`, with `m=o(Q²)`,
+  `W_H=o(m²)`, and core `W=0`. Worker resumed on it; commits
+  `7456ddfc97`, `abd7ad75e4`, `6dac6d3003`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1232,3 +1240,10 @@ not their branches.
   translation-orbit enumeration is feasible but not completed; the worker is
   resumed on the full Q=27 certificate and the outside/interface induction.
   Commit `b2e1ea2ab5`.
+- 2026-12-07 - `ERDOS713-CHECK` ninth pass: full Q=27 4-lemma certificate
+  completed — 2,332,880 translation orbits, 2,332,816 one-parameter, 40 role
+  search, 24 in-one-column SAT mappings verified, no unresolved; certificate
+  hash `98b7149b…`. With the `Q≥81` hand proof the 4-lemma is closed. The
+  exact-core `W=o(n²)` proof now hinges only on the Interface lemma
+  `W_noncore ≤ W_H + (1+o(1))mQ² + o(n²)`; worker resumed. Commits
+  `7456ddfc97`, `abd7ad75e4`, `6dac6d3003`.
