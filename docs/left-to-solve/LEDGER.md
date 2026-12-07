@@ -56,9 +56,9 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-currently attacking the **spread 4/5-codegree estimate**, the final
-quantitative gap after the exact-core integration lemma, which implies the
-decisive `W=o(n²)` gap).
+currently formalizing the **4-lemma** and the column-confined interface — the
+last two gaps after the exact-core lemma, which conditionally zeroes the
+spread 4/5 contribution and implies `W=o(n²)`).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -200,6 +200,16 @@ boundaries, not by an idle watcher.
   coefficient. Worker resumed on it; the desk note limit is reached, so the
   lemma is in `scratch/erdos713_check/RESEARCH_LOG.md` §3.6 and commit
   `8327c4208d`.
+  Sixth pass: the **4-lemma** — in an F-free host with a full `P_27` core,
+  two outside vertices cannot share 4 or 5 core neighbours. Computational
+  certificate: every column distribution at Q=27, 10 random 4-sets at Q=27,
+  and 5 random 4-sets at Q=81 all force `F`. Conditional on the 4-lemma,
+  outside pairs have at most 3 common core neighbours, so the spread 4/5
+  `W`-contribution is **zero**. Exact-core reduction: bounded-degree outside
+  vertices dilute by the coefficient ratio; column-confined high-degree
+  outside vertices are the remaining interface, to be bounded by the
+  spectral/DRC estimates. Remaining gaps: a formal 4-lemma for all 4-sets
+  and the interface. Worker resumed; log §3.7, commit `e56344b9de`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1182,3 +1192,8 @@ not their branches.
   estimate (common core neighbourhood size 4/5 across ≥2 columns). Worker
   resumed on it; note limit reached, lemma in research log §3.6 /
   `8327c4208d`.
+- 2026-12-07 - `ERDOS713-CHECK` sixth pass: the **4-lemma** is certified
+  computationally for all column distributions at Q=27 and random 4-sets at
+  Q=27/81; conditional on it the spread 4/5 `W`-contribution is zero, leaving
+  a formal 4-lemma and the column-confined high-degree interface. Worker
+  resumed on both. Log §3.7, commit `e56344b9de`.
