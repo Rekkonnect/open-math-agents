@@ -10,3 +10,7 @@
 | #1651662 | DONE/DEAD END | (CF) is false: bridge counterexample P_Q ⊔ K_{9,12}+bridge; replace by (CF-block) |
 | #1655220 | DONE | K_9 join I_M is F-free for all M; K_{11,11}+z is F iff z has 3 neighbours in one part; 2-sum tests support (CF-block) |
 | #1656053 | DONE | Addendum: K_{2,4} 2-sum is F-free at Q=9 and contains F at Q=27; F 2-cut components 17+3 identify the mechanism |
+| #1657526 | DEAD END | Ring of three K_{9,M} books refutes (CF-block); new target (CF-block') |
+| #1658366 | DONE | R_3(M) is F-free for all M≥22; (CF-block) definitively false |
+| #1666298 | DONE/DEAD END | (CF-block) false; literal (CF-block') not the right level; target (CF-block-rel) |
+| #1666338 | DONE | Erratum: (CF-block') is not definitively false; only not the right level |
