@@ -446,7 +446,7 @@ to the small 9-core; this is the lead's cross-interface problem
 **Correction.**  (CF) is **false** as stated; the bridge counterexample in
 §3.3 violates it.  The correct statement is (CF-block) for 2-connected blocks,
 which is not affected by the bridge.  The component reduction above should be
-read with (CF-block) and the block-cut decomposition of §3.3.1.
+read with (CF-block) and the block-cut decomposition of §3.3.4.
 
 ## 3.3 (CF) is false as stated: the bridge counterexample
 
