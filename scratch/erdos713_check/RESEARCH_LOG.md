@@ -490,7 +490,20 @@ This is the right form because `F` is 2-connected and `F`-freeness is
 block-wise.  The `K_{9,M}` and `K_{11,11}` models satisfy (CF-block); the
 bridge counterexample does not apply to a single 2-connected block.
 
-### 3.3.1 Block-decomposition reduction
+### 3.3.1 2-sum test: the 2-connected gluing creates F
+
+The natural attempt to extend the bridge counterexample to a 2-connected graph
+is the 2-sum of `P_Q` and `K_{9,12}`: identify two vertices `u1,v1` of `P_Q`
+with two vertices `u2,v2` of the `K_{9,12}` `A`-side.  The result is
+2-connected.  For `Q=9`, the pairs `(0,1)` and `(0,2)` give `F`-free graphs
+(UNSAT, about 330 s each; `n=46`, `e=225`).  But for `Q=27`, **both** 2-sums
+contain `F` (SAT 89 s and 121 s; `n=262`, `e=3375`).  So the small-`Q`
+`F`-freeness is an accident; the 2-connected gluing of a dense `P_Q` part and
+a codegree-≥4 book creates `F` for large `Q`.  This supports (CF-block) and
+shows that the bridge counterexample is genuinely due to the cut edge, not to
+the mere coexistence of a dense part and a book.
+
+### 3.3.2 Block-decomposition reduction
 
 Let `B` run over the blocks (maximal 2-connected subgraphs and bridges) of an
 `F`-free host.  Since `F` is 2-connected, every block is `F`-free.  A pair with
