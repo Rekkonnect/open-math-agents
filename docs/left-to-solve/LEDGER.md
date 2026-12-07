@@ -55,15 +55,15 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos39** (infinite Sidon set with counting
-`≫_ε N^{1/2−ε}`). Erdos713 is parked at the **W-ext** frontier (quantitative
-linear-space hexagon lemma + overlapping interface), and Erdos564 is parked
-at `R2.H2` (linear monochromatic set in every 4-colouring). Erdos713 has the
-full conditional chain otherwise assembled; Erdos564 has checked LCA no-go
-lemmas, switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at
-constant `1/16`.
+**No proof track is active right now**; Erdos39 is parked at the exact
+`PrefixDomination` frontier, Erdos713 at **W-ext**, and Erdos564 at `R2.H2`.
+The next queue item is being selected. Erdos39 delivered a verified compactness
+equivalence (the target iff a finite-prefix domination envelope exists) and the
+exact open input; Erdos713 has the full conditional chain otherwise assembled;
+Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT
+certificate, and `R2.H1` at constant `1/16`.
 
-- [ ] **ERDOS39-DEEP** - deep attack on `Erdos39.erdos_39`.
+- [x] **ERDOS39-DEEP** - deep attack on `Erdos39.erdos_39`.
   Worktree `worker/erdos39-deep`; lease `04a030fc-503e-41c6-af3e-81da613e2a3a`;
   lead role, no teammates.
   Worker: DeepSeek subagent `ses_dafbe355bffeipd5H9qMDXZcb2`.
@@ -72,6 +72,14 @@ constant `1/16`.
   has a compactness/Big-O glue and the open counting envelope `R1.H1`.
   Worker is testing new constructions, exponent improvements, and a checked
   reduction of the open input.
+  Result: **no full proof**; the target is reducible exactly to
+  `PrefixDomination f` for an unbounded envelope `f` with
+  `N^{1/2−ε}=O(f)` for every `ε>0`. `scratch/erdos39_deep/Reduction.lean`
+  (compiles, no `sorry`) proves the compactness construction, the converse,
+  and the Lindström/Erdős–Turán finite bound
+  `|S|≤√N+N^{1/4}+1`. The remaining gap is the exponent interval
+  `(√2−1, 1/2]`; 10 approaches tried. Research merged at `de1f48d196`;
+  worktree removed, branch kept, session archived; lease released `other`.
 
 - [x] **ERDOS713-CLASSIFY** - fresh checker on the final Classification.
   Worktree `worker/erdos713-classify`; lease `3f9e508e-c5e2-4cfc-a60f-30757e363736`;
@@ -838,7 +846,7 @@ boundaries, not by an idle watcher.
 | 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: W-ext frontier; quantitative linear-space hexagon lemma + overlapping interface. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
-| 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **ACTIVE**: infinite Sidon construction; best known exponent √2−1; open counting envelope. |
+| 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
 | 17 | `Erdos40.erdos_40` | $500 | 75 | 0 | Queued. |
 | 18 | `Erdos41.erdos_41` | $500 | 75 | 0 | Duplicate row kept for the source ordering; use rank 7. |
 | 19 | `Erdos564.erdos_564` | $500 | 75 | 0 | **PARKED**: R2.H1 checked; exact open gap R2.H2; LCA no-goes + d=7 certificate; target open. |
@@ -1557,3 +1565,11 @@ not their branches.
   exponent `√2−1≈0.414`; existing partial proof isolates the open counting
   envelope `R1.H1`. Worker is testing new constructions, exponent
   improvements, and a checked reduction of the open input.
+- 2026-12-07 - `ERDOS39-DEEP` parked: no full proof. Verified exact reduction:
+  the target iff `PrefixDomination f` for an unbounded envelope with
+  `N^{1/2−ε}=O(f)` for every `ε>0`; `Reduction.lean` compiles with no `sorry`
+  and proves the compactness construction, the converse, and the
+  Lindström/Erdős–Turán bound `|S|≤√N+N^{1/4}+1`. Ten approaches tried; the
+  gap is the exponent interval `(√2−1, 1/2]`. Research merged at
+  `de1f48d196`; lease released `other`; session archived; worktree removed;
+  branch kept.
