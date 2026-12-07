@@ -10,7 +10,7 @@ the lead's files. Starts from `scratch/erdos713_stab/STAB_LOG.md`,
 `scratch/erdos713_check/RESEARCH_LOG.md`.
 
 **Headline.** This pass attacks the exact remaining W-ext target: the
-**codegree≥4 high-W case**. Two new sharp results are proved and checked:
+**codegree≥4 high-W case**. Three new sharp results are proved and checked:
 
 1. **Join-book F threshold (paper-level + Lean).** Let `F` be the 22-vertex
    Wang–Zhao graph with point set `P` (`|P|=10`) and witness set `W`
@@ -35,6 +35,18 @@ the lead's files. Starts from `scratch/erdos713_stab/STAB_LOG.md`,
    edge count is `O(n^{2-1/(10-a)})`. For `a=9` this is linear; for `a=8` it is
    `O(n^{3/2})`, exactly the cross-outside/subquadratic scale.
 
+3. **C4 obstruction and an infinite F-free family (paper-level + computed).**
+   `F` has 18 four-cycles whose minimum vertex cover has size 6. Hence if `H`
+   is C4-free, `K_t ∨ H` is F-free for every `t ≤ 5` (delete the ≤5 universal
+   vertices from an F copy; a C4 survives and must embed in `H`). The
+   orthogonal polarity graph of `PG(2,q)` (odd `q`) is C4-free with
+   `e ~ (1/2)q³`, so
+   `K_2 ∨ polarity(q)` is an infinite F-free family with a codegree≥4 pair,
+   `W=Θ(n²)`, and coefficient `→ 1/2`. Computed: `K_2 ∨ polarity(3)` is
+   F-free with `n=15 e=51 coeff=0.8779 W=357`, and `K_2 ∨ polarity(5)` is
+   F-free with `n=33 e=153 coeff=0.8071 W=1818`. This is the clean
+   C4-free/large-codegree boundary of the codegree≥4 high-W case.
+
 The **critical family** `K_t ∨ K_{9-t,M}` (`t=0..9`) is F-free, has
 `e = 9M + O(1)`, `W = Θ(M²)`, and coefficient `e/n^{3/2} → 0`. It interpolates
 `K_{9,M}` (`t=0`) to `K_9 ∨ I_M` (`t=9`). At `a+t=10`, `F` appears. Thus the
@@ -44,9 +56,12 @@ separated/dilute branch and the overlapping/F branch meet exactly at
 Finite exceptions above the threshold are real: `K_{10,10}` plus a `K_{2,4}`
 2-sum is F-free with `n=24`, `e=108`, `coefficient=0.9186 > √3/2`, `W=912`;
 `K_{9,12}` plus a `K_{2,4}` 2-sum is F-free with `n=25`, `e=116`,
-`coefficient=0.9280`. They do not scale: `K_{10,M}` contains F for `M ≥ 12`,
-and the `K_{9,M}` family has coefficient `→0`. The asymptotic quantifier in
-W-ext is essential.
+`coefficient=0.9280`; `K_{11,11}` plus a `K_{2,4}` 2-sum is F-free with
+`n=26`, `e=129`, `coefficient=0.9730`, `W=1222`; and `K_2 ∨ polarity(3)` is
+F-free with `n=15`, `e=51`, `coefficient=0.8779`, `W=357`. They do not scale:
+`K_{10,M}` contains F for `M ≥ 12`, the `K_{9,M}` family has coefficient `→0`,
+and the polarity join has asymptotic coefficient `1/2`. The asymptotic
+quantifier in W-ext is essential.
 
 Overlap probes: adding any tested book `K_{a,M}` to the coset host `P_9`
 (`a ∈ {2,7}`, `M ∈ {4,6,9}`) creates F; even the minimal `K_{2,4}` overlap
@@ -260,7 +275,8 @@ K_{9,12} + K_{2,4} 2-sum (along an edge):
 ```
 
 These are genuine finite exceptions to any uniform-in-`m` form of W-ext or
-B2-quant. They do not extend asymptotically:
+B2-quant. The `K_{10,10}` UNSAT was confirmed by both cadical195 and glucose3
+(`cross_solver.py`). They do not extend asymptotically:
 
 * `K_{10,M}` contains F for `M ≥ 12` (complete bipartite criterion), so the
   `K_{10,10}` window is bounded;
@@ -268,15 +284,48 @@ B2-quant. They do not extend asymptotically:
   `e=9M+8`, `n=M+13`, so its coefficient `→0`.
 
 By contrast, the `K_{11,11} + K_{2,4}` 3-sum (sharing three common neighbours)
-contains F (`n=25 e=129 coeff=1.0320 W=1292`, verified), and the
-`K_{11,11} + K_{2,4}` 2-sum was still UNSAT-running at the end of the pass.
-The pattern is the same: the finite `K_{10,10}`/`K_{9,12}` windows are safe;
-the denser or more overlapping versions create F.
+contains F (`n=25 e=129 coeff=1.0320 W=1292`, verified), while the
+`K_{11,11} + K_{2,4}` 2-sum (sharing an edge) is **F-free**
+(`n=26 e=129 coeff=0.9730 W=1222`). The pattern is the same: the finite
+`K_{10,10}`/`K_{11,11}`/`K_{9,12}` windows are safe; the denser or more
+overlapping versions create F. The 3-sum is the exact threshold between the
+safe 2-sum and the fatal 3-sum.
 
 ## 7. The `F_2` and join reductions
 
 Two auxiliary reductions were tested; both are useful for the interface but
 do not by themselves prove W-ext.
+
+**The C4 obstruction (new).**  F contains 18 four-cycles.  Their minimum
+vertex cover has size **6** (`c4cover.py`: an explicit cover is
+`{a,b,c,e,q,s}`; no set of 5 vertices hits all 18 C4s).  Therefore:
+
+> If `H` is C4-free, then `K_t ∨ H` is F-free for every `t ≤ 5`.
+
+*Proof.*  An F copy uses at most `t ≤ 5` universal vertices.  Deleting those
+from F leaves a subgraph of F on at least 17 vertices; since the C4 cover
+number is 6, it still contains one of the 18 four-cycles.  That C4 must embed
+in `H`, contradicting C4-freeness.  ∎
+
+The orthogonal polarity graph of `PG(2,q)` is C4-free with `e ~ (1/2)q³`, so
+`K_2 ∨ polarity(q)` is an infinite F-free family with a codegree≥4 pair (the
+two universal vertices), `W=Θ(n²)`, and coefficient `→ 1/2`.  Computed:
+
+```text
+polarity PG(2,3): n=13 e=24  coeff=0.5120 C4s=0
+  K_2 v polarity: n=15 e=51  coeff=0.8779 W=357  W/n²=1.5867  F: NO
+
+polarity PG(2,5): n=31 e=90  coeff=0.5214 C4s=0
+  K_2 v polarity: n=33 e=153 coeff=0.8071 W=1818 W/n²=1.6694  F: NO
+```
+
+The `q=3` join is a finite F-free graph **above** `√3/2` with codegree≥4 and
+`W=Θ(n²)`; the asymptotic coefficient is only `1/2`, so it does not refute
+W-ext.  This is the cleanest explanation of the join-threshold probes: a
+C4-free host survives the join; a host with C4s (like `P_9`) is F once the
+density is high enough.  The exact codegree-4 pair supplies only a `K_{2,4}`
+(which has C4s but is F-free), so the transition from the C4-free 0.5 family
+to the extremal 0.866 family is exactly where the codegree-4 case lives.
 
 **`F_2` lemma.** Let `F_2 = F - {a,s}` (delete the two points of the `17+3`
 2-cut; 20 vertices, 28 edges). If a pair `{x,y}` has common neighbourhood `C`
@@ -376,12 +425,13 @@ No prior lemma was weakened or modified.
 | 4 | Book cross-edge bound | **Proved**: `K_{10-a,12}`-free cross graph, KST exponent `2-1/(10-a)`; `a=8` gives `3/2` |
 | 5 | Overlap with `P_Q` | **Computed**: `P_9+K_{a,M}` F for all tested `(a,M)=(7,4),(7,6),(2,4),(2,9)` |
 | 6 | Finite exceptions | **Computed**: `K_{10,10}+K_{2,4}` and `K_{9,12}+K_{2,4}` 2-sums F-free above `√3/2`; bounded windows |
-| 7 | `K_{11,11}` overlap | **Computed**: 3-sum with `K_{2,4}` contains F; 2-sum UNSAT pending |
+| 7 | `K_{11,11}` overlap | **Computed**: 3-sum with `K_{2,4}` contains F; 2-sum is F-free (n=26 e=129 coeff=0.9730) |
 | 8 | `F_2` / join reduction | **Proved/computed**: `F_2` transfer lemma; `K_2∨K_{2,M}` F-free linear; `K_2∨P_9` F; `K_2∨PG(2,3)` F-free |
-| 9 | Counterexample search at increasing `n` | No F-free codegree≥4 family with `W=Θ(n²)` and coefficient `→√3/2` found |
-| 10 | KST / cross-outside | **Sharpened**: cross graph `K_{10-a,12}`-free; `a≥8` gives the needed `O(n^{3/2})` |
-| 11 | Lean 4.33.1 | `JoinBook.lean` compiles; `join_count`, `join_book_card`; axioms standard |
-| 12 | Weakest remaining sublemma | The `a≤7` non-book high-W extraction / cross case; stated in §10 |
+| 9 | C4 obstruction | **Proved/computed**: F has 18 C4s, min cover 6; `K_t∨H` F-free for `t≤5` if H is C4-free; polarity family coeff→1/2 |
+| 10 | Counterexample search at increasing `n` | No F-free codegree≥4 family with `W=Θ(n²)` and coefficient `→√3/2` found; polarity join reaches 0.5 asymptotically |
+| 11 | KST / cross-outside | **Sharpened**: cross graph `K_{10-a,12}`-free; `a≥8` gives the needed `O(n^{3/2})` |
+| 12 | Lean 4.33.1 | `JoinBook.lean` compiles; `join_count`, `join_book_card`; axioms standard |
+| 13 | Weakest remaining sublemma | The exact codegree-4 / `a≤7` non-book high-W extraction; stated in §10 |
 
 ## 10. Exact frontier after this pass
 
@@ -389,17 +439,19 @@ No prior lemma was weakened or modified.
 W-ext  <=  (max-codegree-3: PROVED, Wang-Zhao Lemma 3.2)
          + (codegree>=4, book/join case: SHARP join-book theorem;
             a+t<=9 is F-free but linear/dilute; a+t>=10 contains F)
-         + (codegree>=4, non-book high-W case: OPEN)
+         + (codegree>=4, C4-free host case: F-free, but coefficient <= 1/2
+            asymptotically; the polarity join family is the sharp example)
+         + (codegree>=4, non-book non-C4-free high-W case: OPEN)
          + (cross-outside: OPEN for a<=7 books; a>=8 now provable by
             the book cross-edge bound).
 ```
 
-The **non-book high-W case** is the remaining gap. A proof must show that an
-F-free graph with `W=Θ(m²)` and a codegree≥4 pair whose common neighbourhood
-does not contain a book `K_{8,12}` (or the join-critical configuration) is
-linear/dilute or contains a dense partial-linear-space core; the latter is
-covered by the dense-coefficient long-line lemma. The `a≤7` cross case is the
-quantitative form of the same gap.
+The **non-book, non-C4-free high-W case** is the remaining gap. A proof must
+show that an F-free graph with `W=Θ(m²)` and a codegree≥4 pair whose common
+neighbourhood does not contain a book `K_{8,12}` (or the join-critical
+configuration) is linear/dilute or contains a dense partial-linear-space core;
+the latter is covered by the dense-coefficient long-line lemma. The `a≤7`
+cross case is the quantitative form of the same gap.
 
 The join-threshold probe sharpens the **large-common-neighbourhood** subcase:
 for the `P_9`-deletion family the join `K_2 ∨ H` changes from F to F-free
@@ -434,10 +486,20 @@ No `sorry`, no `native_decide`. The full graph-theoretic join-book theorem is
 paper-level; the Lean file formalizes its finite counting core and the
 explicit matching.
 
-Compile command:
+`scratch/erdos713_c4/C4Cover.lean` also compiles and checks the finite C4
+certificate for the `K_2` obstruction:
+
+```text
+Erdos713C4.c4_no_two_cover_pair  (no pair of F-vertices hits all 18 C4s)
+```
+
+Axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`.
+
+Compile commands:
 
 ```powershell
 cmd /c ".oma\lean.cmd C:\Users\kalfa\source\repos\.worktrees\erdos713-c4\scratch\erdos713_c4\JoinBook.lean"
+cmd /c ".oma\lean.cmd C:\Users\kalfa\source\repos\.worktrees\erdos713-c4\scratch\erdos713_c4\C4Cover.lean"
 ```
 
 ## 12. Reproduction
@@ -456,6 +518,12 @@ python scratch\erdos713_c4\fringe_probe.py 9 12
 python scratch\erdos713_c4\fringe_probe.py 8 12
 python scratch\erdos713_c4\f2_probe.py books
 python scratch\erdos713_c4\f2_probe.py join
+python scratch\erdos713_c4\c4cover.py
+python scratch\erdos713_c4\polarity_join.py 3 2
+python scratch\erdos713_c4\polarity_join.py 5 2
+python scratch\erdos713_c4\join_hosts.py pg
+python scratch\erdos713_c4\join_del_probe.py 50
+python scratch\erdos713_c4\join_del_probe.py 55
 python scratch\erdos713_c4\pq_book_overlap.py 2 7 4 random 1
 python scratch\erdos713_c4\pq_book_overlap.py 2 2 4 random 1
 python scratch\erdos713_c4\pq_book_overlap.py 2 2 9 random 1
@@ -463,6 +531,7 @@ python scratch\erdos713_c4\overlap_probe.py k10_k24_2sum
 python scratch\erdos713_c4\overlap_probe.py k9m12_k24_2sum
 python scratch\erdos713_c4\overlap_probe.py k11_k24_3sum
 cmd /c ".oma\lean.cmd C:\Users\kalfa\source\repos\.worktrees\erdos713-c4\scratch\erdos713_c4\JoinBook.lean"
+cmd /c ".oma\lean.cmd C:\Users\kalfa\source\repos\.worktrees\erdos713-c4\scratch\erdos713_c4\C4Cover.lean"
 ```
 
 ## 13. Verdict
@@ -474,8 +543,9 @@ cmd /c ".oma\lean.cmd C:\Users\kalfa\source\repos\.worktrees\erdos713-c4\scratch
 | Critical family | **Proved F-free**, linear/dilute |
 | Book cross-edge bound | **Proved** `K_{10-a,12}`-free; `a≥8` gives `O(n^{3/2})` |
 | Overlap with `P_Q` | **Computed F** for all tested book overlaps, including `P_9+K_{2,4}` |
-| Join hosts | **Computed**: `K_2∨PG(2,3)` F-free (infinite `K_2∨PG(2,q)` family, coeff 0.354); `K_2∨P_9` F |
-| Finite exceptions | **Computed**: two F-free `n≈24` graphs above `√3/2`; bounded windows |
+| Join hosts | **Computed**: `K_2∨PG(2,3)` F-free; `K_2∨PG(2,5)` F-free; `K_2∨P_9` F |
+| C4 obstruction | **Proved/computed**: F has 18 C4s, min cover 6; C4-free hosts joined with `K_t` (`t≤5`) are F-free; polarity family coeff→1/2 |
+| Finite exceptions | **Computed**: F-free `n≈15-24` graphs above `√3/2` (polarity join, `K_{10,10}+K_{2,4}`, `K_{9,12}+K_{2,4}`); bounded windows |
 | Non-book codegree≥4 high-W | **OPEN**, the exact remaining gap |
 | Cross-outside `a≤7` | **OPEN**, quantitative form of the same gap |
 | W-ext | **OPEN**; no claim |
