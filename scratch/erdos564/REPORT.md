@@ -3,10 +3,10 @@
 Target: `∃ c > 0, ∀ᶠ n in atTop, (2:ℝ)^(2:ℝ)^(c*n) ≤ hypergraphRamsey 3 n`.
 
 Status of this report: **no full proof and no disproof is claimed.** The
-deliverable is (i) a map of the existing checked reductions, (ii) two new
-kernel-checked finite no-go theorems that close the two natural two-colour
-stepping-up families, and (iii) the exact open input in the strongest existing
-reduction.
+deliverable is (i) a map of the existing checked reductions, (ii) two
+kernel-checked finite no-go statements (the tournament statement formalizes a
+known obstruction; the symmetric subcube statement is elementary), and (iii)
+the exact open input in the strongest existing reduction.
 
 All Lean files below were compiled with Lean 4.33.1 and Mathlib at the
 formal-conjectures pin `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
@@ -93,7 +93,17 @@ random correction.
 
 ---
 
-## 3. New checked no-go I: tournaments are capped at `d+1`
+## 3. Checked no-go I: tournaments are capped at `d+1`
+
+### Attribution
+
+The mathematical statement is **not new**.  The same tournament obstruction,
+with the same recursive-word proof, appears in the Erdos Problem a Day report
+on problem #562 (2026-07-27), including an audit for all tournaments with
+`2 ≤ m ≤ 5`.  What is contributed here is a Lean 4.33.1 kernel-checked
+formalization for every `d`, every tournament, and both colours, together with
+the `d+1 < n` corollary used in the reduction analysis.  The formalization was
+not found in the existing repository or in the public Lean indexes checked.
 
 ### Statement
 
@@ -160,7 +170,7 @@ warnings via `.oma/lean.cmd`.
 
 ---
 
-## 4. New checked no-go II: symmetric graphs give a `2^t` subcube
+## 4. Checked no-go II: symmetric graphs give a `2^t` subcube
 
 ### Statement
 
@@ -238,20 +248,33 @@ Scripts in `scratch/erdos564/`:
   ```
 
   Its upper-left `5 × 5` block is the symmetric C5-like colouring with max
-  mono 4, and the last level is `0` in both directions to every old level.
-  This is the **universal-vertex extension**: adding a new top level that is
-  `0`-adjacent in both directions to all old levels increases the maximum
-  monochromatic size by exactly one. Starting from the 5-level colouring with
+  mono 4, and the last level has `G(v,u) = 0` and `G(u,v) = 1` for every old
+  level `u`.  This is the **oriented-vertex extension**: if the old
+  construction has maximum monochromatic size `m` in both colours, adding a
+  new top level with `G(v,u) = 0`, `G(u,v) = 1` gives maximum at most `m + 1`.
+  Indeed, a monochromatic set with at least two old and two new vertices has
+  both a two-old-one-new triple (colour 1) and a one-old-two-new triple
+  (colour 0); a mixed set must therefore have exactly one vertex on one side,
+  and its size is at most `m + 1`.  Starting from the 5-level colouring with
   max mono 4, this gives, for every `d ≥ 5`, a general `G` on `d` levels with
   max mono at most `d - 1`.
 
-The universal-vertex construction is a paper-level induction (the finite base
+The oriented-vertex construction is a paper-level induction (the finite base
 is the 5-level SAT witness; the induction step is elementary). It shows that
 the mixed LCA family can reach `d - 1` monochromatic vertices, so the
-tournament bound `d + 1` is not tight, but it also shows that the best
-construction found is **linear** in `d`, not logarithmic. For
+tournament bound `d + 1` is not tight, but it also shows that this particular
+construction is **linear** in `d`, not logarithmic. For
 `d = 2^(c n)`, `d - 1` is far above `n`; the LCA family therefore cannot prove
-the target with this construction.
+the target with this construction.  The CEGIS script independently found a
+`d = 6` witness in 466 iterations, confirming the direct SAT result.
+
+A CEGIS (lazy-constraint) search at `d = 7, k = 6` is the next finite test:
+a good `G` there would give max mono at most 5 at `d = 7`, below the linear
+`d - 1 = 6` value.  The cyclic subfamily (all `G(u,v)` depending only on
+`(v-u) mod 7`) was checked exhaustively for `d = 7, k = 6` and has no good
+member (`cyclic76.log`).  The general CEGIS run is in `cegis76.log`; a
+success would not prove the target but would show that the linear construction
+is not optimal and would make a logarithmic mixed construction plausible.
 
 
 ---
