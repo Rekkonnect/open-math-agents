@@ -7,3 +7,5 @@
 | #1646682 | DONE | Erratum: Q=9 simple-graph S=900 (972 included loops) |
 | #1650498 | DONE | K_{9,M} fringe matching, sharpened column confinement, high-codegree reduction to (CF) |
 | #1650755 | DONE | Erratum: K_9 join I_M is a candidate, not a proven F-free model (the earlier commit message typo #1650692 refers to this note) |
+| #1651662 | DONE/DEAD END | (CF) is false: bridge counterexample P_Q ⊔ K_{9,12}+bridge; replace by (CF-block) |
+| #1655220 | DONE | K_9 join I_M is F-free for all M; K_{11,11}+z is F iff z has 3 neighbours in one part; 2-sum tests support (CF-block) |
