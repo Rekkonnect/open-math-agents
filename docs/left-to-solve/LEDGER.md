@@ -55,13 +55,24 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; Erdos39 is parked at the exact
-`PrefixDomination` frontier, Erdos713 at **W-ext**, and Erdos564 at `R2.H2`.
-The next queue item is being selected. Erdos39 delivered a verified compactness
+**One active proof track: Erdos713 parts.ii** (rationality of the extremal
+exponent). Erdos39 is parked at the exact `PrefixDomination` frontier, Erdos713
+parts.i at **W-ext**, and Erdos564 at `R2.H2`. The next queue item may be
+selected when a slot frees. Erdos39 delivered a verified compactness
 equivalence (the target iff a finite-prefix domination envelope exists) and the
-exact open input; Erdos713 has the full conditional chain otherwise assembled;
-Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT
-certificate, and `R2.H1` at constant `1/16`.
+exact open input; Erdos713 parts.i has the full conditional chain otherwise
+assembled; Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7`
+UNSAT certificate, and `R2.H1` at constant `1/16`.
+
+- [ ] **ERDOS713-II-DEEP** - deep attack on `Erdos713.erdos_713.parts.ii`.
+  Worktree `worker/erdos713-ii-deep`; lease `6e1226c2-f4ca-4344-a910-a873f189e5c1`;
+  lead role, no teammates.
+  Worker: DeepSeek subagent `ses_daf740356ffe6eKztp0iFshJAL`.
+  Target: if `ex(n,G) ~ c n^α`, `α∈[1,2)`, for finite bipartite `G` with at
+  least 2 edges, then `α` is rational. This is the Erdős–Simonovits
+  rational-exponents conjecture. Reuse `scratch/erdos713_check` where relevant;
+  attack the open R1/R2/R3 steps, the side≤3 classification, and new
+  structural families. No target claim without a complete proof.
 
 - [x] **ERDOS39-DEEP** - deep attack on `Erdos39.erdos_39`.
   Worktree `worker/erdos39-deep`; lease `04a030fc-503e-41c6-af3e-81da613e2a3a`;
@@ -844,7 +855,7 @@ boundaries, not by an idle watcher.
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
 | 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: W-ext frontier; quantitative linear-space hexagon lemma + overlapping interface. |
-| 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | Queued. |
+| 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **ACTIVE**: rational-exponents conjecture; side≤3 classification and R1/R2/R3 steps. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
 | 17 | `Erdos40.erdos_40` | $500 | 75 | 0 | Queued. |
@@ -1573,3 +1584,9 @@ not their branches.
   gap is the exponent interval `(√2−1, 1/2]`. Research merged at
   `de1f48d196`; lease released `other`; session archived; worktree removed;
   branch kept.
+- 2026-12-07 - started `ERDOS713-II-DEEP` (lease `6e1226c2-…`, lead role, no
+  teammates, worker `ses_daf740356ffe…`): deep attack on the
+  Erdős–Simonovits rational-exponents conjecture for `Erdos713` part (ii).
+  Reuses `scratch/erdos713_check` and the existing R1/R2/R3 reduction tree;
+  targets the side≤3 classification, new structural families, or a proved
+  open step. No target claim without a complete proof.
