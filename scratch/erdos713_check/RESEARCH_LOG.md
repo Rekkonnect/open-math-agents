@@ -1154,6 +1154,42 @@ With it, `e(H)=O(m^{3/2})`, the cross-outside estimate is
 all `W=o(m)` pieces; the high-W nonlinear family is still subquadratic
 (coefficient 0.354), so it is harmless.
 
+## 3.18 Decomposition proves the subquadratic piece
+
+The correct structural statement is weaker than Lemma B and is supported by
+every known family:
+
+> **(Decomposition)** Every `F`-free graph with a codegree-≥4 pair splits into
+> a **linear high-codegree part** `B` (`e(B)=O(|B|)`) and a **`K_{2,4}`-free
+> remainder** `D` (max codegree ≤3).
+
+If (Decomposition) holds, the subquadratic piece follows immediately:
+
+```
+e(P) = e(B) + e(D)
+     ≤ O(m) + (√3/2) m_D^{3/2} + O(m_D)
+     ≤ (√3/2) m^{3/2} + O(m).
+```
+
+The high-codegree part need not be the whole piece; the `K_9 ∨ I_M` +
+`PG(2,q)` family is exactly this: the `K_9 ∨ I_M` book is the linear
+high-codegree part, and `PG(2,q)` is the `K_{2,4}`-free remainder.  The
+`K_9 ∨ I_M` + `P_9` 3-sum is the linear book plus the `K_{2,4}`-free `P_Q`
+part (and contains `F`, but the edge bound still holds).  The `K_{9,M}`,
+ring `R_3(M)`, `K_9 ∨ I_M`, `K_{11,11}` extensions, and bridge `K_{9,12}`
+are the linear high-codegree parts with empty or bounded remainder.
+
+The K9 fringe-matching lemma, the ring/2-cut classification, and the
+column-confinement/spectral bounds are the tools for (Decomposition).  The
+remaining work is to prove that the union of all high-codegree pairs in an
+`F`-free graph is linear; the PG 3-sum shows the high-codegree pair can be
+attached to a `K_{2,4}`-free part, but the high-codegree part itself (the
+book) is linear.
+
+With (Decomposition), the subquadratic piece is proved with constant
+`√3/2`; then `e(H)=O(m^{3/2})`, the cross-outside estimate is
+`O(Qm^{3/2})=o(n²)`, and the exact-core `W=o(n²)` closes.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1359,10 +1395,11 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Linear piece lemma | **false**: `PG(2,q)` 3-sum with `K_{2,4}` is `F`-free at `q=3,5,7`, codegree 4, `e=ω(n)` (coefficient 0.354) |
 | Lemma A (W=o(m)) | **proved**: charging inequality + Cauchy gives `e≤(√3/2)m^{3/2}+O(√(mW))= (√3/2+o(1))m^{3/2}` |
 | Lemma B (high W) | **false**: `K_9 ∨ I_M` + `PG(2,q)` 3-sum is `F`-free at `M=12,q=3` (UNSAT 1260 s), high-W (`W=Θ(M²)`), `e=ω(m)` for `M~q`, coefficient 0.354 |
-| Correct remaining lemma | (Subquadratic piece): every `F`-free 2-cut piece with a codegree-≥4 pair has `e ≤ (√3/2+o(1))m^{3/2}`; the high-W nonlinear family is 0.354, below the threshold |
+| Decomposition | **open**: every `F`-free graph with codegree≥4 splits into a linear high-codegree part `e=O(|B|)` and a `K_{2,4}`-free remainder |
+| Subquadratic piece | **follows from Decomposition**: `e≤O(m)+(√3/2)m_D^{3/2}+O(m_D)≤(√3/2)m^{3/2}+O(m)` |
 | Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on the subquadratic piece |
 | KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
-| Exact-core status | `W=o(n²)` reduced to the subquadratic high-codegree piece; Lemma A handles `W=o(m)`, high-W nonlinear PG family is 0.354, Lemma B false |
+| Exact-core status | `W=o(n²)` reduced to (Decomposition); it implies the subquadratic piece and cross-outside. Lemma A handles `W=o(m)`; high-W nonlinear PG family fits (linear K9join + K_{2,4}-free PG); Lemma B false |
 | `W = o(n^2)` | **open**; the exact-core route is reduced to the Interface lemma only |
 
 No full proof or refutation of the target is claimed.  The verified pieces
