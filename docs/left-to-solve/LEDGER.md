@@ -55,20 +55,29 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; the next queue item is being selected.
-The STAB pass corrected the W-ext frontier: the max-codegree-3 case is a
-literature theorem (Wang–Zhao Lemma 3.2: only `o(m²)` pairs have more than one
-completion, so `W≤3|M|=o(m²)`), and the F-free constant-codegree-3 graphs are
-only `K5` (all 78 `(45,12,3)` graphs contain F). The literal near-constant
-stability statement is false (`P_Q`), and the 4-lemma "bounded-radius local
-model" is vacuous because `P_27` has diameter 3; the exact-core transfer is
-circular with arithmetic stability. The real remaining W-ext gap is the
-**codegree≥4 high-W case** (book/attachment interface) plus the cross-outside
-subquadratic piece. Erdos713 parts.ii is parked with a checked θ(3,3) special
-case (`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination` frontier, and
-Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness equivalence;
-Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT
-certificate, and `R2.H1` at constant `1/16`.
+**One active proof track: Erdos713 codegree≥4 high-W interface**, the last
+W-ext case after STAB removed the max-codegree-3 and 4-lemma gaps. The max-
+codegree-3 case is Wang–Zhao Lemma 3.2 (`W=o(m²)`), F-free constant-codegree-3
+graphs are only `K5` (all 78 `(45,12,3)` graphs contain F), near-constant
+stability is false (`P_Q`), and the 4-lemma "bounded-radius local model" is
+vacuous (`P_27` diameter 3). The remaining work is the codegree≥4 high-W
+book/attachment interface plus the cross-outside subquadratic piece. Erdos713
+parts.ii is parked with a checked θ(3,3) special case (`ex=Θ(n^{4/3})`),
+Erdos39 at the exact `PrefixDomination` frontier, and Erdos564 at `R2.H2`.
+Erdos39 delivered a verified compactness equivalence; Erdos564 has checked LCA
+no-go lemmas, switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at
+constant `1/16`.
+
+- [ ] **ERDOS713-C4** - final focused attack on the codegree≥4 high-W
+  book/attachment interface.
+  Worktree `worker/erdos713-c4`; lease `f18a3dfb-3673-4dab-92ec-f87b7e569f69`;
+  checker role, lead @mkahugu.
+  Worker: DeepSeek subagent `ses_dad86cac7ffeqikGSVDVBeyq6e`.
+  Continues from the STAB, HWEXT and FDENSITY logs. Targets the separation/
+  dilution vs overlap dichotomy for a codegree≥4 pair with `W=Θ(m²)`, the
+  dense-coefficient core, and the cross-outside subquadratic piece. Avoids the
+  open step PRs #179883, #167442, #167321, #205649 and #4036. No target claim
+  without a complete proof.
 
 - [x] **ERDOS713-STAB** - focused attack on near-constant-codegree-3 stability
   and the 4-lemma bounded-radius local model.
@@ -980,7 +989,7 @@ watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: max-codegree-3 case closed by Wang–Zhao; remaining codegree≥4 high-W interface + subquadratic piece. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: codegree≥4 high-W book/attachment interface + subquadratic piece. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1810,3 +1819,9 @@ not their branches.
   book/attachment interface** + cross-outside/subquadratic piece. Research
   merged at `9d8ff196fa`; lease released `other`; session archived; worktree
   removed; branch kept.
+- 2026-12-07 - started `ERDOS713-C4` (lease `f18a3dfb-…`, checker role, lead
+  @mkahugu, worker `ses_dad86cac7ffe…`): final focused attack on the
+  codegree≥4 high-W book/attachment interface and the subquadratic piece,
+  continuing from the STAB, HWEXT and FDENSITY logs. Avoids the open step PRs
+  #179883, #167442, #167321, #205649 and #4036. No target claim without a
+  complete proof.
