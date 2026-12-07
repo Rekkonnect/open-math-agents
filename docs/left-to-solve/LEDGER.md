@@ -55,20 +55,20 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713 codegree≥4 high-W interface**, the last
-W-ext case after STAB removed the max-codegree-3 and 4-lemma gaps. The max-
-codegree-3 case is Wang–Zhao Lemma 3.2 (`W=o(m²)`), F-free constant-codegree-3
-graphs are only `K5` (all 78 `(45,12,3)` graphs contain F), near-constant
-stability is false (`P_Q`), and the 4-lemma "bounded-radius local model" is
-vacuous (`P_27` diameter 3). The remaining work is the codegree≥4 high-W
-book/attachment interface plus the cross-outside subquadratic piece. Erdos713
-parts.ii is parked with a checked θ(3,3) special case (`ex=Θ(n^{4/3})`),
-Erdos39 at the exact `PrefixDomination` frontier, and Erdos564 at `R2.H2`.
-Erdos39 delivered a verified compactness equivalence; Erdos564 has checked LCA
-no-go lemmas, switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at
-constant `1/16`.
+**No proof track is active right now**; the next queue item is being selected.
+Erdos713 is parked at the **non-book non-C4-free codegree≥4 high-W** case and
+the `a≤7` cross-outside estimate. The C4 pass made the join-book interface
+sharp: `K_t ∨ K_{a,M}` contains F iff `a+t≥10`; the critical `K_t ∨ K_{9−t,M}`
+family is F-free with `e=O(M)` and `W=Θ(M²)` but coefficient →0. The polarity
+join `K_2 ∨ polarity(q)` is an infinite F-free codegree≥4 family with
+`W=Θ(n²)` but coefficient →1/2. The book cross-edge bound proves the
+`a≥8` cross-outside case; `a≤7` remains. Erdos713 parts.ii is parked with a
+checked θ(3,3) special case (`ex=Θ(n^{4/3})`), Erdos39 at the exact
+`PrefixDomination` frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a
+verified compactness equivalence; Erdos564 has checked LCA no-go lemmas,
+switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
 
-- [ ] **ERDOS713-C4** - final focused attack on the codegree≥4 high-W
+- [x] **ERDOS713-C4** - final focused attack on the codegree≥4 high-W
   book/attachment interface.
   Worktree `worker/erdos713-c4`; lease `f18a3dfb-3673-4dab-92ec-f87b7e569f69`;
   checker role, lead @mkahugu.
@@ -78,6 +78,26 @@ constant `1/16`.
   dense-coefficient core, and the cross-outside subquadratic piece. Avoids the
   open step PRs #179883, #167442, #167321, #205649 and #4036. No target claim
   without a complete proof.
+  Result: **sharp join-book threshold** (paper-level + Lean core): for
+  `M≥12`, `K_t ∨ K_{a,M}` contains F iff `a+t≥10`; the critical
+  `K_t ∨ K_{9−t,M}` family is F-free with `e=9M+O(1)`, `W=Θ(M²)`,
+  coefficient →0, and F appears at `a+t=10`. **Book cross-edge bound**:
+  an F-free `K_{a,M}` (`a≤9, M≥12`) has at most `9−a` outside vertices
+  adjacent to all of a 12-subset, so the cross graph is
+  `K_{10−a,12}`-free; `a=8` gives the subquadratic `O(n^{3/2})` scale, `a=9`
+  linear. **C4 obstruction**: F has 18 four-cycles with minimum vertex cover
+  6; if `H` is C4-free then `K_t ∨ H` is F-free for `t≤5`; the polarity join
+  `K_2 ∨ polarity(q)` is an infinite F-free codegree≥4 family with
+  `W=Θ(n²)` and coefficient →1/2, and `K_2 ∨ polarity(3)` is a finite
+  F-free graph above `√3/2` with `W=Θ(n²)`. **Exact book W correction**:
+  `W(K_{a,b})` has the `a≥2,b≥4` / `b≥2,a≥4` indicators; the old formula
+  overcounts for `a≤3` or `b≤3`. **Finite exceptions**: the
+  `K_{10,10}`/`K_{9,12}`/`K_{11,11}` + `K_{2,4}` 2-sums are F-free above the
+  threshold; the `K_{11,11}` 3-sum contains F. Exact remaining frontier:
+  **non-book non-C4-free codegree≥4 high-W** and the `a≤7` cross-outside
+  estimate. `JoinBook.lean` and `C4Cover.lean` compile with standard axioms,
+  no `sorry`. Research merged at `b520db0b5f`; worktree removed, branch kept,
+  session archived; lease released `other`.
 
 - [x] **ERDOS713-STAB** - focused attack on near-constant-codegree-3 stability
   and the 4-lemma bounded-radius local model.
@@ -989,7 +1009,7 @@ watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: codegree≥4 high-W book/attachment interface + subquadratic piece. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: join-book threshold sharp; remaining non-book non-C4-free codegree≥4 high-W + a≤7 cross-outside. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1825,3 +1845,17 @@ not their branches.
   continuing from the STAB, HWEXT and FDENSITY logs. Avoids the open step PRs
   #179883, #167442, #167321, #205649 and #4036. No target claim without a
   complete proof.
+- 2026-12-08 - `ERDOS713-C4` parked: sharp join-book threshold `K_t ∨
+  K_{a,M}` contains F iff `a+t≥10` (`M≥12`); critical `K_t ∨ K_{9−t,M}` is
+  F-free with `e=O(M)`, `W=Θ(M²)`, coefficient →0, and F appears at
+  `a+t=10`. Book cross-edge bound gives `K_{10−a,12}`-free cross graphs;
+  `a=8` is the `O(n^{3/2})` scale, `a=9` linear. F has 18 four-cycles with
+  minimum vertex cover 6; C4-free hosts give F-free `K_t ∨ H` for `t≤5`,
+  and the polarity join `K_2 ∨ polarity(q)` is an infinite F-free
+  codegree≥4 family with `W=Θ(n²)`, coefficient →1/2. Exact book `W`
+  correction; finite `K_{10,10}`/`K_{9,12}`/`K_{11,11}` 2-sums F-free above
+  threshold, `K_{11,11}` 3-sum contains F. Remaining frontier: non-book
+  non-C4-free codegree≥4 high-W + `a≤7` cross-outside. `JoinBook.lean` and
+  `C4Cover.lean` compile with standard axioms. Research merged at
+  `b520db0b5f`; lease released `other`; session archived; worktree removed;
+  branch kept.
