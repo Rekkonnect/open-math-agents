@@ -1,0 +1,4 @@
+j=2 Q=9 spec=col:1,3 |S|=3 n=28 F=False time=104.8
+j=2 Q=9 spec=col:2,3 |S|=6 n=28 F=True time=0.1
+j=2 Q=9 spec=col:3,3 |S|=9 n=28 F=True time=0.1
+j=2 Q=9 spec=spread:9 |S|=9 n=28 F=True time=0.1
