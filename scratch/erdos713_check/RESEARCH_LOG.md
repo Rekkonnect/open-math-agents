@@ -1117,6 +1117,43 @@ book attached to a dense `K_{2,4}`-free part through a non-separating
 interface creates `F`.  The `K_9 ∨ I_M` 3-sum is a direct test; the `K_{9,M}`
 fringe/column-confinement bounds are the tools for the general proof.
 
+## 3.17 Lemma B is false: high-W `K_9 ∨ I_M` + `PG(2,q)` 3-sum
+
+The high-W linear Lemma B is **false**.
+
+Take `K_9 ∨ I_M` (high W, linear) and 3-sum it with the incidence graph of
+`PG(2,q)`, identifying three clique vertices with three points of
+`PG(2,q)`.  The result is 2-connected (indeed 3-connected), has a
+codegree-`(M+7)` pair in the clique, and `W=Θ(M²)`.
+
+For `M=12, q=3`:
+
+```
+n=44, e=196, coefficient 0.6715, SAT UNSAT 1260 s  (F-free).
+```
+
+With `M~q→∞`, `e ~ q^3 + 9M = ω(m)`, `m ~ 2q² + M`, and
+`W ~ 4.5M² = Ω(m)`.  So this is a high-W, nonlinear, `F`-free 2-cut piece:
+Lemma B fails.
+
+However, its coefficient is `e/m^{3/2} -> 1/(2√2) ≈ 0.354` (the `PG(2,q)`
+part; the `K_9 ∨ I_M` edges are lower-order), well below `√3/2`.  The
+**subquadratic high-codegree piece lemma survives**:
+
+> **(Subquadratic piece)** Every `F`-free 2-cut piece with a codegree-≥4 pair
+> has `e ≤ (√3/2+o(1)) m^{3/2}`.
+
+The `K_9 ∨ I_M` + `PG(2,q)` family is the extremal test for the high-W
+nonlinear case: it refutes the linear form but stays at coefficient 0.354.
+The `K_9 ∨ I_M` + `P_9` 3-sum (coefficient 0.86) contains `F`; the threshold
+is the density of the dense part, not merely the interface type.
+
+So the final exact-core lemma is the **subquadratic piece** (not Lemma B).
+With it, `e(H)=O(m^{3/2})`, the cross-outside estimate is
+`O(Qm^{3/2})=o(n²)`, and the exact-core `W=o(n²)` closes.  Lemma A covers
+all `W=o(m)` pieces; the high-W nonlinear family is still subquadratic
+(coefficient 0.354), so it is harmless.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1321,10 +1358,11 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Exact-core reduction | conditional: 4-lemma (now certified) + `m=o(Q²)` dilution + Interface lemma |
 | Linear piece lemma | **false**: `PG(2,q)` 3-sum with `K_{2,4}` is `F`-free at `q=3,5,7`, codegree 4, `e=ω(n)` (coefficient 0.354) |
 | Lemma A (W=o(m)) | **proved**: charging inequality + Cauchy gives `e≤(√3/2)m^{3/2}+O(√(mW))= (√3/2+o(1))m^{3/2}` |
-| Lemma B (high W) | **open**: every `F`-free 2-cut piece with codegree≥4 and `W=Ω(m)` has `e=O(m)`; all known high-W pieces are linear. `K_9 ∨ I_M` + `P_9` 3-sum (coeff 0.86, W=Θ(M²)) contains F, supporting the nonlinear-attachment-forces-F sublemma |
-| Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on Lemma B |
+| Lemma B (high W) | **false**: `K_9 ∨ I_M` + `PG(2,q)` 3-sum is `F`-free at `M=12,q=3` (UNSAT 1260 s), high-W (`W=Θ(M²)`), `e=ω(m)` for `M~q`, coefficient 0.354 |
+| Correct remaining lemma | (Subquadratic piece): every `F`-free 2-cut piece with a codegree-≥4 pair has `e ≤ (√3/2+o(1))m^{3/2}`; the high-W nonlinear family is 0.354, below the threshold |
+| Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on the subquadratic piece |
 | KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
-| Exact-core status | `W=o(n²)` reduced to Lemma B (high-W linear piece); Lemma A handles all `W=o(m)` pieces incl. PG 0.354 |
+| Exact-core status | `W=o(n²)` reduced to the subquadratic high-codegree piece; Lemma A handles `W=o(m)`, high-W nonlinear PG family is 0.354, Lemma B false |
 | `W = o(n^2)` | **open**; the exact-core route is reduced to the Interface lemma only |
 
 No full proof or refutation of the target is claimed.  The verified pieces
