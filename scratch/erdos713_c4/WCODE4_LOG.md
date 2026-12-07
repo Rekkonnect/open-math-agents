@@ -261,7 +261,7 @@ book case; here the `K_{2,4}` is enough on the smaller `P_9` core).
 overlap is fatal for both `Q=9` and `Q=27`; there is no safe exact-core book
 overlap.
 
-## 6. Finite exceptions at `n≈24`
+## 6. Finite exceptions at `n≈15-26`
 
 Two F-free finite graphs with codegree≥4, `W=Θ(n²)`, and coefficient above
 `√3/2` were found:
@@ -424,7 +424,7 @@ No prior lemma was weakened or modified.
 | 3 | Critical family | **Proved**: `K_t∨K_{9-t,M}` F-free, `e=9M+O(1)`, `W=Θ(M²)`, coefficient→0 |
 | 4 | Book cross-edge bound | **Proved**: `K_{10-a,12}`-free cross graph, KST exponent `2-1/(10-a)`; `a=8` gives `3/2` |
 | 5 | Overlap with `P_Q` | **Computed**: `P_9+K_{a,M}` F for all tested `(a,M)=(7,4),(7,6),(2,4),(2,9)` |
-| 6 | Finite exceptions | **Computed**: `K_{10,10}+K_{2,4}` and `K_{9,12}+K_{2,4}` 2-sums F-free above `√3/2`; bounded windows |
+| 6 | Finite exceptions | **Computed**: `K_{10,10}+K_{2,4}`, `K_{9,12}+K_{2,4}`, `K_{11,11}+K_{2,4}` 2-sums F-free above `√3/2`; bounded windows |
 | 7 | `K_{11,11}` overlap | **Computed**: 3-sum with `K_{2,4}` contains F; 2-sum is F-free (n=26 e=129 coeff=0.9730) |
 | 8 | `F_2` / join reduction | **Proved/computed**: `F_2` transfer lemma; `K_2∨K_{2,M}` F-free linear; `K_2∨P_9` F; `K_2∨PG(2,3)` F-free |
 | 9 | C4 obstruction | **Proved/computed**: F has 18 C4s, min cover 6; `K_t∨H` F-free for `t≤5` if H is C4-free; polarity family coeff→1/2 |
@@ -545,7 +545,7 @@ cmd /c ".oma\lean.cmd C:\Users\kalfa\source\repos\.worktrees\erdos713-c4\scratch
 | Overlap with `P_Q` | **Computed F** for all tested book overlaps, including `P_9+K_{2,4}` |
 | Join hosts | **Computed**: `K_2∨PG(2,3)` F-free; `K_2∨PG(2,5)` F-free; `K_2∨P_9` F |
 | C4 obstruction | **Proved/computed**: F has 18 C4s, min cover 6; C4-free hosts joined with `K_t` (`t≤5`) are F-free; polarity family coeff→1/2 |
-| Finite exceptions | **Computed**: F-free `n≈15-24` graphs above `√3/2` (polarity join, `K_{10,10}+K_{2,4}`, `K_{9,12}+K_{2,4}`); bounded windows |
+| Finite exceptions | **Computed**: F-free `n≈15-26` graphs above `√3/2` (polarity join, `K_{10,10}+K_{2,4}`, `K_{9,12}+K_{2,4}`, `K_{11,11}+K_{2,4}` 2-sums); bounded windows |
 | Non-book codegree≥4 high-W | **OPEN**, the exact remaining gap |
 | Cross-outside `a≤7` | **OPEN**, quantitative form of the same gap |
 | W-ext | **OPEN**; no claim |
