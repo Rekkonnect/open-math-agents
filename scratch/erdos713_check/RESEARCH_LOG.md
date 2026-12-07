@@ -1047,6 +1047,47 @@ pieces.  The `PG(2,q)` 3-sum family is an explicit `F`-free high-codegree
 2-cut family with `e=ω(n)` and coefficient `0.354`, so it refutes the linear
 form but not the target.
 
+## 3.15 Charging inequality proves the subquadratic bound when W=o(m)
+
+The subquadratic high-codegree piece lemma splits cleanly.
+
+> **(Lemma A, W=o(m))** Let `P` be an `F`-free graph with a codegree-≥4 pair
+> and `W=o(m)`.  Then
+> `e(P) ≤ (√3/2) m^{3/2} + O(√(mW)) = (√3/2+o(1)) m^{3/2}`.
+
+Proof: Cauchy gives `S = (1/2)Σd² - e ≥ 2e²/m - e`.  The finite charging
+inequality (A) gives `S ≤ 3C(m,2) + W` (the `-2/3|L|` term is nonpositive and
+the high excess is absorbed by `W`).  Hence
+`2e²/m - e ≤ 1.5m² + W`, so `e ≤ (√3/2)m^{3/2} + O(√(mW))`.  ∎
+
+This covers every high-codegree piece with `W=o(m)`.  The `PG(2,q)` 3-sum
+family has `W=O(q)=o(m)` (`m~2q²`), so it satisfies the bound comfortably
+(coefficient 0.354).  The `P_Q`+book 2-sum has `W=O(1)`, so it also satisfies
+the bound (coefficient approaching 0.866 from below; it contains `F` at
+`Q=27`).
+
+The remaining case is:
+
+> **(Lemma B, high W)** Every `F`-free 2-cut piece with a codegree-≥4 pair
+> and `W=Ω(m)` has `e=O(m)` (the high-W linear alternative).
+
+All known high-W pieces satisfy Lemma B:
+
+* `K_{9,M}`: `W=Θ(M²)`, `e=9M=O(m)`;
+* ring `R_3(M)`: `W=Θ(M²)`, `e=27M=O(m)`;
+* `K_9 ∨ I_M`: `W=Θ(M²)`, `e=36+9M=O(m)`;
+* `K_{11,11}` extensions: bounded, `e≤125`;
+* bridge component `K_{9,12}`: bounded.
+
+So the subquadratic lemma reduces to **Lemma B**.  Lemma A is proved; Lemma B
+is the last structural gap.  If B holds, `e(H)=O(m^{3/2})`, the cross-outside
+estimate is `O(Qm^{3/2})=o(n²)`, and the exact-core `W=o(n²)` closes.
+
+The `PG(2,q)` 3-sum family is the extremal test for Lemma A: it has a
+codegree-4 pair, `e=ω(m)`, `W=o(m)`, and coefficient 0.354, consistent with
+the bound.  No `F`-free high-codegree piece with `W=o(m)` and coefficient
+above `√3/2` was found; Lemma A rules it out.
+
 ## 4. The decisive gap: `W = o(n^2)`
 
 This is the only unproven step.  We tried to prove it, disprove it, and find an
@@ -1249,11 +1290,12 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Spread 4/5 estimate | **zero** conditional on the 4-lemma; the 5-case follows from the 4-case |
 | Line books | `W=3C(t,2)` but `t=o(Q²)` at the extremal coefficient; `W=o(n²)` by dilution |
 | Exact-core reduction | conditional: 4-lemma (now certified) + `m=o(Q²)` dilution + Interface lemma |
-| Linear piece lemma | **false**: `PG(2,q)` 3-sum with `K_{2,4}` is `F`-free at `q=3,5,7`, has codegree 4, `e=ω(n)` (coefficient 0.354) |
-| Correct remaining lemma | (Subquadratic high-codegree piece): every `F`-free 2-cut piece with a codegree-≥4 pair has `e=O(m^{3/2})` (at most `(√3/2+o(1))m^{3/2}`) |
-| Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on the subquadratic piece lemma |
+| Linear piece lemma | **false**: `PG(2,q)` 3-sum with `K_{2,4}` is `F`-free at `q=3,5,7`, codegree 4, `e=ω(n)` (coefficient 0.354) |
+| Lemma A (W=o(m)) | **proved**: charging inequality + Cauchy gives `e≤(√3/2)m^{3/2}+O(√(mW))= (√3/2+o(1))m^{3/2}` |
+| Lemma B (high W) | **open**: every `F`-free 2-cut piece with codegree≥4 and `W=Ω(m)` has `e=O(m)`; all known high-W pieces are linear |
+| Cross-outside | `Σ_y r_y d_H(y) ≤ Q·2e(H)=O(Q m^{3/2})=o(n²)` for `m=o(Q²)`, conditional on Lemma B |
 | KST route | **dead end**: `F` contains `K_{2,3}`, but `F`-free does not imply `K_{2,t}`-free (`K_{2,3}` is `F`-free) |
-| Exact-core status | `W=o(n²)` reduced to the subquadratic high-codegree piece; PG family refutes the linear form but not the target |
+| Exact-core status | `W=o(n²)` reduced to Lemma B (high-W linear piece); Lemma A handles all `W=o(m)` pieces incl. PG 0.354 |
 | `W = o(n^2)` | **open**; the exact-core route is reduced to the Interface lemma only |
 
 No full proof or refutation of the target is claimed.  The verified pieces
