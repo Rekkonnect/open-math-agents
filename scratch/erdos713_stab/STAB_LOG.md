@@ -118,8 +118,9 @@ matrices; `srg45.py` parses them.
 
 The HWEXT log said "the `(45,12,3)` case is a single finite graph at most" and
 "no symmetric `(45,12,3)` difference set exists in `Z_45` or `Z_3^2 x Z_5`".
-The group-difference-set search is correct but does not exhaust the case: the
-78 graphs exist and are not group difference sets.  The finite case is a
+The group-difference-set search is correct for those two abelian groups but
+does not exhaust the case: the 78 graphs exist, and the abelian
+difference-set search is only a small subfamily.  The finite case is a
 78-element family, and it is now fully checked.
 
 ### 2.2 Verification and F-search
