@@ -55,16 +55,17 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713 parts.ii** (rationality of the extremal
-exponent). Erdos39 is parked at the exact `PrefixDomination` frontier, Erdos713
-parts.i at **W-ext**, and Erdos564 at `R2.H2`. The next queue item may be
-selected when a slot frees. Erdos39 delivered a verified compactness
-equivalence (the target iff a finite-prefix domination envelope exists) and the
-exact open input; Erdos713 parts.i has the full conditional chain otherwise
-assembled; Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7`
-UNSAT certificate, and `R2.H1` at constant `1/16`.
+**No proof track is active right now**; the next queue item is being selected.
+Erdos713 parts.ii is parked with a checked new special case (θ(3,3) has
+`ex = Θ(n^{4/3})`, and `C6 ⊆ G ⊆ θ33`), Erdos39 at the exact `PrefixDomination`
+frontier, Erdos713 parts.i at **W-ext**, and Erdos564 at `R2.H2`. Erdos713
+parts.ii still needs one of R1.H2/R2.H2/R3.H1/R3.H2 (rationality for connected
+bipartite min-degree-2 cores). Erdos39 delivered a verified compactness
+equivalence; Erdos713 parts.i has the conditional chain otherwise assembled;
+Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT
+certificate, and `R2.H1` at constant `1/16`.
 
-- [ ] **ERDOS713-II-DEEP** - deep attack on `Erdos713.erdos_713.parts.ii`.
+- [x] **ERDOS713-II-DEEP** - deep attack on `Erdos713.erdos_713.parts.ii`.
   Worktree `worker/erdos713-ii-deep`; lease `6e1226c2-f4ca-4344-a910-a873f189e5c1`;
   lead role, no teammates.
   Worker: DeepSeek subagent `ses_daf740356ffe6eKztp0iFshJAL`.
@@ -73,6 +74,15 @@ UNSAT certificate, and `R2.H1` at constant `1/16`.
   rational-exponents conjecture. Reuse `scratch/erdos713_check` where relevant;
   attack the open R1/R2/R3 steps, the side≤3 classification, and new
   structural families. No target claim without a complete proof.
+  Result: **no full proof**; the new checked special case is the theta graph
+  θ(3,3) (8 vertices, 9 edges, both sides 4):
+  `∀ n≥1, ex(n,θ33)^3 ≤ 8000 n^4` and `∀ n≥16, n^4 ≤ 16^4 ex(n,θ33)^3`, hence
+  `ex(n,θ33)=Θ(n^{4/3})` and `θ33_rational`; the family version covers every
+  `C6 ⊆ G ⊆ θ33`. This is outside the merged side≤3 frontier. All seven main
+  theorems have axioms `[propext, Classical.choice, Quot.sound]`, no `sorry`.
+  Exact remaining gap: R1.H2/R2.H2/R3.H1/R3.H2. Research merged at
+  `3f88d8352c` and moved to `scratch/erdos713_ii_deep`; worktree removed,
+  branch kept, session archived; lease released `other`.
 
 - [x] **ERDOS39-DEEP** - deep attack on `Erdos39.erdos_39`.
   Worktree `worker/erdos39-deep`; lease `04a030fc-503e-41c6-af3e-81da613e2a3a`;
@@ -855,7 +865,7 @@ boundaries, not by an idle watcher.
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
 | 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: W-ext frontier; quantitative linear-space hexagon lemma + overlapping interface. |
-| 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **ACTIVE**: rational-exponents conjecture; side≤3 classification and R1/R2/R3 steps. |
+| 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
 | 17 | `Erdos40.erdos_40` | $500 | 75 | 0 | Queued. |
@@ -1590,3 +1600,13 @@ not their branches.
   Reuses `scratch/erdos713_check` and the existing R1/R2/R3 reduction tree;
   targets the side≤3 classification, new structural families, or a proved
   open step. No target claim without a complete proof.
+- 2026-12-07 - `ERDOS713-II-DEEP` parked: no full proof; new checked special
+  case θ(3,3), the theta graph with three 3-paths, outside the merged side≤3
+  frontier. `theta33_upper_cubic`: `ex^3 ≤ 8000 n^4`; `theta33_lower_cubic`:
+  `n^4 ≤ 16^4 ex^3` for `n≥16`; hence `ex(n,θ33)=Θ(n^{4/3})` and
+  `theta33_rational`. Family version `subgraph_theta33_rational` covers every
+  `C6 ⊆ G ⊆ θ33`. All main theorems have axioms
+  `[propext, Classical.choice, Quot.sound]`, no `sorry`. Ten approaches; exact
+  remaining gap is R1.H2/R2.H2/R3.H1/R3.H2. Research merged at `3f88d8352c`
+  and moved to `scratch/erdos713_ii_deep`; lease released `other`; session
+  archived; worktree removed; branch kept.
