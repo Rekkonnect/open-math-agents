@@ -55,16 +55,25 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**No proof track is active right now**; the next queue item is being selected.
-The HWEXT pass reduced W-ext to three explicit statements: near-constant-
-codegree-3 stability (max-codegree-3 case), bounded-radius local model
-existence for the 4-lemma exact-core transfer, and the subquadratic piece for
-the cross-outside estimate. The constant-codegree-3 mechanism is classified
-and dead (no infinite family). Erdos713 parts.ii is parked with a checked
-θ(3,3) special case (`ex=Θ(n^{4/3})`), Erdos39 at the exact
-`PrefixDomination` frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a
-verified compactness equivalence; Erdos564 has checked LCA no-go lemmas,
-switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
+**One active proof track: Erdos713 near-constant-codegree-3 stability** and
+the 4-lemma bounded-radius local model, after HWEXT reduced W-ext to those
+three statements. The constant-codegree-3 mechanism is classified and dead
+(no infinite family). Erdos713 parts.ii is parked with a checked θ(3,3)
+special case (`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination`
+frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness
+equivalence; Erdos564 has checked LCA no-go lemmas, switch avoidance, the
+`d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
+
+- [ ] **ERDOS713-STAB** - focused attack on near-constant-codegree-3 stability
+  and the 4-lemma bounded-radius local model.
+  Worktree `worker/erdos713-stab`; lease `0c0c5f49-2d0b-445a-8488-40d58dfbc1f9`;
+  checker role, lead @mkahugu.
+  Worker: DeepSeek subagent `ses_dadfd1353ffeQoTza46K6jK0ZT`.
+  Continues from `scratch/erdos713_hwext/HWEXT_LOG.md`,
+  `scratch/erdos713_fdense/FDENSITY_LOG.md`, and
+  `scratch/erdos713_check/RESEARCH_LOG.md`. Targets the max-codegree-3
+  stability, the finite (45,12,3) case, the bounded-radius 4-lemma model, and
+  the subquadratic piece. No target claim without a complete proof.
 
 - [x] **ERDOS713-HWEXT** - focused attack on high-W extraction and the 4-lemma
   exact-core transfer.
@@ -949,7 +958,7 @@ boundaries, not by an idle watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: W-ext open at near-constant-codegree-3 stability, bounded-radius 4-lemma transfer, subquadratic piece. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: near-constant-codegree-3 stability, (45,12,3) finite case, bounded-radius 4-lemma model. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1749,3 +1758,8 @@ not their branches.
   Remaining frontier: near-constant-codegree-3 stability, bounded-radius local
   model existence, subquadratic piece. Research merged at `8739df1e2c`; lease
   released `other`; session archived; worktree removed; branch kept.
+- 2026-12-07 - started `ERDOS713-STAB` (lease `0c0c5f49-…`, checker role,
+  lead @mkahugu, worker `ses_dadfd1353ffe…`): focused attack on
+  near-constant-codegree-3 stability, the finite `(45,12,3)` case, and the
+  bounded-radius 4-lemma local model, continuing from the HWEXT, FDENSITY and
+  WCHECK logs. No target claim without a complete proof.
