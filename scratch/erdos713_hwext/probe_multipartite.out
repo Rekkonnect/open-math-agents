@@ -1,0 +1,5 @@
+parts=(9, 9, 9) n=27 e=243 coeff=1.7321 good_split=False None W=4131 W/n^2=5.667
+  F=True time=0.1s
+parts=(9, 9, 2, 2) n=22 e=157 coeff=1.5215 good_split=False None W=2164 W/n^2=4.471
+  F=True time=0.0s
+parts=(9, 9, 3) n=21 e=135 coeff=1.4028 good_split=False None W=1647 W/n^2=3.735

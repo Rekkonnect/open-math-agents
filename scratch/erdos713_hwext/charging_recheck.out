@@ -1,0 +1,8 @@
+exhaustive n=3: 8 graphs, failures=0
+exhaustive n=4: 64 graphs, failures=0
+exhaustive n=5: 1024 graphs, failures=0
+exhaustive n=6: 32768 graphs, failures=0
+random n=7 trials=300: failures=0, tightest=(7.466666666666669, {'n': 7, 'e': 16, 'S': 60, 'L': 8, 'M': 20, 'M3': 8, 'excess': 5, 'W': 58, 'rhs': 67.46666666666667})
+random n=8 trials=300: failures=0, tightest=(7.133333333333326, {'n': 8, 'e': 21, 'S': 92, 'L': 7, 'M': 28, 'M3': 8, 'excess': 15, 'W': 92, 'rhs': 99.13333333333333})
+random n=9 trials=300: failures=0, tightest=(3.5999999999999943, {'n': 9, 'e': 29, 'S': 166, 'L': 0, 'M': 36, 'M3': 6, 'excess': 58, 'W': 166, 'rhs': 169.6})
+random n=10 trials=300: failures=0, tightest=(9.266666666666652, {'n': 10, 'e': 31, 'S': 169, 'L': 8, 'M': 44, 'M3': 11, 'excess': 42, 'W': 167, 'rhs': 178.26666666666665})

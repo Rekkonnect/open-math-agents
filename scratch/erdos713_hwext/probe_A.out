@@ -1,0 +1,84 @@
+==============================================================================
+1. Constant-codegree-3 graphs (K5 and the possible (45,12,3) graph)
+==============================================================================
+K5: n=5 e=10 coeff=0.8944 S=30 W=30 W/n^2=1.2000 M=10 M3=10 c_hist={3: 10}
+  every pair has codegree 3; completions per pair: {3: 10}
+(45,12,3) symmetric difference set in cyclic: None (0.5s)
+(45,12,3) symmetric difference set in z3z3z5: None (0.9s)
+
+==============================================================================
+2. Cycle blow-ups C_{2k}[K_t]: coefficient t^.5/(2k)^.5; F test
+==============================================================================
+k= 2 t= 2 n=  8 e=  16 coeff=0.7071 W=     48 W/n^2=0.750
+k= 2 t= 3 n= 12 e=  36 coeff=0.8660 W=    180 W/n^2=1.250
+k= 2 t= 4 n= 16 e=  64 coeff=1.0000 W=    448 W/n^2=1.750
+k= 2 t= 5 n= 20 e= 100 coeff=1.1180 W=    900 W/n^2=2.250
+k= 2 t= 6 n= 24 e= 144 coeff=1.2247 W=   1584 W/n^2=2.750
+k= 2 t= 7 n= 28 e= 196 coeff=1.3229 W=   2548 W/n^2=3.250
+k= 2 t= 8 n= 32 e= 256 coeff=1.4142 W=   3840 W/n^2=3.750
+k= 2 t= 9 n= 36 e= 324 coeff=1.5000 W=   5508 W/n^2=4.250
+k= 2 t=10 n= 40 e= 400 coeff=1.5811 W=   7600 W/n^2=4.750
+k= 2 t=11 n= 44 e= 484 coeff=1.6583 W=      0 W/n^2=0.000
+k= 2 t=12 n= 48 e= 576 coeff=1.7321 W=      0 W/n^2=0.000
+k= 3 t= 2 n= 12 e=  24 coeff=0.5774 W=     72 W/n^2=0.500
+k= 3 t= 3 n= 18 e=  54 coeff=0.7071 W=    270 W/n^2=0.833
+k= 3 t= 4 n= 24 e=  96 coeff=0.8165 W=    672 W/n^2=1.167
+k= 3 t= 5 n= 30 e= 150 coeff=0.9129 W=   1350 W/n^2=1.500
+k= 3 t= 6 n= 36 e= 216 coeff=1.0000 W=   2376 W/n^2=1.833
+k= 3 t= 7 n= 42 e= 294 coeff=1.0801 W=      0 W/n^2=0.000
+k= 3 t= 8 n= 48 e= 384 coeff=1.1547 W=      0 W/n^2=0.000
+k= 3 t= 9 n= 54 e= 486 coeff=1.2247 W=      0 W/n^2=0.000
+k= 3 t=10 n= 60 e= 600 coeff=1.2910 W=      0 W/n^2=0.000
+k= 4 t= 2 n= 16 e=  32 coeff=0.5000 W=     96 W/n^2=0.375
+k= 4 t= 3 n= 24 e=  72 coeff=0.6124 W=    360 W/n^2=0.625
+k= 4 t= 4 n= 32 e= 128 coeff=0.7071 W=    896 W/n^2=0.875
+k= 4 t= 5 n= 40 e= 200 coeff=0.7906 W=   1800 W/n^2=1.125
+k= 4 t= 6 n= 48 e= 288 coeff=0.8660 W=      0 W/n^2=0.000
+k= 4 t= 7 n= 56 e= 392 coeff=0.9354 W=      0 W/n^2=0.000
+k= 5 t= 2 n= 20 e=  40 coeff=0.4472 W=    120 W/n^2=0.300
+k= 5 t= 3 n= 30 e=  90 coeff=0.5477 W=    450 W/n^2=0.500
+k= 5 t= 4 n= 40 e= 160 coeff=0.6325 W=   1120 W/n^2=0.700
+k= 5 t= 5 n= 50 e= 250 coeff=0.7071 W=      0 W/n^2=0.000
+k= 5 t= 6 n= 60 e= 360 coeff=0.7746 W=      0 W/n^2=0.000
+k= 6 t= 2 n= 24 e=  48 coeff=0.4082 W=    144 W/n^2=0.250
+k= 6 t= 3 n= 36 e= 108 coeff=0.5000 W=    540 W/n^2=0.417
+k= 6 t= 4 n= 48 e= 192 coeff=0.5774 W=      0 W/n^2=0.000
+k= 6 t= 5 n= 60 e= 300 coeff=0.6455 W=      0 W/n^2=0.000
+k= 7 t= 2 n= 28 e=  56 coeff=0.3780 W=    168 W/n^2=0.214
+k= 7 t= 3 n= 42 e= 126 coeff=0.4629 W=      0 W/n^2=0.000
+k= 7 t= 4 n= 56 e= 224 coeff=0.5345 W=      0 W/n^2=0.000
+
+Selected SAT F tests (n <= 50):
+  C_4[K_2] n=8 e=16 coeff=0.7071 F=False (0.0s)
+  C_4[K_3] n=12 e=36 coeff=0.8660 F=False (0.0s)
+  C_4[K_4] n=16 e=64 coeff=1.0000 F=False (1.4s)
+  C_4[K_5] n=20 e=100 coeff=1.1180 F=False (349.3s)
+  C_6[K_2] n=12 e=24 coeff=0.5774 F=False (0.0s)
+  C_6[K_3] n=18 e=54 coeff=0.7071 F=False (2.0s)
+  C_6[K_4] n=24 e=96 coeff=0.8165 F=True (0.0s)
+  C_6[K_5] n=30 e=150 coeff=0.9129 F=True (0.0s)
+  C_8[K_3] n=24 e=72 coeff=0.6124 F=False (0.4s)
+  C_8[K_4] n=32 e=128 coeff=0.7071 F=True (0.0s)
+  C_10[K_3] n=30 e=90 coeff=0.5477 F=False (0.4s)
+  C_10[K_4] n=40 e=160 coeff=0.6325 F=True (0.0s)
+  C_12[K_4] n=48 e=192 coeff=0.5774 F=True (0.0s)
+
+==============================================================================
+3. Finite high-W F-free catalogue near the threshold
+==============================================================================
+K_{9,77}: n=86 e=693 coeff=0.8689 S=29106 W=29106 W/n^2=3.9354 M=2962 M3=0 c_hist={0: 693, 9: 2926, 77: 36}
+K_{9,78}: n=87 e=702 coeff=0.8651 S=29835 W=29835 W/n^2=3.9417 M=3039 M3=0 c_hist={0: 702, 9: 3003, 78: 36}
+K_{8,8}: n=16 e=64 coeff=1.0000 S=448 W=448 W/n^2=1.7500 M=56 M3=0 c_hist={0: 64, 8: 56}
+K_{11,11}: n=22 e=121 coeff=1.1726 S=1210 W=1210 W/n^2=2.5000 M=110 M3=0 c_hist={0: 121, 11: 110}
+K_{9,18}: n=27 e=162 coeff=1.1547 S=2025 W=2025 W/n^2=2.7778 M=189 M3=0 c_hist={0: 162, 9: 153, 18: 36}
+
+==============================================================================
+4. P_Q Q=9,27 exact statistics (reproduction)
+==============================================================================
+Traceback (most recent call last):
+  File "C:\Users\kalfa\source\repos\.worktrees\erdos713-hwext\scratch\erdos713_hwext\probe_A.py", line 165, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\kalfa\source\repos\.worktrees\erdos713-hwext\scratch\erdos713_hwext\probe_A.py", line 155, in main
+    from pq import build_pq
+ModuleNotFoundError: No module named 'pq'

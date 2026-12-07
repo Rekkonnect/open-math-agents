@@ -1,0 +1,38 @@
+1. K_{9,M}: exact W=9*C(M,2), coefficient crossing
+  M= 10 n= 19 e=  90 coeff=1.0867 W=   765 gap=-0.2207 ratio=inf
+  M= 20 n= 29 e= 180 coeff=1.1526 W=  2430 gap=-0.2866 ratio=inf
+  M= 40 n= 49 e= 360 coeff=1.0496 W=  8460 gap=-0.1835 ratio=inf
+  M= 60 n= 69 e= 540 coeff=0.9422 W= 18090 gap=-0.0761 ratio=inf
+  M= 70 n= 79 e= 630 coeff=0.8972 W= 24255 gap=-0.0312 ratio=inf
+  M= 75 n= 84 e= 675 coeff=0.8768 W= 27675 gap=-0.0107 ratio=inf
+  M= 77 n= 86 e= 693 coeff=0.8689 W= 29106 gap=-0.0029 ratio=inf
+  M= 78 n= 87 e= 702 coeff=0.8651 W= 29835 gap=+0.0009 ratio=4446827.093
+  M= 80 n= 89 e= 720 coeff=0.8575 W= 31320 gap=+0.0085 ratio=54739.790
+  M= 90 n= 99 e= 810 coeff=0.8223 W= 39285 gap=+0.0437 ratio=2096.822
+  M=100 n=109 e= 900 coeff=0.7909 W= 48150 gap=+0.0752 ratio=717.420
+  M=150 n=159 e=1350 coeff=0.6733 W=105975 gap=+0.1927 ratio=112.911
+  M=200 n=209 e=1800 coeff=0.5957 W=186300 gap=+0.2703 ratio=58.379
+  crossing M ~ 77.7542
+
+2. Bridge family P_Q -- K_{9,alpha N}: formula
+   W/m^2 -> (9/2) alpha^2/(1+alpha)^2, gap -> S3 - S3/(1+alpha)^{3/2}
+  alpha= 1.000 W/m^2=1.1250 gap=0.55984 ratio=3.589
+  alpha= 0.500 W/m^2=0.5000 gap=0.39462 ratio=3.211
+  alpha= 0.200 W/m^2=0.1250 gap=0.20722 ratio=2.911
+  alpha= 0.100 W/m^2=0.0372 gap=0.11537 ratio=2.794
+  alpha= 0.050 W/m^2=0.0102 gap=0.06112 ratio=2.732
+  alpha= 0.010 W/m^2=0.0004 gap=0.01283 ratio=2.680
+  alpha= 0.001 W/m^2=0.0000 gap=0.00130 ratio=2.668
+
+3. Ring R_3(M): W=27*C(M,2), n=3M+24, e=27M
+  M=  22 n=   90 e=   594 coeff=0.6957 W=    6237 ratio=26.542
+  M=  50 n=  174 e=  1350 coeff=0.5882 W=   33075 ratio=14.151
+  M= 100 n=  324 e=  2700 coeff=0.4630 W=  133650 ratio=7.837
+  M=1000 n= 3024 e= 27000 coeff=0.1624 W=13486500 ratio=2.979
+
+4. max(0,gap) necessity: K_{9,M} above the crossing
+  M=60 coeff=0.9422 gap=-0.0761 gap^2*W bound negative? True
+  M=70 coeff=0.8972 gap=-0.0312 gap^2*W bound negative? True
+  M=77 coeff=0.8689 gap=-0.0029 gap^2*W bound negative? True
+  M=78 coeff=0.8651 gap=+0.0009 gap^2*W bound negative? False
+  M=80 coeff=0.8575 gap=+0.0085 gap^2*W bound negative? False

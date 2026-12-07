@@ -1,0 +1,11 @@
+1. P_Q Q=9,27 exact statistics
+  P_9: n=27 e=117 coeff=0.8340 S=900 W=0 W/n^2=0.0000 M=0 M3=0 c_hist={0: 27, 1: 18, 2: 36, 3: 270}
+  P_27: n=243 e=3267 coeff=0.8625 S=84591 W=0 W/n^2=0.0000 M=0 M3=0 c_hist={0: 972, 1: 27, 2: 648, 3: 27756}
+2. Q=27 4-lemma certificate hash and 24/24 mappings
+  cert keys: ['failures', 'one_param_fail', 'orbit_hash', 'orbits', 'role_search_solved', 'solutions', 'time_s', 'unresolved', 'unresolved_list']
+  orbit_hash: 98b7149bbc3f8f33377e9d11f7a476f8a1ca74d353143cd0c48c646e3ea1993f
+  file sha256: 810f8458358793331abb37fff45b4fb35549b85df170b142524d2a338638c1e0
+  unresolved SAT mappings: 24
+  verify_q27 output: verified mappings 24 / 24 
+3. Q=27 4-lemma spot check: two outside vertices on one-column 4-set
+  T=[0, 1, 2, 3] F=True 0.5s verified=True
