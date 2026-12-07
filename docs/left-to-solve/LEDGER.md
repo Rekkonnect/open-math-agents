@@ -56,10 +56,11 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 ## Active slots
 
 **One active proof track: Erdos713.parts.i** (checker role, lead @mkahugu;
-proving the final **cross-outside estimate** `Σ_y r_y d_H(y)=o(n²)` after the
-full Q=27 4-lemma certificate and the Interface reduction. Spread 4/5 is
-zero, line books dilute, cross-core and outside-outside Interface terms are
-proved; this is the last exact-core gap before the target assembly).
+proving the final **linear high-codegree 2-cut piece** lemma, which gives
+`e(H)=O(m^{3/2})`, the cross-outside estimate, and `W=o(n²)` after the
+Interface reduction. The 4-lemma is closed, spread 4/5 is zero, line books
+dilute, cross-core and outside-outside terms are proved; this is the last
+exact-core gap before the target assembly).
 Erdos28 is parked with a paper-level `limsup r ≥ 8` transfer for asymptotic
 bases, the exact SDP certificate, and a precise full-infinity obstruction; its
 research is merged and branch preserved. Publishing PR #198083, PR #199099,
@@ -249,6 +250,15 @@ boundaries, not by an idle watcher.
   bound. The `P_9`-`P_9` 2-sum is F-free with cross `W=O(1)`, supporting the
   sparse-interface case. Worker resumed on the final estimate; commit
   `7cc4c13bed`.
+  Eleventh pass: the KST route is invalid — `F` contains `K_{2,3}`, but
+  F-free does not imply `K_{2,t}`-free. Correct 2-cut decomposition: a piece
+  with codegree≥4 is a high-codegree piece; all known F-free examples are
+  linear, while a piece without codegree≥4 is `K_{2,4}`-free and obeys the
+  Wang–Zhao `O(m^{3/2})` bound. Hence `e(H)=O(m^{3/2})`, and
+  `Q·2e(H)=O(Qm^{3/2})=o(n²)` for `m=o(Q²)`. The final lemma is
+  **(Linear high-codegree 2-cut piece)**: every F-free 2-cut piece with a
+  codegree≥4 pair has `e=O(n)`. Known examples hold; `P_Q`+book 2-sums create
+  `F` at `Q=27`; no counterexample. Worker resumed; commit `32749c3d79`.
 
 - [x] **ERDOS28-BUILD** - construction/counterexample attack on Erdos28.
   Worktree `worker/erdos28-build`, spec `ERDOS28-BUILD`; lease
@@ -1262,3 +1272,8 @@ not their branches.
   covers only `m=o(Q^{3/2})`; the full `m=o(Q²)` range needs the
   F-free/KST bound `e(H)=O(m^{3/2})` or a direct spectral/DRC bound. Worker
   resumed on it; commit `7cc4c13bed`.
+- 2026-12-07 - `ERDOS713-CHECK` eleventh pass: KST route invalid; the correct
+  2-cut decomposition gives `e(H)=O(m^{3/2})` and cross-outside `o(n²)`,
+  conditional on the final **(Linear high-codegree 2-cut piece)** lemma:
+  every F-free 2-cut piece with a codegree≥4 pair has `e=O(n)`. Known examples
+  hold; no counterexample. Worker resumed; commit `32749c3d79`.
