@@ -1134,7 +1134,7 @@ python scratch\erdos713_check\pq_spread_q81.py     # 5 random 4-sets Q=81: F
 | Spread 4/5 estimate | **zero** conditional on the 4-lemma; the 5-case follows from the 4-case |
 | Line books | `W=3C(t,2)` but `t=o(Q²)` at the extremal coefficient; `W=o(n²)` by dilution |
 | Exact-core reduction | conditional: 4-lemma (now certified) + `m=o(Q²)` dilution + Interface lemma |
-| Remaining gap | (Interface): `W` of pairs not both in `P_Q` is `o(n²)+O(W_H)+O(mQ)`; induction on `H` + #1272401/#1272722 |
+| Remaining gap | (Interface): `W_noncore ≤ W_H + (1+o(1))mQ² + o(n²)`; `m=o(Q²)`, `W_H=o(m²)`; common-outside-neighbour part + uniform induction to verify |
 | `W = o(n^2)` | **open**; the exact-core route is reduced to the Interface lemma only |
 
 No full proof or refutation of the target is claimed.  The verified pieces
