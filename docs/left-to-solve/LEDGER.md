@@ -55,18 +55,20 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713 full-linear-space density lemma** after the
-W-ext checker corrected the frontier. The literal `e≥C v` linear-space hexagon
-lemma is false; the high-W version is: every full linear space with `b=o(v²)`,
-`e=ω(v)`, and a line of size ≥4 contains the F-hexagon S, unless near-pencil.
-The F 6-line pattern in the line-intersection graph is the remaining finite
-sublemma. Erdos713 parts.ii is parked with a checked θ(3,3) special case
-(`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination` frontier, and
-Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness equivalence;
-Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT
-certificate, and `R2.H1` at constant `1/16`.
+**No proof track is active right now**; the next queue item is being selected.
+The FDENSITY pass refuted the literal full-linear-space density lemma and gave
+a paper-level proof of the corrected **dense-coefficient long-line lemma**
+(modulo the standard K_{3,3} supersaturation/removal lemma and a repair of the
+pencil-removal fraction argument), with the finite `K_{3,3}`-to-`F` lifting
+Lean-checked. That closes the density-lemma gap for incidence-graph cores;
+W-ext remains open at the high-W core extraction/trade-off, the 4-lemma
+exact-core transfer, and the cross-outside/interface. Erdos713 parts.ii is
+parked with a checked θ(3,3) special case (`ex=Θ(n^{4/3})`), Erdos39 at the
+exact `PrefixDomination` frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a
+verified compactness equivalence; Erdos564 has checked LCA no-go lemmas,
+switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
 
-- [ ] **ERDOS713-FDENSITY** - focused attack on the full-linear-space density
+- [x] **ERDOS713-FDENSITY** - focused attack on the full-linear-space density
   lemma and the F 6-line pattern.
   Worktree `worker/erdos713-fdensity`; lease `910c4d9b-0628-44f8-9577-dcc07bd22b3b`;
   checker role, lead @mkahugu.
@@ -76,6 +78,22 @@ certificate, and `R2.H1` at constant `1/16`.
   Cauchy/de Bruijn–Erdős reduction, counterexample searches among dense full
   linear spaces, the F 6-line supersaturation/stability statement, and the
   4-lemma/line-book gaps. No target claim without a complete proof.
+  Result: the literal full-linear-space density lemma (`b=o(v²)`, `e=ω(v)`,
+  line size≥4 ⇒ F unless near-pencil) is **false** via `NP(v,c)` and
+  `NP4(v,c,k)` (one huge line plus disjoint 4-lines; both `t`-fold
+  coefficients →0, harmless for W-ext). The corrected **dense-coefficient
+  long-line lemma** is: for fixed `t≥2, c>0`, a partial linear space with all
+  lines size≥3, `n=v+tb`, `E=te`, and `E≥c n^{3/2}` has F in its `t`-fold
+  incidence graph for large `v`. Paper-level proof (Cauchy/de Bruijn–Erdős
+  gives `b=Θ(v)`, `e=Θ(v^{3/2})`; pencil removal; supersaturation gives a
+  rainbow `K_{3,3}`; finite lifting) is modulo the standard K_{3,3}
+  supersaturation/removal lemma and a repair of the pencil-removal fraction
+  argument. Lean `FDense.lean` checks the finite lifting
+  (`exists_free_point`, `exists_two_free_points`, `F_pattern_lift`,
+  `k33_lift_exists`), standard axioms, no `sorry`. W-ext remains open at
+  high-W extraction, 4-lemma transfer, and the interface. Research merged at
+  `5e3109f63a`; worktree removed, branch kept, session archived; lease
+  released `other`.
 
 - [x] **ERDOS713-WCHECK** - checker pass on the W-ext frontier of
   `Erdos713.erdos_713.parts.i`.
@@ -898,7 +916,7 @@ boundaries, not by an idle watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: full-linear-space density lemma + F 6-line pattern; literal `e≥Cv` lemma false. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: dense-coefficient long-line lemma paper-level; W-ext open at high-W extraction, 4-lemma transfer, interface. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1668,3 +1686,16 @@ not their branches.
   Bruijn–Erdős reduction, dense-linear-space counterexamples, supersaturation/
   stability, and the 4-lemma/line-book gaps. No target claim without a
   complete proof.
+- 2026-12-07 - `ERDOS713-FDENSITY` parked: literal full-linear-space density
+  lemma false (`NP(v,c)` and `NP4(v,c,k)`; one huge line plus disjoint
+  4-lines; coefficients →0, harmless). Corrected **dense-coefficient
+  long-line lemma** for partial linear spaces with lines size≥3:
+  `E=te≥c(v+tb)^{3/2}` ⇒ F in the `t`-fold incidence graph for large `v`.
+  Paper-level proof via Cauchy/de Bruijn–Erdős (`b=Θ(v)`, `e=Θ(v^{3/2})`),
+  pencil removal, K_{3,3} supersaturation, and finite lifting; modulo the
+  standard K_{3,3} supersaturation/removal lemma and a repair of the
+  pencil-removal fraction argument. `FDense.lean` checks the finite lifting
+  with standard axioms and no `sorry`. Density-lemma gap closed for
+  incidence-graph cores; W-ext remains open at high-W extraction, 4-lemma
+  transfer, and the interface. Research merged at `5e3109f63a`; lease released
+  `other`; session archived; worktree removed; branch kept.
