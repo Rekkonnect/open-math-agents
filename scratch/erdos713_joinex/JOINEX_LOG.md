@@ -390,6 +390,16 @@ fatal (class 1).  So the q=7 safe pairs are a small-q exception in the
 sampled q=13 star-pair family; a full q=13 orbit enumeration (about 180,000
 pair orbits under the 24 automorphisms) was not attempted.
 
+**Conjecture 4.1 (Furedi 3-edge saturation).**  For every prime power `q`
+with `2 | q-1`, every set of three missing edges added to the Furedi
+`K_{2,3}`-free graph `H_q` creates a copy of `F - {0,2}` (or some other
+deletion).  Equivalently, the deletion-free maximum in the add-edges family
+is `e(H_q) + 2`.  The conjecture is **proved exhaustively for q = 7** and
+supported by random/star-pair tests at `q = 13, 17`; it is not proved for
+general `q`.  If true, it shows the natural extremal family cannot be boosted
+above `sqrt(2)/2` by more than two edges, and any counterexample to Join-ex
+must be a genuinely different host.
+
 ## 5. Private doubled triples and the private-`K_{2,3}` family
 
 ### 5.1 Every deletion contains a private doubled triple
@@ -630,6 +640,9 @@ Open:
   * Join-ex at sqrt(2)/2 (equivalently, the general deletion-free extremal
     constant is sqrt(2)/2);
   * the c=4 K_{2,4} small-overlap branch;
+  * Furedi 3-edge saturation (Conjecture 4.1): every three missing edges
+    added to H_q create a deletion; proved exhaustively at q=7, open for
+    general q;
   * W-ext and the target.
 
 The literal finite Bip-ex at n=54 is far from true (the 151- and 165-edge
