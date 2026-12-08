@@ -55,20 +55,21 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713 K₂-join trade-off** for the remaining
-non-book non-C4-free codegree≥4 high-W case. The C4 pass made the join-book
-interface sharp: `K_t ∨ K_{a,M}` contains F iff `a+t≥10`; the critical
-`K_t ∨ K_{9−t,M}` family is F-free with `e=O(M)`, `W=Θ(M²)`, coefficient →0.
-The polarity join `K_2 ∨ polarity(q)` is an infinite F-free codegree≥4 family
-with `W=Θ(n²)` but coefficient →1/2, and `K_2 ∨ P_9` deletions are F-free up
-to coefficient ~0.781, so the K₂-join threshold lies between 0.5 and 0.781.
+**One active proof track: Erdos713 Join-ex** for the remaining codegree≥4
+high-W case. The K₂-join pass pinned the threshold
+`T = sup{e(H)/n^{3/2} : K_2∨H is F-free}` to `√2/2 ≤ T ≤ √3/2`, proved the
+lower bound via Füredi's `K_{2,3}`-free family, and refuted the earlier `1/2`
+conjecture: every `K_{2,3}`-free host gives an F-free join, with
+`e/n^{3/2}→√2/2`, codegree-`n` pair, `W=Θ(n²)`. The remaining sublemma is
+**Join-ex**: every `H` with `e(H)≥(√2/2+ε)n^{3/2}` contains `F−{u,v}` for
+some pair. The separate `c=4` small-overlap `K_{2,4}` branch is also open.
 Erdos713 parts.ii is parked with a checked θ(3,3) special case
 (`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination` frontier, and
 Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness equivalence;
 Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT
 certificate, and `R2.H1` at constant `1/16`.
 
-- [ ] **ERDOS713-K2JOIN** - final focused attack on the K₂-join trade-off for
+- [x] **ERDOS713-K2JOIN** - final focused attack on the K₂-join trade-off for
   the codegree≥4 high-W case.
   Worktree `worker/erdos713-k2join`; lease `418025bb-0649-4931-a3a2-32c960fcbb8e`;
   checker role, lead @mkahugu.
@@ -78,6 +79,26 @@ certificate, and `R2.H1` at constant `1/16`.
   `e(H) ≤ (1/2+o(1))n^{3/2}` (or a sharper constant), and a host near
   `√3/2` forces F. Avoids open step PRs #179883, #167442, #167321, #205649,
   #4036. No target claim without a complete proof.
+  Result: exact join/deletion characterization (`K_t∨H` contains F iff H
+  contains `F−S`, `|S|≤t`); for `t=2`, 231 graphs `F−{u,v}` (29 iso classes,
+  all max codegree 3, all contain a doubled triple). The `1/2` conjecture is
+  **false**: every `K_{2,3}`-free host gives an F-free join, and Füredi's
+  extremal `K_{2,3}`-free family reaches `e/n^{3/2}→√2/2` with codegree-`n`
+  pair and `W=Θ(n²)`; explicit biplane join `n=24,e=100,coeff 0.8505,W=968`
+  is F-free. Boundary probes and the 29 deletion classes are recorded; the
+  P₉ "0.781" probe was join-normalized and actually straddles `1/2` in
+  H-coefficient. `K2Join.lean` compiles with standard axioms. Research
+  merged at `fed46770a5`; worktree removed, branch kept, session archived;
+  lease released `other`.
+
+- [ ] **ERDOS713-JOINEX** - final focused attack on the Join-ex sublemma.
+  Worktree `worker/erdos713-joinex`; lease `552a4bf5-660f-4cdb-a688-a42e4499a327`;
+  checker role, lead @mkahugu.
+  Worker: DeepSeek subagent `ses_dacffcec1ffecJ6HH9RLSSBJsW`.
+  Targets: every `H` with `e(H)≥(√2/2+ε)n^{3/2}` contains `F−{u,v}` for some
+  pair. Also checks the `c=4` small-overlap `K_{2,4}` branch. Avoids open step
+  PRs #179883, #167442, #167321, #205649, #4036. No target claim without a
+  complete proof.
 
 - [x] **ERDOS713-C4** - final focused attack on the codegree≥4 high-W
   book/attachment interface.
@@ -1020,7 +1041,7 @@ watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: K₂-join trade-off for the non-book non-C4-free codegree≥4 high-W case. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: Join-ex (`e(H)≥(√2/2+ε)n^{3/2} ⇒ F−{u,v}`) for codegree≥4 high-W; c=4 branch. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1883,3 +1904,19 @@ not their branches.
   continuing from the C4, STAB, HWEXT and FDENSITY logs. Avoids the open step
   PRs #179883, #167442, #167321, #205649 and #4036. No target claim without a
   complete proof.
+- 2026-12-08 - `ERDOS713-K2JOIN` parked: exact join/deletion characterization
+  (`K_t∨H` contains F iff H contains `F−S`, `|S|≤t`); for `t=2` there are 231
+  graphs `F−{u,v}` (29 iso classes, all max codegree 3, all with a doubled
+  triple). The `1/2` conjecture is false: every `K_{2,3}`-free host gives an
+  F-free join, and Füredi's extremal family reaches `e/n^{3/2}→√2/2` with a
+  codegree-`n` pair and `W=Θ(n²)`; the biplane join `n=24,e=100,coeff
+  0.8505,W=968` is F-free. Boundary probes and the normalization correction
+  are recorded. `K2Join.lean` compiles with standard axioms. Research merged
+  at `fed46770a5`; lease released `other`; session archived; worktree removed;
+  branch kept.
+- 2026-12-08 - started `ERDOS713-JOINEX` (lease `552a4bf5-…`, checker role,
+  lead @mkahugu, worker `ses_dacffcec1ffe…`): final focused attack on
+  **Join-ex** (every `H` with `e(H)≥(√2/2+ε)n^{3/2}` contains `F−{u,v}` for
+  some pair), plus the `c=4` small-overlap `K_{2,4}` branch. Avoids the open
+  step PRs #179883, #167442, #167321, #205649 and #4036. No target claim
+  without a complete proof.
