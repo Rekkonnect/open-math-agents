@@ -20,14 +20,18 @@ max-codegree-3 / 4-lemma work are settled input and are not redone.
 
 No proof or refutation of Join-ex is claimed.  The pass produces:
 
-1. **A clean reduction of Join-ex to a bipartite statement (proved).**
-   If every bipartite deletion-free host satisfies
+1. **Two clean reductions of Join-ex (proved).**
+   (a) If every bipartite deletion-free host satisfies
    `e <= (1/(2 sqrt 2) + o(1)) n^{3/2}` (call this **Bip-ex**), then Join-ex
    follows by taking a maximum cut.  The implication is one-directional; the
    bipartite threshold may be larger.  The finite bipartite deletion-free
    graph of Section 3 has coefficient 0.4158, well above 0.3536, so the
    maximum-cut route should be treated as a sufficient condition, not as a
    sharp strategy.
+   (b) If every deletion-free host can be made `K_{2,3}`-free by deleting
+   `o(n^{3/2})` edges (**K23-removal**), then Join-ex follows directly from
+   Furedi's `K_{2,3}` bound, without a bipartiteness assumption.  This is the
+   cleaner removal form of the problem (Section 2.2).
 2. **The exact finite fragility of the sharp example.**  On the Furedi
    `K_{2,3}`-free graph at `q = 13` (`n = 84`, `e = 540`), adding one random
    edge keeps the host deletion-free (`e = 541`, coefficient 0.7027); adding
@@ -176,6 +180,83 @@ deletion-free hosts can contain codegree-3 pairs only in configurations that
 do not extend to the full 20-vertex pattern.  This is why the finite
 bipartite saturation can go above 0.3536 while the `K_{2,3}`-free leading
 term stays fixed.
+
+### 2.2 The `K_{2,3}`-removal reduction
+
+**Definition (`K23-removal`).**
+
+```text
+(K23-removal)  For every eps > 0 there is n0 such that every deletion-free
+               n-vertex H with n >= n0 can be made K_{2,3}-free by deleting
+               at most eps n^{3/2} edges.
+```
+
+**Theorem 2.2.**  `K23-removal => Join-ex`.
+
+*Proof.*  Let `H` be deletion-free and `n` large.  Delete at most
+`eps n^{3/2}` edges to obtain a `K_{2,3}`-free graph `H'`.  Furedi's theorem
+for `K_{2,3}` gives
+
+```text
+e(H') <= (sqrt(2)/2 + o(1)) n^{3/2}.
+```
+
+Hence
+
+```text
+e(H) <= e(H') + eps n^{3/2}
+      <= (sqrt(2)/2 + eps + o(1)) n^{3/2}.
+```
+
+So every graph above `(sqrt(2)/2 + eps) n^{3/2}` contains a deletion. ∎
+
+This is the sharp form of the removal/supersaturation attack: the 29 deletion
+patterns are avoided, and the task is to show that the codegree-3 structure
+they force can be removed without losing a positive fraction of the edges.
+It does **not** require the host to be bipartite, so it is a cleaner route
+than Bip-ex.  The finite deletion-free certificates are consistent:
+
+```text
+n=54,e=202:  14 codegree-3 pairs, so <=14 edge deletions make it K_{2,3}-free;
+n=54,e=165:  small codegree-3 count (bipartite saturation certificate);
+n=86,e=546:  1 codegree-3 pair (the private K_{2,3} gadget);
+q=7,e=82:    the two added edges create only the codegree-3 pairs they must;
+books K_{2,M}: cost M-2 = O(n) but e = O(n);
+doubled partial STS: cost O(n) and e = O(n).
+```
+
+The open case is exactly: a deletion-free host with `e = omega(n)` whose
+codegree-3 structure cannot be removed by `o(n^{3/2})` edges.  No such host
+was found.
+
+**The max-codegree-3 special case.**  If every pair has at most 3 common
+neighbours, the removal cost is exactly the number of codegree-3 pairs (each
+such pair is one `K_{2,3}`, and deleting one edge per pair makes the graph
+`K_{2,3}`-free).  All finite deletion-free max-codegree-3 examples have
+`O(n)` codegree-3 pairs:
+
+```text
+n=54,e=202: 14 pairs (max codegree 3);
+n=86,e=546: 1 pair (the private K_{2,3});
+K5: 10 pairs, n=5;
+disjoint K5: 2n pairs, e=O(n);
+doubled partial STS: b pairs = O(n) when e=O(n);
+books K_{2,M}: codegree M, not max 3; cost O(n) and e=O(n).
+```
+
+The known max-codegree-3 hosts with many codegree-3 pairs (`P_Q`, the
+Furedi `t=3` graph, the 78 `srg(45,12,3,3)` graphs, `B_Q`) are all
+**deletion-containing**.  So the intermediate sublemma
+
+```text
+(K23-removal-D3)  A deletion-free host with max codegree <= 3 has
+                  o(n^{3/2}) codegree-3 pairs (or e = O(n)).
+```
+
+is a plausible first step.  It would prove K23-removal for max-codegree-3
+hosts; hosts with codegree >= 4 still need a separate argument (the books
+`K_{2,M}` have removal cost O(n) but the general high-codegree interactions
+are open).
 
 ## 3. Finite large deletion-free hosts: the literal Bip-ex constant is not finite
 
@@ -495,7 +576,7 @@ cmd /c ".oma\lean.cmd C:\Users\kalfa\source\repos\.worktrees\erdos713-joinex\scr
 
 | # | Mechanism | Outcome |
 |---|---|---|
-| 1 | Supersaturation/removal for the 231 deletions | **Conditional reduction**: a dense deletion-free bipartite host with `o(n^{3/2})` `K_{2,3}`-removal cost gives Bip-ex; no general removal theorem proved. The private-triple lemma and the 2-degeneracy of all 29 classes are the new finite inputs. The finite bipartite threshold is at least 0.4158 at `n=54`, so Bip-ex at 0.3536 is not a finite-excess statement |
+| 1 | Supersaturation/removal for the 231 deletions | **Conditional reduction**: `K23-removal` (every deletion-free H can be made K_{2,3}-free by deleting o(n^{3/2}) edges) implies Join-ex directly via Furedi; a dense deletion-free bipartite host with the analogous property gives Bip-ex. No general removal theorem proved. The private-triple lemma and the 2-degeneracy of all 29 classes are the new finite inputs. The finite bipartite threshold is at least 0.4158 at `n=54`, so Bip-ex at 0.3536 is not a finite-excess statement |
 | 2 | Stability of the Furedi `K_{2,3}` extremal | **Finite fragility**: at `q = 13`, random `+1` edge is deletion-free, `+2` edges create a deletion (class 1, verified); at `q = 7`, exhaustive 1,305 pair orbits give 1,302 fatal and 3 safe pairs, and all three safe pairs have no safe third edge, so every 3-edge set is fatal; no asymptotic stability proof |
 | 3 | Exact `K_{2,3}` supersaturation comparison | Compared the `K_{2,3}`-free (0.7071, deletion-free), `K_{2,4}`-free (0.8660, deletion-containing at `q=13,19`), `B_Q` (0.6124, deletion-containing) and `P_Q` (0.8660, deletion-containing) families; the finite bipartite excess is quantified |
 | 4 | Counterexample search at increasing `n` | No deletion-free host above `sqrt(2)/2` found. Best non-bipartite deletion-free: Furedi `K_{2,3}` at 0.7071 (asymptotic), private-`K_{2,3}` gadget at 0.6845 (finite), and the unrestricted saturation at `n=54,e=202` with 0.5091. Best finite bipartite: 0.4158 at `n=54,e=165` |
@@ -519,6 +600,8 @@ Proved:
   * deletion-free => F-free, and Wang-Zhao Lemma 3.1 gives
     e(H) <= (sqrt(3)/2 + o(1)) n^{3/2} = 0.8660 (upper bound);
   * maximum-cut reduction: Bip-ex => Join-ex;
+  * K23-removal reduction: every deletion-free H can be made K_{2,3}-free by
+    deleting o(n^{3/2}) edges => Join-ex (directly, via Furedi);
   * every deletion is 2-degenerate, has max degree <= 4, both bipartition
     sides >= 8, and contains a private doubled triple (Lean);
   * finite certificates: n=54,e=151 bipartite deletion-free (0.3805);
@@ -528,12 +611,16 @@ Proved:
     deletion-free (0.7027), +2 edges deletion-containing (0.7040, verified).
 
 Open:
+  * K23-removal: every deletion-free H with e=omega(n) can be made
+    K_{2,3}-free by deleting o(n^{3/2}) edges (sufficient for Join-ex
+    directly, without a bipartiteness assumption; the main removal form);
+  * K23-removal-D3: the same for max-codegree-3 hosts, where the cost is the
+    number of codegree-3 pairs; all known dense max-codegree-3 hosts
+    (`P_Q`, Furedi t=3, srg(45,12,3,3), `B_Q`) are deletion-containing;
   * Bip-ex at 1/(2 sqrt 2): every bipartite deletion-free H has
     e <= (1/(2 sqrt 2)+o(1)) n^{3/2}.  The finite lower bound 0.4158 at
     n=54 makes this sufficient route unlikely to be sharp, but does not
     refute the asymptotic statement;
-  * K_{2,3}-removal: every dense deletion-free bipartite H can be made
-    K_{2,3}-free by deleting o(n^{3/2}) edges (sufficient for Bip-ex);
   * Join-ex at sqrt(2)/2 (equivalently, the general deletion-free extremal
     constant is sqrt(2)/2);
   * the c=4 K_{2,4} small-overlap branch;
