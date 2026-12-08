@@ -330,13 +330,17 @@ K_2 v H: n=58 e=471 ... F: YES (verified mapping)
 ```
 
 So the `K_{2,4}`-free extremal construction itself is not a counterexample;
-the join threshold is below `0.854` along this family.  The universal upper
-limit for any F-free graph is `sqrt(3)/2 + O(n)/n^{3/2}` (Wang--Zhao Lemma
-3.1), so the join threshold `T` satisfies
+the join threshold is below `0.854` along this family.  The join threshold `T`
+satisfies
 
 ```text
 sqrt(2)/2 = 0.7071 <= T <= 0.8543 (this family) < sqrt(3)/2 = 0.8660.
 ```
+
+At `q = 19` (`H`: `n = 120`, `e = 1130`, coefficient `0.8596`) the join also
+contains `F` (`n = 122`, `e = 1371`, verified).  Directly, `H` at `q = 13`
+contains the deletion class `0` (pair `(0,1)`): the join F-copy is a genuine
+`F - {u,v}` inside `H`, not an artifact of the join encoding.
 
 ## 7. The P_9 probes: a normalization correction
 
