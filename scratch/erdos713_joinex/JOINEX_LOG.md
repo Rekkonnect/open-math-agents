@@ -218,7 +218,8 @@ than Bip-ex.  The finite deletion-free certificates are consistent:
 
 ```text
 n=54,e=202:  14 codegree-3 pairs, so <=14 edge deletions make it K_{2,3}-free;
-n=54,e=165:  small codegree-3 count (bipartite saturation certificate);
+n=54,e=165:  16 codegree-3 pairs and one codegree-4 pair; removal cost
+             16*1 + 1*2 = 18 edge deletions (bipartite saturation);
 n=86,e=546:  1 codegree-3 pair (the private K_{2,3} gadget);
 q=7,e=82:    the two added edges create only the codegree-3 pairs they must;
 books K_{2,M}: cost M-2 = O(n) but e = O(n);
@@ -295,7 +296,8 @@ checks added 39 edges and reached `e = 190` (coefficient 0.4788); a further
 
 ```text
 n = 54, e = 202, coefficient 0.5091, deletion-free,
-codegree histogram at e=190: {0: 544, 1: 595, 2: 278, 3: 14}, 2-connected.
+codegree histogram {0: 449, 1: 636, 2: 332, 3: 14} (at e=190:
+{0: 544, 1: 595, 2: 278, 3: 14}), 2-connected.
 ```
 
 The added edges include intra-part edges of the B_Q bipartition, so this
@@ -536,8 +538,12 @@ The separate `c = 4` branch is not attacked in this pass.  The prior facts
 stand: `W(K_{2,4}) = 12`; the `P_9 + K_{2,4}` 2-sum is `F`-free at `n = 31`,
 coefficient 0.7242; the `P_27 + K_{2,4}` 2-sum contains `F`.  The pair is a
 bounded defect, and any proof must show that the quadratic `W` comes from the
-rest of the host or dilutes.  Join-ex does not remove this branch; it only
-removes the universal-pair model if Join-ex is proved.
+rest of the host or dilutes.  A new finite data point: the `n = 54`, `e = 165`
+bipartite deletion-free saturation graph has one codegree-4 pair and is
+deletion-free at coefficient 0.4158, so a codegree-4 pair alone is not fatal;
+the c=4 branch needs the high-`W`/density interaction.  Join-ex does not
+remove this branch; it only removes the universal-pair model if Join-ex is
+proved.
 
 ## 8. Lean
 
@@ -682,8 +688,9 @@ Limitations recorded explicitly:
 
 * No proof or refutation of Join-ex or Bip-ex.  The maximum-cut reduction is
   one-directional and does not bound the bipartite threshold.
-* The `n = 54, e = 151` and `e = 190` graphs are finite; no infinite family
-  above `1/(2 sqrt 2)` (bipartite) or above `sqrt(2)/2` (ordinary) was found.
+* The `n = 54, e = 151`, `e = 165` and `e = 202` graphs are finite; no
+  infinite family above `1/(2 sqrt 2)` (bipartite) or above `sqrt(2)/2`
+  (ordinary) was found.
 * The `K_{2,3}`-removal/CEGAR route did not converge; no lower bound on the
   `P_9` transversal beyond the greedy upper bounds is claimed.
 * The private-`K_{2,3}` gadget family is finite (`q = 13`); the asymptotic
