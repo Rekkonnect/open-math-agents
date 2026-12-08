@@ -79,6 +79,18 @@ lemma surviving_degree_four :
         (Finset.univ.filter (fun y => Fedge x y ∧ y ≠ u ∧ y ≠ v)).card = 4 := by
   decide
 
+/-- **The triple-intersection graph of `F` is bipartite.**
+
+Triples with the same parity of index are disjoint.  Hence the 12 witnesses of
+`F` can be 2-colored (by the parity of their triple) so that witnesses of the
+same color never share a point.  This is the finite core behind the
+"two directions" `B_Q` host: a host whose blocks split into two matchings
+cannot contain a deletion. -/
+lemma same_parity_triples_disjoint :
+    ∀ i j : Fin 6, i ≠ j → i.val % 2 = j.val % 2 →
+      Disjoint (triples i) (triples j) := by
+  decide
+
 /-- **Max-degree-three hosts admit no deletion `F - {u,v}`.**
 
 If `adj` is a symmetric simple-graph relation on `V`, every vertex has at most
