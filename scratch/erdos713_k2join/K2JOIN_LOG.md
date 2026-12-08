@@ -49,8 +49,10 @@ Three results change the frontier.
    Furedi `K_{2,3}`-free `+1` random edge is F-free; `+2` edges create a
    deletion.  One twin is F-free; two twins create a deletion.  Furedi's
    `K_{2,4}`-free graph at `q = 13` (`H`-coefficient `0.8543`) has an F-join
-   (verified).  So the join threshold is in `[sqrt(2)/2, 0.854]` from these
-   families, and the natural sharp value is `sqrt(2)/2`.
+   (verified), and so does `q = 19`.  The trivial upper limit is
+   `sqrt(3)/2` (Wang--Zhao Lemma 3.1), so `T` is in `[sqrt(2)/2, sqrt(3)/2]`;
+   the Furedi `K_{2,4}`-free family does **not** witness `T >= 0.854`.  The
+   natural sharp value is `sqrt(2)/2`.
 
 The **weakest remaining sublemma** is now:
 
@@ -330,12 +332,16 @@ K_2 v H: n=58 e=471 ... F: YES (verified mapping)
 ```
 
 So the `K_{2,4}`-free extremal construction itself is not a counterexample;
-the join threshold is below `0.854` along this family.  The join threshold `T`
-satisfies
+along this family the join fails already at `q = 13`.  This is evidence that
+the join threshold is strictly below `sqrt(3)/2`, but it is not a proof: a
+specific failing graph does not upper-bound the supremum over F-free joins.
+The proved bounds remain
 
 ```text
-sqrt(2)/2 = 0.7071 <= T <= 0.8543 (this family) < sqrt(3)/2 = 0.8660.
+sqrt(2)/2 = 0.7071 <= T <= sqrt(3)/2 = 0.8660,
 ```
+
+with `sqrt(3)/2` the trivial F-free upper limit (Wang--Zhao Lemma 3.1).
 
 At `q = 19` (`H`: `n = 120`, `e = 1130`, coefficient `0.8596`) the join also
 contains `F` (`n = 122`, `e = 1371`, verified).  Directly, `H` at `q = 13`
@@ -415,7 +421,8 @@ W-ext  <=  (max-codegree-3: PROVED, Wang-Zhao Lemma 3.2)
               K_{2,3}-free H gives F-free joins up to sqrt(2)/2 (PROVED,
               infinite family, W=Theta(n^2), codegree>=4);
               corrected threshold conjecture T = sqrt(2)/2;
-              T is in [sqrt(2)/2, 0.854] from checked families;
+              T is in [sqrt(2)/2, sqrt(3)/2]; the Furedi K_{2,4} family
+              fails at 0.854 (a failing instance, not an upper bound);
               the K_{2,4}-free extremal join (Furedi q=13) contains F)
          + (codegree>=4, c=4 SMALL-OVERLAP book: OPEN; the pair contributes
               only W=12; needs a new removal/stability argument)
@@ -491,9 +498,10 @@ certificate.  UNSAT results are solver answers, not Lean-checked.
 Limitations recorded explicitly:
 
 * The threshold `sqrt(2)/2` is conjectural.  The proved lower bound is
-  `sqrt(2)/2` (Furedi construction, Corollary 2.2); the upper bounds are
-  computational (`0.854` for the Furedi `K_{2,4}`-free family) and the
-  trivial `sqrt(3)/2` from Wang--Zhao Lemma 3.1.
+  `sqrt(2)/2` (Furedi construction, Corollary 2.2); the only proved upper
+  bound is the trivial `sqrt(3)/2` from Wang--Zhao Lemma 3.1.  The Furedi
+  `K_{2,4}`-free family is a *failing* family at `0.854` (its join contains
+  F), which is evidence but not an upper bound on the threshold.
 * The `c = 4` (small-overlap `K_{2,4}`) branch is not advanced beyond the
   exact book W value and the observation that the pair is a bounded defect
   whose removal does not control `W`.
@@ -503,5 +511,13 @@ Limitations recorded explicitly:
   for `q = 7, 13, 17`, not Lean-checked.
 * No W-ext or target claim is made anywhere.
 
-Commit list on `worker/erdos713-k2join` is recorded in the final report and
-the desk note.
+Commits on `worker/erdos713-k2join` (pushed to origin; the first push hit a
+GitHub 5xx and succeeded on retry):
+
+```text
+ab1180d4ad  Erdos713 K2JOIN: join/deletion characterization, K23-free family
+            at sqrt2/2, 29 deletion classes, Lean finite core
+893ddb24af  Erdos713 K2JOIN: record t=3 q=19 join F and H-level deletion evidence
+```
+
+The desk note PLAN/TAKING was posted as note id 1808630.
