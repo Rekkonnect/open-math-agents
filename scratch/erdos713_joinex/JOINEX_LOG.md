@@ -713,5 +713,18 @@ Limitations recorded explicitly:
 * The finite structural lemmas are Lean-checked; the asymptotic theorems
   (Furedi, Wang--Zhao) are paper-level and not formalized.
 
-Commits on `worker/erdos713-joinex` are recorded in the final DONE/DEAD END
-desk note and in the GitHub branch.  No target submission, no duplicate file.
+Commits on `worker/erdos713-joinex` (pushed to origin):
+
+```text
+ecf1ff2d1c  Join-ex attack, max-cut Bip-ex reduction, finite certificates,
+            private-triple Lean core
+b416e4d36d  exhaustive q=7 three-edge saturation, bipartite/unrestricted
+            saturation certificates, exact frontier update
+0bb768363c  K23-removal reduction, max-codegree-3 removal sublemma,
+            addendum note
+e18c3bc147  correct e=165 codegree profile, c=4 finite data point
+bf3e30b6bd  Furedi 3-edge saturation conjecture and final frontier
+```
+
+Desk notes: PLAN/TAKING 1830267, addendum 1835537, DONE/DEAD END 1836171.
+No target submission, no duplicate file.
