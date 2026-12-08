@@ -55,16 +55,19 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713 K23-removal-D3**, the explicit removal
-sublemma left by the Join-ex pass. The K₂-join threshold is pinned to
-`√2/2 ≤ T ≤ √3/2`; Join-ex is reduced to: every deletion-free `H` can be made
-`K_{2,3}`-free by deleting `o(n^{3/2})` edges. For max-codegree-3 hosts the
-candidate removal cost is one edge per codegree-3 pair. The separate `c=4`
-small-overlap `K_{2,4}` branch is also open. Erdos713 parts.ii is parked with
-a checked θ(3,3) special case (`ex=Θ(n^{4/3})`), Erdos39 at the exact
-`PrefixDomination` frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a
-verified compactness equivalence; Erdos564 has checked LCA no-go lemmas,
-switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
+**No proof track is active right now**; the next queue item is being selected.
+Erdos713 is fully parked at **K23-removal-D3**: for deletion-free
+max-codegree-3 hosts, removal cost `p3` (one edge per codegree-3 pair) is
+conjecturally `O(n)`/`o(n^{3/2})`; Join-ex then follows via Füredi. The K₂-join
+threshold is pinned to `√2/2 ≤ T ≤ √3/2`; the literal p3 sublemma remains
+open, but all tested dense max-codegree-3 families contain deletions and all
+deletion-free examples have `p3=O(1)` or `O(n)`. The `c=4` small-overlap
+`K_{2,4}` branch and the `a≤7` cross-outside case also remain open. Erdos713
+parts.ii is parked with a checked θ(3,3) special case (`ex=Θ(n^{4/3})`),
+Erdos39 at the exact `PrefixDomination` frontier, and Erdos564 at `R2.H2`.
+Erdos39 delivered a verified compactness equivalence; Erdos564 has checked
+LCA no-go lemmas, switch avoidance, the `d=7` UNSAT certificate, and `R2.H1`
+at constant `1/16`.
 
 - [x] **ERDOS713-K2JOIN** - final focused attack on the K₂-join trade-off for
   the codegree≥4 high-W case.
@@ -107,7 +110,7 @@ switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
   Research merged at `e2f429c11e`; worktree removed, branch kept, session
   archived; lease released `other`.
 
-- [ ] **ERDOS713-K23REM** - final focused attack on K23-removal-D3.
+- [x] **ERDOS713-K23REM** - final focused attack on K23-removal-D3.
   Worktree `worker/erdos713-k23rem`; lease `d8660087-956e-49e1-b160-8f436e287167`;
   checker role, lead @mkahugu.
   Worker: DeepSeek subagent `ses_dac7b541cffectzIzoB21AaNtd`.
@@ -115,6 +118,20 @@ switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
   deleting one edge per codegree-3 pair, cost `o(n^{3/2})`. Then Füredi's
   `K_{2,3}` bound gives Join-ex. Avoids the open step PRs #179883, #167442,
   #167321, #205649, #4036. No target claim without a complete proof.
+  Result: K23-removal-D3 remains **open**; no proof or counterexample. Proved:
+  `p3` (codegree-3 pairs) = number of `K_{2,3}` copies, and deleting one edge
+  per pair makes the host `K_{2,3}`-free; every deletion `F−{u,v}` has a vertex
+  with four surviving neighbours, so every max-degree-3 host is deletion-free
+  and `e≤3n/2`; low pairs ≤`3n`; private-gadget trade-off `p3≤p3(base)+n/2`;
+  removal loss is exactly `p3`, so `p3=o(n^{3/2})` implies Join-ex. All tested
+  dense max-codegree-3 families (`P_Q`, `B_Q`, `PG(3,2)`, cyclic triplanes
+  `(11,6,3)`/`(15,7,3)`, `PG(2,Q)/Z₃`, all 78 `srg(45,12,3,3)`, Füredi `t=3`)
+  contain deletions; all deletion-free examples have `p3=O(1)` or `O(n)`.
+  Sharp finite boundary: a host at `n=91,e=624,coeff 0.7188,p3=441` has a
+  verified deletion. `K23Rem.lean` compiles with standard axioms. Open: the
+  `p3=o(n^{3/2})` (or `O(n)`) bound and large triplane tests. Research merged
+  at `80724320d5`; worktree removed, branch kept, session archived; lease
+  released `other`.
 
 - [x] **ERDOS713-C4** - final focused attack on the codegree≥4 high-W
   book/attachment interface.
@@ -1057,7 +1074,7 @@ watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: K23-removal-D3 for deletion-free max-codegree-3 hosts; then Join-ex. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **PARKED**: K23-removal-D3 open (`p3=o(n^{3/2})`); all tested dense families contain deletions. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1952,3 +1969,12 @@ not their branches.
   one edge per codegree-3 pair, `o(n^{3/2})`), which implies Join-ex via
   Füredi. Avoids the open step PRs #179883, #167442, #167321, #205649 and
   #4036. No target claim without a complete proof.
+- 2026-12-08 - `ERDOS713-K23REM` parked: K23-removal-D3 remains open; no
+  proof, no counterexample. Proved `p3` = number of `K_{2,3}` copies and
+  one-edge-per-pair removal; every deletion has a degree-4 surviving vertex,
+  so max-degree-3 hosts are deletion-free with `e≤3n/2`; low pairs ≤`3n`;
+  private gadgets give `p3≤p3(base)+n/2`; removal loss is exactly `p3`.
+  All tested dense max-codegree-3 families contain deletions; deletion-free
+  examples have `p3=O(1)`/`O(n)`. `K23Rem.lean` compiles with standard axioms.
+  Research merged at `80724320d5`; lease released `other`; session archived;
+  worktree removed; branch kept.
