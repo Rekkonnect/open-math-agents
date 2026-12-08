@@ -24,21 +24,31 @@ No proof or refutation of Join-ex is claimed.  The pass produces:
    If every bipartite deletion-free host satisfies
    `e <= (1/(2 sqrt 2) + o(1)) n^{3/2}` (call this **Bip-ex**), then Join-ex
    follows by taking a maximum cut.  The implication is one-directional; the
-   bipartite threshold may be larger.
+   bipartite threshold may be larger.  The finite bipartite deletion-free
+   graph of Section 3 has coefficient 0.4158, well above 0.3536, so the
+   maximum-cut route should be treated as a sufficient condition, not as a
+   sharp strategy.
 2. **The exact finite fragility of the sharp example.**  On the Furedi
    `K_{2,3}`-free graph at `q = 13` (`n = 84`, `e = 540`), adding one random
    edge keeps the host deletion-free (`e = 541`, coefficient 0.7027); adding
-   two random edges already creates a deletion (class 1, pair `(0,2)`,
-   `e = 542`, coefficient 0.7040; mapping verified edge by edge).
-3. **A new finite large deletion-free graph.**  A greedy edge set followed by
+   two random edges (including far-apart choices) already creates a deletion
+   (class 1, pair `(0,2)`, `e = 542`, coefficient 0.7040; mapping verified
+   edge by edge).  At `q = 7` the exhaustive orbit check is stronger: 1,302
+   of 1,305 pair orbits are fatal, the three exceptional safe pairs have no
+   safe third edge, so **every three-edge addition is fatal** and the maximum
+   deletion-free edge count in that family is 82 (coefficient 0.6974, below
+   `sqrt(2)/2`).  The pattern is stable at `q = 17` for random edges
+   (`+1` safe, `+2` fatal), but not proved for `q -> infinity`.
+3. **Finite large deletion-free graphs.**  A greedy edge set followed by
    saturation on the bipartite coset host `B_Q` at `Q = 9` gives a 2-connected
    bipartite deletion-free graph with `n = 54`, `e = 151`, coefficient
-   **0.3805** (verified deletion-free by cadical195 and glucose3), above the
-   bipartite `K_{2,3}`-free leading term `1/(2 sqrt 2) = 0.3536`.  A further
-   unrestricted saturation reaches `e = 190`, coefficient **0.4788**, still
-   deletion-free (the added edges leave the B_Q bipartition).  So the literal
-   finite Bip-ex at `0.3536` is false; the asymptotic statement remains open.
-   The bipartite-only saturation is recorded in `saturate_bip.py`.
+   **0.3805** (verified deletion-free by cadical195 and glucose3).  A
+   bipartite-only saturation reaches `n = 54`, `e = 165`, coefficient
+   **0.4158**, still bipartite 2-connected deletion-free.  An unrestricted
+   saturation reaches `n = 54`, `e = 202`, coefficient **0.5091**, still
+   deletion-free (the added edges leave the B_Q bipartition, so this one is
+   non-bipartite).  The literal finite Bip-ex at `0.3536` is far from true;
+   the asymptotic statement remains open.
 4. **A private-`K_{2,3}` family.**  Attaching two new vertices to three
    vertices of the Furedi `K_{2,3}`-free graph at `q = 13` gives a
    deletion-free host with a codegree-3 pair, `n = 86`, `e = 546`, coefficient
@@ -138,6 +148,35 @@ exactly twice a bipartite `K_{2,3}`-free graph at the max cut, and
 `1/(2 sqrt 2)` is the only constant for which the maximum-cut argument is
 sharp.
 
+### 2.1 The three easy regimes
+
+The codegree of a pair is the number of its common neighbours.  Three regimes
+are already understood:
+
+```text
+max codegree <= 1  (C4-free):
+  KST gives e <= (1/2) n^{3/2} + O(n) < 0.7071 n^{3/2};
+  every C4-free host is deletion-free, so Join-ex holds with room.
+
+max codegree <= 2  (K_{2,3}-free):
+  Furedi gives e <= (sqrt(2)/2 + o(1)) n^{3/2};
+  every K_{2,3}-free host is deletion-free, so this is the sharp lower-bound
+  family (the ordinary Furedi graph is non-bipartite).
+
+some pair has codegree >= 3:
+  this is the only regime that can exceed sqrt(2)/2.
+  The private-K_{2,3} gadget of Section 5.2 is a deletion-free example with a
+  codegree-3 pair at coefficient 0.6845, so a single codegree-3 pair is not
+  enough; the open case is a positive-density codegree-3 structure at
+  coefficient above sqrt(2)/2.
+```
+
+The deletion patterns all contain a doubled triple (a `K_{2,3}`), so
+deletion-free hosts can contain codegree-3 pairs only in configurations that
+do not extend to the full 20-vertex pattern.  This is why the finite
+bipartite saturation can go above 0.3536 while the `K_{2,3}`-free leading
+term stays fixed.
+
 ## 3. Finite large deletion-free hosts: the literal Bip-ex constant is not finite
 
 The bipartite coset host `B_Q` (Wang--Zhao) is
@@ -168,25 +207,42 @@ shows that the asymptotic quantifier in Bip-ex is essential.  The excess is
 consistent with a lower-order `O(n)` correction; it does not refute the
 asymptotic Bip-ex.
 
-**Saturation.**  `saturate.py` adds missing edges one at a time while the
-deletion check stays UNSAT.  Starting from the above graph, 200 checks added
-39 edges and reached
+**Saturation, unrestricted.**  `saturate.py` adds missing edges one at a time
+while the deletion check stays UNSAT.  Starting from the above graph, 200
+checks added 39 edges and reached `e = 190` (coefficient 0.4788); a further
+400 checks from that state added 12 more edges and reached
 
 ```text
-n = 54, e = 190, coefficient 0.4788, deletion-free,
-codegree histogram {0: 544, 1: 595, 2: 278, 3: 14}, 2-connected.
+n = 54, e = 202, coefficient 0.5091, deletion-free,
+codegree histogram at e=190: {0: 544, 1: 595, 2: 278, 3: 14}, 2-connected.
 ```
 
 The added edges include intra-part edges of the B_Q bipartition, so this
 saturated graph is non-bipartite; it is an ordinary deletion-free graph with
-a finite coefficient 0.4788 at `n = 54`.  A bipartite-only saturation
-(`saturate_bip.py`, cross-part edges only) is the relevant finite Bip-ex
-probe; its current best is recorded in Section 12.
+finite coefficient 0.5091 at `n = 54`.  Certificate:
+`saturate_bq9best_e202.json` (verified deletion-free by cadical195 10.9 s and
+glucose3 8.5 s).
 
-These finite numbers do **not** give an asymptotic bipartite family.  They do
-show that the deletion-free threshold at fixed `n` is considerably above the
-`K_{2,3}`-free leading term, and that a proof of Bip-ex cannot be a simple
-`O(1)`-excess statement.
+**Saturation, bipartite only.**  `saturate_bip.py` starts from the 151-edge
+bipartite graph and only adds missing cross-part edges of the B_Q bipartition.
+400 checks added 14 edges and reached
+
+```text
+n = 54, e = 165, coefficient 0.4158, bipartite, 2-connected,
+deletion-free (cadical195 4.8 s; glucose3 4.0 s).
+```
+
+Certificate: `saturate_bip_1.json`.  So the finite bipartite deletion-free
+threshold at `n = 54` is at least 0.4158, well above `1/(2 sqrt 2) = 0.3536`.
+
+These finite numbers do **not** give an asymptotic family and do not prove the
+bipartite threshold is above 0.3536 asymptotically.  They do show that the
+literal finite Bip-ex at 0.3536 is far from true, that a proof of Bip-ex cannot
+be a simple small-excess statement, and that the maximum-cut route is only
+sharp if the bipartite threshold is asymptotically exactly `1/(2 sqrt 2)`.
+The finite data makes that sharpness unlikely; the maximum-cut reduction is
+therefore a sufficient route, not a proof strategy that matches the observed
+threshold.
 
 ## 4. The sharp finite boundary in the Furedi `K_{2,3}` family
 
@@ -210,9 +266,46 @@ k = 5: e = 545, coefficient 0.7079, deletion class 0
 The `k = 2` deletion mapping was verified injectively and edge by edge
 (`verify_results.py`).  Thus the finite deletion-free graph is one edge below
 the `k = 2` graph; the first deletion appears at `e = 542`, only 2 edges above
-the extremal `K_{2,3}`-free graph at this `q`.  This is the sharpest finite
-evidence that the deletion-free threshold is pinned to the `K_{2,3}` extremal
-constant, but it is not a proof for `q -> infinity`.
+the extremal `K_{2,3}`-free graph at this `q`.  At `q = 17` (`n = 144`,
+`e = 1216`, coefficient 0.7037) the same seed gives
+
+```text
+k = 1: e = 1217, coefficient 0.7043, deletion NONE
+k = 2: e = 1218, coefficient 0.7049, deletion class 1, pair (0,2)
+k = 3: e = 1219, coefficient 0.7054, deletion class 0, pair (0,1)
+```
+
+so the random-edge pattern is stable: one extra edge is safe, two create a
+deletion.
+
+### 4.1 Exhaustive finite saturation at `q = 7`
+
+The `q = 7` Furedi graph has `n = 24`, `e = 80`, coefficient 0.6804,
+automorphism group 16 (networkx), 196 missing edges, 19,110 unordered pairs
+of missing edges, and 1,305 pair orbits under the automorphism group.
+`pair_orbits.py 7` checks one representative per orbit:
+
+```text
+1,302 pair orbits fatal (a deletion is found);
+3 pair orbits safe:
+  (0,19),(0,20);   (0,20),(11,20);   (1,5),(5,21)
+  (each safe pair shares a vertex; each gives e = 82, coefficient 0.6974).
+```
+
+For each of the three safe pairs, all 194 possible third-edge additions were
+checked and **all are fatal** (no solver budget exhausted).  Therefore every
+set of at least three added edges contains a deletion; the maximum
+deletion-free graph in this add-edges family has `e = 82`, coefficient
+`0.6974`, below `sqrt(2)/2 = 0.7071` (the threshold at `n = 24` is `e >= 84`).
+This is a finite exhaustive certificate, not an asymptotic theorem.  It shows
+that the naive "any two edges are fatal" statement is false (there are three
+exceptional safe pairs), but **every three-edge set is fatal** at `q = 7`.
+
+At `q = 13` the safe pairs are rare: 30 random **star pairs** (two missing
+edges sharing a vertex, the pattern of the three q=7 safe pairs) were all
+fatal (class 1).  So the q=7 safe pairs are a small-q exception in the
+sampled q=13 star-pair family; a full q=13 orbit enumeration (about 180,000
+pair orbits under the 24 automorphisms) was not attempted.
 
 ## 5. Private doubled triples and the private-`K_{2,3}` family
 
@@ -295,13 +388,28 @@ of rounds (6,800+ clauses) without reaching UNSAT or a valid hitting set; the
 deletion copies are too numerous for this clause-learning direction.  This is
 recorded as a dead end, not a lower bound.
 
-### 6.2 B_Q at Q = 9
+### 6.2 B_Q at Q = 9 and Q = 27
 
 Greedy deletion from `B_Q` (`n = 54`, `e = 243`, coefficient 0.6124) gives
 deletion-free graphs in the range `e = 135..151` (coefficient 0.34..0.3805)
 depending on the seed.  The best (`hitset_bq2_random_3.json`, `e = 151`) is
 the certificate of Section 3.  The greedy is not optimal; the saturation in
 Section 3 adds 39 edges back.
+
+At `Q = 27` (`n = 486`, `e = 6561`, coefficient 0.6124) the same random
+greedy (seed 11) was run for 2,060 deletions in a one-hour budget, still
+finding class 0 at the stop:
+
+```text
+deletions = 2060 (31.4% of the edges), e = 4500, coefficient 0.4196,
+last class found = 0 (pair (0,1)).
+```
+
+So the Q=27 hitting set is at least 2,060 edges; the trajectory is consistent
+with a finite coefficient around 0.4, but it does not settle the asymptotic
+bipartite threshold.  The partial state is `hitset_bq3_random_11.json`
+(300 deletions, `e = 6261`); the 2,060-deletion state was not saved because
+the run was killed by its time budget before `max_steps`.
 
 ### 6.3 The 4-fold hexagon is deletion-containing
 
@@ -326,6 +434,20 @@ This is a 2-connected bipartite deletion-free host with a `K_{2,3}` and
 "2-connected + `K_{2,3}` + `e = omega(n)` => deletion" is false.  The graph
 stays at the bipartite `K_{2,3}`-free leading coefficient plus `O(1)`; it is a
 bounded gadget, not a positive-density `K_{2,3}` structure.
+
+### 6.5 Blow-ups of the finite bipartite saturation contain deletions
+
+The natural attempt to turn the `n = 54`, `e = 165` bipartite deletion-free
+graph `S` into an asymptotic family is the lexicographic blow-up `S[I_t]`
+(replace each vertex by an independent set of size `t`, complete bipartite
+between adjacent classes).  It has `n = 54t`, `e = 165 t^2`, coefficient
+`0.4158 sqrt(t)`, so `t = 3` would already exceed `sqrt(2)/2`.
+
+The `t = 2` blow-up (`n = 108`, `e = 660`, coefficient 0.5880) contains a
+deletion: class 0, pair `(0,1)`, found by cadical195 in 0.5 s.  So the blow-up
+route is dead; the twin classes create the codegree structure that the
+deletion pattern needs.  This is another instance of the
+"small gadget / blow-up dilutes or creates a deletion" pattern.
 
 ## 7. The `c = 4` small-overlap branch (status only)
 
@@ -373,16 +495,17 @@ cmd /c ".oma\lean.cmd C:\Users\kalfa\source\repos\.worktrees\erdos713-joinex\scr
 
 | # | Mechanism | Outcome |
 |---|---|---|
-| 1 | Supersaturation/removal for the 231 deletions | **Conditional reduction**: a dense deletion-free bipartite host with `o(n^{3/2})` `K_{2,3}`-removal cost gives Bip-ex; no general removal theorem proved. The private-triple lemma and the 2-degeneracy of all 29 classes are the new finite inputs |
-| 2 | Stability of the Furedi `K_{2,3}` extremal | **Finite fragility**: at `q = 13`, `+1` edge is deletion-free, `+2` edges create a deletion (class 1, verified); no asymptotic stability proof |
+| 1 | Supersaturation/removal for the 231 deletions | **Conditional reduction**: a dense deletion-free bipartite host with `o(n^{3/2})` `K_{2,3}`-removal cost gives Bip-ex; no general removal theorem proved. The private-triple lemma and the 2-degeneracy of all 29 classes are the new finite inputs. The finite bipartite threshold is at least 0.4158 at `n=54`, so Bip-ex at 0.3536 is not a finite-excess statement |
+| 2 | Stability of the Furedi `K_{2,3}` extremal | **Finite fragility**: at `q = 13`, random `+1` edge is deletion-free, `+2` edges create a deletion (class 1, verified); at `q = 7`, exhaustive 1,305 pair orbits give 1,302 fatal and 3 safe pairs, and all three safe pairs have no safe third edge, so every 3-edge set is fatal; no asymptotic stability proof |
 | 3 | Exact `K_{2,3}` supersaturation comparison | Compared the `K_{2,3}`-free (0.7071, deletion-free), `K_{2,4}`-free (0.8660, deletion-containing at `q=13,19`), `B_Q` (0.6124, deletion-containing) and `P_Q` (0.8660, deletion-containing) families; the finite bipartite excess is quantified |
-| 4 | Counterexample search at increasing `n` | No deletion-free host above `sqrt(2)/2` found. Best non-bipartite deletion-free: Furedi `K_{2,3}` at 0.7071 (asymptotic) and private-`K_{2,3}` gadget at 0.6845 (finite). Best finite bipartite: 0.3805, then 0.4788 after unrestricted saturation |
+| 4 | Counterexample search at increasing `n` | No deletion-free host above `sqrt(2)/2` found. Best non-bipartite deletion-free: Furedi `K_{2,3}` at 0.7071 (asymptotic), private-`K_{2,3}` gadget at 0.6845 (finite), and the unrestricted saturation at `n=54,e=202` with 0.5091. Best finite bipartite: 0.4158 at `n=54,e=165` |
 | 5 | Deletion classes: 29 classes, max codegree 3, doubled triples | **Proved/computed**: all 29 are 2-degenerate, max degree 4, both sides >= 8, and contain a private doubled triple; Lean-checked |
 | 6 | Join normalization | The sharp threshold `sqrt(2)/2` is conjectural; lower bound is the Furedi `K_{2,3}` family (non-bipartite), upper bound `sqrt(3)/2` is Wang--Zhao Lemma 3.1. The maximum-cut reduction isolates Bip-ex at `1/(2 sqrt 2)` |
 | 7 | KST/removal/DRC | CEGAR at `P_9`, `k = 17` did not converge (dead end); the `K_{2,3}`-free bipartite constant is `1/(2 sqrt 2)` but the finite deletion-free graph at `n = 54` exceeds it by 10.7 edges |
-| 8 | Finite certification | `n = 54, e = 151` 2-connected bipartite deletion-free (cadical195 + glucose3); `n = 54, e = 190` ordinary deletion-free after saturation; `n = 86, e = 546` private-`K_{2,3}` deletion-free; `+2`-edge Furedi deletion mapping verified |
+| 8 | Finite certification | `n = 54, e = 151` 2-connected bipartite deletion-free (cadical195 + glucose3); `n = 54, e = 165` bipartite and `e = 202` ordinary after saturation; `n = 86, e = 546` private-`K_{2,3}` deletion-free; `q = 7` exhaustive: every 3-edge addition to the Furedi host is fatal, max 82 (0.6974); `q = 13/17` random `+1` safe, `+2` fatal; `+2`-edge Furedi deletion mapping verified |
 | 9 | `c = 4` `K_{2,4}` branch | Not attacked; prior `W = 12`, `P_9+K_{2,4}` 2-sum F-free at 0.7242, `P_27+K_{2,4}` contains F. Remains open |
 | 10 | Lean 4.33.1 | `Jex.lean` compiles; five finite declarations; axioms `[propext, Classical.choice, Quot.sound]`; no `sorry`/`native_decide` |
+| 11 | Blow-up/lift constructions | **Dead end**: the lexicographic blow-up of the `n=54,e=165` bipartite deletion-free graph contains a deletion already at `t=2` (class 0, 0.5 s); lifts dilute by `1/sqrt(t)` |
 
 ## 10. Exact verified frontier
 
@@ -399,13 +522,16 @@ Proved:
   * every deletion is 2-degenerate, has max degree <= 4, both bipartition
     sides >= 8, and contains a private doubled triple (Lean);
   * finite certificates: n=54,e=151 bipartite deletion-free (0.3805);
-    n=54,e=190 ordinary deletion-free (0.4788); n=86,e=546 private-K_{2,3}
-    deletion-free (0.6845); Furedi q=13 +1 edge deletion-free (0.7027),
-    +2 edges deletion-containing (0.7040, verified).
+    n=54,e=165 bipartite deletion-free after bipartite saturation (0.4158);
+    n=54,e=202 ordinary deletion-free after unrestricted saturation (0.5091);
+    n=86,e=546 private-K_{2,3} deletion-free (0.6845); Furedi q=13 +1 edge
+    deletion-free (0.7027), +2 edges deletion-containing (0.7040, verified).
 
 Open:
   * Bip-ex at 1/(2 sqrt 2): every bipartite deletion-free H has
-    e <= (1/(2 sqrt 2)+o(1)) n^{3/2};
+    e <= (1/(2 sqrt 2)+o(1)) n^{3/2}.  The finite lower bound 0.4158 at
+    n=54 makes this sufficient route unlikely to be sharp, but does not
+    refute the asymptotic statement;
   * K_{2,3}-removal: every dense deletion-free bipartite H can be made
     K_{2,3}-free by deleting o(n^{3/2}) edges (sufficient for Bip-ex);
   * Join-ex at sqrt(2)/2 (equivalently, the general deletion-free extremal
@@ -413,8 +539,9 @@ Open:
   * the c=4 K_{2,4} small-overlap branch;
   * W-ext and the target.
 
-The literal finite Bip-ex at n=54 is FALSE (the 151-edge graph), so the
-asymptotic statement is essential.  No W-ext or target claim is made.
+The literal finite Bip-ex at n=54 is far from true (the 151- and 165-edge
+graphs), so the asymptotic statement is essential.  No W-ext or target claim
+is made.
 ```
 
 ## 11. Reproduction
@@ -422,6 +549,11 @@ asymptotic statement is essential.  No W-ext or target claim is made.
 ```powershell
 python scratch\erdos713_joinex\bq.py 2
 python scratch\erdos713_joinex\bq.py 3
+python scratch\erdos713_k2join\add_edges.py 13 1 2 3 4 5
+python scratch\erdos713_k2join\add_edges.py 17 1 2 3
+python scratch\erdos713_joinex\batch_edges.py 13 2 10 3000
+python scratch\erdos713_joinex\pair_orbits.py 7 3000
+python scratch\erdos713_joinex\star_pairs.py 13 30
 python scratch\erdos713_joinex\join_ex_probe.py furedi 7 6
 python scratch\erdos713_joinex\private_k23.py furedi 7
 python scratch\erdos713_joinex\private_k23.py furedi 13
@@ -433,6 +565,7 @@ python scratch\erdos713_joinex\saturate_bip.py 1 400
 python scratch\erdos713_joinex\deletion_profiles.py
 python scratch\erdos713_joinex\pg_k23.py 3
 python scratch\erdos713_joinex\hexagon_deletion.py
+python scratch\erdos713_joinex\blowup_sat.py 2
 python scratch\erdos713_joinex\verify_results.py
 cmd /c ".oma\lean.cmd C:\Users\kalfa\source\repos\.worktrees\erdos713-joinex\scratch\erdos713_joinex\Jex.lean"
 ```
@@ -450,7 +583,10 @@ Certificates in `scratch/erdos713_joinex/`:
 hitset_pq9_max_1.json, hitset_pq9_min_1.json       P_9 greedy deletion sets
 hitset_bq2_random_3.json                           92-edge B_Q certificate (e=151)
 hitset_bq2_max_1.json, hitset_bq2_random_2.json, ...  other seeds
-saturate_bq9best_1.json                            e=190 saturation certificate
+saturate_bq9best_1.json                            e=190 unrestricted saturation
+saturate_bq9best_e202.json                         e=202 unrestricted saturation
+saturate_bip_1.json                                e=165 bipartite saturation
+hitset_bq3_random_11.json                          partial Q=27 greedy (300 deletions)
 copies_pq9.json                                    (empty; the VF2 enumeration of
                                                     all P_9 copies did not finish)
 ```

@@ -63,6 +63,12 @@ if __name__ == "__main__":
         data = json.load(open(which[5:]))
         n = data["n"]
         cur = from_edges(n, [tuple(e) for e in data["edges"]])
+    elif which.startswith("furedi"):
+        _, t, q = which.split("-")
+        sys.path.insert(0, str(HERE.parent / "erdos713_k2join"))
+        from furedi import furedi
+        adj0, n, _ = furedi(int(q), int(t))
+        cur = list(adj0)
     else:
         raise SystemExit("unknown")
     e0 = edge_count(cur, n)

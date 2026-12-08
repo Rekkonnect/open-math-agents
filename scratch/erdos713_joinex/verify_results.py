@@ -52,6 +52,20 @@ if __name__ == "__main__":
     inj = len(set(sol.values())) == m
     print(f"  deletion class {idx} pair {pair}: injective={inj} edges_ok={ok}", flush=True)
 
+    # 2b. B_Q Q=9 unrestricted saturation e=202 and bipartite saturation e=165
+    for fn, label in (("saturate_bq9best_e202.json", "e202"),
+                      ("saturate_bip_1.json", "bip165")):
+        data = json.load(open(HERE / fn))
+        nn = data["n"]
+        aa = from_edges(nn, [tuple(e) for e in data["edges"]])
+        print(f"[{label}] n={nn} e={edge_count(aa,nn)} "
+              f"coeff={edge_count(aa,nn)/nn**1.5:.4f}", flush=True)
+        for solver in ("cadical195", "glucose3"):
+            t0 = time.time()
+            rr = find_deletion(aa, nn, solver=solver)
+            print(f"  deletion-free ({solver}): {rr is None} ({time.time()-t0:.1f}s)",
+                  flush=True)
+
     # 3. Furedi q=13 + private K_{2,3}: deletion-free
     adj0, n0, _ = furedi(13, 2)
     # use the same first triple as private_k23.py (0,1,2)
