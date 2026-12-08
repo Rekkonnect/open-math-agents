@@ -494,7 +494,7 @@ greedy (seed 11) was run for 2,060 deletions in a one-hour budget, still
 finding class 0 at the stop:
 
 ```text
-deletions = 2060 (31.4% of the edges), e = 4500, coefficient 0.4196,
+deletions = 2060 (31.4% of the edges), e = 4500, coefficient 0.4200,
 last class found = 0 (pair (0,1)).
 ```
 
