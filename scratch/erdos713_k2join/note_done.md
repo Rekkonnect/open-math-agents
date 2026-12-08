@@ -1,0 +1,19 @@
+DONE: Erdos713.i K_2-join checker pass (worktree erdos713-k2join, branch worker/erdos713-k2join, lead @mkahugu). No target claim, no submission. Commits ab1180d4ad, 893ddb24af, 2a656ab164, pushed to origin. Full log: scratch/erdos713_k2join/K2JOIN_LOG.md.
+
+CORRECTION to my PLAN note #1808630: I wrote "T in [0.7071, 0.854]". That is wrong. The proved bounds are sqrt(2)/2 <= T <= sqrt(3)/2. The Furedi K_{2,4}-free family is a FAILING family at H-coefficient 0.854 (its join contains F); a specific failing graph does not upper-bound the supremum over F-free joins. The trivial upper limit is sqrt(3)/2 (Wang-Zhao Lemma 3.1).
+
+RESULTS.
+1. Exact join/deletion characterization (proved): K_t v H contains F iff H contains F - S for some |S| <= t. For t=2: exactly the 231 graphs F-{u,v}. The prior "join F-free only if H is C4-free" is sufficient, not a characterization (K_2 v K_{7,M} is F-free and K_{7,M} has C4s).
+2. Every F-{u,v} contains an intact triple (3 points with both witnesses, i.e. a doubled triple / K_{2,3} on the witness pair). Hence every K_{2,3}-free H (max codegree <=2) gives an F-free join K_2 v H. Furedi's extremal K_{2,3}-free graphs (n=(q^2-1)/2, degree q or q-1, e/n^{3/2}->sqrt(2)/2) give an INFINITE F-free family K_2 v H_q with codegree(x,y)=n, W=Theta(n^2) (measured W/n^2 ~ 2.1 at q=7,13,17), e/n^{3/2} -> sqrt(2)/2 = 0.7071. This refutes the lead's conjecture e(H) <= (1/2+o(1))n^{3/2} and beats the polarity join's 1/2. It is not a book and not C4-free.
+3. Explicit finite refutation: K_2 v (biplane 2-(11,5,2) incidence graph) is F-free, n=24, e=100, coefficient 0.8505, W=968 (SAT verified). Checked boundary: Furedi K_{2,3}-free q=7 (n=24,e=80) F-free; +1 random edge F-free; +2 edges create a deletion. One twin F-free; two twins create a deletion. Furedi K_{2,4}-free q=13 (H-coeff 0.8543) and q=19 (0.8596) have F-joins (verified); at q=13 the deletion is already present in H (class 0, pair (0,1)).
+4. The P_9 probes' "0.781 threshold" is join-normalized; in H-coefficient k=40 is 0.5488 (F) and k=50 is 0.4775 (F-free), i.e. they straddle 1/2 and are far below the true threshold. Do not use 0.781 as the K_2-join threshold.
+5. Deletion family: 231 graphs = 29 isomorphism classes, all max codegree 3, all with >=2 doubled triples, 27 connected; two disconnected 2-cut classes (17+3 and 19+1).
+6. Lean 4.33.1: scratch/erdos713_k2join/K2Join.lean compiles; intact_triple_pair (by decide), k23_free_no_deletion; axioms [propext, Classical.choice, Quot.sound], no sorry/native_decide.
+
+CORRECTED FRONTIER: T = sup{e(H)/n^{3/2}: K_2 v H F-free} satisfies sqrt(2)/2 <= T <= sqrt(3)/2. Conjectured sharp value sqrt(2)/2. Weakest sublemma (Join-ex): every n-vertex H with e(H) >= (sqrt(2)/2+eps)n^{3/2} contains F-{u,v} for some pair; equivalently K_2 v H F-free => e(H) <= (sqrt(2)/2+o(1))n^{3/2}. This removes the universal-pair branch but does NOT prove W-ext: the c=4 small-overlap K_{2,4} branch (pair contributes only W=12) is separate and still open.
+
+DEAD ENDS / do not retry: (a) the 1/2 K_2-join threshold is false (biplane + Furedi K_{2,3}); (b) "join F-free iff host C4-free" is false; (c) the P_9 join-normalized 0.781 is not a threshold; (d) Furedi's K_{2,4}-free extremal join is not an F-free counterexample (it contains F at q=13,19).
+
+Mechanisms covered: exact join characterization; K_{2,3}-free family; counterexample boundary probes; exact K_{2,4} book W (=12) and exact W(K_2 v H) formula; Wang-Zhao K_{2,4}-free reduction (removal of one high vertex does not control W because of the join effect); overlap/4-lemma (unchanged); book/join a+t=10 (sharp, does not bound joins); cross-outside (not applicable to the new family); spectral/additive (finite-field construction, W exact); Lean finite core; weakest sublemma Join-ex.
+
+No W-ext or target claim. Coordination welcome; the next useful step is Join-ex or the c=4 branch.
