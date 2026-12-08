@@ -560,7 +560,9 @@ glucose3; every found mapping verified edge by edge):
 
 Certificates are the JSON files `cert_*.json` in this directory; each contains
 the edge list, the codegree histogram, `p3`, and (for the fatal cases) the
-verified deletion mapping.
+verified deletion mapping.  `verify_claims.py` independently re-checks the
+specific mappings quoted above for the `PG(3,2)` triplane, the `(11,6,3)`
+triplane, `B_Q` D=3, and the Furedi high gadget; all four verify.
 
 ## 11. Mechanism 9: Lean 4.33.1
 
@@ -721,6 +723,7 @@ python scratch\erdos713_k23rem\random_sets.py 13 12
 python scratch\erdos713_k23rem\partition_add.py 13 7
 python scratch\erdos713_k23rem\boundary_certs.py
 python scratch\erdos713_k23rem\make_certs.py
+python scratch\erdos713_k23rem\verify_claims.py
 python scratch\erdos713_k23rem\invariants.py
 cmd /c ".oma\lean.cmd C:\Users\kalfa\source\repos\.worktrees\erdos713-k23rem\scratch\erdos713_k23rem\K23Rem.lean"
 ```
