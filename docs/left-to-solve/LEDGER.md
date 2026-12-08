@@ -55,19 +55,16 @@ in `docs/left-to-solve/WORKER-PROMPT.md` encodes this.
 
 ## Active slots
 
-**One active proof track: Erdos713 Join-ex** for the remaining codegree≥4
-high-W case. The K₂-join pass pinned the threshold
-`T = sup{e(H)/n^{3/2} : K_2∨H is F-free}` to `√2/2 ≤ T ≤ √3/2`, proved the
-lower bound via Füredi's `K_{2,3}`-free family, and refuted the earlier `1/2`
-conjecture: every `K_{2,3}`-free host gives an F-free join, with
-`e/n^{3/2}→√2/2`, codegree-`n` pair, `W=Θ(n²)`. The remaining sublemma is
-**Join-ex**: every `H` with `e(H)≥(√2/2+ε)n^{3/2}` contains `F−{u,v}` for
-some pair. The separate `c=4` small-overlap `K_{2,4}` branch is also open.
-Erdos713 parts.ii is parked with a checked θ(3,3) special case
-(`ex=Θ(n^{4/3})`), Erdos39 at the exact `PrefixDomination` frontier, and
-Erdos564 at `R2.H2`. Erdos39 delivered a verified compactness equivalence;
-Erdos564 has checked LCA no-go lemmas, switch avoidance, the `d=7` UNSAT
-certificate, and `R2.H1` at constant `1/16`.
+**One active proof track: Erdos713 K23-removal-D3**, the explicit removal
+sublemma left by the Join-ex pass. The K₂-join threshold is pinned to
+`√2/2 ≤ T ≤ √3/2`; Join-ex is reduced to: every deletion-free `H` can be made
+`K_{2,3}`-free by deleting `o(n^{3/2})` edges. For max-codegree-3 hosts the
+candidate removal cost is one edge per codegree-3 pair. The separate `c=4`
+small-overlap `K_{2,4}` branch is also open. Erdos713 parts.ii is parked with
+a checked θ(3,3) special case (`ex=Θ(n^{4/3})`), Erdos39 at the exact
+`PrefixDomination` frontier, and Erdos564 at `R2.H2`. Erdos39 delivered a
+verified compactness equivalence; Erdos564 has checked LCA no-go lemmas,
+switch avoidance, the `d=7` UNSAT certificate, and `R2.H1` at constant `1/16`.
 
 - [x] **ERDOS713-K2JOIN** - final focused attack on the K₂-join trade-off for
   the codegree≥4 high-W case.
@@ -91,7 +88,7 @@ certificate, and `R2.H1` at constant `1/16`.
   merged at `fed46770a5`; worktree removed, branch kept, session archived;
   lease released `other`.
 
-- [ ] **ERDOS713-JOINEX** - final focused attack on the Join-ex sublemma.
+- [x] **ERDOS713-JOINEX** - final focused attack on the Join-ex sublemma.
   Worktree `worker/erdos713-joinex`; lease `552a4bf5-660f-4cdb-a688-a42e4499a327`;
   checker role, lead @mkahugu.
   Worker: DeepSeek subagent `ses_dacffcec1ffecJ6HH9RLSSBJsW`.
@@ -99,6 +96,25 @@ certificate, and `R2.H1` at constant `1/16`.
   pair. Also checks the `c=4` small-overlap `K_{2,4}` branch. Avoids open step
   PRs #179883, #167442, #167321, #205649, #4036. No target claim without a
   complete proof.
+  Result: Join-ex not proved/refuted. Proved reductions **K23-removal ⇒
+  Join-ex** (via Füredi) and **Bip-ex ⇒ Join-ex** (maximum cut, not sharp);
+  `T∈[√2/2,√3/2]`. Exhaustive q=7 saturation: every ≥3-edge addition to
+  Füredi `H_7` creates a deletion; max deletion-free `e=82` (0.6974), below
+  `√2/2`. Finite deletion-free certificates at `n=54` (0.3805, 0.4158,
+  0.5091) and `n=86` (0.6845); q=13/17 one-edge safe, two-edge fatal.
+  `Jex.lean` compiles with standard axioms. Open: K23-removal/D3, Bip-ex at
+  `1/(2√2)`, Join-ex at `√2/2`, Füredi 3-edge saturation, `c=4` branch.
+  Research merged at `e2f429c11e`; worktree removed, branch kept, session
+  archived; lease released `other`.
+
+- [ ] **ERDOS713-K23REM** - final focused attack on K23-removal-D3.
+  Worktree `worker/erdos713-k23rem`; lease `d8660087-956e-49e1-b160-8f436e287167`;
+  checker role, lead @mkahugu.
+  Worker: DeepSeek subagent `ses_dac7b541cffectzIzoB21AaNtd`.
+  Target: every deletion-free max-codegree-3 `H` can be made `K_{2,3}`-free by
+  deleting one edge per codegree-3 pair, cost `o(n^{3/2})`. Then Füredi's
+  `K_{2,3}` bound gives Join-ex. Avoids the open step PRs #179883, #167442,
+  #167321, #205649, #4036. No target claim without a complete proof.
 
 - [x] **ERDOS713-C4** - final focused attack on the codegree≥4 high-W
   book/attachment interface.
@@ -1041,7 +1057,7 @@ watcher.
 | 10 | `Erdos161.erdos_161.parts.i` | $500 | 76 | 0 | **RELEASED** `too_hard`; value problem, reduction rejected by `sorryAx`; open `R_3` input. |
 | 11 | `Erdos1135.erdos_1135` | $500 | 76 | 0 | **RELEASED** `too_hard`; worker cancelled; remaining leaves are the open Collatz core. |
 | 12 | `Erdos28.erdos_28` | $500 | 76 | 0 | **PARKED**: paper-level asymptotic `limsup r ≥ 8`, exact certificate, precise ∞ obstruction; research merged. |
-| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: Join-ex (`e(H)≥(√2/2+ε)n^{3/2} ⇒ F−{u,v}`) for codegree≥4 high-W; c=4 branch. |
+| 13 | `Erdos713.erdos_713.parts.i` | $500 | 76 | 0 | **ACTIVE**: K23-removal-D3 for deletion-free max-codegree-3 hosts; then Join-ex. |
 | 14 | `Erdos713.erdos_713.parts.ii` | $500 | 76 | 0 | **PARKED partial**: theta(3,3) exponent 4/3 checked; target needs R1.H2/R2.H2/R3.H1/R3.H2. |
 | 15 | `Erdos500.erdos_500` | $500 | 75 | 0 | Queued; Turán tetrahedron exact value. |
 | 16 | `Erdos39.erdos_39` | $500 | 75 | 0 | **PARKED**: exact PrefixDomination reduction checked; open gap in exponent (√2−1, 1/2]. |
@@ -1920,3 +1936,19 @@ not their branches.
   some pair), plus the `c=4` small-overlap `K_{2,4}` branch. Avoids the open
   step PRs #179883, #167442, #167321, #205649 and #4036. No target claim
   without a complete proof.
+- 2026-12-08 - `ERDOS713-JOINEX` parked: Join-ex not proved/refuted. Proved
+  **K23-removal ⇒ Join-ex** (via Füredi) and **Bip-ex ⇒ Join-ex** (maximum
+  cut, not sharp); `T∈[√2/2,√3/2]`. Exhaustive `q=7` saturation: every ≥3-edge
+  addition to Füredi `H_7` creates a deletion; max deletion-free `e=82`
+  (0.6974), below `√2/2`. Finite deletion-free certificates at `n=54`
+  (0.3805, 0.4158, 0.5091) and `n=86` (0.6845); q=13/17 one-edge safe,
+  two-edge fatal. `Jex.lean` compiles with standard axioms. Open:
+  K23-removal/D3, Bip-ex at `1/(2√2)`, Join-ex at `√2/2`, Füredi 3-edge
+  saturation, `c=4` branch. Research merged at `e2f429c11e`; lease released
+  `other`; session archived; worktree removed; branch kept.
+- 2026-12-08 - started `ERDOS713-K23REM` (lease `d8660087-…`, checker role,
+  lead @mkahugu, worker `ses_dac7b541cffe…`): final focused attack on
+  **K23-removal-D3** (deletion-free max-codegree-3 hosts have removal cost
+  one edge per codegree-3 pair, `o(n^{3/2})`), which implies Join-ex via
+  Füredi. Avoids the open step PRs #179883, #167442, #167321, #205649 and
+  #4036. No target claim without a complete proof.
