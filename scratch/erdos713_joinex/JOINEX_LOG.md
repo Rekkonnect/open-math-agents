@@ -498,11 +498,14 @@ deletions = 2060 (31.4% of the edges), e = 4500, coefficient 0.4200,
 last class found = 0 (pair (0,1)).
 ```
 
-So the Q=27 hitting set is at least 2,060 edges; the trajectory is consistent
-with a finite coefficient around 0.4, but it does not settle the asymptotic
-bipartite threshold.  The partial state is `hitset_bq3_random_11.json`
-(300 deletions, `e = 6261`); the 2,060-deletion state was not saved because
-the run was killed by its time budget before `max_steps`.
+So the greedy path used 2,060 deletions (31.4% of the edges) and was still
+finding class 0 at the time budget; this is an upper-bound trajectory, not a
+lower bound on the minimum transversal.  The coefficient trajectory is
+consistent with a finite coefficient around 0.4, but it does not settle the
+asymptotic bipartite threshold.  The partial state is
+`hitset_bq3_random_11.json` (300 deletions, `e = 6261`); the 2,060-deletion
+state was not saved because the run was killed by its time budget before
+`max_steps`.
 
 ### 6.3 The 4-fold hexagon is deletion-containing
 
