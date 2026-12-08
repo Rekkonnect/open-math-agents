@@ -1,0 +1,17 @@
+deletion isomorphism classes: 29
+== deletion classes: 29
+biplane 2-(11,5,2) incidence: n=22 e=55 coeffH=0.5330 maxcodeg=2 | join: n=24 e=100 coeffJ=0.8505 W=968 W/n^2=1.6806
+    deletion=NONE  (0.4s)
+Furedi K_2,3-free q=7: n=24 e=80 coeffH=0.6804 maxcodeg=2 | join: n=26 e=129 coeffJ=0.9730 W=1400 W/n^2=2.0710
+    deletion=NONE  (0.9s)
+Furedi K_2,3-free q=13: n=84 e=540 coeffH=0.7014 maxcodeg=2 | join: n=86 e=709 coeffJ=0.8890 W=15792 W/n^2=2.1352
+Furedi K_2,3-free q=17: n=144 e=1216 coeffH=0.7037 maxcodeg=2 | join: n=146 e=1505 coeffJ=0.8531 W=45216 W/n^2=2.1212
+Furedi K_2,4-free q=13: n=56 e=358 coeffH=0.8543 maxcodeg=3 | join: n=58 e=471 coeffJ=1.0663 W=8904 W/n^2=2.6468
+Furedi q=7 twin 0: n=24 e=80 coeffH=0.6804 maxcodeg=2 | join: n=26 e=129 coeffJ=0.9730 W=1400 W/n^2=2.0710
+    deletion=NONE  (0.9s)
+Furedi q=7 twin 1: n=25 e=87 coeffH=0.6960 maxcodeg=6 | join: n=27 e=138 coeffJ=0.9836 W=1548 W/n^2=2.1235
+    deletion=NONE  (2.5s)
+Furedi q=7 twin 2: n=26 e=95 coeffH=0.7166 maxcodeg=7 | join: n=28 e=148 coeffJ=0.9989 W=1715 W/n^2=2.1875
+Furedi q=7 + 1 random edges: n=24 e=81 coeffH=0.6889 maxcodeg=3 | join: n=26 e=130 coeffJ=0.9806 W=1418 W/n^2=2.0976
+    deletion=NONE  (1.7s)
+Furedi q=7 + 2 random edges: n=24 e=82 coeffH=0.6974 maxcodeg=3 | join: n=26 e=131 coeffJ=0.9881 W=1436 W/n^2=2.1243
